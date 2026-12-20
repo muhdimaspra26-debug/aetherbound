@@ -21,4 +21,5 @@ button:active { background: #376174; }
 .audio-controls label { color: #91a4b5; font-size: 10px; letter-spacing: .06em; }
 #audio-volume { width: 100px; accent-color: #8dd9d0; }
 #audio-toggle { min-width: 108px; min-height: 34px; padding: 0 10px; font-size: 11px; letter-spacing: .06em; }
-#audio-status { flex: 1 1 100%; color: #91a4b5; font-size: 11px; text-align: right; }\n@media (min-width: 700px) { .audio-controls { flex-wrap: nowrap; } #audio-status { flex-basis: auto; text-align: left; } }
+#audio-status { flex: 1 1 100%; color: #91a4b5; font-size: 11px; text-align: right; }
+@media (min-width: 700px) { .audio-controls { flex-wrap: nowrap; } #audio-status { flex-basis: auto; text-align: left; } }
