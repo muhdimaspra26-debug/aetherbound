@@ -43,7 +43,7 @@
     }
 
     function setVolume(bus, value) {
-      if (!(bus in volumes) || !Number.isFinite(value)) return false;
+      if (!Object.prototype.hasOwnProperty.call(volumes, bus) || !Number.isFinite(value)) return false;
       volumes[bus] = Math.max(0, Math.min(1, value));
       applyVolumes();
       return true;
