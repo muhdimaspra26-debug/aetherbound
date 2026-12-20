@@ -4,6 +4,7 @@
 
     create() {
       this.logic = root.AetherboundBattleLogic;
+      this.audio = root.AetherboundAudioManager || null;
       this.state = this.logic.createBattleState();
       this.keys = this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,J,K,L,SPACE");
       // Keep keyboard input routed to Phaser after the launch button loses focus.
@@ -113,7 +114,9 @@
       const dodge = this.dodgeQueued || Phaser.Input.Keyboard.JustDown(k.L);
       this.attackQueued = false;
       this.dodgeQueued = false;
-      this.state = this.logic.stepBattle(this.state, { move, moveY, attack, guard, dodge }, delta);
+      const previous = this.state;
+      this.state = this.logic.stepBattle(previous, { move, moveY, attack, guard, dodge }, delta);
+      this.playCombatFeedback(previous, this.state, { attack, guard, dodge });
 
       this.playerVisual.root.setPosition(this.state.player.x, this.state.player.y);
       this.playerVisual.root.setScale(this.state.player.facing, 1);
@@ -133,6 +136,26 @@
       this.telegraphLabel.setVisible(this.state.enemy.telegraphMs > 0);
       this.telegraphLabel.setDepth(1000 + this.state.enemy.y);
       this.syncHud();
+    }
+
+    playCombatFeedback(previous, current, input) {
+      if (!this.audio) return;
+      if (input.attack && current.player.attackMs > 0 && previous.player.attackCooldown <= 0) {
+        this.audio.playTone({ frequency: 185, duration: 0.11, wave: "sawtooth", bus: "sfx" });
+        this.audio.playTone({ frequency: 420, duration: 0.07, wave: "triangle", bus: "sfx" });
+      }
+      if (input.dodge && current.player.dodgeMs > 0 && previous.player.dodgeCooldown <= 0) {
+        this.audio.playTone({ frequency: 680, duration: 0.12, wave: "sine", bus: "sfx" });
+      }
+      if (input.guard && !previous.player.guarding && current.player.guarding) {
+        this.audio.playTone({ frequency: 260, duration: 0.08, wave: "triangle", bus: "sfx" });
+      }
+      if (current.enemy.hp < previous.enemy.hp) {
+        this.audio.playTone({ frequency: 105, duration: 0.16, wave: "square", bus: "sfx" });
+      }
+      if (current.player.hp < previous.player.hp) {
+        this.audio.playTone({ frequency: 82, duration: 0.19, wave: "sawtooth", bus: "sfx" });
+      }
     }
 
     syncCombatPose(visual, actor) {
