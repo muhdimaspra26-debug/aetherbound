@@ -1,6 +1,6 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Prototype 0.4 berhasil diuji pengguna pada Android. Refactor helper, dialog, target interaksi, dan regression test sudah ada di `main`. Ditemukan dan diperbaiki bug normalisasi gerak diagonal ganda. GitHub Actions run #26 untuk perbaikan dan regression test tersebut berhasil.
+**Status umum:** Fondasi eksplorasi prototype 0.4 telah dikembangkan dengan environment kit modular, variasi visual reruntuhan non-canon, dan depth anchor berbasis kaki objek. Prototype 0.1–0.4 sebelumnya telah dikonfirmasi pengguna berjalan pada Android. Perubahan render terbaru sudah dikirim ke `main`; CI untuk commit terbaru belum terkonfirmasi.
 **Branch:** main
 **Target:** Browser Android dan PC
 
@@ -26,6 +26,9 @@
 - [x] Memindahkan render dekorasi arena dari scene utama ke environment kit; data obstacle/lampu tetap berasal dari konfigurasi dunia.
 - [x] Memperbaiki layer marker interaksi dan seluruh elemen dialog agar memakai depth token yang konsisten.
 - [x] Memperbaiki assertion grid: tinggi arena 540 tidak habis dibagi 48, sehingga baris grid terakhir memang parsial.
+- [x] Menambahkan offset depth berbasis titik kaki/bagian terbawah visual untuk pemain, reruntuhan, NPC, terminal, dan beacon.
+- [x] Menambahkan empat variasi bentuk/material dekorasi reruntuhan secara deterministik; seluruhnya tetap placeholder non-canon.
+- [x] Menambahkan smoke assertions untuk render depth anchor dan variasi props.
 
 ## Validasi otomatis
 Workflow `.github/workflows/prototype-check.yml` menjalankan `node --test tests/prototype-smoke.test.cjs`.
