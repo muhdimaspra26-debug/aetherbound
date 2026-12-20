@@ -191,6 +191,27 @@ test("audio mute button and master volume slider update the shared audio manager
   )).toBe(0.4);
 });
 
+test("audio activation failure is clearly reported without interrupting gameplay", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "AudioContext", { configurable: true, value: undefined });
+    Object.defineProperty(window, "webkitAudioContext", { configurable: true, value: undefined });
+  });
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.aetherboundScene?.player));
+
+  const toggle = page.locator("#audio-toggle");
+  await toggle.click();
+  await expect(toggle).toContainText("AUDIO: TIDAK TERSEDIA");
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator("#audio-status"))
+    .toContainText("tidak mendukung audio");
+
+  const before = await getPlayerPosition(page);
+  await pressGameKey(page, "ArrowLeft");
+  const after = await getPlayerPosition(page);
+  expect(after.x).toBeLessThan(before.x);
+});
+
 test("mobile game dialogue and quest UI remain readable DOM overlays", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const metrics = await page.evaluate(() => ({
