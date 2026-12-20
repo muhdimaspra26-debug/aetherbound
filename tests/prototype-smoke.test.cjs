@@ -15,6 +15,7 @@ test("game JavaScript parses without syntax errors", () => {
 
 test("HTML loads Phaser before the game entry point", () => {
   assert.match(html, /phaser@3\.80\.1/);
+  assert.match(html, /src="src\/game-logic\.js"/);
   assert.match(html, /src="src\/main\.js"/);
   assert.ok(html.indexOf("phaser@3.80.1") < html.indexOf('src="src/main.js"'));
 });
@@ -36,7 +37,11 @@ test("exploration interactions, dialogue and objectives exist", () => {
 
 test("movement has arena bounds and obstacle collision", () => {
   assert.match(game, /resolveMovement\(/);
+  assert.match(game, /findNearestInteractable\(/);
+  assert.match(game, /advanceDialog\(/);
   assert.match(game, /resolveMovement\(/);
+  assert.match(game, /findNearestInteractable\(/);
+  assert.match(game, /advanceDialog\(/);
   assert.match(game, /this\.obstacles/);
 });
 
