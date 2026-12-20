@@ -460,6 +460,22 @@ test("battle hitbox and hurtbox geometry is separate from rendered actors", () =
 });
 
 
+test("AUTO companions follow the leader while ATTACK companions pursue the enemy", () => {
+  let autoParty = partyLogic.createPartyState();
+  autoParty = partyLogic.recruitMember(autoParty, "test-auto").state;
+  autoParty = partyLogic.setActiveParty(autoParty, ["kaelen", "test-auto"]).state;
+  let autoState = battleLogic.createBattleState(autoParty);
+  autoState.allies[0].x = 500;
+  autoState = battleLogic.stepBattle(autoState, {}, 100);
+  assert.ok(autoState.allies[0].x < 500, "AUTO should regroup toward Kaelen while the enemy is distant");
+
+  let attackParty = partyLogic.setMemberCommand(autoParty, "test-auto", "ATTACK").state;
+  let attackState = battleLogic.createBattleState(attackParty);
+  attackState.allies[0].x = 500;
+  attackState = battleLogic.stepBattle(attackState, {}, 100);
+  assert.ok(attackState.allies[0].x > 500, "ATTACK should pursue the distant enemy");
+});
+
 test("active party companions execute attack and defend orders in battle simulation", () => {
   let party = partyLogic.createPartyState();
   party = partyLogic.recruitMember(party, "test-ally-01").state;
