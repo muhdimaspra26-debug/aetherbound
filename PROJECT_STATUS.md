@@ -1,6 +1,6 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Fondasi eksplorasi prototype 0.4 telah dikembangkan dengan environment kit modular, variasi visual reruntuhan non-canon, depth anchor berbasis kaki objek, dan audio manager awal. Prototype 0.1–0.4 sebelumnya telah dikonfirmasi pengguna berjalan pada Android. Smoke test GitHub Actions run #69 berhasil; fondasi Playwright E2E telah lolos GitHub Actions run #79; cakupan tes browser kini diperluas dan menunggu hasil CI terbaru.
+**Status umum:** Fondasi eksplorasi prototype 0.4 telah dikembangkan dengan environment kit modular, variasi visual reruntuhan non-canon, detail panel lantai industri, depth anchor berbasis kaki objek, dan audio manager awal. Prototype 0.1–0.4 sebelumnya telah dikonfirmasi pengguna berjalan pada Android. GitHub Actions run #91 telah lulus penuh (smoke tests, instalasi Chromium, dan Playwright E2E); run #92–#94 sedang memvalidasi perubahan environment dan simulasi input touchscreen.
 **Branch:** main
 **Target:** Browser Android dan PC
 
@@ -40,11 +40,11 @@
 Workflow `.github/workflows/prototype-check.yml` menjalankan:
 1. `npm run test:smoke` — tes struktur, sintaks, dan logika helper dengan Node.js.
 2. `npm run test:e2e` — uji browser Chromium menggunakan Playwright.
-**Status terakhir yang terverifikasi:** Run #69, smoke tests berhasil. Workflow Playwright baru sudah dikirim ke `main`, tetapi hasil browser CI run #79 terkonfirmasi berhasil: smoke tests, instalasi Chromium, dan browser E2E seluruhnya sukses. Tes browser CI juga bukan pengganti pengujian Android fisik.
+**Status terakhir yang terverifikasi:** GitHub Actions run #91 berhasil pada ketiga tahap: smoke tests, instalasi Chromium, dan browser E2E. Run #92–#93 sudah melewati smoke tests dan instalasi Chromium; E2E masih berjalan saat pembaruan ini dibuat. Run #94 menambahkan pengujian input touchscreen terprogram untuk kontrol arah pada viewport mobile dan masih menunggu CI. Tes browser CI bukan pengganti pengujian Android fisik.
 
 ## Belum dibuat
 - [x] Verifikasi workflow Playwright run #79: smoke tests, instalasi Chromium, dan browser E2E berhasil.
-- [ ] Verifikasi workflow untuk cakupan tambahan collision, batas arena, dialog menghentikan gerak, dan kontrol sentuh viewport mobile.
+- [x] Verifikasi workflow run #91: smoke tests, instalasi Chromium, dan browser E2E berhasil; cakupan collision, batas arena, dialog, dan viewport mobile lulus.
 - [ ] Audit visual runtime pada browser Android/PC; viewport mobile di Chromium bukan validasi perangkat Android fisik.
 - [ ] Aset visual final, quest canon, battle, save, dan backend.
 
