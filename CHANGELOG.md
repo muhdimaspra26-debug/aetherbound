@@ -5,18 +5,15 @@ Tanggal menggunakan YYYY-MM-DD.
 ## 2026-12-21
 - Menerima dan meninjau arsip Aetherbound_Project_Data_Lengkap.zip (28 file).
 - Menambahkan LORE_DATABASE.md berisi ringkasan sumber dan konflik lore terbuka.
-- Membuat prototype eksplorasi Phaser 3 versi 0.1.
-- Memisahkan file game di public/ dan menambahkan wrangler.jsonc untuk deployment static assets.
-- Deployment Cloudflare Workers berhasil; workers.dev diaktifkan setelah diketahui masih Disabled.
-- Website 0.1 berhasil dimuat di browser Android.
-- Pengguna mengonfirmasi kontrol sentuh berhasil menggerakkan karakter.
-- Pengguna mengonfirmasi tombol INTERAKSI berhasil menampilkan pesan interaksi.
-- Menambahkan kode prototype 0.2 dengan sistem interaksi reusable berbasis data.
-- Menambahkan NPC Uji, Terminal Uji, dan Penanda Sinyal sebagai target interaksi placeholder.
-- Menambahkan dialog multi-halaman yang dapat dilanjutkan/ditutup dengan tombol layar, E, atau SPACE.
-- Menambahkan indikator objek terdekat dan lampu ambient sederhana.
-- Memperbarui instruksi dan label versi ke Prototype 0.2.
-- Deployment otomatis dan pengujian 0.2 belum diverifikasi.
+- Membuat prototype eksplorasi Phaser 3 versi 0.1 dan menyiapkan folder public/ untuk deployment.
+- Deployment Cloudflare Workers berhasil; workers.dev diaktifkan.
+- Website 0.1 berhasil dimuat di browser Android; pengguna mengonfirmasi kontrol sentuh dan interaksi penanda berhasil.
+- Prototype 0.2 menambahkan sistem interaksi reusable untuk NPC, terminal, dan penanda.
+- Prototype 0.2 menambahkan dialog multi-halaman, indikator target terdekat, dan lampu ambient.
+- Pengguna mengonfirmasi NPC, dialog, dan terminal versi 0.2 berhasil digunakan.
+- Prototype 0.3 menambahkan panel pelacak tiga objektif eksplorasi uji.
+- Pemeriksaan sintaks JavaScript prototype 0.3 berhasil.
+- Deployment dan pengujian runtime prototype 0.3 menunggu verifikasi.
 
 ## 2026-12-20
 - Repository GitHub private aetherbound terhubung ke konektor GitHub ChatGPT.
