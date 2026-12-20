@@ -1,6 +1,6 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Prototype 0.4 berhasil diuji pengguna pada Android. Refactor helper, dialog, target interaksi, dan regression test sudah ada di `main`. Ditemukan dan diperbaiki bug normalisasi gerak diagonal ganda. CI terbaru untuk perbaikan tersebut masih menunggu pemicu/hasil saat status ini diperbarui.
+**Status umum:** Prototype 0.4 berhasil diuji pengguna pada Android. Refactor helper, dialog, target interaksi, dan regression test sudah ada di `main`. Ditemukan dan diperbaiki bug normalisasi gerak diagonal ganda. GitHub Actions run #26 untuk perbaikan dan regression test tersebut berhasil.
 **Branch:** main
 **Target:** Browser Android dan PC
 
@@ -18,7 +18,7 @@
 ## Validasi otomatis
 Workflow `.github/workflows/prototype-check.yml` menjalankan `node --test tests/prototype-smoke.test.cjs`.
 Cakupan: sintaks JavaScript, urutan pemuatan Phaser, kontrol mobile, fitur interaksi/dialog/quest, collision/batas arena, dan konfigurasi direktori aset Cloudflare.
-**Status:** GitHub Actions run #23 berhasil untuk perubahan dialog/pemilihan target. Perbaikan normalisasi diagonal dan regression test terbaru sudah dikirim; hasil CI-nya belum tersedia. Smoke tests bukan pengganti uji browser/Android.
+**Status:** GitHub Actions run #23 berhasil untuk perubahan dialog/pemilihan target. Perbaikan normalisasi diagonal dan regression test terbaru lulus pada GitHub Actions run #26 (job `smoke-tests`: success). Smoke tests bukan pengganti uji browser/Android.
 
 ## Belum dibuat
 - [ ] Uji browser otomatis end-to-end (Playwright belum dipasang).
