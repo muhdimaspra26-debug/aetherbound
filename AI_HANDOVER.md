@@ -5,7 +5,7 @@ Titik awal untuk AI/sesi berikutnya. Baca dokumen wajib sebelum mengubah kode at
 ## Identitas
 - Nama: Aetherbound
 - Jenis: Original Adventure Story RPG
-- Status: Prototype eksplorasi browser 0.1 disiapkan untuk Cloudflare Workers Builds; deployment belum diverifikasi.
+- Status: Prototype eksplorasi browser 0.1 berhasil di-deploy dan diuji pada Android.
 - Repository: muhdimaspra26-debug/aetherbound
 - Branch: main
 
@@ -31,10 +31,18 @@ README.md, PROJECT_STATUS.md, NEXT_TASK.md, GAME_DESIGN.md, LORE_DATABASE.md, TE
 - File game untuk deployment berada di public/.
 - wrangler.jsonc menerbitkan ./public sebagai static assets.
 - Cloudflare Workers Builds: Build command kosong; Deploy command npx wrangler deploy.
+- Worker publik melalui workers.dev; proyek undangan pernikahan lama harus tetap terpisah.
 - Workers, D1, dan R2 ditambahkan hanya bila kebutuhan backend/data/aset sudah jelas.
 
+## Pengujian terkonfirmasi
+- Cloudflare deployment berhasil.
+- Website terbuka di browser Android.
+- Tombol INTERAKSI menampilkan pesan interaksi.
+- Kontrol arah sentuh berhasil menggerakkan karakter (konfirmasi pengguna).
+- Pengujian PC belum dikonfirmasi.
+
 ## Cara bekerja dengan pemilik
-Pemilik pemula dalam pemrograman, menggunakan ChatGPT Free dan perangkat Android. Gunakan Bahasa Indonesia sederhana, satu langkah kecil setiap kali. Hindari salin-tempel kode panjang bila GitHub connector dapat mengubah file. Jelaskan dan verifikasi perubahan. Jangan mengubah desain/lore tanpa persetujuan.
+Pemilik pemula dalam pemrograman, menggunakan ChatGPT Free dan perangkat Android. Gunakan Bahasa Indonesia sederhana, satu langkah kecil setiap kali. Hindari salin-tempel kode panjang bila GitHub connector dapat mengubah file. Jangan terlalu sering meminta screenshot karena kuota lampiran terbatas; utamakan instruksi dan laporan teks. Minta screenshot hanya bila benar-benar diperlukan untuk mendiagnosis masalah UI/visual. Jelaskan dan verifikasi perubahan. Jangan mengubah desain/lore tanpa persetujuan.
 
 ## Status arsip lore
 - Arsip Aetherbound_Project_Data_Lengkap.zip diterima dan diaudit; 28 file.
