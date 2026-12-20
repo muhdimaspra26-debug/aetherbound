@@ -37,6 +37,8 @@
     }
 
     // Props reruntuhan ini murni dekorasi uji; bukan objek atau lokasi canon.
+    // Skala props mengikuti unit dunia; collision tetap ditentukan world.obstacles.
+    // Layer bayangan, badan, bevel, dan detail membuat material lebih terbaca tanpa aset final.
     const propStyles = [
       { width: 30, height: 18, color: 0x52636a, trim: 0x80939a, detail: "seam" },
       { width: 25, height: 22, color: 0x46575f, trim: 0x71868e, detail: "plate" },
@@ -46,13 +48,21 @@
     const props = world.obstacles.map(([x, y], index) => {
       const prop = scene.add.container(x, y);
       const style = propStyles[index % propStyles.length];
+      const shadow = scene.add.ellipse(2, style.height * 0.42, style.width + 9,
+        Math.max(8, style.height * 0.55), 0x071017, 0.48);
       const block = scene.add.rectangle(0, 0, style.width, style.height, style.color)
         .setStrokeStyle(2, style.trim);
+      const bevel = scene.add.rectangle(0, -style.height / 2 + 2, style.width - 6, 3,
+        style.trim, 0.72);
       const detail = style.detail === "seam"
-        ? scene.add.rectangle(0, -style.height / 2 + 4, style.width - 8, 2, style.trim, 0.7)
-        : scene.add.rectangle(0, 0, style.width - 10, style.height - 8, style.trim, 0.16)
+        ? scene.add.rectangle(0, -style.height / 2 + 7, style.width - 10, 2, 0x172630, 0.78)
+        : scene.add.rectangle(0, 1, style.width - 10, style.height - 9, style.trim, 0.14)
             .setStrokeStyle(1, style.trim, 0.8);
-      prop.add([block, detail]);
+      const rivets = [
+        scene.add.circle(-style.width / 2 + 4, -style.height / 2 + 4, 1.4, 0xc0cdd0, 0.9),
+        scene.add.circle(style.width / 2 - 4, style.height / 2 - 4, 1.4, 0x172630, 0.9)
+      ];
+      prop.add([shadow, block, bevel, detail, ...rivets]);
       prop.setDepth(depth.actorBase + y + (world.renderDepthOffsets?.rubble ?? 0));
       return prop;
     });
