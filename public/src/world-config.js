@@ -1,0 +1,21 @@
+(function (root) {
+  // Ukuran dunia memakai unit logis Phaser; tile adalah grid referensi, bukan collision tilemap.
+  const config = {
+    width: 960,
+    height: 540,
+    tileSize: 48,
+    playerStart: { x: 230, y: 300 },
+    bounds: { minX: 28, maxX: 932, minY: 55, maxY: 512 },
+    depth: {
+      ground: 0,
+      groundDetails: 10,
+      actorBase: 100,
+      markerBase: 700,
+      ui: 1000,
+      dialog: 1100
+    },
+    obstacles: [[120,120],[820,120],[140,430],[800,420],[470,90],[520,455],[350,470],[650,85]],
+    lights: [[90,260],[870,280],[300,80],[700,470]]
+  };
+  root.AetherboundWorld = Object.freeze(config);
+})(typeof window !== "undefined" ? window : globalThis);
