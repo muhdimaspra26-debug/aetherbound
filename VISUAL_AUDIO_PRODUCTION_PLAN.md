@@ -38,9 +38,9 @@ Panduan ini hanya menjaga konsistensi placeholder teknis; bukan ukuran final spr
 ## 4. Urutan produksi visual
 
 ### V0 — Art direction dan kit dasar
-1. Palette/material sheet: logam aus, panel industri, kabel, kaca teknis, batu/reruntuhan, cahaya Aether.
+1. Palette/material sheet: logam aus, panel industri, kabel, kaca teknis, batu/reruntuhan, cahaya Aether. Prototype kini memiliki palet material terpusat untuk empat variasi rubble non-canon; ini belum menjadi material sheet final.
 2. Tile/ground kit eksplorasi: lantai industri, sambungan panel, retakan, debris, tepi platform.
-3. Modular environment props: pipa, kabel, peti salvage, panel kontrol, lampu peringatan, penanda energi.
+3. Modular environment props: pipa, kabel, peti salvage, panel kontrol, lampu peringatan, penanda energi. Variasi rubble saat ini mengambil style dari material registry terpusat dan deterministik.
 4. UI skin awal: panel dialog, tracker objektif, prompt interaksi, tombol mobile.
 5. Silhouette/scale guide agar karakter, NPC, props, dan tile konsisten.
 
