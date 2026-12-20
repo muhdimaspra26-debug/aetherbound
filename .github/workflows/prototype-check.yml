@@ -16,5 +16,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install test dependencies
+        run: npm install --no-audit --no-fund
       - name: Run prototype smoke tests
-        run: node --test tests/prototype-smoke.test.cjs
+        run: npm run test:smoke
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Run browser end-to-end tests
+        run: npm run test:e2e
