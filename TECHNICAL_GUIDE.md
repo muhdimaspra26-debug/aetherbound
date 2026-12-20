@@ -6,24 +6,31 @@ Game browser untuk Android dan PC. Prioritaskan kontrol sentuh, tampilan respons
 ## Teknologi
 - Phaser 3 untuk framework game.
 - JavaScript + HTML5 untuk implementasi.
-- Cloudflare Pages untuk hosting frontend.
+- GitHub sebagai sumber kode.
+- Cloudflare Workers Builds untuk deployment awal static assets.
 - Workers, D1, dan R2 hanya jika kebutuhan backend/data/aset sudah jelas.
 
 ## Prototype 0.1
-File implementasi:
-- index.html: halaman browser dan pemanggilan Phaser 3 CDN.
-- style.css: tata letak halaman dan tombol kontrol sentuh.
-- src/main.js: scene eksplorasi, arena placeholder, karakter placeholder, gerak keyboard/touch, dan interaksi penanda.
+File implementasi yang diterbitkan:
+- public/index.html: halaman browser dan pemanggilan Phaser 3 CDN.
+- public/style.css: tata letak halaman dan tombol kontrol sentuh.
+- public/src/main.js: scene eksplorasi, arena placeholder, karakter placeholder, gerak keyboard/touch, dan interaksi penanda.
 
-Saat ini Phaser dimuat dari CDN jsDelivr; prototype belum memiliki bundler atau proses build. Untuk deployment statis awal, root repository berisi index.html sehingga konfigurasi Pages dapat memakai root directory dan tanpa build command. Verifikasi pengaturan aktual pada dashboard Cloudflare sebelum deployment.
+## Cloudflare Workers Builds
+- Root config: wrangler.jsonc.
+- Static asset directory: ./public.
+- Build command: kosong (tidak ada bundler/build step).
+- Deploy command: npx wrangler deploy.
+- Wrangler config mengatur agar hanya isi folder public yang diterbitkan sebagai aset website; dokumen lore dan file proyek di luar folder itu tidak dipublikasikan sebagai static assets.
+- Phaser dimuat dari CDN jsDelivr; koneksi internet dibutuhkan untuk mengambil library tersebut.
 
 ## Tahapan
-1. Muat prototype pada browser live.
-2. Uji Android dan PC.
-3. Perbaiki input dan skala layar.
-4. Tambahkan interaksi reusable.
-5. Tambahkan battle prototype.
-6. Setelah stabil, tentukan apakah perlu build pipeline.
+1. Deploy melalui Workers Builds.
+2. Buka URL hasil deployment di Android.
+3. Uji gerakan, tombol sentuh, dan interaksi.
+4. Uji tampilan di PC.
+5. Perbaiki bug sebelum menambah fitur.
+6. Tambahkan interaksi reusable, lalu battle prototype.
 7. Tambahkan backend online hanya sesuai kebutuhan.
 
 ## Prinsip
