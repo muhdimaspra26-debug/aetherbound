@@ -31,8 +31,9 @@ class ExplorationScene extends Phaser.Scene {
     g.fillStyle(0x344d55, 1).fillEllipse(480, 270, 230, 112);
     g.lineStyle(3, 0x5c7780, 0.8).strokeEllipse(480, 270, 330, 180);
 
-    // Geometri lingkungan ini hanya placeholder visual, bukan lokasi canon.
-    [[120,120],[820,120],[140,430],[800,420],[470,90],[520,455],[350,470],[650,85]].forEach(([x,y]) => {
+    // Reruntuhan dekoratif sekaligus penghalang sederhana untuk uji collision.
+    this.obstacles = [[120,120],[820,120],[140,430],[800,420],[470,90],[520,455],[350,470],[650,85]];
+    this.obstacles.forEach(([x,y]) => {
       g.fillStyle(0x52636a, 1).fillRect(x-15,y-9,30,18);
       g.lineStyle(2, 0x80939a, 0.8).strokeRect(x-15,y-9,30,18);
     });
@@ -182,8 +183,14 @@ class ExplorationScene extends Phaser.Scene {
     let dy = (down ? 1 : 0) - (up ? 1 : 0);
     if (dx && dy) { dx *= Math.SQRT1_2; dy *= Math.SQRT1_2; }
 
-    this.player.x = Phaser.Math.Clamp(this.player.x + dx * this.speed * delta / 1000, 28, WORLD.width - 28);
-    this.player.y = Phaser.Math.Clamp(this.player.y + dy * this.speed * delta / 1000, 55, WORLD.height - 28);
+    const stepX = dx * this.speed * delta / 1000;
+    const stepY = dy * this.speed * delta / 1000;
+    const nextX = Phaser.Math.Clamp(this.player.x + stepX, 28, WORLD.width - 28);
+    const nextY = Phaser.Math.Clamp(this.player.y + stepY, 55, WORLD.height - 28);
+
+    // Uji collision axis-by-axis agar pemain dapat menyusuri sisi reruntuhan.
+    if (!this.isBlocked(nextX, this.player.y)) this.player.x = nextX;
+    if (!this.isBlocked(this.player.x, nextY)) this.player.y = nextY;
 
     let nearest = null;
     let nearestDistance = Infinity;
@@ -202,6 +209,14 @@ class ExplorationScene extends Phaser.Scene {
     if (Phaser.Input.Keyboard.JustDown(k.SPACE) || Phaser.Input.Keyboard.JustDown(k.E)) {
       this.handleAction();
     }
+  }
+
+  isBlocked(x, y) {
+    const playerRadius = 12;
+    return this.obstacles.some(([obstacleX, obstacleY]) =>
+      Math.abs(x - obstacleX) < 15 + playerRadius &&
+      Math.abs(y - obstacleY) < 9 + playerRadius
+    );
   }
 
   handleAction() {
