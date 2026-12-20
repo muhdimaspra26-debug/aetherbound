@@ -7,16 +7,17 @@ window.AetherboundBattleInputState = battleMovement;
 
 const battleKeyMap = {
   KeyW: "up", ArrowUp: "up", KeyS: "down", ArrowDown: "down",
-  KeyA: "left", ArrowLeft: "left", KeyD: "right", ArrowRight: "right"
+  KeyA: "left", ArrowLeft: "left", KeyD: "right", ArrowRight: "right",
+  w: "up", ArrowUp: "up", s: "down", ArrowDown: "down",
+  a: "left", ArrowLeft: "left", d: "right", ArrowRight: "right"
 };
-window.addEventListener("keydown", event => {
-  const direction = battleKeyMap[event.code];
-  if (direction) battleMovement[direction] = true;
-});
-window.addEventListener("keyup", event => {
-  const direction = battleKeyMap[event.code];
-  if (direction) battleMovement[direction] = false;
-});
+const setBattleKey = (event, active) => {
+  const direction = battleKeyMap[event.code] || battleKeyMap[event.key];
+  if (direction) battleMovement[direction] = active;
+};
+// Capture before Phaser's keyboard manager so scene focus cannot swallow movement.
+window.addEventListener("keydown", event => setBattleKey(event, true), true);
+window.addEventListener("keyup", event => setBattleKey(event, false), true);
 window.addEventListener("blur", () => {
   for (const direction of Object.keys(battleMovement)) battleMovement[direction] = false;
 });
@@ -324,6 +325,11 @@ document.querySelectorAll("[data-dir]").forEach(button => {
   button.addEventListener("pointerup", release);
   button.addEventListener("pointercancel", release);
   button.addEventListener("lostpointercapture", release);
+  // Keep touch events as a fallback for mobile browsers/WebViews that do not
+  // consistently synthesize Pointer Events for emulated or native touch input.
+  button.addEventListener("touchstart", press, { passive: false });
+  button.addEventListener("touchend", release, { passive: false });
+  button.addEventListener("touchcancel", release, { passive: false });
 });
 
 document.getElementById("interact").addEventListener("click", event => {

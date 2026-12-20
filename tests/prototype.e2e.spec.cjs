@@ -377,7 +377,11 @@ test("battle dodge button avoids an enemy telegraphed strike", async ({ page }) 
   await page.evaluate(() => {
     const scene = window.aetherboundBattleScene;
     scene.state = { ...scene.state,
-      enemy: { ...scene.state.enemy, x: scene.state.player.x + 40, facing: -1, attackCooldown: 0 } };
+      enemy: { ...scene.state.enemy, x: scene.state.player.x + 40, y: scene.state.player.y,
+        facing: -1, attackCooldown: 0, telegraphMs: 0 } };
+    // Start the telegraph through the same deterministic combat step used by
+    // the scene, then let the live scene process the dodge input.
+    scene.state = scene.logic.stepBattle(scene.state, {}, 16);
   });
   await expect.poll(() => page.evaluate(() => window.aetherboundBattleScene.state.enemy.telegraphMs)).toBeGreaterThan(0);
   const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.hp);

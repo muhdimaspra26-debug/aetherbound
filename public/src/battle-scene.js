@@ -6,6 +6,20 @@
       this.logic = root.AetherboundBattleLogic;
       this.state = this.logic.createBattleState();
       this.keys = this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,J,K,L,SPACE");
+      // Phaser keyboard events mirror into the shared state as a second path.
+      // This complements the window capture handlers and survives focus changes.
+      const keyDirections = {
+        KeyW: "up", ArrowUp: "up", KeyS: "down", ArrowDown: "down",
+        KeyA: "left", ArrowLeft: "left", KeyD: "right", ArrowRight: "right"
+      };
+      this.input.keyboard.on("keydown", event => {
+        const direction = keyDirections[event.code];
+        if (direction) (root.AetherboundBattleInputState || {})[direction] = true;
+      });
+      this.input.keyboard.on("keyup", event => {
+        const direction = keyDirections[event.code];
+        if (direction && root.AetherboundBattleInputState) root.AetherboundBattleInputState[direction] = false;
+      });
       this.guardTouch = false;
       this.dodgeQueued = false;
       this.attackQueued = false;

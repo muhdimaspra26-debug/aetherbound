@@ -58,6 +58,7 @@ Workflow `.github/workflows/prototype-check.yml` menjalankan:
 - [x] Fondasi logika party: roster maksimal 15 (Kaelen + 14 slot ally), maksimal 3 anggota aktif, dan perintah AUTO/ATTACK/DEFEND/FOCUS dengan validasi target; belum terhubung ke simulasi tempur.
 - [x] Memperketat normalisasi ID anggota dan validasi target FOCUS agar input kosong/spasi tidak masuk ke state party; menambah tes immutability dan validasi input.
 - [x] Memisahkan state input battle dari eksplorasi, menambahkan keyboard global untuk gerak battle dan mereset input saat window kehilangan fokus; kontrol sentuh juga memperbarui state khusus battle.
+- [x] Menambahkan jalur keyboard capture dan event Phaser sebagai fallback input battle, serta Touch Events sebagai fallback untuk kontrol sentuh.
 - [x] Menambahkan sinkronisasi E2E agar skenario battle menunggu visual dan state scene siap sebelum simulasi input.
 - [x] Geometri hitbox/hurtbox terpisah, dodge, dan telegraph tersedia pada battle logic; validasi browser terbaru masih menunggu hasil workflow.
 - [ ] Animasi tempur produksi, integrasi party ke battle runtime, save, backend, dan aset visual/audio produksi.

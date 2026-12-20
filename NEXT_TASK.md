@@ -23,11 +23,10 @@ Fondasi party logic telah diperketat: ID rekrut dinormalisasi, target FOCUS waji
 - Jangan menyatakan Cloudflare deployment berhasil tanpa verifikasi deployment tersendiri.
 
 ## Prioritas berikutnya
-1. Diagnosis dan perbaiki tiga kegagalan browser E2E run #160 (D-pad, lane keyboard, telegraph dodge); pertahankan tes yang benar-benar menguji input browser.
-2. Jalankan ulang seluruh workflow hingga smoke, Chromium, dan E2E lulus.
-3. Integrasikan party roster/active slots ke battle runtime setelah input battle stabil, termasuk perilaku AUTO/ATTACK/DEFEND/FOCUS yang dapat diuji.
-4. Tambahkan E2E party HUD dan perintah taktis pada viewport mobile.
-5. Lanjutkan audit visual/audio; aset final menunggu persetujuan art direction dan pipeline.
+1. Jalankan ulang browser E2E setelah penguatan input dan perbaikan setup telegraph dodge; pastikan D-pad, lane keyboard, dan dodge benar-benar lulus.
+2. Setelah input battle stabil, integrasikan party roster/active slots ke battle runtime, termasuk perilaku AUTO/ATTACK/DEFEND/FOCUS yang dapat diuji.
+3. Tambahkan E2E party HUD dan perintah taktis pada viewport mobile.
+4. Lanjutkan audit visual/audio; aset final menunggu persetujuan art direction dan pipeline.
 
 ## Pipeline aset
 Spesifikasi teknis tersedia di `ASSET_PIPELINE_SPEC.md`. Tidak ada aset produksi yang disetujui/dibuat melalui milestone ini.
