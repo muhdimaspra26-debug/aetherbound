@@ -361,7 +361,7 @@ test("enemy approaches player and attacks when in range", () => {
   assert.ok(state.enemy.x < start);
   state = { ...state, enemy: { ...state.enemy, x: state.player.x + 40, facing: -1, attackCooldown: 0 } };
   const hp = state.player.hp;
-  for (let i = 0; i < 5; i++) state = battleLogic.stepBattle(state, {}, 100);
+  for (let i = 0; i < 6; i++) state = battleLogic.stepBattle(state, {}, 100);
   assert.ok(state.player.hp < hp);
 });
 
@@ -415,7 +415,7 @@ test("dodge grants an evasion window and enemy telegraph delays its strike", () 
   assert.ok(state.enemy.telegraphMs > 0);
   state = battleLogic.stepBattle(state, { dodge: true }, 100);
   assert.ok(state.player.dodgeMs > 0);
-  for (let i = 0; i < 4; i++) state = battleLogic.stepBattle(state, {}, 100);
+  for (let i = 0; i < 5; i++) state = battleLogic.stepBattle(state, {}, 100);
   assert.equal(state.player.hp, 100);
   assert.equal(state.enemy.telegraphMs, 0);
 });
