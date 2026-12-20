@@ -306,7 +306,10 @@ test("side-view battle supports mobile D-pad movement and held guard input", asy
   await rightButton.scrollIntoViewIfNeeded();
 
   const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.x);
-  const right = await rightButton.boundingBox();
+  const right = await rightButton.evaluate(element => {
+    const rect = element.getBoundingClientRect();
+    return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+  });
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true });
   await cdp.send("Input.dispatchTouchEvent", {
@@ -327,7 +330,10 @@ test("side-view battle supports mobile D-pad movement and held guard input", asy
   });
   const guardButton = page.locator("#battle-guard");
   await guardButton.scrollIntoViewIfNeeded();
-  const guard = await guardButton.boundingBox();
+  const guard = await guardButton.evaluate(element => {
+    const rect = element.getBoundingClientRect();
+    return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+  });
   await cdp.send("Input.dispatchTouchEvent", {
     type: "touchStart",
     touchPoints: [{ x: guard.x + guard.width / 2, y: guard.y + guard.height / 2, id: 2 }]
@@ -349,10 +355,17 @@ test("side-view battle supports vertical lane movement and lane-aware attacks", 
   await waitForBattleScene(page);
   const canvas = page.locator("#game canvas");
   await canvas.focus();
+  await expect(canvas).toBeFocused();
   const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.y);
-  await pressGameKey(page, "ArrowUp");
-  await page.waitForTimeout(220);
+  await page.keyboard.down("ArrowUp");
+  await page.waitForTimeout(320);
+  const during = await page.evaluate(() => ({
+    y: window.aetherboundBattleScene.state.player.y,
+    input: window.AetherboundBattleInputState.up
+  }));
   await page.keyboard.up("ArrowUp");
+  expect(during.input).toBe(true);
+  expect(during.y).toBeLessThan(before - 10);
   const after = await page.evaluate(() => window.aetherboundBattleScene.state.player.y);
   expect(after).toBeLessThan(before - 10);
 
