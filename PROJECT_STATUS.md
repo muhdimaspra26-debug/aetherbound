@@ -13,12 +13,24 @@
 - [x] Menambahkan Node.js smoke tests dan GitHub Actions workflow untuk push/PR ke main.
 - [x] Memisahkan perhitungan gerak/collision dan progres quest ke `public/src/game-logic.js` agar dapat diuji tanpa browser.
 - [x] Menambahkan unit test untuk batas arena, collision, normalisasi diagonal, dan progres quest.
-- [x] Memisahkan perpindahan halaman dialog dan pemilihan target interaksi terdekat ke helper yang dapat diuji.\n- [x] Memperbaiki normalisasi gerak diagonal agar hanya dilakukan sekali.\n- [x] Menambahkan regression test untuk target prompt interaksi dan normalisasi diagonal.\n- [x] Menambahkan `VISUAL_AUDIO_PRODUCTION_PLAN.md` sebagai rencana produksi tanpa mengubah canon.
+- [x] Memisahkan perpindahan halaman dialog dan pemilihan target interaksi terdekat ke helper yang dapat diuji.
+- [x] Memperbaiki normalisasi gerak diagonal agar hanya dilakukan sekali.
+- [x] Menambahkan regression test untuk target prompt interaksi dan normalisasi diagonal.
+- [x] Menambahkan `VISUAL_AUDIO_PRODUCTION_PLAN.md` sebagai rencana produksi tanpa mengubah canon.
 
-- [x] Memisahkan konfigurasi dunia eksplorasi ke `public/src/world-config.js`: ukuran 960×540, grid referensi 48 unit, batas arena, titik awal, obstacle, lampu, dan urutan depth layer.\n- [x] Menerapkan depth sorting berbasis posisi Y untuk pemain dan objek interaktif; UI/dialog berada pada layer terpisah di atas dunia.\n- [x] Menambahkan regression test untuk konfigurasi grid, urutan layer, dan pemuatan modul konfigurasi.\n\n## Validasi otomatis
+- [x] Memisahkan konfigurasi dunia eksplorasi ke `public/src/world-config.js`: ukuran 960×540, grid referensi 48 unit, batas arena, titik awal, obstacle, lampu, dan urutan depth layer.
+- [x] Menerapkan depth sorting berbasis posisi Y untuk pemain dan objek interaktif; UI/dialog berada pada layer terpisah di atas dunia.
+- [x] Menambahkan regression test untuk konfigurasi grid, urutan layer, dan pemuatan modul konfigurasi.
+
+- [x] Menambahkan environment kit modular non-canon di `public/src/environment-kit.js` untuk lantai/grid, reruntuhan sebagai props terpisah, dan lampu animasi.
+- [x] Memindahkan render dekorasi arena dari scene utama ke environment kit; data obstacle/lampu tetap berasal dari konfigurasi dunia.
+- [x] Memperbaiki layer marker interaksi dan seluruh elemen dialog agar memakai depth token yang konsisten.
+- [x] Memperbaiki assertion grid: tinggi arena 540 tidak habis dibagi 48, sehingga baris grid terakhir memang parsial.
+
+## Validasi otomatis
 Workflow `.github/workflows/prototype-check.yml` menjalankan `node --test tests/prototype-smoke.test.cjs`.
 Cakupan: sintaks JavaScript, urutan pemuatan Phaser, kontrol mobile, fitur interaksi/dialog/quest, collision/batas arena, dan konfigurasi direktori aset Cloudflare.
-**Status:** GitHub Actions run #23 berhasil untuk perubahan dialog/pemilihan target. Perbaikan normalisasi diagonal dan regression test terbaru lulus pada GitHub Actions run #26 (job `smoke-tests`: success). Smoke tests bukan pengganti uji browser/Android.
+**Status:** Run #41 menemukan assertion yang keliru karena 540 tidak habis dibagi 48. Assertion tersebut diperbaiki; pengujian environment kit dan urutan pemuatan modul sedang diverifikasi pada CI terbaru. Smoke tests bukan pengganti uji browser/Android.
 
 ## Belum dibuat
 - [ ] Uji browser otomatis end-to-end (Playwright belum dipasang).
