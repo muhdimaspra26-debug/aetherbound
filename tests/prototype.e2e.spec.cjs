@@ -247,3 +247,21 @@ test("responsive game overlays fit narrow, landscape, and desktop viewports", as
   expect(dialog.x + dialog.width).toBeLessThanOrEqual(game.x + game.width);
   expect(dialog.y + dialog.height).toBeLessThanOrEqual(game.y + game.height);
 });
+
+
+test("dialogue announces updated text and restores keyboard focus", async ({ page }) => {
+  await page.evaluate(() => window.aetherboundScene.player.setPosition(445, 205));
+  await page.waitForTimeout(80);
+  const interact = page.locator("#interact");
+  await interact.focus();
+  await interact.press("Enter");
+  const dialog = page.locator("#dialog-overlay");
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toBeFocused();
+  await expect(page.locator("#dialog-body")).toHaveAttribute("aria-live", "polite");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#dialog-body")).toContainText("bukan bagian dari cerita");
+  await page.keyboard.press("Enter");
+  await expect(dialog).toBeHidden();
+  await expect(interact).toBeFocused();
+});
