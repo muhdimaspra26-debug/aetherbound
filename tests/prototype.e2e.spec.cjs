@@ -305,6 +305,15 @@ test("side-view battle supports mobile D-pad movement and held guard input", asy
   const rightButton = page.locator('[data-dir="right"]');
   await rightButton.scrollIntoViewIfNeeded();
 
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    const step = scene.logic.stepBattle.bind(scene.logic);
+    scene.__inputProbe = [];
+    scene.logic.stepBattle = (state, input, delta) => {
+      scene.__inputProbe.push({ input: { ...input }, delta });
+      return step(state, input, delta);
+    };
+  });
   const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.x);
   const right = await rightButton.evaluate(element => {
     const rect = element.getBoundingClientRect();
@@ -318,8 +327,13 @@ test("side-view battle supports mobile D-pad movement and held guard input", asy
   });
   await page.waitForTimeout(240);
   await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-  const after = await page.evaluate(() => window.aetherboundBattleScene.state.player.x);
-  expect(after).toBeGreaterThan(before + 10);
+  const touchProbe = await page.evaluate(() => ({
+    after: window.aetherboundBattleScene.state.player.x,
+    held: window.AetherboundBattleInputState.right,
+    samples: window.aetherboundBattleScene.__inputProbe.slice(-8)
+  }));
+  console.log("BATTLE_TOUCH_INPUT_PROBE", JSON.stringify(touchProbe));
+  expect(touchProbe.after).toBeGreaterThan(before + 10);
 
   await page.evaluate(() => {
     const scene = window.aetherboundBattleScene;
@@ -356,13 +370,25 @@ test("side-view battle supports vertical lane movement and lane-aware attacks", 
   const canvas = page.locator("#game canvas");
   await canvas.focus();
   await expect(canvas).toBeFocused();
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    const step = scene.logic.stepBattle.bind(scene.logic);
+    scene.__inputProbe = [];
+    scene.logic.stepBattle = (state, input, delta) => {
+      scene.__inputProbe.push({ input: { ...input }, delta });
+      return step(state, input, delta);
+    };
+  });
   const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.y);
   await page.keyboard.down("ArrowUp");
   await page.waitForTimeout(320);
   const during = await page.evaluate(() => ({
     y: window.aetherboundBattleScene.state.player.y,
-    input: window.AetherboundBattleInputState.up
+    input: window.AetherboundBattleInputState.up,
+    samples: window.aetherboundBattleScene.__inputProbe.slice(-8),
+    elapsedMs: window.aetherboundBattleScene.state.elapsedMs
   }));
+  console.log("BATTLE_KEY_INPUT_PROBE", JSON.stringify(during));
   await page.keyboard.up("ArrowUp");
   expect(during.input).toBe(true);
   expect(during.y).toBeLessThan(before - 10);
