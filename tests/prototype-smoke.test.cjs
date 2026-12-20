@@ -175,23 +175,33 @@ test("audio manager exposes safe browser and Node API with volume, mute and tone
   assert.equal(manager.getState().muted, true);
 
   class MockAudioContext {
-    constructor() { this.state = "suspended"; this.currentTime = 1; this.destination = {}; }
+    constructor() { this.state = "suspended"; this.currentTime = 1; this.destination = {}; this.oscillators = []; }
     async resume() { this.state = "running"; }
     createGain() {
       return { gain: { setTargetAtTime() {}, setValueAtTime() {}, exponentialRampToValueAtTime() {} },
         connect() {}, disconnect() {} };
     }
     createOscillator() {
-      return { frequency: { setValueAtTime() {} }, connect() {}, disconnect() {}, start() {}, stop() {} };
+      const oscillator = { frequency: { setValueAtTime() {} }, connect() {}, disconnect() {},
+        start() { this.started = true; }, stop() { this.stopped = true; } };
+      this.oscillators.push(oscillator);
+      return oscillator;
     }
   }
   const supportedManager = audio.createAudioManager({ AudioContext: MockAudioContext });
   assert.equal(await supportedManager.unlock(), true);
   assert.equal(supportedManager.getState().unlocked, true);
+  assert.equal(supportedManager.getState().ambienceActive, true);
+  assert.equal(supportedManager.startAmbience(), false, "ambient loop must not duplicate");
   assert.equal(supportedManager.playTone({ frequency: 500, duration: 0.08 }), true);
   supportedManager.setMuted(true);
+  assert.equal(supportedManager.getState().ambienceActive, false, "mute must stop ambient oscillators");
   assert.equal(supportedManager.playTone(), false);
   supportedManager.setMuted(false);
+  assert.equal(supportedManager.getState().ambienceActive, true, "unmute resumes ambient loop");
+  assert.equal(supportedManager.stopAmbience(), true);
+  assert.equal(supportedManager.getState().ambienceActive, false);
+  assert.equal(supportedManager.stopAmbience(), false, "stopping an inactive loop is harmless");
   assert.equal(supportedManager.setVolume("sfx", -1), true);
   assert.equal(supportedManager.getState().volumes.sfx, 0);
   assert.match(html, /src="src\/audio-manager.js"/);
