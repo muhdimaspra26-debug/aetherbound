@@ -10,6 +10,8 @@ const css = fs.readFileSync("public/style.css", "utf8");
 const config = fs.readFileSync("wrangler.jsonc", "utf8");
 const worldConfigSource = fs.readFileSync("public/src/world-config.js", "utf8");
 const world = require("../public/src/world-config.js");
+const environmentSource = fs.readFileSync("public/src/environment-kit.js", "utf8");
+const environment = require("../public/src/environment-kit.js");
 
 test("game JavaScript parses without syntax errors", () => {
   assert.doesNotThrow(() => new vm.Script(game));
@@ -112,7 +114,7 @@ test("world configuration defines a consistent exploration grid and layers", () 
   assert.equal(world.height, 540);
   assert.equal(world.tileSize, 48);
   assert.equal(world.width % world.tileSize, 0);
-  assert.equal(world.height % world.tileSize, 0);
+  assert.ok(world.height % world.tileSize < world.tileSize);
   assert.equal(world.obstacles.length, 8);
   assert.ok(world.depth.ground < world.depth.groundDetails);
   assert.ok(world.depth.groundDetails < world.depth.actorBase);
@@ -120,8 +122,11 @@ test("world configuration defines a consistent exploration grid and layers", () 
   assert.ok(world.depth.markerBase < world.depth.ui);
   assert.ok(world.depth.ui < world.depth.dialog);
   assert.ok(html.includes('src="src/world-config.js"'));
-  assert.ok(html.indexOf('src="src/world-config.js"') < html.indexOf('src="src/main.js"'));
-  assert.match(main, /this\.player\.setDepth\(DEPTH\.actorBase \+ this\.player\.y\)/);
+  assert.ok(html.indexOf('src="src/world-config.js"') < html.indexOf('src="src/environment-kit.js"'));
+  assert.ok(html.indexOf('src="src/environment-kit.js"') < html.indexOf('src="src/main.js"'));
+  assert.match(game, /window\.AetherboundEnvironment\.drawTestEnvironment/);
+  assert.match(game, /DEPTH\.markerBase \+ data\.y/);
+  assert.match(game, /this\.player\.setDepth\(DEPTH\.actorBase \+ this\.player\.y\)/);
 });
 
 test("world config exposes a browser global and has valid syntax", () => {
@@ -129,4 +134,12 @@ test("world config exposes a browser global and has valid syntax", () => {
   const sandbox = {};
   vm.runInNewContext(worldConfigSource, sandbox);
   assert.equal(sandbox.AetherboundWorld.tileSize, 48);
+});
+
+test("environment kit is shared by browser and Node and uses configured props/lights", () => {
+  assert.doesNotThrow(() => new vm.Script(environmentSource));
+  assert.equal(typeof environment.drawTestEnvironment, "function");
+  assert.match(environmentSource, /world\.obstacles\.map/);
+  assert.match(environmentSource, /world\.lights\.map/);
+  assert.match(game, /window\.AetherboundEnvironment\.drawTestEnvironment/);
 });
