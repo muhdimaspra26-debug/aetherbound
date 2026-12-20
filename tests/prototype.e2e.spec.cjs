@@ -465,5 +465,22 @@ test("battle actions dispatch distinct sound effects through shared audio manage
   await expect.poll(() => page.evaluate(() =>
     window.__battleSounds.some(sound => sound.frequency === 680)
   )).toBe(true);
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    const previous = { ...scene.state,
+      enemy: { ...scene.state.enemy, telegraphMs: 0 },
+      result: null
+    };
+    const warning = { ...previous,
+      enemy: { ...previous.enemy, telegraphMs: 300 }
+    };
+    scene.playCombatFeedback(previous, warning, {});
+    scene.playCombatFeedback({ ...previous, result: null },
+      { ...warning, result: "victory" }, {});
+  });
+  await expect.poll(() => page.evaluate(() =>
+    window.__battleSounds.some(sound => sound.frequency === 540) &&
+    window.__battleSounds.some(sound => sound.frequency === 880)
+  )).toBe(true);
   await page.locator("#battle-exit").click();
 });
