@@ -11,11 +11,14 @@ Environment kit telah diperkuat dan seluruh pemeriksaan sampai run #118 berhasil
 - Environment tetap placeholder teknis non-canon.
 
 ## Tugas berikutnya
-1. Verifikasi run #119 dan #120 sampai browser E2E selesai.
-2. Pisahkan pembentukan lantai, detail lantai, dan lampu ke helper kecil hanya jika meningkatkan reuse dan testability tanpa membuat arsitektur berlebihan.
-3. Audit runtime Chromium untuk keterbacaan props, depth sorting, dialog, dan UI pada viewport sempit.
-4. Susun spesifikasi pipeline aset (struktur folder, metadata lisensi, format ekspor, ukuran dan pivot sprite) sebelum memasukkan aset produksi.
+1. Verifikasi run #119–#122 sampai seluruh browser E2E selesai.
+2. Audit runtime Chromium untuk keterbacaan props, depth sorting, dialog, dan UI pada viewport sempit.
+3. Evaluasi apakah helper lantai, detail lantai, dan lampu benar-benar dibutuhkan; hindari modularisasi tanpa manfaat reuse/testability.
+4. Terapkan manifest dan loader aset setelah aset pertama yang disetujui tersedia.
 5. Setelah eksplorasi stabil, rancang kerangka presentasi battle side-view tanpa menetapkan angka balancing atau lore baru.
+
+## Pipeline aset
+Spesifikasi teknis awal telah dibuat di `ASSET_PIPELINE_SPEC.md`: struktur source/runtime, naming/versioning, manifest provenance/lisensi, format ekspor sprite/audio, pivot dan collision bounds, loading/performance, serta acceptance checklist. Dokumen ini belum menyetujui atau membuat aset produksi.
 
 ## Batas canon
 Arena, NPC, terminal, beacon, dialog, tugas uji, dan seluruh detail environment saat ini adalah placeholder teknis. Jangan menetapkan lokasi playable canon, membuat dialog cerita, atau mengubah lore tanpa persetujuan.
