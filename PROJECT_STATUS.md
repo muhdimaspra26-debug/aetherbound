@@ -1,27 +1,26 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Fondasi proyek + audit arsip lore selesai; implementasi game belum dimulai.  
-**Branch utama:** main  
-**Platform target awal:** Browser Android dan PC
+**Status umum:** Prototype eksplorasi browser 0.1 telah dibuat di repository; belum diuji melalui browser live dan belum di-deploy.  
+**Branch:** main  
+**Target:** Browser Android dan PC
 
-## Sudah dilakukan
-- [x] Repository GitHub private aetherbound dibuat dan koneksi GitHub ChatGPT terverifikasi.
-- [x] Dokumen fondasi proyek dibuat.
-- [x] Arsip Aetherbound_Project_Data_Lengkap.zip diterima; inventaris 28 file diperiksa.
-- [x] Outline 4 Season, Web Novel Bab 1–10, profil karakter/aset, spesifikasi DCR dan Omni-Anchor, re-konsep The Weaver, DOCX kompilasi, serta draft lama ditinjau.
-- [x] LORE_DATABASE.md dibuat berisi ringkasan berbasis sumber, prioritas versi, dan konflik terbuka.
+## Selesai
+- [x] Repository GitHub private dan koneksi GitHub ChatGPT terverifikasi.
+- [x] Arsip lore 28 file ditinjau dan diringkas di LORE_DATABASE.md.
+- [x] Dokumentasi fondasi, handover, status, dan changelog dibuat.
+- [x] File prototype Phaser 3 dibuat: index.html, style.css, src/main.js.
+- [x] Prototype memuat arena placeholder, karakter placeholder, kontrol keyboard, tombol sentuh, penanda interaksi, dan pesan interaksi.
 
-## Belum dilakukan / belum diverifikasi
-- [ ] Konflik lore di LORE_DATABASE.md dikonfirmasi pemilik proyek.
-- [ ] Struktur folder dan source code game dibuat.
-- [ ] Phaser 3 diintegrasikan.
-- [ ] Prototype awal dapat dijalankan di browser.
+## Belum diverifikasi
+- [ ] Prototype berhasil dimuat di browser live.
+- [ ] Kontrol sentuh diuji pada Android.
+- [ ] Tampilan diuji pada PC.
 - [ ] Cloudflare Pages terhubung ke repository.
 - [ ] Deployment pertama berhasil.
-- [ ] Backend/penyimpanan data ditentukan sesuai kebutuhan prototype.
+- [ ] Aset visual final, dialog, quest, battle, save, dan backend belum dibuat.
 
-## Keputusan desain game
-Ringkasan keputusan ada di GAME_DESIGN.md. Materi NFT/marketplace dari arsip naratif tidak dianggap keputusan implementasi game. Jangan mengubah keputusan utama tanpa persetujuan pemilik proyek.
+## Catatan prototype
+Prototype 0.1 hanya uji teknis gerak dan interaksi dasar. Bentuk arena, karakter, dan penanda adalah placeholder geometris, bukan desain visual atau lore canon. Phaser dimuat melalui CDN eksternal. Tidak ada sistem akun atau data pemain.
 
-## Catatan
-Lore telah diaudit dari arsip sumber, tetapi ketidakselarasan lintas dokumen masih terbuka di LORE_DATABASE.md. Belum ada source code atau game yang dapat dimainkan.
+## Lore
+LORE_DATABASE.md mencatat ringkasan sumber dan konflik lintas dokumen yang belum diputuskan. Tidak ada konflik lore yang diselesaikan atau diubah pada milestone prototype ini.
