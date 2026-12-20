@@ -259,9 +259,9 @@ test("dialogue announces updated text and restores keyboard focus", async ({ pag
   await expect(dialog).toBeVisible();
   await expect(dialog).toBeFocused();
   await expect(page.locator("#dialog-body")).toHaveAttribute("aria-live", "polite");
-  await page.keyboard.press("Enter");
+  await page.keyboard.press("Space");
   await expect(page.locator("#dialog-body")).toContainText("bukan bagian dari cerita");
-  await page.keyboard.press("Enter");
+  await page.keyboard.press("Space");
   await expect(dialog).toBeHidden();
   await expect(interact).toBeFocused();
 });
