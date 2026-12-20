@@ -361,7 +361,7 @@ test("enemy approaches player and attacks when in range", () => {
   assert.ok(state.enemy.x < start);
   state = { ...state, enemy: { ...state.enemy, x: state.player.x + 40, facing: -1, attackCooldown: 0 } };
   const hp = state.player.hp;
-  state = battleLogic.stepBattle(state, {}, 16);
+  for (let i = 0; i < 5; i++) state = battleLogic.stepBattle(state, {}, 100);
   assert.ok(state.player.hp < hp);
 });
 
@@ -371,6 +371,7 @@ test("side-view battle scene is wired to isolated DOM controls and combat logic"
   assert.match(html, /id="battle-ui"/);
   assert.match(html, /id="battle-attack"/);
   assert.match(html, /id="battle-guard"/);
+  assert.match(html, /id="battle-dodge"/);
   assert.match(html, /id="battle-exit"/);
   assert.match(html, /src="src\/battle-logic\.js"/);
   assert.match(html, /src="src\/battle-scene\.js"/);
@@ -403,4 +404,27 @@ test("battle enemy aligns its lane before striking", () => {
   const aligned = battleLogic.stepBattle(state, {}, 100);
   assert.ok(aligned.enemy.y > state.enemy.y);
   assert.equal(aligned.player.hp, 100);
+});
+
+
+test("dodge grants an evasion window and enemy telegraph delays its strike", () => {
+  let state = battleLogic.createBattleState();
+  state.enemy = { ...state.enemy, x: state.player.x + 40, facing: -1, attackCooldown: 0 };
+  state = battleLogic.stepBattle(state, {}, 16);
+  assert.equal(state.player.hp, 100);
+  assert.ok(state.enemy.telegraphMs > 0);
+  state = battleLogic.stepBattle(state, { dodge: true }, 100);
+  assert.ok(state.player.dodgeMs > 0);
+  for (let i = 0; i < 4; i++) state = battleLogic.stepBattle(state, {}, 100);
+  assert.equal(state.player.hp, 100);
+  assert.equal(state.enemy.telegraphMs, 0);
+});
+
+test("dodge cooldown blocks immediate reactivation", () => {
+  let state = battleLogic.createBattleState();
+  state = battleLogic.stepBattle(state, { dodge: true }, 16);
+  const cooldown = state.player.dodgeCooldown;
+  state = battleLogic.stepBattle(state, { dodge: true }, 16);
+  assert.equal(state.player.dodgeCooldown, cooldown - 16);
+  assert.equal(state.player.dodgeMs, battleLogic.COMBAT_RULES.playerDodgeDurationMs - 16);
 });
