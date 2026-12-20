@@ -5,8 +5,9 @@
     create() {
       this.logic = root.AetherboundBattleLogic;
       this.state = this.logic.createBattleState();
-      this.keys = this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,J,K,SPACE");
+      this.keys = this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,J,K,L,SPACE");
       this.guardTouch = false;
+      this.dodgeQueued = false;
       this.attackQueued = false;
       this.drawArena();
       this.playerVisual = this.createDummy(0x8dd9d0, 0xd8fff8, 0x354c60);
@@ -16,6 +17,7 @@
       this.playerHpLabel = document.getElementById("battle-player-hp-label");
       this.enemyHpLabel = document.getElementById("battle-enemy-hp-label");
       this.statusLabel = document.getElementById("battle-status");
+      this.telegraphLabel = this.add.text(0, 0, "!", { fontFamily: "monospace", fontSize: "24px", color: "#ffd58a", stroke: "#17232d", strokeThickness: 4 }).setOrigin(0.5).setVisible(false);
       root.aetherboundBattleScene = this;
       this.syncHud();
       this.events.once("shutdown", () => {
@@ -67,29 +69,36 @@
       this.syncHud();
     }
     setGuard(active) { this.guardTouch = Boolean(active); }
+    performDodge() { this.dodgeQueued = true; }
 
     update(_, delta) {
       const k = this.keys;
-      const left = k.A.isDown || k.LEFT.isDown || movement.left;
-      const right = k.D.isDown || k.RIGHT.isDown || movement.right;
-      const up = k.W.isDown || k.UP.isDown || movement.up;
-      const down = k.S.isDown || k.DOWN.isDown || movement.down;
+      const left = k.A.isDown || k.LEFT.isDown || root.AetherboundInputState?.left;
+      const right = k.D.isDown || k.RIGHT.isDown || root.AetherboundInputState?.right;
+      const up = k.W.isDown || k.UP.isDown || root.AetherboundInputState?.up;
+      const down = k.S.isDown || k.DOWN.isDown || root.AetherboundInputState?.down;
       const move = (right ? 1 : 0) - (left ? 1 : 0);
       const moveY = (down ? 1 : 0) - (up ? 1 : 0);
       const attack = this.attackQueued || Phaser.Input.Keyboard.JustDown(k.J) ||
         Phaser.Input.Keyboard.JustDown(k.SPACE);
       const guard = this.guardTouch || k.K.isDown;
+      const dodge = this.dodgeQueued || Phaser.Input.Keyboard.JustDown(k.L);
       this.attackQueued = false;
-      this.state = this.logic.stepBattle(this.state, { move, moveY, attack, guard }, delta);
+      this.dodgeQueued = false;
+      this.state = this.logic.stepBattle(this.state, { move, moveY, attack, guard, dodge }, delta);
 
       this.playerVisual.root.setPosition(this.state.player.x, this.state.player.y);
       this.playerVisual.root.setScaleX(this.state.player.facing);
       this.playerVisual.root.setDepth(10 + this.state.player.y);
       this.playerVisual.torso.setFillStyle(this.state.player.hitFlash > 0 ? 0xffffff : 0x8dd9d0);
+      this.playerVisual.root.setAlpha(this.state.player.dodgeMs > 0 ? 0.55 : 1);
       this.enemyVisual.root.setPosition(this.state.enemy.x, this.state.enemy.y);
       this.enemyVisual.root.setScaleX(this.state.enemy.facing);
       this.enemyVisual.root.setDepth(10 + this.state.enemy.y);
       this.enemyVisual.torso.setFillStyle(this.state.enemy.hitFlash > 0 ? 0xffffff : 0xc9826d);
+      this.telegraphLabel.setPosition(this.state.enemy.x, this.state.enemy.y - 112);
+      this.telegraphLabel.setVisible(this.state.enemy.telegraphMs > 0);
+      this.telegraphLabel.setDepth(1000 + this.state.enemy.y);
       this.syncHud();
     }
 
@@ -100,6 +109,8 @@
       this.enemyHpLabel.textContent = this.state.enemy.hp + " / " + this.state.enemy.maxHp;
       this.statusLabel.textContent = this.state.result === "victory" ? "UJI SELESAI — TARGET DINETRALKAN" :
         this.state.result === "defeat" ? "UNIT PEMAIN TUMBANG — UJI SELESAI" :
+        this.state.player.dodgeMs > 0 ? "MENGHINDAR" :
+        this.state.enemy.telegraphMs > 0 ? "LAWAN MENYIAPKAN SERANGAN" :
         this.state.player.guarding ? "BERTAHAN" : "Pertarungan simulasi aktif";
     }
   }
