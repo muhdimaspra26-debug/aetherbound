@@ -15,7 +15,7 @@
 - [x] Menambahkan unit test untuk batas arena, collision, normalisasi diagonal, dan progres quest.
 - [x] Memisahkan perpindahan halaman dialog dan pemilihan target interaksi terdekat ke helper yang dapat diuji.\n- [x] Memperbaiki normalisasi gerak diagonal agar hanya dilakukan sekali.\n- [x] Menambahkan regression test untuk target prompt interaksi dan normalisasi diagonal.\n- [x] Menambahkan `VISUAL_AUDIO_PRODUCTION_PLAN.md` sebagai rencana produksi tanpa mengubah canon.
 
-## Validasi otomatis
+- [x] Memisahkan konfigurasi dunia eksplorasi ke `public/src/world-config.js`: ukuran 960×540, grid referensi 48 unit, batas arena, titik awal, obstacle, lampu, dan urutan depth layer.\n- [x] Menerapkan depth sorting berbasis posisi Y untuk pemain dan objek interaktif; UI/dialog berada pada layer terpisah di atas dunia.\n- [x] Menambahkan regression test untuk konfigurasi grid, urutan layer, dan pemuatan modul konfigurasi.\n\n## Validasi otomatis
 Workflow `.github/workflows/prototype-check.yml` menjalankan `node --test tests/prototype-smoke.test.cjs`.
 Cakupan: sintaks JavaScript, urutan pemuatan Phaser, kontrol mobile, fitur interaksi/dialog/quest, collision/batas arena, dan konfigurasi direktori aset Cloudflare.
 **Status:** GitHub Actions run #23 berhasil untuk perubahan dialog/pemilihan target. Perbaikan normalisasi diagonal dan regression test terbaru lulus pada GitHub Actions run #26 (job `smoke-tests`: success). Smoke tests bukan pengganti uji browser/Android.
