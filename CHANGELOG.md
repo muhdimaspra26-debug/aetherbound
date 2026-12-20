@@ -12,3 +12,10 @@
 ## 2026-12-20
 - Repository GitHub private aetherbound terhubung ke konektor GitHub ChatGPT.
 - Menambahkan dokumentasi fondasi proyek.
+
+
+## Refactor fondasi logic
+- Menambahkan `public/src/game-logic.js` untuk perhitungan gerak/collision dan progres quest yang dapat diuji secara terpisah.
+- `public/src/main.js` menggunakan helper tersebut; `index.html` memuat modul sebelum scene Phaser.
+- Menambah unit test untuk collision/batas, gerak diagonal, dan penyelesaian objektif quest.
+- CI untuk commit refactor terbaru belum terdeteksi pada pemeriksaan terakhir; verifikasi berikutnya tetap wajib.
