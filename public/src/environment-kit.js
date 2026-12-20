@@ -9,6 +9,33 @@
     floor.fillStyle(0x344d55, 1).fillEllipse(480, 270, 230, 112);
     floor.lineStyle(3, 0x5c7780, 0.8).strokeEllipse(480, 270, 330, 180);
 
+    // Detail lantai modular: panel, jalur kabel, baut, dan marka keselamatan.
+    // Seluruh bentuk tetap dekorasi teknis non-canon untuk area uji.
+    const floorDetails = scene.add.graphics().setDepth(depth.groundDetails);
+    floorDetails.lineStyle(1, 0x49616b, 0.9);
+    floorDetails.strokeRect(332, 218, 296, 104);
+    floorDetails.lineBetween(332, 270, 628, 270);
+    floorDetails.lineBetween(430, 218, 430, 322);
+    floorDetails.lineBetween(530, 218, 530, 322);
+    floorDetails.lineStyle(4, 0x101c25, 0.95);
+    floorDetails.lineBetween(170, 285, 300, 285);
+    floorDetails.lineBetween(660, 285, 790, 285);
+    floorDetails.lineStyle(1, 0x71858d, 0.9);
+    floorDetails.lineBetween(170, 281, 300, 281);
+    floorDetails.lineBetween(660, 281, 790, 281);
+    floorDetails.lineBetween(170, 289, 300, 289);
+    floorDetails.lineBetween(660, 289, 790, 289);
+    floorDetails.lineStyle(2, 0xd0ad68, 0.85);
+    for (let i = 0; i < 7; i++) {
+      const x = 350 + i * 13;
+      floorDetails.lineBetween(x, 326, x + 7, 338);
+    }
+    floorDetails.fillStyle(0x9aabb0, 0.8);
+    for (const [x, y] of [[342, 228], [618, 228], [342, 312], [618, 312],
+      [442, 228], [518, 228], [442, 312], [518, 312]]) {
+      floorDetails.fillCircle(x, y, 2);
+    }
+
     // Props reruntuhan ini murni dekorasi uji; bukan objek atau lokasi canon.
     const propStyles = [
       { width: 30, height: 18, color: 0x52636a, trim: 0x80939a, detail: "seam" },
@@ -35,7 +62,7 @@
         yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
       return light;
     });
-    return { floor, props, lights };
+    return { floor, floorDetails, props, lights };
   }
   const api = Object.freeze({ drawTestEnvironment });
   root.AetherboundEnvironment = api;
