@@ -104,6 +104,7 @@ class ExplorationScene extends Phaser.Scene {
     this.dialogTitle = document.getElementById("dialog-title");
     this.dialogBody = document.getElementById("dialog-body");
     this.dialogHint = document.getElementById("dialog-hint");
+    this.dialogReturnFocus = null;
     if (!this.prompt || !this.dialogOverlay || !this.dialogTitle || !this.dialogBody || !this.dialogHint) {
       throw new Error("Responsive game UI elements are missing from the page.");
     }
@@ -190,7 +191,9 @@ class ExplorationScene extends Phaser.Scene {
     this.dialogPage = 0;
     this.dialogTitle.textContent = this.dialog.name;
     this.dialogBody.textContent = this.dialog.pages[0];
+    this.dialogReturnFocus = document.activeElement;
     this.dialogOverlay.hidden = false;
+    this.dialogOverlay.focus();
     this.prompt.hidden = true;
     this.questPanel.hidden = true;
   }
@@ -198,6 +201,10 @@ class ExplorationScene extends Phaser.Scene {
   closeDialog() {
     this.dialog = null;
     this.dialogOverlay.hidden = true;
+    if (this.dialogReturnFocus?.isConnected && typeof this.dialogReturnFocus.focus === "function") {
+      this.dialogReturnFocus.focus();
+    }
+    this.dialogReturnFocus = null;
     this.prompt.hidden = false;
     this.questPanel.hidden = false;
   }
