@@ -67,3 +67,23 @@ test("quest objective completion is unique and progress is accurate", () => {
   logic.completeQuestObjective(completed, "beacon", objectives);
   assert.equal(logic.getQuestProgress(completed, objectives).allComplete, true);
 });
+
+
+test("dialog advances one page at a time and closes after the final page", () => {
+  const dialog = { pages: ["First", "Second", "Third"] };
+  assert.deepEqual(logic.advanceDialog(dialog, 0), { page: 1, closed: false, text: "Second" });
+  assert.deepEqual(logic.advanceDialog(dialog, 1), { page: 2, closed: false, text: "Third" });
+  assert.deepEqual(logic.advanceDialog(dialog, 2), { page: 2, closed: true, text: "" });
+  assert.deepEqual(logic.advanceDialog(null, 0), { page: 0, closed: true, text: "" });
+});
+
+test("nearest interactable respects range and chooses the closest target", () => {
+  const items = [
+    { id: "far", x: 10, y: 0, range: 20 },
+    { id: "near", x: 4, y: 0, range: 20 },
+    { id: "out", x: 30, y: 0, range: 5 }
+  ];
+  const distance = (x1, y1, x2, y2) => Math.hypot(x2 - x1, y2 - y1);
+  assert.equal(logic.findNearestInteractable(0, 0, items, distance).id, "near");
+  assert.equal(logic.findNearestInteractable(100, 100, items, distance), null);
+});
