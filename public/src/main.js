@@ -108,6 +108,13 @@ class ExplorationScene extends Phaser.Scene {
     if (!this.prompt || !this.dialogOverlay || !this.dialogTitle || !this.dialogBody || !this.dialogHint) {
       throw new Error("Responsive game UI elements are missing from the page.");
     }
+    this.dialogOverlay.addEventListener("keydown", event => {
+      const key = event.key.toLowerCase();
+      if (key !== "enter" && key !== " " && key !== "e") return;
+      event.preventDefault();
+      event.stopPropagation();
+      this.handleAction();
+    });
   }
 
 

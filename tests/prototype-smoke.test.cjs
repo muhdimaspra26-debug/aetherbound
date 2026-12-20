@@ -295,6 +295,8 @@ test("critical in-game UI uses responsive accessible DOM overlays", () => {
   assert.match(html, /aria-labelledby="dialog-title" aria-describedby="dialog-body" tabindex="-1"/);
   assert.match(html, /id="dialog-body" aria-live="polite" aria-atomic="true"/);
   assert.ok(game.includes("this.dialogOverlay.focus()"));
+  assert.ok(game.includes('this.dialogOverlay.addEventListener("keydown"'));
+  assert.ok(game.includes("event.stopPropagation()"));
   assert.ok(game.includes("this.dialogReturnFocus.focus()"));
   assert.ok(game.includes("this.questPanel.textContent"));
   assert.ok(!game.includes("this.add.text("));
