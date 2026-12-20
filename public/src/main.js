@@ -183,7 +183,7 @@ class ExplorationScene extends Phaser.Scene {
     const right = k.D.isDown || k.RIGHT.isDown || movement.right;
     let dx = (right ? 1 : 0) - (left ? 1 : 0);
     let dy = (down ? 1 : 0) - (up ? 1 : 0);
-    if (dx && dy) { dx *= Math.SQRT1_2; dy *= Math.SQRT1_2; }
+    // Normalisasi diagonal dilakukan sekali di resolveMovement().
 
     // Gerak dan collision dihitung oleh helper yang dapat diuji terpisah.
     const position = resolveMovement(this.player.x, this.player.y, dx, dy, delta, this.speed,
