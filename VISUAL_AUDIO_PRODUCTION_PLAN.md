@@ -23,6 +23,18 @@ Mengarahkan transisi dari placeholder teknis menuju identitas visual dan audio A
 - Jangan menciptakan dialog cerita, faksi lokal, sejarah lokasi, misi, atau desain karakter baru sebagai canon tanpa persetujuan.
 - Desain Kaelen harus menunggu penggunaan profil karakter dan referensi visual sumber; jangan menganggap bentuk placeholder saat ini sebagai desain final.
 
+## 4A. Skala visual sementara untuk prototype
+
+Panduan ini hanya menjaga konsistensi placeholder teknis; bukan ukuran final sprite atau keputusan art direction produksi.
+
+- Grid referensi saat ini: 48 unit logis per tile.
+- Placeholder pemain: badan sekitar 22×30 unit; titik kaki menjadi acuan depth, dengan offset render yang saat ini dikonfigurasi terpisah.
+- Placeholder NPC: badan sekitar 23×27 unit; kepala dan bayangan adalah layer visual terpisah.
+- Props reruntuhan uji: variasi sekitar 22–36 unit lebar dan 14–26 unit tinggi; ukuran collision tetap berasal dari data obstacle, bukan dari dekorasi visual.
+- Objek interaktif memakai ukuran dan titik depth sendiri; jangan menyimpulkan skala final karakter dari beacon/terminal uji.
+- Ketika sprite final dibuat, pivot/foot anchor, frame bounds, collision footprint, dan visual bounds harus didokumentasikan secara terpisah.
+- Validasi layar kecil harus mencakup keterbacaan teks dalam canvas, bukan hanya apakah kontrol DOM muat di viewport.
+
 ## 4. Urutan produksi visual
 
 ### V0 — Art direction dan kit dasar
@@ -87,7 +99,7 @@ Dikerjakan setelah eksplorasi dan kontrol karakter stabil:
 ## 8. Langkah implementasi terdekat
 
 1. Stabilkan movement/interactions dan tambahkan uji regresi.
-2. Tetapkan skala tile, ukuran sprite, dan aturan depth untuk eksplorasi.
+2. Tetapkan skala tile, ukuran sprite, dan aturan depth untuk eksplorasi. Skala placeholder 48 unit/tile sudah dicatat sementara; ukuran final menunggu art direction.
 3. Buat satu environment kit kecil untuk area uji non-canon, tanpa memutuskan lokasi cerita.
 4. Integrasikan UI skin dan props terlebih dahulu; karakter final menyusul setelah sumber visual canon diaudit.
 5. Tambahkan audio manager dan beberapa SFX/ambience placeholder setelah event interaksi stabil.
