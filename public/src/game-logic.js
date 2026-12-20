@@ -18,7 +18,27 @@
     const total = Object.keys(objectives).length;
     return { completed: completed.size, total, allComplete: total > 0 && completed.size === total };
   }
-  const api = { resolveMovement, completeQuestObjective, getQuestProgress };
+  function advanceDialog(dialog, page) {
+    if (!dialog || !Array.isArray(dialog.pages) || dialog.pages.length === 0) {
+      return { page: 0, closed: true, text: "" };
+    }
+    const nextPage = page + 1;
+    if (nextPage >= dialog.pages.length) return { page, closed: true, text: "" };
+    return { page: nextPage, closed: false, text: dialog.pages[nextPage] };
+  }
+  function findNearestInteractable(x, y, items, distanceBetween) {
+    let nearest = null;
+    let nearestDistance = Infinity;
+    for (const item of items) {
+      const distance = distanceBetween(x, y, item.x, item.y);
+      if (distance < item.range && distance < nearestDistance) {
+        nearest = item;
+        nearestDistance = distance;
+      }
+    }
+    return nearest;
+  }
+  const api = { resolveMovement, completeQuestObjective, getQuestProgress, advanceDialog, findNearestInteractable };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AetherboundLogic = api;
 })(typeof window !== 'undefined' ? window : globalThis);
