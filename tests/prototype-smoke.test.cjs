@@ -377,7 +377,8 @@ test("side-view battle scene is wired to isolated DOM controls and combat logic"
   assert.match(html, /src="src\/battle-logic\.js"/);
   assert.match(html, /src="src\/battle-scene\.js"/);
   assert.match(game, /scene: \[ExplorationScene, window\.AetherboundBattleScene\]/);
-  assert.match(game, /game\.scene\.start\("BattlePrototypeScene"\)/);
+  assert.match(game, /getScene\("ExplorationScene"\)\.scene\.start\("BattlePrototypeScene"\)/);
+  assert.match(game, /aetherboundBattleScene\?\.scene\.start\("ExplorationScene"\)/);
   assert.match(battleSceneSource, /class BattlePrototypeScene extends Phaser\.Scene/);
   assert.match(battleSceneSource, /this\.logic\.stepBattle/);
   assert.match(battleSceneSource, /queueAttack\(\)/);
