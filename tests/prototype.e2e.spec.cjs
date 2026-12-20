@@ -480,7 +480,7 @@ test("battle runtime controls a three-member party and tactical orders", async (
       enemy: { ...scene.state.enemy, x: playerX + 90, y: playerY,
         facing: -1, attackCooldown: 10000, telegraphMs: 0 },
       allies: scene.state.allies.map((ally, index) => index === 0
-        ? { ...ally, x: playerX + 20, y: playerY, facing: 1, attackCooldown: 0 }
+        ? { ...ally, x: playerX + 30, y: playerY, facing: 1, attackCooldown: 0 }
         : ally)
     };
     scene.state = scene.logic.stepBattle(scene.state, {}, 100);
