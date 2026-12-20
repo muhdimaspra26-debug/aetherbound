@@ -196,8 +196,8 @@ class ExplorationScene extends Phaser.Scene {
     }
     this.nearbyTarget = findNearestInteractable(this.player.x, this.player.y, this.interactables,
       (x1, y1, x2, y2) => Phaser.Math.Distance.Between(x1, y1, x2, y2));
-    this.prompt.setText(nearest
-      ? "Tekan INTERAKSI / E untuk: " + nearest.name
+    this.prompt.setText(this.nearbyTarget
+      ? "Tekan INTERAKSI / E untuk: " + this.nearbyTarget.name
       : "Jelajahi area dan dekati objek atau NPC");
     if (Phaser.Input.Keyboard.JustDown(k.SPACE) || Phaser.Input.Keyboard.JustDown(k.E)) {
       this.handleAction();
