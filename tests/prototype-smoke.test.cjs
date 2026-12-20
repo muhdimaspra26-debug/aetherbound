@@ -27,6 +27,10 @@ test("HTML loads Phaser before the game entry point", () => {
 });
 
 test("mobile controls are present and styled", () => {
+  assert.match(css, /--ab-teal:\s*#8dd9d0/);
+  assert.match(css, /\.topbar::before/);
+  assert.match(css, /linear-gradient\(115deg/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
   for (const direction of ["up", "down", "left", "right"]) {
     assert.ok(html.includes(`data-dir="${direction}"`), `missing ${direction} control`);
   }
