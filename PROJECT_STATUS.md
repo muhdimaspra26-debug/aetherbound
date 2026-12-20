@@ -1,6 +1,6 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Fondasi eksplorasi prototype 0.4 telah dikembangkan dengan environment kit modular, variasi visual reruntuhan non-canon, detail panel lantai industri, depth anchor berbasis kaki objek, dan audio manager awal. Prototype 0.1–0.4 sebelumnya telah dikonfirmasi pengguna berjalan pada Android. GitHub Actions runs #91–#102 telah lulus penuh (smoke tests, instalasi Chromium, dan Playwright E2E), termasuk perubahan environment, simulasi input touchscreen, responsive layout, dan target sentuh.
+**Status umum:** Fondasi eksplorasi prototype 0.4 mencakup movement, interaksi, quest tracker sesi, collision, environment kit, responsive UI, audio manager awal, dan regression tests. Environment visual saat ini tetap placeholder non-canon. GitHub Actions runs #115–#118 berhasil penuh (smoke tests, instalasi Chromium, Playwright E2E). Runs #119–#120 sedang memvalidasi factory rubble reusable.
 **Branch:** main
 **Target:** Browser Android dan PC
 
@@ -40,7 +40,7 @@
 Workflow `.github/workflows/prototype-check.yml` menjalankan:
 1. `npm run test:smoke` — tes struktur, sintaks, dan logika helper dengan Node.js.
 2. `npm run test:e2e` — uji browser Chromium menggunakan Playwright.
-**Status terakhir yang terverifikasi:** GitHub Actions runs #91–#102 berhasil penuh pada ketiga tahap: smoke tests, instalasi Chromium, dan browser E2E. Runs #103–#107 telah berhasil penuh. Runs #108–#109 telah melewati smoke tests dan instalasi Chromium, browser E2E masih berjalan; runs #110–#111 sedang berjalan setelah perubahan material registry. Run #94 mencakup input touchscreen terprogram melalui CDP pada viewport mobile. Tes browser CI bukan pengganti pengujian Android fisik.
+**Status terakhir yang terverifikasi:** Runs #115–#118 berhasil penuh pada ketiga tahap: smoke tests, instalasi Chromium, dan browser E2E. Run #119 telah melewati smoke tests dan sedang menginstal Chromium; run #120 memvalidasi tes factory rubble. Tes browser CI bukan pengganti pengujian Android fisik.
 
 ## Belum dibuat
 - [x] Verifikasi workflow Playwright run #79: smoke tests, instalasi Chromium, dan browser E2E berhasil.
