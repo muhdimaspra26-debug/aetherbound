@@ -296,6 +296,6 @@ test("critical in-game UI uses responsive accessible DOM overlays", () => {
 
 test("quest overlay is constrained on short game viewports and hidden during dialogue", () => {
   assert.match(css, /max-height:42%;overflow:auto/);
-  assert.match(game, /this\\.questPanel\\.hidden = true/);
-  assert.match(game, /this\\.questPanel\\.hidden = false/);
+  assert.match(game, /this\.questPanel\.hidden = true/);
+  assert.match(game, /this\.questPanel\.hidden = false/);
 });
