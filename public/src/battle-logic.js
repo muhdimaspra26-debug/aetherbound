@@ -12,7 +12,7 @@
     enemyCooldownMs: 1050,
     enemyTelegraphMs: 420,
     playerDodgeCooldownMs: 900,
-    playerDodgeDurationMs: 260,
+    playerDodgeDurationMs: 520,
     guardMultiplier: 0.35
   });
 
@@ -51,7 +51,6 @@
       actor.guarding = false;
       actor.dodgeCooldown = Math.max(0, actor.dodgeCooldown - dt);
       actor.dodgeMs = Math.max(0, actor.dodgeMs - dt);
-      actor.telegraphMs = Math.max(0, actor.telegraphMs - dt);
     }
 
     const direction = input.moveX < 0 || input.move < 0 ? -1 : input.moveX > 0 || input.move > 0 ? 1 : 0;
@@ -102,6 +101,8 @@
           state.player.hp = Math.max(0, state.player.hp - damage);
           state.player.hitFlash = 150;
         }
+      } else {
+        state.enemy.telegraphMs -= dt;
       }
     }
 
