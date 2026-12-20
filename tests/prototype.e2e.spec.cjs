@@ -21,7 +21,15 @@ async function getPlayerPosition(page) {
 }
 
 test.beforeEach(async ({ page }) => {
+  page.on("pageerror", error => console.log("PAGE_ERROR", String(error?.stack || error)));
   await page.addInitScript(() => {
+    window.__aetherboundErrors = [];
+    window.addEventListener("error", event => {
+      window.__aetherboundErrors.push(String(event.error?.stack || event.message));
+    });
+    window.addEventListener("unhandledrejection", event => {
+      window.__aetherboundErrors.push("UNHANDLED_REJECTION " + String(event.reason?.stack || event.reason));
+    });
     const nativeRaf = window.requestAnimationFrame.bind(window);
     window.__aetherboundRafProbe = { requested: 0, called: 0, lastTimestamp: null, errors: [] };
     window.requestAnimationFrame = callback => {
@@ -330,7 +338,7 @@ test("side-view battle supports mobile D-pad movement and held guard input", asy
       scene.__inputProbe.push({ input: { ...input }, delta });
       return step(state, input, delta);
     } };
-    scene.__frameProbe = { count: 0, updateEvents: 0, postUpdateEvents: 0, errors: [] };
+    scene.__frameProbe = { count: 0, updateEvents: 0, postUpdateEvents: 0, errors: window.__aetherboundErrors.slice() };
     scene.__frameProbe.rafProbe = window.__aetherboundRafProbe;
     // Phaser Scene lifecycle events are emitted by Systems.events.
     scene.sys.events.on("preupdate", () => { scene.__frameProbe.preUpdateEvents = (scene.__frameProbe.preUpdateEvents || 0) + 1; });
@@ -422,7 +430,7 @@ test("side-view battle supports vertical lane movement and lane-aware attacks", 
       scene.__inputProbe.push({ input: { ...input }, delta });
       return step(state, input, delta);
     } };
-    scene.__frameProbe = { preUpdateEvents: 0, updateEvents: 0, postUpdateEvents: 0, gameStepEvents: 0, gamePostStepEvents: 0, errors: [] };
+    scene.__frameProbe = { preUpdateEvents: 0, updateEvents: 0, postUpdateEvents: 0, gameStepEvents: 0, gamePostStepEvents: 0, errors: window.__aetherboundErrors.slice() };
     scene.__frameProbe.rafProbe = window.__aetherboundRafProbe;
     scene.sys.events.on("preupdate", () => { scene.__frameProbe.preUpdateEvents += 1; });
     scene.sys.events.on("update", () => { scene.__frameProbe.updateEvents += 1; });
