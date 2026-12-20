@@ -237,7 +237,7 @@ battleLaunch.addEventListener("click", () => {
   game.scene.start("BattlePrototypeScene");
 });
 document.getElementById("battle-attack").addEventListener("click", () => {
-  window.aetherboundBattleScene?.queueAttack();
+  window.aetherboundBattleScene?.performAttack();
 });
 const battleGuard = document.getElementById("battle-guard");
 const setBattleGuard = active => { window.aetherboundBattleScene?.setGuard(active); };

@@ -275,7 +275,8 @@ test("side-view battle prototype launches, damages a target, and returns to expl
     const scene = window.aetherboundBattleScene;
     scene.state = {
       ...scene.state,
-      enemy: { ...scene.state.enemy, x: scene.state.player.x + 60, facing: -1, attackCooldown: 10000 }
+      enemy: { ...scene.state.enemy, x: scene.state.player.x + 60, y: scene.state.player.y, facing: -1, attackCooldown: 10000 },
+      player: { ...scene.state.player, facing: 1, attackCooldown: 0 }
     };
   });
   await page.locator("#battle-attack").click();

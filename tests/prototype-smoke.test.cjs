@@ -379,4 +379,5 @@ test("side-view battle scene is wired to isolated DOM controls and combat logic"
   assert.match(battleSceneSource, /class BattlePrototypeScene extends Phaser\.Scene/);
   assert.match(battleSceneSource, /this\.logic\.stepBattle/);
   assert.match(battleSceneSource, /queueAttack\(\)/);
+  assert.match(battleSceneSource, /performAttack\(\)/);
 });

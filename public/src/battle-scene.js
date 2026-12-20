@@ -58,6 +58,14 @@
     }
 
     queueAttack() { this.attackQueued = true; }
+    performAttack() {
+      if (this.state.result) return;
+      this.state = this.logic.stepBattle(this.state, {
+        attack: true,
+        guard: this.guardTouch || this.keys.K.isDown
+      }, 0);
+      this.syncHud();
+    }
     setGuard(active) { this.guardTouch = Boolean(active); }
 
     update(_, delta) {
