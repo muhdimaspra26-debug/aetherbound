@@ -6,6 +6,13 @@ async function pressGameKey(page, key) {
   await page.keyboard.up(key);
 }
 
+async function getPlayerPosition(page) {
+  return page.evaluate(() => ({
+    x: window.aetherboundScene.player.x,
+    y: window.aetherboundScene.player.y
+  }));
+}
+
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
   await page.waitForFunction(() => Boolean(
@@ -15,10 +22,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("Phaser scene boots and keyboard movement changes player position", async ({ page }) => {
-  const start = await page.evaluate(() => ({
-    x: window.aetherboundScene.player.x,
-    y: window.aetherboundScene.player.y
-  }));
+  const start = await getPlayerPosition(page);
 
   // The configured spawn is near a blocking prop on its right side; move left
   // into the clear lane so this test measures input, not collision geometry.
@@ -26,12 +30,55 @@ test("Phaser scene boots and keyboard movement changes player position", async (
   await page.waitForTimeout(350);
   await page.keyboard.up("ArrowLeft");
 
-  const moved = await page.evaluate(() => ({
-    x: window.aetherboundScene.player.x,
-    y: window.aetherboundScene.player.y
-  }));
+  const moved = await getPlayerPosition(page);
   expect(moved.x).toBeLessThan(start.x - 10);
   expect(Math.abs(moved.y - start.y)).toBeLessThan(1);
+});
+
+test("collision prevents the player from crossing a rubble obstacle", async ({ page }) => {
+  await page.evaluate(() => {
+    window.aetherboundScene.player.setPosition(90, 120);
+  });
+  await page.waitForTimeout(50);
+  await page.keyboard.down("ArrowRight");
+  await page.waitForTimeout(350);
+  await page.keyboard.up("ArrowRight");
+
+  const position = await getPlayerPosition(page);
+  expect(position.x).toBeLessThanOrEqual(93);
+  expect(position.y).toBeCloseTo(120, 0);
+});
+
+test("movement remains inside configured arena bounds", async ({ page }) => {
+  await page.evaluate(() => {
+    window.aetherboundScene.player.setPosition(920, 300);
+  });
+  await page.waitForTimeout(50);
+  await page.keyboard.down("ArrowRight");
+  await page.waitForTimeout(350);
+  await page.keyboard.up("ArrowRight");
+
+  const position = await getPlayerPosition(page);
+  expect(position.x).toBeLessThanOrEqual(932);
+  expect(position.x).toBeGreaterThanOrEqual(920);
+});
+
+test("player movement is blocked while NPC dialogue is open", async ({ page }) => {
+  await page.evaluate(() => {
+    window.aetherboundScene.player.setPosition(445, 205);
+  });
+  await page.waitForTimeout(80);
+  await pressGameKey(page, "e");
+  await expect.poll(() => page.evaluate(() => window.aetherboundScene.dialog?.id)).toBe("test_npc");
+
+  const before = await getPlayerPosition(page);
+  await page.keyboard.down("ArrowLeft");
+  await page.waitForTimeout(300);
+  await page.keyboard.up("ArrowLeft");
+  const after = await getPlayerPosition(page);
+
+  expect(after.x).toBeCloseTo(before.x, 0);
+  expect(after.y).toBeCloseTo(before.y, 0);
 });
 
 test("NPC interaction opens, advances and closes dialogue while completing its test objective", async ({ page }) => {
@@ -48,6 +95,26 @@ test("NPC interaction opens, advances and closes dialogue while completing its t
   await expect.poll(() => page.evaluate(() => window.aetherboundScene.dialogPage)).toBe(1);
   await pressGameKey(page, "e");
   await expect.poll(() => page.evaluate(() => window.aetherboundScene.dialog)).toBe(null);
+});
+
+test("mobile-sized viewport exposes touch controls and directional input moves the player", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const controls = page.locator(".touch-controls");
+  const left = page.locator('[data-dir="left"]');
+  await expect(controls).toBeVisible();
+  await expect(left).toBeVisible();
+  await expect(page.locator("#interact")).toBeVisible();
+
+  const before = await getPlayerPosition(page);
+  const box = await left.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(300);
+  await page.mouse.up();
+
+  const after = await getPlayerPosition(page);
+  expect(after.x).toBeLessThan(before.x - 10);
+  expect(Math.abs(after.y - before.y)).toBeLessThan(1);
 });
 
 test("audio mute button and master volume slider update the shared audio manager", async ({ page }) => {
