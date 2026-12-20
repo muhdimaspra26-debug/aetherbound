@@ -7,7 +7,9 @@ const logic = require("../public/src/game-logic.js");
 const game = fs.readFileSync("public/src/main.js", "utf8");
 const html = fs.readFileSync("public/index.html", "utf8");
 const css = fs.readFileSync("public/style.css", "utf8");
-const config = fs.readFileSync("wrangler.jsonc", "utf8");\nconst worldConfigSource = fs.readFileSync("public/src/world-config.js", "utf8");\nconst world = require("../public/src/world-config.js");
+const config = fs.readFileSync("wrangler.jsonc", "utf8");
+const worldConfigSource = fs.readFileSync("public/src/world-config.js", "utf8");
+const world = require("../public/src/world-config.js");
 
 test("game JavaScript parses without syntax errors", () => {
   assert.doesNotThrow(() => new vm.Script(game));
