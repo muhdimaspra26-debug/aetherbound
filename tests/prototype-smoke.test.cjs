@@ -117,7 +117,7 @@ test("world configuration defines a consistent exploration grid and layers", () 
   assert.ok(world.depth.actorBase < world.depth.markerBase);
   assert.ok(world.depth.markerBase < world.depth.ui);
   assert.ok(world.depth.ui < world.depth.dialog);
-  assert.match(html, /src="src\\/world-config\\.js"/);
+  assert.ok(html.includes('src="src/world-config.js"'));
   assert.ok(html.indexOf('src="src/world-config.js"') < html.indexOf('src="src/main.js"'));
   assert.match(main, /this\.player\.setDepth\(DEPTH\.actorBase \+ this\.player\.y\)/);
 });
