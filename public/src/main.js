@@ -1,5 +1,6 @@
 const WORLD = { width: 960, height: 540 };
 const movement = { up: false, down: false, left: false, right: false };
+const { resolveMovement, completeQuestObjective, getQuestProgress } = window.AetherboundLogic;
 
 class ExplorationScene extends Phaser.Scene {
   constructor() { super("ExplorationScene"); }
@@ -157,13 +158,14 @@ class ExplorationScene extends Phaser.Scene {
 
   refreshQuestTracker() {
     const keys = Object.keys(this.questObjectives);
-    const count = this.questCompleted.size;
+    const progress = getQuestProgress(this.questCompleted, this.questObjectives);
+    const count = progress.completed;
     const lines = keys.map(key =>
       (this.questCompleted.has(key) ? "✓ " : "○ ") + this.questObjectives[key]
     );
     this.questPanel.setText(
       "TUGAS UJI  " + count + "/" + keys.length + "\n" + lines.join("\n") +
-      (count === keys.length ? "\n\nUJI EKSPLORASI SELESAI" : "")
+      (progress.allComplete ? "\n\nUJI EKSPLORASI SELESAI" : "")
     );
   }
 
@@ -183,14 +185,10 @@ class ExplorationScene extends Phaser.Scene {
     let dy = (down ? 1 : 0) - (up ? 1 : 0);
     if (dx && dy) { dx *= Math.SQRT1_2; dy *= Math.SQRT1_2; }
 
-    const stepX = dx * this.speed * delta / 1000;
-    const stepY = dy * this.speed * delta / 1000;
-    const nextX = Phaser.Math.Clamp(this.player.x + stepX, 28, WORLD.width - 28);
-    const nextY = Phaser.Math.Clamp(this.player.y + stepY, 55, WORLD.height - 28);
-
-    // Uji collision axis-by-axis agar pemain dapat menyusuri sisi reruntuhan.
-    if (!this.isBlocked(nextX, this.player.y)) this.player.x = nextX;
-    if (!this.isBlocked(this.player.x, nextY)) this.player.y = nextY;
+    // Gerak dan collision dihitung oleh helper yang dapat diuji terpisah.
+    const position = resolveMovement(this.player.x, this.player.y, dx, dy, delta, this.speed,
+      this.obstacles, { minX: 28, maxX: WORLD.width - 28, minY: 55, maxY: WORLD.height - 28 });
+    this.player.setPosition(position.x, position.y);
 
     let nearest = null;
     let nearestDistance = Infinity;
@@ -211,14 +209,6 @@ class ExplorationScene extends Phaser.Scene {
     }
   }
 
-  isBlocked(x, y) {
-    const playerRadius = 12;
-    return this.obstacles.some(([obstacleX, obstacleY]) =>
-      Math.abs(x - obstacleX) < 15 + playerRadius &&
-      Math.abs(y - obstacleY) < 9 + playerRadius
-    );
-  }
-
   handleAction() {
     if (this.dialog) {
       this.dialogPage += 1;
@@ -231,8 +221,7 @@ class ExplorationScene extends Phaser.Scene {
     }
     if (!this.nearbyTarget) return;
     this.dialog = this.nearbyTarget;
-    if (this.dialog.questKey && !this.questCompleted.has(this.dialog.questKey)) {
-      this.questCompleted.add(this.dialog.questKey);
+    if (completeQuestObjective(this.questCompleted, this.dialog.questKey, this.questObjectives)) {
       this.refreshQuestTracker();
     }
     this.dialogPage = 0;
