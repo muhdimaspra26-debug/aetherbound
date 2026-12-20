@@ -127,9 +127,9 @@
       const command = state.partyCommands[ally.id] || { type: "AUTO", targetId: null };
       if (command.type === "DEFEND") {
         ally.guarding = true;
-        const followGap = state.player.x - ally.x;
-        if (Math.abs(followGap) > 76) {
-          ally.x += Math.sign(followGap) * ally.speed * dt / 1000;
+        const followGap = state.player.x - 76 - index * 22 - ally.x;
+        if (Math.abs(followGap) > 12) {
+          ally.x += Math.sign(followGap) * Math.min(Math.abs(followGap), ally.speed * dt / 1000);
         }
         ally.y += Math.sign(state.player.y - ally.y) * Math.min(
           Math.abs(state.player.y - ally.y), ally.speed * dt / 1000);
@@ -138,6 +138,17 @@
         continue;
       }
       if (command.type === "FOCUS" && command.targetId !== state.enemy.id) continue;
+      if (command.type === "AUTO" && Math.abs(state.enemy.x - state.player.x) > 260) {
+        const followGap = state.player.x - 64 - index * 22 - ally.x;
+        if (Math.abs(followGap) > 16) {
+          ally.x += Math.sign(followGap) * Math.min(Math.abs(followGap), ally.speed * dt / 1000);
+        }
+        ally.y += Math.sign(state.player.y - ally.y) * Math.min(
+          Math.abs(state.player.y - ally.y), ally.speed * dt / 1000);
+        ally.x = Math.max(BATTLE_BOUNDS.minX, Math.min(BATTLE_BOUNDS.maxX, ally.x));
+        ally.y = Math.max(BATTLE_BOUNDS.minY, Math.min(BATTLE_BOUNDS.maxY, ally.y));
+        continue;
+      }
 
       const allyGap = state.enemy.x - ally.x;
       const allyLaneGap = state.enemy.y - ally.y;
