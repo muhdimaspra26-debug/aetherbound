@@ -59,6 +59,9 @@ test("Cloudflare publishes only the public game directory", () => {
 test("movement helper enforces obstacle collision and arena bounds", () => {
   const bounds = { minX: 28, maxX: 200, minY: 28, maxY: 200 };
   assert.deepEqual(logic.resolveMovement(50, 100, 1, 0, 230, 100, [[100, 100]], bounds), { x: 73, y: 100 });
+  const fastFrame = logic.resolveMovement(50, 100, 1, 0, 1000, 100, [[100, 100]], bounds);
+  assert.ok(fastFrame.x < 73, "large frame delta must not tunnel through an obstacle");
+  assert.ok(fastFrame.x >= 50, "collision must not push the player backwards");
   assert.deepEqual(logic.resolveMovement(50, 50, -1, 0, 1000, 100, [], bounds), { x: 28, y: 50 });
 });
 
