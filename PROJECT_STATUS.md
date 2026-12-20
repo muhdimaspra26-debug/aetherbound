@@ -1,6 +1,6 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Fondasi eksplorasi prototype 0.4 telah dikembangkan dengan environment kit modular, variasi visual reruntuhan non-canon, depth anchor berbasis kaki objek, dan audio manager awal. Prototype 0.1–0.4 sebelumnya telah dikonfirmasi pengguna berjalan pada Android. Smoke test GitHub Actions run #69 berhasil; fondasi Playwright E2E kini telah ditambahkan dan menunggu verifikasi CI browser.
+**Status umum:** Fondasi eksplorasi prototype 0.4 telah dikembangkan dengan environment kit modular, variasi visual reruntuhan non-canon, depth anchor berbasis kaki objek, dan audio manager awal. Prototype 0.1–0.4 sebelumnya telah dikonfirmasi pengguna berjalan pada Android. Smoke test GitHub Actions run #69 berhasil; fondasi Playwright E2E telah lolos GitHub Actions run #79; cakupan tes browser kini diperluas dan menunggu hasil CI terbaru.
 **Branch:** main
 **Target:** Browser Android dan PC
 
@@ -40,11 +40,12 @@
 Workflow `.github/workflows/prototype-check.yml` menjalankan:
 1. `npm run test:smoke` — tes struktur, sintaks, dan logika helper dengan Node.js.
 2. `npm run test:e2e` — uji browser Chromium menggunakan Playwright.
-**Status terakhir yang terverifikasi:** Run #69, smoke tests berhasil. Workflow Playwright baru sudah dikirim ke `main`, tetapi hasil browser CI belum terkonfirmasi. Tes browser CI juga bukan pengganti pengujian Android fisik.
+**Status terakhir yang terverifikasi:** Run #69, smoke tests berhasil. Workflow Playwright baru sudah dikirim ke `main`, tetapi hasil browser CI run #79 terkonfirmasi berhasil: smoke tests, instalasi Chromium, dan browser E2E seluruhnya sukses. Tes browser CI juga bukan pengganti pengujian Android fisik.
 
 ## Belum dibuat
-- [ ] Verifikasi hasil workflow Playwright terbaru.
-- [ ] Audit visual runtime pada browser Android/PC.
+- [x] Verifikasi workflow Playwright run #79: smoke tests, instalasi Chromium, dan browser E2E berhasil.
+- [ ] Verifikasi workflow untuk cakupan tambahan collision, batas arena, dialog menghentikan gerak, dan kontrol sentuh viewport mobile.
+- [ ] Audit visual runtime pada browser Android/PC; viewport mobile di Chromium bukan validasi perangkat Android fisik.
 - [ ] Aset visual final, quest canon, battle, save, dan backend.
 
 ## Deployment
