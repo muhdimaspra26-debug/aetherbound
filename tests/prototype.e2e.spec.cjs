@@ -21,6 +21,22 @@ async function getPlayerPosition(page) {
 }
 
 test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    const nativeRaf = window.requestAnimationFrame.bind(window);
+    window.__aetherboundRafProbe = { requested: 0, called: 0, lastTimestamp: null, errors: [] };
+    window.requestAnimationFrame = callback => {
+      window.__aetherboundRafProbe.requested += 1;
+      return nativeRaf(timestamp => {
+        window.__aetherboundRafProbe.called += 1;
+        window.__aetherboundRafProbe.lastTimestamp = timestamp;
+        try { callback(timestamp); }
+        catch (error) {
+          window.__aetherboundRafProbe.errors.push(String(error?.stack || error));
+          throw error;
+        }
+      });
+    };
+  });
   await page.goto("/");
   await page.waitForFunction(() => Boolean(
     window.aetherboundScene && window.aetherboundScene.player
@@ -315,6 +331,7 @@ test("side-view battle supports mobile D-pad movement and held guard input", asy
       return step(state, input, delta);
     } };
     scene.__frameProbe = { count: 0, updateEvents: 0, postUpdateEvents: 0, errors: [] };
+    scene.__frameProbe.rafProbe = window.__aetherboundRafProbe;
     // Phaser Scene lifecycle events are emitted by Systems.events.
     scene.sys.events.on("preupdate", () => { scene.__frameProbe.preUpdateEvents = (scene.__frameProbe.preUpdateEvents || 0) + 1; });
     scene.sys.events.on("update", () => { scene.__frameProbe.updateEvents += 1; });
