@@ -101,6 +101,6 @@ test("interaction prompt reads the selected nearby target", () => {
 
 
 test("scene passes raw directional input for one-time diagonal normalization", () => {
-  assert.doesNotMatch(game, /if \(dx && dy\) \{ dx \*= Phaser\.Math/);
+  assert.doesNotMatch(game, /if \(dx && dy\) \{ dx \*= Math\.SQRT1_2/);
   assert.match(game, /Normalisasi diagonal dilakukan sekali di resolveMovement/);
 });
