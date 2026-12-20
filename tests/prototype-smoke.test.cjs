@@ -318,7 +318,7 @@ test("side-view battle logic creates isolated combatants and clamps movement", (
 
 test("player attacks only hit a target in front and within range", () => {
   let state = battleLogic.createBattleState();
-  state = battleLogic.stepBattle(state, { move: 1 }, 1000);
+  for (let i = 0; i < 10; i++) state = battleLogic.stepBattle(state, { move: 1 }, 100);
   const before = state.enemy.hp;
   state = battleLogic.stepBattle(state, { attack: true }, 16);
   assert.equal(state.enemy.hp, before - battleLogic.COMBAT_RULES.playerDamage);
@@ -334,14 +334,14 @@ test("attack cooldown prevents repeated hits until it expires", () => {
   const once = state.enemy.hp;
   state = battleLogic.stepBattle(state, { attack: true }, 16);
   assert.equal(state.enemy.hp, once);
-  state = battleLogic.stepBattle(state, {}, battleLogic.COMBAT_RULES.playerCooldownMs);
+  for (let i = 0; i < 5; i++) state = battleLogic.stepBattle(state, {}, 100);
   state = battleLogic.stepBattle(state, { attack: true }, 16);
   assert.equal(state.enemy.hp, once - battleLogic.COMBAT_RULES.playerDamage);
 });
 
 test("guard reduces incoming enemy damage and battle resolves on knockout", () => {
   let state = battleLogic.createBattleState();
-  state = battleLogic.stepBattle(state, { move: 1 }, 1000);
+  state.enemy = { ...state.enemy, x: state.player.x + 40, facing: -1, attackCooldown: 0 };
   const hp = state.player.hp;
   state = battleLogic.stepBattle(state, { guard: true }, 16);
   assert.ok(state.player.hp > hp - battleLogic.COMBAT_RULES.enemyDamage);
@@ -356,7 +356,7 @@ test("enemy approaches player and attacks when in range", () => {
   const start = state.enemy.x;
   state = battleLogic.stepBattle(state, {}, 100);
   assert.ok(state.enemy.x < start);
-  state = { ...state, enemy: { ...state.enemy, x: state.player.x + 40, attackCooldown: 0 } };
+  state = { ...state, enemy: { ...state.enemy, x: state.player.x + 40, facing: -1, attackCooldown: 0 } };
   const hp = state.player.hp;
   state = battleLogic.stepBattle(state, {}, 16);
   assert.ok(state.player.hp < hp);
