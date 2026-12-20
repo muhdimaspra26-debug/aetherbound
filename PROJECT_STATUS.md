@@ -53,7 +53,8 @@ Workflow `.github/workflows/prototype-check.yml` menjalankan:
 - [x] Menambahkan skin UI prototype non-canon dengan palet teal/metal/gold, panel audio, tombol berlapis, dan reduced-motion.
 - [x] Memusatkan empat variasi material rubble placeholder ke material registry immutable dan pemilihan deterministik; geometri collision tetap tidak berubah.
 - [x] Menambahkan E2E untuk memeriksa overflow horizontal dan ukuran target sentuh pada viewport 390px dan 320px (runs #101–#102 telah berhasil penuh).
-- [x] Fondasi Battle Prototype side-view non-canon: arena uji, dummy pemain/lawan, gerak horizontal, serangan, cooldown, guard, AI mendekat/menyerang, HP HUD, dan keluar kembali ke eksplorasi. Validasi browser khusus battle masih menunggu hasil run #145.
+- [x] Fondasi Battle Prototype side-view non-canon: arena uji, dummy pemain/lawan, gerak horizontal dan lane/depth, serangan berbasis arah/jarak/lane, cooldown, guard, AI mendekat dan menyelaraskan lane, HP HUD, dan keluar kembali ke eksplorasi.
+- [x] Battle lane/depth movement dengan batas Y, depth sorting dummy, validasi serangan berdasarkan toleransi lane, dan AI penyelarasan lane; smoke tests ditambahkan.
 - [ ] Animasi tempur produksi, hitbox/hurtbox terpisah, dodge, party tiga anggota, save, backend, dan aset visual/audio produksi.
 
 ## Deployment

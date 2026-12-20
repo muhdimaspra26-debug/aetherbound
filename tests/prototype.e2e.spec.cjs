@@ -329,3 +329,34 @@ test("side-view battle supports mobile D-pad movement and held guard input", asy
   await page.locator("#battle-exit").click();
   await expect(page.locator("#battle-ui")).toBeHidden();
 });
+
+
+test("side-view battle supports vertical lane movement and lane-aware attacks", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator("#battle-launch").click();
+  const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.y);
+  await pressGameKey(page, "w");
+  await page.waitForTimeout(220);
+  await page.keyboard.up("w");
+  const after = await page.evaluate(() => window.aetherboundBattleScene.state.player.y);
+  expect(after).toBeLessThan(before - 10);
+
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.state = {
+      ...scene.state,
+      player: { ...scene.state.player, x: 300, y: 360, facing: 1, attackCooldown: 0 },
+      enemy: { ...scene.state.enemy, x: 350, y: 420, facing: -1, attackCooldown: 10000 }
+    };
+  });
+  await page.locator("#battle-attack").click();
+  expect(await page.evaluate(() => window.aetherboundBattleScene.state.enemy.hp)).toBe(100);
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.state = { ...scene.state, player: { ...scene.state.player, attackCooldown: 0 },
+      enemy: { ...scene.state.enemy, y: 380 } };
+  });
+  await page.locator("#battle-attack").click();
+  await expect.poll(() => page.evaluate(() => window.aetherboundBattleScene.state.enemy.hp)).toBe(76);
+  await page.locator("#battle-exit").click();
+});

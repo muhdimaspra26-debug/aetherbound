@@ -5,17 +5,17 @@ Fondasi Battle Prototype side-view non-canon sudah ditambahkan sebagai scene Pha
 
 ## Implementasi battle yang tersedia
 - Arena side-view industrial generik dan dua dummy teknis.
-- Pergerakan horizontal dengan keyboard dan D-pad sentuh.
-- Serangan dengan validasi arah, jangkauan, damage, dan cooldown.
+- Pergerakan horizontal dan lane/depth (W/S, panah atas/bawah, D-pad sentuh).
+- Serangan dengan validasi arah, jangkauan horizontal, toleransi lane, damage, dan cooldown.
 - Tombol bertahan untuk mengurangi damage masuk; mendukung tekan/tahan.
-- AI dummy lawan mendekati pemain dan menyerang ketika dekat.
+- AI dummy lawan mendekati pemain, menyelaraskan lane sebelum menyerang, dan menyerang saat jarak serta lane valid.
 - HP bar, status menang/kalah, tombol mulai/keluar.
 - Battle logic dipisah ke `public/src/battle-logic.js`, visual scene di `public/src/battle-scene.js`.
 - Keluar dari battle mengembalikan game ke ExplorationScene.
 - Tombol serang UI kini memproses aksi secara deterministik, bukan hanya mengantre input untuk frame berikutnya.
 
 ## Validasi terakhir
-- Run #145: smoke tests lulus; instalasi Chromium/E2E belum selesai ketika dokumen ini diperbarui.
+- Run #145: seluruh workflow berhasil — smoke tests, instalasi Chromium, dan browser E2E.
 - Run #143–#144: 12 tes browser lama lulus; tes battle gagal karena serangan UI tidak mengurangi HP sesuai ekspektasi. Jalur serangan tombol telah diperbaiki di commit setelahnya; wajib verifikasi run #145 sebelum menyatakan battle lulus.
 - Smoke tests menguji logika helper, bukan browser runtime.
 - Playwright CI menguji Chromium desktop/viewport emulasi dan simulasi touchscreen; bukan perangkat Android fisik.

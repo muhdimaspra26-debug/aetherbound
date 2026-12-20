@@ -1,5 +1,5 @@
 (function (root) {
-  const BATTLE_BOUNDS = Object.freeze({ minX: 64, maxX: 896, groundY: 390 });
+  const BATTLE_BOUNDS = Object.freeze({ minX: 64, maxX: 896, minY: 350, maxY: 430, groundY: 390 });
   const COMBAT_RULES = Object.freeze({
     playerSpeed: 220,
     enemySpeed: 82,
@@ -47,11 +47,16 @@
       actor.guarding = false;
     }
 
-    const direction = input.move < 0 ? -1 : input.move > 0 ? 1 : 0;
+    const direction = input.moveX < 0 || input.move < 0 ? -1 : input.moveX > 0 || input.move > 0 ? 1 : 0;
+    const laneDirection = input.moveY < 0 ? -1 : input.moveY > 0 ? 1 : 0;
     if (direction) {
       state.player.facing = direction;
       state.player.x = Math.max(BATTLE_BOUNDS.minX,
         Math.min(BATTLE_BOUNDS.maxX, state.player.x + direction * state.player.speed * dt / 1000));
+    }
+    if (laneDirection) {
+      state.player.y = Math.max(BATTLE_BOUNDS.minY,
+        Math.min(BATTLE_BOUNDS.maxY, state.player.y + laneDirection * state.player.speed * dt / 1000));
     }
     state.player.guarding = Boolean(input.guard);
 
@@ -64,11 +69,16 @@
     }
 
     const gap = state.player.x - state.enemy.x;
+    const laneGap = state.player.y - state.enemy.y;
     if (Math.abs(gap) > COMBAT_RULES.enemyRange - 6) {
       state.enemy.facing = gap < 0 ? -1 : 1;
       state.enemy.x += state.enemy.facing * state.enemy.speed * dt / 1000;
       state.enemy.x = Math.max(BATTLE_BOUNDS.minX,
         Math.min(BATTLE_BOUNDS.maxX, state.enemy.x));
+    } else if (Math.abs(laneGap) > COMBAT_RULES.verticalTolerance) {
+      state.enemy.y += Math.sign(laneGap) * state.enemy.speed * dt / 1000;
+      state.enemy.y = Math.max(BATTLE_BOUNDS.minY,
+        Math.min(BATTLE_BOUNDS.maxY, state.enemy.y));
     } else if (state.enemy.attackCooldown <= 0) {
       state.enemy.attackCooldown = COMBAT_RULES.enemyCooldownMs;
       const damage = Math.max(1, Math.round(COMBAT_RULES.enemyDamage *

@@ -381,3 +381,26 @@ test("side-view battle scene is wired to isolated DOM controls and combat logic"
   assert.match(battleSceneSource, /queueAttack\(\)/);
   assert.match(battleSceneSource, /performAttack\(\)/);
 });
+
+
+test("battle lanes clamp vertical movement and reject attacks outside lane tolerance", () => {
+  let state = battleLogic.createBattleState();
+  const initialY = state.player.y;
+  state = battleLogic.stepBattle(state, { moveY: -1 }, 1000);
+  assert.ok(state.player.y < initialY);
+  assert.ok(state.player.y >= battleLogic.BATTLE_BOUNDS.minY);
+  const top = battleLogic.stepBattle(state, { moveY: -1 }, 1000);
+  assert.equal(top.player.y, battleLogic.BATTLE_BOUNDS.minY);
+  const mismatch = battleLogic.createBattleState();
+  mismatch.enemy = { ...mismatch.enemy, x: mismatch.player.x + 40, y: mismatch.player.y + battleLogic.COMBAT_RULES.verticalTolerance + 1, facing: -1 };
+  const missed = battleLogic.stepBattle(mismatch, { attack: true }, 16);
+  assert.equal(missed.enemy.hp, 100);
+});
+
+test("battle enemy aligns its lane before striking", () => {
+  let state = battleLogic.createBattleState();
+  state.enemy = { ...state.enemy, x: state.player.x + 40, y: state.player.y - 70, facing: -1, attackCooldown: 0 };
+  const aligned = battleLogic.stepBattle(state, {}, 100);
+  assert.ok(aligned.enemy.y > state.enemy.y);
+  assert.equal(aligned.player.hp, 100);
+});

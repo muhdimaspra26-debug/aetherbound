@@ -5,7 +5,7 @@
     create() {
       this.logic = root.AetherboundBattleLogic;
       this.state = this.logic.createBattleState();
-      this.keys = this.input.keyboard.addKeys("A,D,LEFT,RIGHT,J,K,SPACE");
+      this.keys = this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,J,K,SPACE");
       this.guardTouch = false;
       this.attackQueued = false;
       this.drawArena();
@@ -72,18 +72,23 @@
       const k = this.keys;
       const left = k.A.isDown || k.LEFT.isDown || movement.left;
       const right = k.D.isDown || k.RIGHT.isDown || movement.right;
+      const up = k.W.isDown || k.UP.isDown || movement.up;
+      const down = k.S.isDown || k.DOWN.isDown || movement.down;
       const move = (right ? 1 : 0) - (left ? 1 : 0);
+      const moveY = (down ? 1 : 0) - (up ? 1 : 0);
       const attack = this.attackQueued || Phaser.Input.Keyboard.JustDown(k.J) ||
         Phaser.Input.Keyboard.JustDown(k.SPACE);
       const guard = this.guardTouch || k.K.isDown;
       this.attackQueued = false;
-      this.state = this.logic.stepBattle(this.state, { move, attack, guard }, delta);
+      this.state = this.logic.stepBattle(this.state, { move, moveY, attack, guard }, delta);
 
       this.playerVisual.root.setPosition(this.state.player.x, this.state.player.y);
       this.playerVisual.root.setScaleX(this.state.player.facing);
+      this.playerVisual.root.setDepth(10 + this.state.player.y);
       this.playerVisual.torso.setFillStyle(this.state.player.hitFlash > 0 ? 0xffffff : 0x8dd9d0);
       this.enemyVisual.root.setPosition(this.state.enemy.x, this.state.enemy.y);
       this.enemyVisual.root.setScaleX(this.state.enemy.facing);
+      this.enemyVisual.root.setDepth(10 + this.state.enemy.y);
       this.enemyVisual.torso.setFillStyle(this.state.enemy.hitFlash > 0 ? 0xffffff : 0xc9826d);
       this.syncHud();
     }
