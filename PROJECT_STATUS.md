@@ -1,6 +1,6 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Fondasi eksplorasi prototype 0.4 mencakup movement, interaksi, quest tracker sesi, collision, environment kit, responsive DOM game UI, audio manager awal, dan regression tests. Environment visual dan UI saat ini tetap placeholder non-canon. GitHub Actions run #130 berhasil penuh: smoke tests, instalasi Chromium, dan browser E2E termasuk tes keterbacaan UI responsif.
+**Status umum:** Fondasi eksplorasi prototype dan battle prototype 0.5 tersedia; party logic sudah menjadi fondasi data tetapi belum terhubung ke battle runtime. Seluruh visual, arena, unit, dan konten uji tetap placeholder non-canon. Validasi terbaru run #163: smoke tests dan instalasi Chromium lulus, 14 browser E2E lulus, 2 gagal pada input mobile D-pad dan keyboard lane.
 **Branch:** main
 **Target:** Browser Android dan PC
 
@@ -40,7 +40,7 @@
 Workflow `.github/workflows/prototype-check.yml` menjalankan:
 1. `npm run test:smoke` — tes struktur, sintaks, dan logika helper dengan Node.js.
 2. `npm run test:e2e` — uji browser Chromium menggunakan Playwright.
-**Validasi terbaru:** Run #160 smoke tests dan instalasi Chromium lulus, tetapi browser E2E gagal pada tiga skenario battle. Perbaikan berikutnya menambahkan input keyboard global yang terpisah untuk battle, state sentuh khusus battle, dan sinkronisasi E2E agar menunggu scene benar-benar siap sebelum memberi input. Hasil pengujian ulang masih menunggu workflow commit ini. Run #145 tetap validasi penuh terakhir. Tes browser CI bukan pengganti pengujian Android fisik.
+**Validasi terbaru:** Run #163 (commit `5315b3e`) smoke tests dan instalasi Chromium lulus; 14 dari 16 browser E2E lulus. Dodge kini lulus. Dua kegagalan tersisa: sentuhan D-pad battle tidak bergerak (tes sebelumnya menghitung posisi tombol sebelum memastikan tombol masuk viewport) dan keyboard lane tidak bergerak (scene perlu mengambil fokus canvas setelah battle diluncurkan). Perbaikan fokus canvas dan scroll kontrol ke viewport sudah disiapkan untuk validasi berikutnya. Tes browser CI bukan pengganti pengujian Android fisik.
 
 ## Belum dibuat
 - [x] Verifikasi workflow Playwright run #79: smoke tests, instalasi Chromium, dan browser E2E berhasil.

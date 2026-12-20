@@ -6,6 +6,12 @@
       this.logic = root.AetherboundBattleLogic;
       this.state = this.logic.createBattleState();
       this.keys = this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,J,K,L,SPACE");
+      // Keep keyboard input routed to Phaser after the launch button loses focus.
+      const canvas = this.game.canvas;
+      if (canvas) {
+        canvas.setAttribute("tabindex", "0");
+        canvas.focus({ preventScroll: true });
+      }
       // Phaser keyboard events mirror into the shared state as a second path.
       // This complements the window capture handlers and survives focus changes.
       const keyDirections = {
@@ -13,11 +19,11 @@
         KeyA: "left", ArrowLeft: "left", KeyD: "right", ArrowRight: "right"
       };
       this.input.keyboard.on("keydown", event => {
-        const direction = keyDirections[event.code];
+        const direction = keyDirections[event.code] || keyDirections[event.key];
         if (direction) (root.AetherboundBattleInputState || {})[direction] = true;
       });
       this.input.keyboard.on("keyup", event => {
-        const direction = keyDirections[event.code];
+        const direction = keyDirections[event.code] || keyDirections[event.key];
         if (direction && root.AetherboundBattleInputState) root.AetherboundBattleInputState[direction] = false;
       });
       this.guardTouch = false;

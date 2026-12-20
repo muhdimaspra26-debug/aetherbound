@@ -302,9 +302,11 @@ test("side-view battle supports mobile D-pad movement and held guard input", asy
   await expect(page.locator("#battle-ui")).toBeVisible();
   await waitForBattleScene(page);
   await expect(page.locator(".touch-controls")).toBeVisible();
+  const rightButton = page.locator('[data-dir="right"]');
+  await rightButton.scrollIntoViewIfNeeded();
 
   const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.x);
-  const right = await page.locator('[data-dir="right"]').boundingBox();
+  const right = await rightButton.boundingBox();
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true });
   await cdp.send("Input.dispatchTouchEvent", {
@@ -323,7 +325,9 @@ test("side-view battle supports mobile D-pad movement and held guard input", asy
       enemy: { ...scene.state.enemy, x: scene.state.player.x + 40, facing: -1, attackCooldown: 0 }
     };
   });
-  const guard = await page.locator("#battle-guard").boundingBox();
+  const guardButton = page.locator("#battle-guard");
+  await guardButton.scrollIntoViewIfNeeded();
+  const guard = await guardButton.boundingBox();
   await cdp.send("Input.dispatchTouchEvent", {
     type: "touchStart",
     touchPoints: [{ x: guard.x + guard.width / 2, y: guard.y + guard.height / 2, id: 2 }]
@@ -343,10 +347,12 @@ test("side-view battle supports vertical lane movement and lane-aware attacks", 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator("#battle-launch").click();
   await waitForBattleScene(page);
+  const canvas = page.locator("#game canvas");
+  await canvas.focus();
   const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.y);
-  await pressGameKey(page, "w");
+  await pressGameKey(page, "ArrowUp");
   await page.waitForTimeout(220);
-  await page.keyboard.up("w");
+  await page.keyboard.up("ArrowUp");
   const after = await page.evaluate(() => window.aetherboundBattleScene.state.player.y);
   expect(after).toBeLessThan(before - 10);
 

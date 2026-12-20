@@ -15,15 +15,15 @@ Fondasi party logic telah diperketat: ID rekrut dinormalisasi, target FOCUS waji
 - Tombol serang UI kini memproses aksi secara deterministik, bukan hanya mengantre input untuk frame berikutnya.\n- Dodge dengan cooldown dan jendela evasi; telegraph visual sebelum serangan lawan dilepaskan.\n- Geometri hitbox/hurtbox terpisah dari visual Phaser.\n- Modul party logic: roster 15, party aktif 3, perintah AUTO/ATTACK/DEFEND/FOCUS; belum dihubungkan ke battle runtime.
 
 ## Validasi terakhir
-- Run #160: smoke tests dan instalasi Chromium berhasil; browser E2E menghasilkan 13 lulus dan 3 gagal.
-- Regresi yang perlu diperbaiki: D-pad sentuh battle tidak menggerakkan pemain, input keyboard untuk lane tidak mengubah Y, dan telegraph serangan lawan tidak terinisiasi pada skenario E2E dodge.
+- Run #163 (commit `5315b3e`): smoke tests dan instalasi Chromium berhasil; browser E2E menghasilkan 14 lulus dan 2 gagal.
+- Regresi yang perlu diperbaiki: D-pad battle perlu memastikan tombol berada dalam viewport saat simulasi sentuh; keyboard lane perlu memastikan fokus keyboard berada pada canvas. Dodge sudah lulus E2E.
 - Run #145 adalah validasi penuh terakhir; jangan menganggap run #160 lulus.
 - Smoke tests menguji logika helper, bukan browser runtime.
 - Playwright CI menguji Chromium desktop/viewport emulasi dan simulasi touchscreen; bukan perangkat Android fisik.
 - Jangan menyatakan Cloudflare deployment berhasil tanpa verifikasi deployment tersendiri.
 
 ## Prioritas berikutnya
-1. Jalankan ulang browser E2E setelah penguatan input dan perbaikan setup telegraph dodge; pastikan D-pad, lane keyboard, dan dodge benar-benar lulus.
+1. Jalankan ulang browser E2E setelah canvas mengambil fokus saat battle dimulai dan tes sentuh menggulir tombol D-pad ke viewport; pastikan D-pad, lane keyboard, dan dodge benar-benar lulus.
 2. Setelah input battle stabil, integrasikan party roster/active slots ke battle runtime, termasuk perilaku AUTO/ATTACK/DEFEND/FOCUS yang dapat diuji.
 3. Tambahkan E2E party HUD dan perintah taktis pada viewport mobile.
 4. Lanjutkan audit visual/audio; aset final menunggu persetujuan art direction dan pipeline.
