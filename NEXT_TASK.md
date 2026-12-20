@@ -12,7 +12,7 @@ Fondasi Battle Prototype side-view non-canon sudah ditambahkan sebagai scene Pha
 - HP bar, status menang/kalah, tombol mulai/keluar.
 - Battle logic dipisah ke `public/src/battle-logic.js`, visual scene di `public/src/battle-scene.js`.
 - Keluar dari battle mengembalikan game ke ExplorationScene.
-- Tombol serang UI kini memproses aksi secara deterministik, bukan hanya mengantre input untuk frame berikutnya.
+- Tombol serang UI kini memproses aksi secara deterministik, bukan hanya mengantre input untuk frame berikutnya.\n- Dodge dengan cooldown dan jendela evasi; telegraph visual sebelum serangan lawan dilepaskan.\n- Geometri hitbox/hurtbox terpisah dari visual Phaser.\n- Modul party logic: roster 15, party aktif 3, perintah AUTO/ATTACK/DEFEND/FOCUS; belum dihubungkan ke battle runtime.
 
 ## Validasi terakhir
 - Run #145: seluruh workflow berhasil — smoke tests, instalasi Chromium, dan browser E2E.

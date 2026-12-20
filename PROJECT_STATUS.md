@@ -40,7 +40,7 @@
 Workflow `.github/workflows/prototype-check.yml` menjalankan:
 1. `npm run test:smoke` — tes struktur, sintaks, dan logika helper dengan Node.js.
 2. `npm run test:e2e` — uji browser Chromium menggunakan Playwright.
-**Validasi historis:** Run #130 berhasil penuh pada smoke tests, instalasi Chromium, dan browser E2E untuk DOM overlay. Run #145 untuk Battle Prototype: smoke tests berhasil dan E2E masih menunggu hasil pada saat pembaruan ini. Run #143–#144 gagal hanya pada tes serangan UI pertama (12 tes lain lulus); implementasi input serangan kemudian diperbaiki agar serangan tombol diproses deterministik. Tes browser CI bukan pengganti pengujian Android fisik.
+**Validasi historis:** Run #130 berhasil penuh pada smoke tests, instalasi Chromium, dan browser E2E untuk DOM overlay. Run #145: seluruh workflow (smoke, Chromium, browser E2E) berhasil setelah perbaikan tombol serang. Runs #149–#159 memuat beberapa kegagalan/pending ketika dodge, telegraph, lane, dan hitbox ditambahkan; smoke tests pada beberapa run terbaru lulus, tetapi hasil E2E terbaru belum terkonfirmasi. Beberapa run tampak tertahan pada instalasi Chromium/E2E; jangan menganggapnya sukses. Tes browser CI bukan pengganti pengujian Android fisik.
 
 ## Belum dibuat
 - [x] Verifikasi workflow Playwright run #79: smoke tests, instalasi Chromium, dan browser E2E berhasil.
@@ -55,7 +55,9 @@ Workflow `.github/workflows/prototype-check.yml` menjalankan:
 - [x] Menambahkan E2E untuk memeriksa overflow horizontal dan ukuran target sentuh pada viewport 390px dan 320px (runs #101–#102 telah berhasil penuh).
 - [x] Fondasi Battle Prototype side-view non-canon: arena uji, dummy pemain/lawan, gerak horizontal dan lane/depth, serangan berbasis arah/jarak/lane, cooldown, guard, AI mendekat dan menyelaraskan lane, HP HUD, dan keluar kembali ke eksplorasi.
 - [x] Battle lane/depth movement dengan batas Y, depth sorting dummy, validasi serangan berdasarkan toleransi lane, dan AI penyelarasan lane; smoke tests ditambahkan.
-- [ ] Animasi tempur produksi, hitbox/hurtbox terpisah, dodge, party tiga anggota, save, backend, dan aset visual/audio produksi.
+- [x] Fondasi logika party: roster maksimal 15 (Kaelen + 14 slot ally), maksimal 3 anggota aktif, dan perintah AUTO/ATTACK/DEFEND/FOCUS dengan validasi target; belum terhubung ke simulasi tempur.
+- [x] Geometri hitbox/hurtbox terpisah, dodge, dan telegraph tersedia pada battle logic; validasi browser terbaru masih menunggu hasil workflow.
+- [ ] Animasi tempur produksi, integrasi party ke battle runtime, save, backend, dan aset visual/audio produksi.
 
 ## Deployment
 Worker: aetherbound — https://aetherbound.danprap1991.workers.dev

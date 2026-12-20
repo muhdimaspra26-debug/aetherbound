@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const logic = require("../public/src/game-logic.js");
 const battleLogic = require("../public/src/battle-logic.js");
+const partyLogic = require("../public/src/party-logic.js");
 const battleSceneSource = fs.readFileSync("public/src/battle-scene.js", "utf8");
 
 const game = fs.readFileSync("public/src/main.js", "utf8");
@@ -440,4 +441,38 @@ test("battle hitbox and hurtbox geometry is separate from rendered actors", () =
   ), false);
   const rearTarget = { ...state.enemy, x: state.player.x - 20 };
   assert.equal(battleLogic.inFrontAndRange(state.player, rearTarget, 78), false);
+});
+
+
+test("party architecture enforces three active members and a fifteen-member roster", () => {
+  let state = partyLogic.createPartyState();
+  assert.deepEqual(state.roster, ["kaelen"]);
+  assert.deepEqual(state.active, ["kaelen"]);
+  for (let i = 1; i <= 14; i++) {
+    const result = partyLogic.recruitMember(state, "ally-" + i);
+    assert.equal(result.ok, true);
+    state = result.state;
+  }
+  assert.equal(state.roster.length, 15);
+  const full = partyLogic.recruitMember(state, "ally-overflow");
+  assert.equal(full.ok, false);
+  assert.equal(full.reason, "roster-full");
+  const party = partyLogic.setActiveParty(state, ["kaelen", "ally-1", "ally-2"]);
+  assert.equal(party.ok, true);
+  assert.equal(party.state.active.length, 3);
+  assert.equal(partyLogic.setActiveParty(state, ["kaelen", "ally-1", "ally-2", "ally-3"]).ok, false);
+  assert.equal(partyLogic.setActiveParty(state, ["kaelen", "unknown"]).ok, false);
+});
+
+test("party tactical commands are restricted to active members and valid targets", () => {
+  let state = partyLogic.createPartyState();
+  state = partyLogic.recruitMember(state, "ally-1").state;
+  state = partyLogic.setActiveParty(state, ["kaelen", "ally-1"]).state;
+  const defend = partyLogic.setMemberCommand(state, "ally-1", "DEFEND");
+  assert.equal(defend.ok, true);
+  assert.equal(defend.state.commands["ally-1"].type, "DEFEND");
+  const focus = partyLogic.setMemberCommand(defend.state, "ally-1", "FOCUS", "enemy-dummy");
+  assert.equal(focus.state.commands["ally-1"].targetId, "enemy-dummy");
+  assert.equal(partyLogic.setMemberCommand(state, "not-active", "ATTACK").reason, "member-not-active");
+  assert.equal(partyLogic.setMemberCommand(state, "ally-1", "FOCUS").reason, "invalid-command");
 });
