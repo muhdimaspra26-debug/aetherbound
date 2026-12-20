@@ -329,7 +329,7 @@ test("player attacks only hit a target in front and within range", () => {
 
 test("attack cooldown prevents repeated hits until it expires", () => {
   let state = battleLogic.createBattleState();
-  state = battleLogic.stepBattle(state, { move: 1 }, 1000);
+  for (let i = 0; i < 10; i++) state = battleLogic.stepBattle(state, { move: 1 }, 100);
   state = battleLogic.stepBattle(state, { attack: true }, 16);
   const once = state.enemy.hp;
   state = battleLogic.stepBattle(state, { attack: true }, 16);
