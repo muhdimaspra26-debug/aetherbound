@@ -302,6 +302,8 @@ test("side-view battle prototype launches, damages a target, and returns to expl
   await page.locator("#battle-launch").click();
   await expect(page.locator("#battle-ui")).toBeVisible();
   await expect.poll(() => page.evaluate(() => Boolean(window.aetherboundBattleScene))).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.aetherboundBattleScene.state.elapsedMs)).toBeGreaterThan(100);
+  expect(await page.evaluate(() => window.aetherboundBattleScene.sys.game.loop.frame)).toBeGreaterThan(25);
   await page.evaluate(() => {
     const scene = window.aetherboundBattleScene;
     scene.state = {
