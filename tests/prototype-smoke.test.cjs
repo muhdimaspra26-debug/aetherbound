@@ -455,6 +455,36 @@ test("battle hitbox and hurtbox geometry is separate from rendered actors", () =
 });
 
 
+test("active party companions execute attack and defend orders in battle simulation", () => {
+  let party = partyLogic.createPartyState();
+  party = partyLogic.recruitMember(party, "test-ally-01").state;
+  party = partyLogic.recruitMember(party, "test-ally-02").state;
+  party = partyLogic.setActiveParty(party,
+    ["kaelen", "test-ally-01", "test-ally-02"]).state;
+  party = partyLogic.setMemberCommand(party, "test-ally-01", "ATTACK").state;
+  party = partyLogic.setMemberCommand(party, "test-ally-02", "DEFEND").state;
+
+  let state = battleLogic.createBattleState(party);
+  assert.equal(state.allies.length, 2);
+  assert.deepEqual(state.allies.map(ally => ally.id), ["test-ally-01", "test-ally-02"]);
+  assert.equal(state.partyCommands["test-ally-01"].type, "ATTACK");
+
+  const enemyHp = state.enemy.hp;
+  for (let i = 0; i < 35; i++) state = battleLogic.stepBattle(state, {}, 100);
+  assert.ok(state.enemy.hp < enemyHp, "ATTACK companion should autonomously damage the enemy");
+
+  let guarded = battleLogic.createBattleState(party);
+  guarded = {
+    ...guarded,
+    enemy: { ...guarded.enemy, x: guarded.player.x + 40, facing: -1,
+      attackCooldown: 0, telegraphMs: 50 }
+  };
+  const incoming = battleLogic.stepBattle(guarded, {}, 100);
+  assert.equal(incoming.player.hp, 97, "DEFEND companion should reduce damage to Kaelen");
+  assert.equal(incoming.allies.find(ally => ally.id === "test-ally-02").hp, 94,
+    "defending companion should absorb its share of the strike");
+});
+
 test("party architecture enforces three active members and a fifteen-member roster", () => {
   let state = partyLogic.createPartyState();
   assert.deepEqual(state.roster, ["kaelen"]);
