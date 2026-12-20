@@ -34,6 +34,7 @@ test("mobile controls are present and styled", () => {
   assert.match(css, /touch-controls/);
   assert.match(css, /audio-controls\s*\{[^}]*flex-wrap:\s*wrap/s);
   assert.match(css, /@media \(min-width:\s*700px\)/);
+  assert.doesNotMatch(css, /\\\\n@media/, "media query must start on a real CSS line");
   assert.match(html, /name="viewport" content="width=device-width, initial-scale=1"/);
 });
 
