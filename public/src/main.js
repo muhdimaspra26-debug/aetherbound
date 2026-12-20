@@ -276,7 +276,7 @@ document.querySelectorAll("[data-dir]").forEach(button => {
   button.addEventListener("lostpointercapture", release);
 });
 
-document.getElementById("interact").addEventListener("pointerdown", event => {
+document.getElementById("interact").addEventListener("click", event => {
   event.preventDefault();
   window.aetherboundScene?.handleAction();
 });
