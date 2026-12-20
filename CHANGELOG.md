@@ -19,3 +19,10 @@
 - `public/src/main.js` menggunakan helper tersebut; `index.html` memuat modul sebelum scene Phaser.
 - Menambah unit test untuk collision/batas, gerak diagonal, dan penyelesaian objektif quest.
 - CI untuk commit refactor terbaru belum terdeteksi pada pemeriksaan terakhir; verifikasi berikutnya tetap wajib.
+
+
+## Interaksi dan dialog teruji
+- Menambahkan helper `advanceDialog` untuk perpindahan halaman dialog dan kondisi penutupan.
+- Menambahkan `findNearestInteractable` untuk memilih objek terdekat dalam jangkauan.
+- Scene Phaser memakai kedua helper; unit test mencakup urutan dialog, penutupan dialog, pemilihan objek terdekat, dan kondisi tanpa target.
+- Hasil CI untuk commit helper gerak/quest sebelumnya: berhasil. Hasil CI untuk perubahan terbaru masih menunggu verifikasi.
