@@ -384,6 +384,9 @@ test("side-view battle scene is wired to isolated DOM controls and combat logic"
   assert.match(html, /id="battle-guard"/);
   assert.match(html, /id="battle-dodge"/);
   assert.match(html, /id="battle-exit"/);
+  assert.match(html, /data-party-command="kaelen"/);
+  assert.match(html, /data-party-command="test-ally-01"/);
+  assert.match(html, /data-party-command="test-ally-02"/);
   assert.match(html, /src="src\/battle-logic\.js"/);
   assert.match(html, /src="src\/battle-scene\.js"/);
   assert.match(game, /scene: \[ExplorationScene, window\.AetherboundBattleScene\]/);
@@ -393,6 +396,8 @@ test("side-view battle scene is wired to isolated DOM controls and combat logic"
   assert.match(battleSceneSource, /this\.logic\.stepBattle/);
   assert.match(battleSceneSource, /queueAttack\(\)/);
   assert.match(battleSceneSource, /performAttack\(\)/);
+  assert.match(battleSceneSource, /setPartyCommand\(memberId, type\)/);
+  assert.match(battleSceneSource, /createBattleState\(this\.partyState\)/);
 });
 
 
