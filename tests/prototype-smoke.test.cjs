@@ -287,7 +287,7 @@ test("critical in-game UI uses responsive accessible DOM overlays", () => {
     assert.ok(html.includes(`id="${id}"`), `missing DOM UI element: ${id}`);
   }
   assert.ok(css.includes("#game-ui {"));
-  assert.ok(css.includes("font-size: clamp(14px"));
+  assert.ok(css.includes("font-size:clamp(14px"));
   assert.ok(game.includes('getElementById("dialog-overlay")'));
   assert.ok(game.includes("this.dialogOverlay.hidden = false"));
   assert.ok(game.includes("this.questPanel.textContent"));
