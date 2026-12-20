@@ -389,13 +389,15 @@ test("side-view battle supports vertical lane movement and lane-aware attacks", 
       scene.__inputProbe.push({ input: { ...input }, delta });
       return step(state, input, delta);
     } };
-    const originalUpdate = scene.update.bind(scene);
-    scene.__frameProbe = { count: 0, errors: [] };
-    scene.update = (time, delta) => {
-      scene.__frameProbe.count += 1;
-      try { return originalUpdate(time, delta); }
-      catch (error) { scene.__frameProbe.errors.push(String(error?.stack || error)); throw error; }
-    };
+    scene.__frameProbe = { updateEvents: 0, postUpdateEvents: 0, errors: [] };
+    scene.events.on("update", () => { scene.__frameProbe.updateEvents += 1; });
+    scene.events.on("postupdate", () => { scene.__frameProbe.postUpdateEvents += 1; });
+    scene.events.on("shutdown", () => { scene.__frameProbe.shutdown = true; });
+    scene.__frameProbe.active = scene.sys.isActive();
+    scene.__frameProbe.status = scene.sys.settings.status;
+    window.addEventListener("error", event => {
+      scene.__frameProbe.errors.push(String(event.error?.stack || event.message));
+    });
   });
   const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.y);
   await page.keyboard.down("ArrowUp");
