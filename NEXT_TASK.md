@@ -1,18 +1,18 @@
 # NEXT TASK — AETHERBOUND
 
 ## Milestone terakhir
-Prototype eksplorasi browser 0.1 telah ditambahkan:
-- index.html
-- style.css
-- src/main.js
-
-Prototype saat ini menggunakan Phaser 3 melalui CDN, arena placeholder, karakter placeholder, kontrol keyboard dan tombol sentuh, serta interaksi sederhana dengan penanda.
+Prototype eksplorasi Phaser 3 versi 0.1 sudah disiapkan untuk Cloudflare Workers Builds:
+- public/index.html
+- public/style.css
+- public/src/main.js
+- wrangler.jsonc (menerbitkan folder public sebagai static assets)
 
 ## Tugas berikutnya
-1. Hubungkan repository ke Cloudflare Pages dan lakukan deployment awal.
-2. Buka URL hasil deployment di Android dan PC.
-3. Uji gerakan, tombol sentuh, dan interaksi.
-4. Catat bug sebelum menambah fitur.
+1. Pada halaman Cloudflare yang sudah terbuka, pastikan Build command kosong.
+2. Pastikan Deploy command adalah `npx wrangler deploy`.
+3. Biarkan nama proyek `aetherbound`, lalu tekan Deploy.
+4. Tunggu proses selesai dan kirim URL deployment atau screenshot hasilnya.
+5. Uji prototype pada Android dan PC sebelum menambah fitur.
 
 ## Setelah prototype stabil
 - Rapikan kontrol sentuh dan skala layar.
