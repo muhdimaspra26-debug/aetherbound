@@ -156,6 +156,16 @@
       if (current.player.hp < previous.player.hp) {
         this.audio.playTone({ frequency: 82, duration: 0.19, wave: "sawtooth", bus: "sfx" });
       }
+      // A short warning cue makes the enemy telegraph readable without relying
+      // only on the visual marker, including on small mobile screens.
+      if (current.enemy.telegraphMs > 0 && previous.enemy.telegraphMs <= 0) {
+        this.audio.playTone({ frequency: 540, duration: 0.09, wave: "triangle", bus: "sfx" });
+      }
+      if (current.result && !previous.result) {
+        this.audio.playTone(current.result === "victory"
+          ? { frequency: 880, duration: 0.24, wave: "sine", bus: "sfx" }
+          : { frequency: 120, duration: 0.28, wave: "sawtooth", bus: "sfx" });
+      }
     }
 
     syncCombatPose(visual, actor) {
