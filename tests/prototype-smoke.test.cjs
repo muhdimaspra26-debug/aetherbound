@@ -157,9 +157,31 @@ test("audio manager exposes safe browser and Node API with volume, mute and tone
   assert.equal(manager.setVolume("unknown", 0.5), false);
   assert.equal(manager.toggleMuted(), true);
   assert.equal(manager.getState().muted, true);
+
+  class MockAudioContext {
+    constructor() { this.state = "suspended"; this.currentTime = 1; this.destination = {}; }
+    async resume() { this.state = "running"; }
+    createGain() {
+      return { gain: { setTargetAtTime() {}, setValueAtTime() {}, exponentialRampToValueAtTime() {} },
+        connect() {}, disconnect() {} };
+    }
+    createOscillator() {
+      return { frequency: { setValueAtTime() {} }, connect() {}, disconnect() {}, start() {}, stop() {} };
+    }
+  }
+  const supportedManager = audio.createAudioManager({ AudioContext: MockAudioContext });
+  assert.equal(await supportedManager.unlock(), true);
+  assert.equal(supportedManager.getState().unlocked, true);
+  assert.equal(supportedManager.playTone({ frequency: 500, duration: 0.08 }), true);
+  supportedManager.setMuted(true);
+  assert.equal(supportedManager.playTone(), false);
+  supportedManager.setMuted(false);
+  assert.equal(supportedManager.setVolume("sfx", -1), true);
+  assert.equal(supportedManager.getState().volumes.sfx, 0);
   assert.match(html, /src="src\/audio-manager.js"/);
-  assert.match(main, /window\.AetherboundAudio\.createAudioManager/);
-  assert.match(main, /unlockGameAudio/);
+  assert.match(game, /window\.AetherboundAudio\.createAudioManager/);
+  assert.match(game, /unlockGameAudio/);
+  assert.ok(html.indexOf('src="src/audio-manager.js"') < html.indexOf('src="src/main.js"'));
   assert.match(css, /audio-controls/);
 });
 
