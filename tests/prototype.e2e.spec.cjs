@@ -446,6 +446,7 @@ test("side-view battle supports vertical lane movement and lane-aware attacks", 
     samples: window.aetherboundBattleScene.__inputProbe.slice(-8),
     elapsedMs: window.aetherboundBattleScene.state.elapsedMs,
     frameProbe: window.aetherboundBattleScene.__frameProbe,
+    liveGameLoopFrame: window.aetherboundBattleScene.sys.game.loop.frame,
     active: window.aetherboundBattleScene.sys.isActive(),
     status: window.aetherboundBattleScene.sys.settings.status
   }));
