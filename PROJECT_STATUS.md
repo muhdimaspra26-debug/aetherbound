@@ -1,6 +1,6 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Prototype 0.4 berhasil diuji pengguna pada Android. Pemeriksaan GitHub Actions untuk refactor helper gerak/quest telah berhasil. Refactor lanjutan dialog dan pemilihan target interaksi sudah dikirim; CI terbaru sedang menunggu verifikasi.
+**Status umum:** Prototype 0.4 berhasil diuji pengguna pada Android. Refactor helper, dialog, target interaksi, dan regression test sudah ada di `main`. Ditemukan dan diperbaiki bug normalisasi gerak diagonal ganda. CI terbaru untuk perbaikan tersebut masih menunggu pemicu/hasil saat status ini diperbarui.
 **Branch:** main
 **Target:** Browser Android dan PC
 
@@ -13,12 +13,12 @@
 - [x] Menambahkan Node.js smoke tests dan GitHub Actions workflow untuk push/PR ke main.
 - [x] Memisahkan perhitungan gerak/collision dan progres quest ke `public/src/game-logic.js` agar dapat diuji tanpa browser.
 - [x] Menambahkan unit test untuk batas arena, collision, normalisasi diagonal, dan progres quest.
-- [x] Memisahkan perpindahan halaman dialog dan pemilihan target interaksi terdekat ke helper yang dapat diuji.
+- [x] Memisahkan perpindahan halaman dialog dan pemilihan target interaksi terdekat ke helper yang dapat diuji.\n- [x] Memperbaiki normalisasi gerak diagonal agar hanya dilakukan sekali.\n- [x] Menambahkan regression test untuk target prompt interaksi dan normalisasi diagonal.\n- [x] Menambahkan `VISUAL_AUDIO_PRODUCTION_PLAN.md` sebagai rencana produksi tanpa mengubah canon.
 
 ## Validasi otomatis
 Workflow `.github/workflows/prototype-check.yml` menjalankan `node --test tests/prototype-smoke.test.cjs`.
 Cakupan: sintaks JavaScript, urutan pemuatan Phaser, kontrol mobile, fitur interaksi/dialog/quest, collision/batas arena, dan konfigurasi direktori aset Cloudflare.
-**Status:** GitHub Actions berhasil pada refactor helper gerak/quest. Perubahan dialog/pemilihan target yang lebih baru menunggu hasil CI.
+**Status:** GitHub Actions run #23 berhasil untuk perubahan dialog/pemilihan target. Perbaikan normalisasi diagonal dan regression test terbaru sudah dikirim; hasil CI-nya belum tersedia. Smoke tests bukan pengganti uji browser/Android.
 
 ## Belum dibuat
 - [ ] Uji browser otomatis end-to-end (Playwright belum dipasang).
