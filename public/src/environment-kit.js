@@ -1,4 +1,20 @@
 (function (root) {
+  // Palet material terpusat untuk placeholder environment; warna bukan spesifikasi canon.
+  const MATERIALS = Object.freeze({
+    weatheredAlloy: Object.freeze({ width: 30, height: 18, color: 0x52636a, trim: 0x80939a, detail: "seam" }),
+    fracturedPlate: Object.freeze({ width: 25, height: 22, color: 0x46575f, trim: 0x71868e, detail: "plate" }),
+    salvageSteel: Object.freeze({ width: 36, height: 14, color: 0x5a686d, trim: 0x8b999d, detail: "seam" }),
+    darkComposite: Object.freeze({ width: 22, height: 26, color: 0x3f535d, trim: 0x788c94, detail: "plate" })
+  });
+  const MATERIAL_SEQUENCE = Object.freeze([
+    "weatheredAlloy", "fracturedPlate", "salvageSteel", "darkComposite"
+  ]);
+
+  function getRubbleStyle(index) {
+    const key = MATERIAL_SEQUENCE[Math.abs(Math.trunc(index)) % MATERIAL_SEQUENCE.length];
+    return MATERIALS[key];
+  }
+
   function drawTestEnvironment(scene, world, depth) {
     const floor = scene.add.graphics().setDepth(depth.ground);
     floor.fillStyle(0x1c2d38, 1).fillRect(0, 0, world.width, world.height);
@@ -39,15 +55,9 @@
     // Props reruntuhan ini murni dekorasi uji; bukan objek atau lokasi canon.
     // Skala props mengikuti unit dunia; collision tetap ditentukan world.obstacles.
     // Layer bayangan, badan, bevel, dan detail membuat material lebih terbaca tanpa aset final.
-    const propStyles = [
-      { width: 30, height: 18, color: 0x52636a, trim: 0x80939a, detail: "seam" },
-      { width: 25, height: 22, color: 0x46575f, trim: 0x71868e, detail: "plate" },
-      { width: 36, height: 14, color: 0x5a686d, trim: 0x8b999d, detail: "seam" },
-      { width: 22, height: 26, color: 0x3f535d, trim: 0x788c94, detail: "plate" }
-    ];
     const props = world.obstacles.map(([x, y], index) => {
       const prop = scene.add.container(x, y);
-      const style = propStyles[index % propStyles.length];
+      const style = getRubbleStyle(index);
       const shadow = scene.add.ellipse(2, style.height * 0.42, style.width + 9,
         Math.max(8, style.height * 0.55), 0x071017, 0.48);
       const block = scene.add.rectangle(0, 0, style.width, style.height, style.color)
@@ -74,7 +84,7 @@
     });
     return { floor, floorDetails, props, lights };
   }
-  const api = Object.freeze({ drawTestEnvironment });
+  const api = Object.freeze({ drawTestEnvironment, getRubbleStyle, materials: MATERIALS });
   root.AetherboundEnvironment = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
