@@ -408,3 +408,30 @@ test("battle dodge button avoids an enemy telegraphed strike", async ({ page }) 
   expect(after).toBe(before);
   await page.locator("#battle-exit").click();
 });
+
+
+test("battle attacks and guard produce visible combat poses", async ({ page }) => {
+  await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.state = { ...scene.state,
+      enemy: { ...scene.state.enemy, x: scene.state.player.x + 55, y: scene.state.player.y,
+        facing: -1, attackCooldown: 10000 },
+      player: { ...scene.state.player, facing: 1, attackCooldown: 0 }
+    };
+  });
+  await page.locator("#battle-attack").click();
+  await expect.poll(() => page.evaluate(() => {
+    const visual = window.aetherboundBattleScene.playerVisual;
+    return visual.slash.visible && visual.arm.angle < -20;
+  })).toBe(true);
+
+  await page.evaluate(() => window.aetherboundBattleScene.setGuard(true));
+  await expect.poll(() => page.evaluate(() => {
+    const visual = window.aetherboundBattleScene.playerVisual;
+    return visual.shield.visible && visual.arm.angle > 20;
+  })).toBe(true);
+  await page.evaluate(() => window.aetherboundBattleScene.setGuard(false));
+  await page.locator("#battle-exit").click();
+});
