@@ -7,6 +7,7 @@ class ExplorationScene extends Phaser.Scene {
   constructor() { super("ExplorationScene"); }
 
   create() {
+    this.audio = window.AetherboundAudio.createAudioManager(window);
     this.cameras.main.setBackgroundColor("#17232d");
     this.drawWorld();
     this.createPlayer();
@@ -187,6 +188,7 @@ class ExplorationScene extends Phaser.Scene {
   }
 
   handleAction() {
+    this.audio?.playTone({ frequency: this.dialog ? 520 : 660, duration: 0.07, bus: "sfx" });
     if (this.dialog) {
       const step = advanceDialog(this.dialog, this.dialogPage);
       if (step.closed) this.closeDialog();
@@ -225,6 +227,31 @@ const config = {
   scene: [ExplorationScene]
 };
 new Phaser.Game(config);
+
+const audioToggle = document.getElementById("audio-toggle");
+const audioStatus = document.getElementById("audio-status");
+const audioManager = window.AetherboundAudio.createAudioManager(window);
+
+async function unlockGameAudio() {
+  const unlocked = await audioManager.unlock();
+  const state = audioManager.getState();
+  audioStatus.textContent = !state.supported ? "Audio tidak didukung — mode senyap" :
+    unlocked ? (state.muted ? "Audio dibisukan" : "Audio siap") : "Audio tidak tersedia — game tetap berjalan";
+}
+
+audioToggle.addEventListener("click", async () => {
+  await unlockGameAudio();
+  const muted = audioManager.toggleMuted();
+  audioToggle.textContent = muted ? "AUDIO: MATI" : "AUDIO: AKTIF";
+  audioToggle.setAttribute("aria-pressed", String(!muted));
+  audioStatus.textContent = muted ? "Audio dibisukan" :
+    (audioManager.getState().unlocked ? "Audio siap" : "Audio tidak tersedia — game tetap berjalan");
+  if (!muted) audioManager.playTone({ frequency: 740, duration: 0.08 });
+});
+
+// AudioContext hanya dibuat/resume setelah input nyata dari pengguna.
+document.addEventListener("pointerdown", unlockGameAudio, { once: true, passive: true });
+document.addEventListener("keydown", unlockGameAudio, { once: true });
 
 document.querySelectorAll("[data-dir]").forEach(button => {
   const dir = button.dataset.dir;
