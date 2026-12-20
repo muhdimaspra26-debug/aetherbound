@@ -109,12 +109,12 @@
       this.state = this.logic.stepBattle(this.state, { move, moveY, attack, guard, dodge }, delta);
 
       this.playerVisual.root.setPosition(this.state.player.x, this.state.player.y);
-      this.playerVisual.root.setScaleX(this.state.player.facing);
+      this.playerVisual.root.setScale(this.state.player.facing, 1);
       this.playerVisual.root.setDepth(10 + this.state.player.y);
       this.playerVisual.torso.setFillStyle(this.state.player.hitFlash > 0 ? 0xffffff : 0x8dd9d0);
       this.playerVisual.root.setAlpha(this.state.player.dodgeMs > 0 ? 0.55 : 1);
       this.enemyVisual.root.setPosition(this.state.enemy.x, this.state.enemy.y);
-      this.enemyVisual.root.setScaleX(this.state.enemy.facing);
+      this.enemyVisual.root.setScale(this.state.enemy.facing, 1);
       this.enemyVisual.root.setDepth(10 + this.state.enemy.y);
       this.enemyVisual.torso.setFillStyle(this.state.enemy.hitFlash > 0 ? 0xffffff : 0xc9826d);
       this.telegraphLabel.setPosition(this.state.enemy.x, this.state.enemy.y - 112);
