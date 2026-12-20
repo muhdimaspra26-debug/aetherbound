@@ -42,6 +42,15 @@
       this.drawArena();
       this.playerVisual = this.createDummy(0x8dd9d0, 0xd8fff8, 0x354c60);
       this.enemyVisual = this.createDummy(0xc9826d, 0xffd5c8, 0x583c42);
+      const allyPalettes = [
+        [0x7eabd0, 0xd8efff, 0x354b68],
+        [0xc1a16c, 0xffe8b7, 0x5c4a32]
+      ];
+      this.allyVisuals = this.state.allies.map((ally, index) => ({
+        id: ally.id,
+        visual: this.createDummy(...allyPalettes[index % allyPalettes.length])
+      }));
+      this.partySlots = [...document.querySelectorAll("[data-party-member]")];
       this.playerHp = document.getElementById("battle-player-hp");
       this.enemyHp = document.getElementById("battle-enemy-hp");
       this.playerHpLabel = document.getElementById("battle-player-hp-label");
