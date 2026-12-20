@@ -346,8 +346,8 @@ test("guard reduces incoming enemy damage and battle resolves on knockout", () =
   let state = battleLogic.createBattleState();
   state.enemy = { ...state.enemy, x: state.player.x + 40, facing: -1, attackCooldown: 0 };
   const hp = state.player.hp;
-  state = battleLogic.stepBattle(state, { guard: true }, 16);
-  assert.ok(state.player.hp > hp - battleLogic.COMBAT_RULES.enemyDamage);
+  for (let i = 0; i < 6; i++) state = battleLogic.stepBattle(state, { guard: true }, 100);
+  assert.equal(state.player.hp, hp - 3, "guard should reduce the telegraphed strike to three damage");
   state = { ...state, enemy: { ...state.enemy, hp: 1 } };
   state = battleLogic.stepBattle(state, { attack: true }, 16);
   assert.equal(state.result, "victory");
