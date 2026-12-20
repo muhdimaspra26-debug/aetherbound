@@ -242,12 +242,17 @@ test("environment kit builds all configured floor details, rubble props and ligh
     assert.equal(prop.depth, world.depth.actorBase + world.obstacles[index][1]
       + world.renderDepthOffsets.rubble);
   });
+  const standaloneProp = environment.createRubbleProp(scene, 77, 88, -1, world.depth, world);
+  assert.deepEqual([standaloneProp.x, standaloneProp.y], [77, 88]);
+  assert.equal(standaloneProp.children.length, 6);
+  assert.equal(standaloneProp.depth, world.depth.actorBase + 88 + world.renderDepthOffsets.rubble);
 });
 
 test("environment kit is shared by browser and Node and uses configured props/lights", () => {
   assert.doesNotThrow(() => new vm.Script(environmentSource));
   assert.equal(typeof environment.drawTestEnvironment, "function");
   assert.equal(typeof environment.getRubbleStyle, "function");
+  assert.equal(typeof environment.createRubbleProp, "function");
   assert.deepEqual(Object.keys(environment.materials), ["weatheredAlloy", "fracturedPlate", "salvageSteel", "darkComposite"]);
   assert.equal(environment.getRubbleStyle(0), environment.materials.weatheredAlloy);
   assert.equal(environment.getRubbleStyle(4), environment.materials.weatheredAlloy);
