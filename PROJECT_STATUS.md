@@ -1,6 +1,6 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Prototype 0.3 berhasil diuji menurut konfirmasi pengguna. Kode prototype 0.4 menambahkan collision sederhana pada reruntuhan dan telah dikirim ke GitHub; deployment dan pengujian 0.4 belum diverifikasi.
+**Status umum:** Prototype 0.4 berhasil diuji pengguna pada Android menurut laporan pengguna. Collision reruntuhan berfungsi. Proyek siap memasuki tahap otomatisasi pengujian dan pengembangan area eksplorasi berikutnya.
 **Branch:** main
 **Target:** Browser Android dan PC
 
@@ -16,14 +16,16 @@
 - [x] Pengguna mengonfirmasi NPC, dialog, dan terminal versi 0.2 berhasil digunakan.
 - [x] Prototype 0.3: pelacak tiga objektif eksplorasi uji.
 - [x] Pengguna mengonfirmasi Prototype 0.3 berhasil digunakan.
-- [x] Prototype 0.4: collision axis-by-axis terhadap delapan reruntuhan penghalang ditambahkan.
+- [x] Prototype 0.4: collision axis-by-axis terhadap delapan reruntuhan penghalang.
 - [x] Pemeriksaan sintaks JavaScript prototype 0.4 berhasil.
+- [x] Pengguna mengonfirmasi Prototype 0.4 berhasil; collision dan navigasi di sekitar penghalang berjalan.
 
-## Belum diverifikasi
-- [ ] Deployment otomatis dan collision prototype 0.4 pada Cloudflare.
-- [ ] Pemain tidak dapat menembus reruntuhan dan tetap dapat menyusuri sisinya.
-- [ ] Uji tampilan dan kontrol pada PC.
-- [ ] Aset visual final, quest canon, battle, save, dan backend belum dibuat.
+## Sedang dikerjakan / berikutnya
+- [ ] Menyiapkan pengujian otomatis agar pemeriksaan fungsional dapat dilakukan tanpa meminta pengguna menguji setiap perubahan.
+- [ ] Mengembangkan area eksplorasi berikutnya setelah struktur dan lore sumber ditinjau.
+
+## Belum dibuat
+- [ ] Aset visual final, quest canon, battle, save, backend, dan uji PC.
 
 ## Catatan deployment
 Worker bernama aetherbound menggunakan repository GitHub dan workers.dev. URL: https://aetherbound.danprap1991.workers.dev. Jangan mengubah proyek undangan pernikahan lama.
