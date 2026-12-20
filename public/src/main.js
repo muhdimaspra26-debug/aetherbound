@@ -2,12 +2,14 @@ const WORLD = window.AetherboundWorld;
 const DEPTH = WORLD.depth;
 const movement = { up: false, down: false, left: false, right: false };
 const { resolveMovement, completeQuestObjective, getQuestProgress, advanceDialog, findNearestInteractable } = window.AetherboundLogic;
+const AUDIO_MANAGER = window.AetherboundAudio.createAudioManager(window);
+AUDIO_MANAGER.setMuted(true);
 
 class ExplorationScene extends Phaser.Scene {
   constructor() { super("ExplorationScene"); }
 
   create() {
-    this.audio = window.AetherboundAudio.createAudioManager(window);
+    this.audio = AUDIO_MANAGER;
     this.cameras.main.setBackgroundColor("#17232d");
     this.drawWorld();
     this.createPlayer();
@@ -230,7 +232,7 @@ new Phaser.Game(config);
 
 const audioToggle = document.getElementById("audio-toggle");
 const audioStatus = document.getElementById("audio-status");
-const audioManager = window.AetherboundAudio.createAudioManager(window);
+const audioManager = AUDIO_MANAGER;
 
 async function unlockGameAudio() {
   const unlocked = await audioManager.unlock();
