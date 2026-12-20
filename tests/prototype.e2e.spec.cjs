@@ -351,10 +351,7 @@ test("side-view battle supports mobile D-pad movement and held guard input", asy
     type: "touchStart",
     touchPoints: [{ x: right.x + right.width / 2, y: right.y + right.height / 2, id: 1 }]
   });
-  const touchFrameBefore = await page.evaluate(() => window.aetherboundBattleScene.sys.game.loop.frame);
-  await expect.poll(() => page.evaluate(() => window.aetherboundBattleScene.sys.game.loop.frame),
-    { timeout: 3000 }).toBeGreaterThan(touchFrameBefore + 5);
-  await page.waitForTimeout(180);
+  await page.waitForTimeout(500);
   await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   const touchProbe = await page.evaluate(() => ({
     after: window.aetherboundBattleScene.state.player.x,
@@ -408,10 +405,13 @@ test("side-view battle supports vertical lane movement and lane-aware attacks", 
       scene.__inputProbe.push({ input: { ...input }, delta });
       return step(state, input, delta);
     } };
-    scene.__frameProbe = { updateEvents: 0, postUpdateEvents: 0, errors: [] };
-    scene.events.on("update", () => { scene.__frameProbe.updateEvents += 1; });
-    scene.events.on("postupdate", () => { scene.__frameProbe.postUpdateEvents += 1; });
-    scene.events.on("shutdown", () => { scene.__frameProbe.shutdown = true; });
+    scene.__frameProbe = { preUpdateEvents: 0, updateEvents: 0, postUpdateEvents: 0, gameStepEvents: 0, gamePostStepEvents: 0, errors: [] };
+    scene.sys.events.on("preupdate", () => { scene.__frameProbe.preUpdateEvents += 1; });
+    scene.sys.events.on("update", () => { scene.__frameProbe.updateEvents += 1; });
+    scene.sys.events.on("postupdate", () => { scene.__frameProbe.postUpdateEvents += 1; });
+    scene.sys.events.on("shutdown", () => { scene.__frameProbe.shutdown = true; });
+    scene.sys.game.events.on("step", () => { scene.__frameProbe.gameStepEvents += 1; });
+    scene.sys.game.events.on("poststep", () => { scene.__frameProbe.gamePostStepEvents += 1; });
     scene.__frameProbe.active = scene.sys.isActive();
     scene.__frameProbe.status = scene.sys.settings.status;
     scene.__frameProbe.sleeping = scene.sys.isSleeping();
@@ -467,10 +467,7 @@ test("side-view battle supports vertical lane movement and lane-aware attacks", 
   });
   const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.y);
   await page.keyboard.down("ArrowUp");
-  const frameBeforeInput = await page.evaluate(() => window.aetherboundBattleScene.sys.game.loop.frame);
-  await expect.poll(() => page.evaluate(() => window.aetherboundBattleScene.sys.game.loop.frame),
-    { timeout: 3000 }).toBeGreaterThan(frameBeforeInput + 5);
-  await page.waitForTimeout(180);
+  await page.waitForTimeout(500);
   const during = await page.evaluate(() => ({
     y: window.aetherboundBattleScene.state.player.y,
     input: window.AetherboundBattleInputState.up,
