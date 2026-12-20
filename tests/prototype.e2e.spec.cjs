@@ -320,7 +320,7 @@ test("side-view battle supports mobile D-pad movement and held guard input", asy
     type: "touchStart",
     touchPoints: [{ x: guard.x + guard.width / 2, y: guard.y + guard.height / 2, id: 2 }]
   });
-  await page.waitForTimeout(80);
+  await page.waitForTimeout(460);
   await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   await cdp.detach();
 
@@ -358,5 +358,22 @@ test("side-view battle supports vertical lane movement and lane-aware attacks", 
   });
   await page.locator("#battle-attack").click();
   await expect.poll(() => page.evaluate(() => window.aetherboundBattleScene.state.enemy.hp)).toBe(76);
+  await page.locator("#battle-exit").click();
+});
+
+
+test("battle dodge button avoids an enemy telegraphed strike", async ({ page }) => {
+  await page.locator("#battle-launch").click();
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.state = { ...scene.state,
+      enemy: { ...scene.state.enemy, x: scene.state.player.x + 40, facing: -1, attackCooldown: 0 } };
+  });
+  await expect.poll(() => page.evaluate(() => window.aetherboundBattleScene.state.enemy.telegraphMs)).toBeGreaterThan(0);
+  const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.hp);
+  await page.locator("#battle-dodge").click();
+  await page.waitForTimeout(450);
+  const after = await page.evaluate(() => window.aetherboundBattleScene.state.player.hp);
+  expect(after).toBe(before);
   await page.locator("#battle-exit").click();
 });
