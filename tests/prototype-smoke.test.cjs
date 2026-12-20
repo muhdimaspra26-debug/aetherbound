@@ -197,6 +197,53 @@ test("audio manager exposes safe browser and Node API with volume, mute and tone
   assert.match(css, /audio-controls/);
 });
 
+test("environment kit builds all configured floor details, rubble props and lights", () => {
+  const calls = { tweens: 0, containers: [], circles: 0, graphics: 0 };
+  const drawable = () => ({
+    setDepth(value) { this.depth = value; return this; },
+    setStrokeStyle() { return this; },
+    add(children) { this.children = children; return this; }
+  });
+  const graphics = () => {
+    calls.graphics++;
+    const item = drawable();
+    for (const method of ["fillStyle", "fillRect", "lineStyle", "lineBetween",
+      "fillEllipse", "strokeEllipse", "strokeRect", "fillCircle"]) {
+      item[method] = () => item;
+    }
+    return item;
+  };
+  const scene = {
+    add: {
+      graphics,
+      container(x, y) {
+        const item = drawable();
+        item.x = x; item.y = y;
+        calls.containers.push(item);
+        return item;
+      },
+      ellipse: () => drawable(),
+      rectangle: () => drawable(),
+      circle: () => { calls.circles++; return drawable(); }
+    },
+    tweens: { add: () => { calls.tweens++; } }
+  };
+  const result = environment.drawTestEnvironment(scene, world, world.depth);
+  assert.equal(calls.graphics, 2);
+  assert.equal(result.props.length, world.obstacles.length);
+  assert.equal(result.lights.length, world.lights.length);
+  assert.equal(calls.containers.length, world.obstacles.length);
+  assert.equal(calls.tweens, world.lights.length);
+  assert.equal(calls.circles, world.obstacles.length * 2 + world.lights.length);
+  assert.equal(result.floor.depth, world.depth.ground);
+  assert.equal(result.floorDetails.depth, world.depth.groundDetails);
+  result.props.forEach((prop, index) => {
+    assert.equal(prop.children.length, 6);
+    assert.equal(prop.depth, world.depth.actorBase + world.obstacles[index][1]
+      + world.renderDepthOffsets.rubble);
+  });
+});
+
 test("environment kit is shared by browser and Node and uses configured props/lights", () => {
   assert.doesNotThrow(() => new vm.Script(environmentSource));
   assert.equal(typeof environment.drawTestEnvironment, "function");
