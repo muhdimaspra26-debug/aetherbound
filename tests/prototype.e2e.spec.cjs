@@ -417,6 +417,22 @@ test("side-view battle supports vertical lane movement and lane-aware attacks", 
       visibility: document.visibilityState
     };
     scene.__frameProbe.updateMethod = String(scene.update).slice(0, 180);
+    const originalUpdate = scene.update.bind(scene);
+    scene.update = (time, delta) => {
+      scene.__frameProbe.directUpdateCalls = (scene.__frameProbe.directUpdateCalls || 0) + 1;
+      return originalUpdate(time, delta);
+    };
+    const originalSysStep = scene.sys.step.bind(scene.sys);
+    scene.sys.step = (time, delta) => {
+      scene.__frameProbe.systemStepCalls = (scene.__frameProbe.systemStepCalls || 0) + 1;
+      return originalSysStep(time, delta);
+    };
+    const manager = scene.sys.game.scene;
+    const originalManagerUpdate = manager.update.bind(manager);
+    manager.update = (time, delta) => {
+      scene.__frameProbe.managerUpdateCalls = (scene.__frameProbe.managerUpdateCalls || 0) + 1;
+      return originalManagerUpdate(time, delta);
+    };
     window.addEventListener("error", event => {
       scene.__frameProbe.errors.push(String(event.error?.stack || event.message));
     });
