@@ -40,7 +40,7 @@
 Workflow `.github/workflows/prototype-check.yml` menjalankan:
 1. `npm run test:smoke` — tes struktur, sintaks, dan logika helper dengan Node.js.
 2. `npm run test:e2e` — uji browser Chromium menggunakan Playwright.
-**Status terakhir yang terverifikasi:** GitHub Actions runs #91–#102 berhasil penuh pada ketiga tahap: smoke tests, instalasi Chromium, dan browser E2E. Runs #103 dan #105 sedang menjalankan browser E2E; runs #106 dan #107 telah melewati smoke tests dan sedang memasang Chromium. Run #94 mencakup input touchscreen terprogram melalui CDP pada viewport mobile. Tes browser CI bukan pengganti pengujian Android fisik.
+**Status terakhir yang terverifikasi:** GitHub Actions runs #91–#102 berhasil penuh pada ketiga tahap: smoke tests, instalasi Chromium, dan browser E2E. Runs #103–#107 telah berhasil penuh. Runs #108–#109 telah melewati smoke tests dan instalasi Chromium, browser E2E masih berjalan; runs #110–#111 sedang berjalan setelah perubahan material registry. Run #94 mencakup input touchscreen terprogram melalui CDP pada viewport mobile. Tes browser CI bukan pengganti pengujian Android fisik.
 
 ## Belum dibuat
 - [x] Verifikasi workflow Playwright run #79: smoke tests, instalasi Chromium, dan browser E2E berhasil.
@@ -49,6 +49,8 @@ Workflow `.github/workflows/prototype-check.yml` menjalankan:
 - [x] Memoles skin UI prototype dengan palet teal/metal/gold, panel audio, tombol berlapis, dan fokus reduced-motion; tetap non-canon.
 - [x] Menambah keterbacaan material props reruntuhan melalui layer bayangan, bevel, seam/plate, dan rivet dekoratif; ukuran collision tidak berubah.
 - [x] Memoles layout DOM untuk kontrol sentuh pada layar sempit, safe-area inset, dan indikator fokus keyboard.
+- [x] Menambahkan skin UI prototype non-canon dengan palet teal/metal/gold, panel audio, tombol berlapis, dan reduced-motion.
+- [x] Memusatkan empat variasi material rubble placeholder ke material registry immutable dan pemilihan deterministik; geometri collision tetap tidak berubah.
 - [x] Menambahkan E2E untuk memeriksa overflow horizontal dan ukuran target sentuh pada viewport 390px dan 320px (runs #101–#102 telah berhasil penuh).
 - [ ] Aset visual final, quest canon, battle, save, dan backend.
 
