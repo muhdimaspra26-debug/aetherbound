@@ -39,3 +39,90 @@ button:focus-visible, input:focus-visible { outline: 2px solid #d0ad68; outline-
   .audio-controls { justify-content: space-between; gap: 8px; }
   #audio-volume { width: min(100px, 28vw); }
 }
+
+/* Aetherbound interface skin — prototype-only, non-canon. */
+:root {
+  color-scheme: dark;
+  --ab-bg: #0b1118;
+  --ab-panel: #121f29;
+  --ab-panel-raised: #1b2c37;
+  --ab-line: #405865;
+  --ab-teal: #8dd9d0;
+  --ab-muted: #91a4b5;
+  --ab-gold: #d0ad68;
+}
+html, body {
+  background: radial-gradient(ellipse at 50% 0%, #1b303b 0%, var(--ab-bg) 68%);
+}
+#game-shell { isolation: isolate; }
+.topbar {
+  position: relative;
+  border-bottom: 1px solid #304651;
+  background: linear-gradient(90deg, rgba(20, 36, 46, .88), rgba(12, 23, 31, .35));
+}
+.topbar::before {
+  content: "";
+  width: 3px;
+  align-self: stretch;
+  background: var(--ab-teal);
+  box-shadow: 0 0 12px rgba(141, 217, 208, .45);
+}
+.brand { text-shadow: 0 0 14px rgba(141, 217, 208, .2); }
+.build {
+  padding: 4px 7px;
+  border: 1px solid #344b58;
+  border-radius: 3px;
+  background: rgba(8, 17, 24, .55);
+  letter-spacing: .1em;
+}
+#game {
+  border-color: #526d79;
+  border-radius: 5px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .32), 0 0 0 1px rgba(141, 217, 208, .06);
+}
+.audio-controls {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid #2d424e;
+  border-radius: 5px;
+  background: linear-gradient(115deg, rgba(24, 42, 53, .94), rgba(15, 27, 36, .94));
+}
+.audio-controls label { letter-spacing: .12em; }
+#audio-toggle {
+  border-color: #58717d;
+  background: #203744;
+  color: #c8e8e5;
+  font-weight: 750;
+}
+#audio-toggle:hover, button:not(.action):hover {
+  border-color: var(--ab-teal);
+  background: #294653;
+}
+#audio-volume { cursor: pointer; }
+#audio-status { letter-spacing: .02em; }
+.hint { color: #a8b9c3; }
+.touch-controls {
+  margin-top: 4px;
+  border-top: 1px solid rgba(64, 88, 101, .55);
+  background: linear-gradient(180deg, rgba(18, 31, 41, .18), rgba(18, 31, 41, .62));
+}
+.dpad button {
+  border-color: #49616e;
+  background: linear-gradient(180deg, #263d49, #192c37);
+  box-shadow: inset 0 1px rgba(225, 244, 248, .06), 0 2px 5px rgba(0, 0, 0, .22);
+}
+.action {
+  border-color: #b3c9bb;
+  background: linear-gradient(180deg, #a4e4d9, #73bdb4);
+  box-shadow: 0 0 16px rgba(141, 217, 208, .13), inset 0 1px rgba(255, 255, 255, .38);
+}
+.action:hover { background: linear-gradient(180deg, #b8eee4, #8bd0c6); }
+button:active { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
