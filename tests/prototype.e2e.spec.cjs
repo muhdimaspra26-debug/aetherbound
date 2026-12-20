@@ -97,6 +97,29 @@ test("NPC interaction opens, advances and closes dialogue while completing its t
   await expect.poll(() => page.evaluate(() => window.aetherboundScene.dialog)).toBe(null);
 });
 
+test("compact mobile layouts keep controls reachable without horizontal overflow", async ({ page }) => {
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 740 });
+    const layout = await page.evaluate(() => {
+      const buttons = [...document.querySelectorAll(".touch-controls button")];
+      return {
+        viewportWidth: window.innerWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        targets: buttons.map(button => {
+          const rect = button.getBoundingClientRect();
+          return { width: rect.width, height: rect.height };
+        })
+      };
+    });
+    expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewportWidth);
+    expect(layout.targets.length).toBe(5);
+    for (const target of layout.targets) {
+      expect(target.width).toBeGreaterThanOrEqual(44);
+      expect(target.height).toBeGreaterThanOrEqual(44);
+    }
+  }
+});
+
 test("mobile viewport and simulated touchscreen input move the player with touch controls", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const controls = page.locator(".touch-controls");
