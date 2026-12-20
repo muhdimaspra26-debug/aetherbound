@@ -92,3 +92,9 @@ test("nearest interactable respects range and chooses the closest target", () =>
   assert.equal(logic.findNearestInteractable(0, 0, items, distance).id, "near");
   assert.equal(logic.findNearestInteractable(100, 100, items, distance), null);
 });
+
+
+test("interaction prompt reads the selected nearby target", () => {
+  assert.match(game, /this\.prompt\.setText\(this\.nearbyTarget/);
+  assert.doesNotMatch(game, /this\.prompt\.setText\(nearest/);
+});
