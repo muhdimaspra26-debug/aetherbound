@@ -440,3 +440,30 @@ test("battle attacks and guard produce visible combat poses", async ({ page }) =
   })).toBe(true);
   await page.locator("#battle-exit").click();
 });
+
+
+test("battle actions dispatch distinct sound effects through shared audio manager", async ({ page }) => {
+  await page.evaluate(() => {
+    window.__battleSounds = [];
+    window.AetherboundAudioManager = {
+      playTone(options) { window.__battleSounds.push(options); return true; }
+    };
+  });
+  await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.state = { ...scene.state,
+      enemy: { ...scene.state.enemy, x: scene.state.player.x + 55, y: scene.state.player.y,
+        facing: -1, attackCooldown: 10000 },
+      player: { ...scene.state.player, facing: 1, attackCooldown: 0 }
+    };
+  });
+  await page.locator("#battle-attack").click();
+  await expect.poll(() => page.evaluate(() => window.__battleSounds.length)).toBeGreaterThanOrEqual(2);
+  await page.evaluate(() => window.aetherboundBattleScene.performDodge());
+  await expect.poll(() => page.evaluate(() =>
+    window.__battleSounds.some(sound => sound.frequency === 680)
+  )).toBe(true);
+  await page.locator("#battle-exit").click();
+});
