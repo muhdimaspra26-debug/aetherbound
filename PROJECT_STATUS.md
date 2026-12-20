@@ -1,6 +1,6 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Fondasi eksplorasi prototype dan battle prototype 0.5 tersedia; party logic sudah menjadi fondasi data tetapi belum terhubung ke battle runtime. Seluruh visual, arena, unit, dan konten uji tetap placeholder non-canon. Validasi terbaru run #163: smoke tests dan instalasi Chromium lulus, 14 browser E2E lulus, 2 gagal pada input mobile D-pad dan keyboard lane.
+**Status umum:** Fondasi eksplorasi 0.4, battle prototype 0.5, audio prototype, dan party runtime 0.6 tersedia. Party battle memakai Kaelen dan dua unit uji non-canon. CI terbaru run `50687485575`, commit `53c0097`: smoke tests **36/36** dan browser E2E **21/21** lulus.
 **Branch:** main
 **Target:** Browser Android dan PC
 
@@ -30,6 +30,8 @@
 - [x] Mengaktifkan audio hanya setelah input pengguna agar mematuhi kebijakan autoplay browser.
 - [x] Menambahkan kontrol mute dan slider volume master pada antarmuka; audio uji berupa nada sintetis singkat hanya untuk interaksi.
 - [x] Menghubungkan satu instance audio manager ke scene dan kontrol UI; menambahkan test untuk fallback, unlock, pembatasan volume, mute, dan pemutaran nada.
+- [x] Menambahkan efek suara battle (attack, dodge, guard, hit, telegraph, victory/defeat) dan eksplorasi (interaksi, dialog, objektif).
+- [x] Menambahkan ambience industrial sintetis terkelola; audio opt-in, tidak berjalan ganda, dan berhenti saat mute.
 - [x] Memverifikasi GitHub Actions run #68 dan #69: smoke tests Node.js berhasil.
 - [x] Menambahkan Playwright 1.56.1 sebagai dev dependency dan konfigurasi Chromium.
 - [x] Menambahkan server statis lokal khusus tes browser.
@@ -40,7 +42,7 @@
 Workflow `.github/workflows/prototype-check.yml` menjalankan:
 1. `npm run test:smoke` — tes struktur, sintaks, dan logika helper dengan Node.js.
 2. `npm run test:e2e` — uji browser Chromium menggunakan Playwright.
-**Validasi terbaru:** Run #163 (commit `5315b3e`) smoke tests dan instalasi Chromium lulus; 14 dari 16 browser E2E lulus. Dodge kini lulus. Dua kegagalan tersisa: sentuhan D-pad battle tidak bergerak (tes sebelumnya menghitung posisi tombol sebelum memastikan tombol masuk viewport) dan keyboard lane tidak bergerak (scene perlu mengambil fokus canvas setelah battle diluncurkan). Perbaikan fokus canvas dan scroll kontrol ke viewport sudah disiapkan untuk validasi berikutnya. Tes browser CI bukan pengganti pengujian Android fisik.
+**Validasi terbaru:** Run `50687485575` (commit `53c00974`) sukses: smoke tests **36 lulus, 0 gagal**; Playwright Chromium **21 lulus, 0 gagal**. E2E mencakup eksplorasi, collision, dialog/quest, audio dispatch, mobile viewport/touch, battle movement/attack/guard/dodge/lane, party HUD/AI/commands, dan reset command. Chromium/touch emulation bukan pengujian Android fisik atau verifikasi output speaker.
 
 ## Belum dibuat
 - [x] Verifikasi workflow Playwright run #79: smoke tests, instalasi Chromium, dan browser E2E berhasil.
@@ -55,20 +57,24 @@ Workflow `.github/workflows/prototype-check.yml` menjalankan:
 - [x] Menambahkan E2E untuk memeriksa overflow horizontal dan ukuran target sentuh pada viewport 390px dan 320px (runs #101–#102 telah berhasil penuh).
 - [x] Fondasi Battle Prototype side-view non-canon: arena uji, dummy pemain/lawan, gerak horizontal dan lane/depth, serangan berbasis arah/jarak/lane, cooldown, guard, AI mendekat dan menyelaraskan lane, HP HUD, dan keluar kembali ke eksplorasi.
 - [x] Battle lane/depth movement dengan batas Y, depth sorting dummy, validasi serangan berdasarkan toleransi lane, dan AI penyelarasan lane; smoke tests ditambahkan.
-- [x] Fondasi logika party: roster maksimal 15 (Kaelen + 14 slot ally), maksimal 3 anggota aktif, dan perintah AUTO/ATTACK/DEFEND/FOCUS dengan validasi target; belum terhubung ke simulasi tempur.
+- [x] Fondasi logika party: roster maksimal 15 (Kaelen + 14 slot ally), maksimal 3 anggota aktif, dan perintah AUTO/ATTACK/DEFEND/FOCUS dengan validasi target.
+- [x] Mengintegrasikan party ke battle runtime: dua companion uji non-canon memiliki visual, HP, AI, dan perintah AUTO/ATTACK/DEFEND/FOCUS.
+- [x] AUTO mengikuti lalu engage saat lawan dekat; ATTACK mengejar; DEFEND mengawal dan menyerap sebagian damage; FOCUS menyerang target valid.
+- [x] Menambahkan HUD tiga slot, HP companion, reset command saat battle baru, dan pemilih perintah dengan target sentuh mobile.
 - [x] Memperketat normalisasi ID anggota dan validasi target FOCUS agar input kosong/spasi tidak masuk ke state party; menambah tes immutability dan validasi input.
 - [x] Memisahkan state input battle dari eksplorasi, menambahkan keyboard global untuk gerak battle dan mereset input saat window kehilangan fokus; kontrol sentuh juga memperbarui state khusus battle.
 - [x] Menambahkan jalur keyboard capture dan event Phaser sebagai fallback input battle, serta Touch Events sebagai fallback untuk kontrol sentuh.
 - [x] Menambahkan sinkronisasi E2E agar skenario battle menunggu visual dan state scene siap sebelum simulasi input.
 - [x] Geometri hitbox/hurtbox terpisah, dodge, dan telegraph tersedia pada battle logic; validasi browser terbaru masih menunggu hasil workflow.
-- [ ] Animasi tempur produksi, integrasi party ke battle runtime, save, backend, dan aset visual/audio produksi.
+- [x] Integrasi party runtime non-canon ke battle prototype, termasuk AI AUTO/ATTACK/DEFEND/FOCUS dan HUD mobile.
+- [ ] Animasi tempur produksi, skill/resource, target multi-musuh, save/load, backend, serta aset visual/audio produksi.
 
 ## Deployment
 Worker: aetherbound — https://aetherbound.danprap1991.workers.dev
 Wrangler menerbitkan hanya folder `public/`. Jangan mengubah proyek undangan pernikahan lama.
 
 ## Catatan prototype
-Objek, dialog, tugas, arena, dummy karakter, dan angka tempur versi 0.2–0.5 adalah placeholder teknis non-canon. Progres tugas uji hanya tersimpan selama sesi browser. Phaser dimuat melalui CDN. Tidak ada akun atau data pemain.
+Objek, dialog, tugas, arena, dummy karakter, dua companion uji, dan angka tempur versi 0.2–0.6 adalah placeholder teknis non-canon. Companion uji bukan rekrutan cerita. Progres tugas uji hanya tersimpan selama sesi browser. Audio berupa nada/ambience sintetis prototipe, bukan aset produksi. Phaser dimuat melalui CDN. CI tidak membuktikan speaker Android atau deployment Worker terbaru.
 
 ## Lore
 LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jangan mengubah canon tanpa persetujuan.

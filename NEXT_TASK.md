@@ -1,38 +1,35 @@
 # NEXT TASK — AETHERBOUND
 
-## Milestone terakhir
-Fondasi party logic telah diperketat: ID rekrut dinormalisasi, target FOCUS wajib berupa ID non-kosong, dan pembaruan state diuji immutable. Battle Prototype tetap non-canon dan terpisah dari eksplorasi.
+## Milestone terakhir — Battle Party Runtime 0.6
+Party logic terhubung ke battle prototype. Runtime memakai Kaelen dan dua companion uji non-canon untuk menguji party aktif tiga anggota tanpa menetapkan karakter cerita baru.
 
-## Implementasi battle yang tersedia
-- Arena side-view industrial generik dan dua dummy teknis.
-- Pergerakan horizontal dan lane/depth (W/S, panah atas/bawah, D-pad sentuh).
-- Serangan dengan validasi arah, jangkauan horizontal, toleransi lane, damage, dan cooldown.
-- Tombol bertahan untuk mengurangi damage masuk; mendukung tekan/tahan.
-- AI dummy lawan mendekati pemain, menyelaraskan lane sebelum menyerang, dan menyerang saat jarak serta lane valid.
-- HP bar, status menang/kalah, tombol mulai/keluar.
-- Battle logic dipisah ke `public/src/battle-logic.js`, visual scene di `public/src/battle-scene.js`.
-- Keluar dari battle mengembalikan game ke ExplorationScene.
-- Tombol serang UI kini memproses aksi secara deterministik, bukan hanya mengantre input untuk frame berikutnya.\n- Dodge dengan cooldown dan jendela evasi; telegraph visual sebelum serangan lawan dilepaskan.\n- Geometri hitbox/hurtbox terpisah dari visual Phaser.\n- Modul party logic: roster 15, party aktif 3, perintah AUTO/ATTACK/DEFEND/FOCUS; belum dihubungkan ke battle runtime.
+## Implementasi tersedia
+- Eksplorasi top-down 3/4: gerak, collision, interaksi, dialog, quest tracker uji.
+- Battle side-view: gerak horizontal/lane, attack, guard, dodge, cooldown, hitbox/hurtbox, telegraph, HP, victory/defeat.
+- Party aktif maksimal 3; roster logika maksimal 15 termasuk Kaelen.
+- AUTO mengikuti Kaelen lalu engage saat lawan dekat; ATTACK mengejar; DEFEND mengawal dan menyerap sebagian damage; FOCUS menyerang target valid.
+- HUD tiga slot party, HP companion, pemilih perintah, target sentuh mobile.
+- Audio manager: master/music/ambience/SFX, mute/volume, user-gesture unlock, cue battle/eksplorasi, ambience sintetis terkelola.
+- Arena, dummy, dua companion, quest/dialog uji, dan angka tempur tetap placeholder non-canon.
 
 ## Validasi terakhir
-- Run #163 (commit `5315b3e`): smoke tests dan instalasi Chromium berhasil; browser E2E menghasilkan 14 lulus dan 2 gagal.
-- Regresi yang perlu diperbaiki: D-pad battle perlu memastikan tombol berada dalam viewport saat simulasi sentuh; keyboard lane perlu memastikan fokus keyboard berada pada canvas. Dodge sudah lulus E2E.
-- Run #145 adalah validasi penuh terakhir; jangan menganggap run #160 lulus.
-- Smoke tests menguji logika helper, bukan browser runtime.
-- Playwright CI menguji Chromium desktop/viewport emulasi dan simulasi touchscreen; bukan perangkat Android fisik.
-- Jangan menyatakan Cloudflare deployment berhasil tanpa verifikasi deployment tersendiri.
+- GitHub Actions run `50687485575`, commit `53c00974`: **36/36 smoke tests** dan **21/21 Chromium E2E** lulus.
+- E2E mencakup mobile viewport/touch emulation, D-pad, keyboard lane, attack, guard, dodge, party AI/commands, HP interception, HUD, dan reset command.
+- Chromium bukan pengganti uji Android fisik. Audio dispatch bukan bukti speaker fisik terdengar pada semua perangkat.
+- Deployment Cloudflare terbaru belum diverifikasi; jangan klaim perubahan sudah live tanpa pemeriksaan deployment.
 
 ## Prioritas berikutnya
-1. Jalankan ulang browser E2E setelah canvas mengambil fokus saat battle dimulai dan tes sentuh menggulir tombol D-pad ke viewport; pastikan D-pad, lane keyboard, dan dodge benar-benar lulus.
-2. Setelah input battle stabil, integrasikan party roster/active slots ke battle runtime, termasuk perilaku AUTO/ATTACK/DEFEND/FOCUS yang dapat diuji.
-3. Tambahkan E2E party HUD dan perintah taktis pada viewport mobile.
-4. Lanjutkan audit visual/audio; aset final menunggu persetujuan art direction dan pipeline.
+1. Bangun target registry multi-musuh agar FOCUS dan AI party dapat memilih target secara bermakna, tetap memakai dummy non-canon.
+2. Tambahkan sistem skill/ability dengan resource, cooldown, dan umpan balik HUD; pisahkan logika dari visual Phaser dan sertakan tes.
+3. Rancang pemilihan formasi/anggota aktif setelah data karakter cerita disetujui; jangan menganggap unit uji sebagai rekrutan canon.
+4. Rancang save/load dan skema data sebelum backend; progres quest saat ini hanya hidup dalam sesi browser.
+5. Lanjutkan animasi, visual, dan audio produksi mengikuti art direction serta pipeline aset yang disetujui.
 
 ## Pipeline aset
-Spesifikasi teknis tersedia di `ASSET_PIPELINE_SPEC.md`. Tidak ada aset produksi yang disetujui/dibuat melalui milestone ini.
+Spesifikasi tersedia di `ASSET_PIPELINE_SPEC.md`. Belum ada aset produksi yang disetujui/dibuat.
 
 ## Batas canon
-Arena, NPC, terminal, beacon, dialog, quest, dummy, dan angka tempur adalah placeholder teknis. Jangan menetapkan lokasi playable canon, membuat dialog cerita, mengunci balancing, atau mengubah lore tanpa persetujuan.
+Arena, NPC, terminal, beacon, dialog, quest, dummy, companion uji, dan angka tempur adalah placeholder teknis. Jangan menetapkan lokasi playable canon, membuat dialog cerita, mengunci balancing, atau mengubah lore tanpa persetujuan.
 
 ## Aturan kerja
-Kerjakan langsung melalui GitHub bila memungkinkan. Minimalkan permintaan tindakan manual. Berikan laporan ketika ada perkembangan signifikan dan jelaskan batas pengujian secara jujur.
+Kerjakan langsung melalui GitHub bila memungkinkan. Minimalkan tindakan manual. Uji dan perbaiki sendiri sebelum melaporkan perkembangan signifikan. Bedakan pemeriksaan kode, CI browser runtime, uji perangkat fisik, dan deployment.
