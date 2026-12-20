@@ -1,6 +1,6 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Fondasi eksplorasi prototype 0.4 telah dikembangkan dengan environment kit modular, variasi visual reruntuhan non-canon, depth anchor berbasis kaki objek, dan audio manager awal. Prototype 0.1–0.4 sebelumnya telah dikonfirmasi pengguna berjalan pada Android. Integrasi audio dan kontrol volumenya sudah dikirim ke `main`; GitHub Actions run #68 untuk smoke tests audio dan eksplorasi berhasil.
+**Status umum:** Fondasi eksplorasi prototype 0.4 telah dikembangkan dengan environment kit modular, variasi visual reruntuhan non-canon, depth anchor berbasis kaki objek, dan audio manager awal. Prototype 0.1–0.4 sebelumnya telah dikonfirmasi pengguna berjalan pada Android. Smoke test GitHub Actions run #69 berhasil; fondasi Playwright E2E kini telah ditambahkan dan menunggu verifikasi CI browser.
 **Branch:** main
 **Target:** Browser Android dan PC
 
@@ -17,15 +17,12 @@
 - [x] Memperbaiki normalisasi gerak diagonal agar hanya dilakukan sekali.
 - [x] Menambahkan regression test untuk target prompt interaksi dan normalisasi diagonal.
 - [x] Menambahkan `VISUAL_AUDIO_PRODUCTION_PLAN.md` sebagai rencana produksi tanpa mengubah canon.
-
 - [x] Memisahkan konfigurasi dunia eksplorasi ke `public/src/world-config.js`: ukuran 960×540, grid referensi 48 unit, batas arena, titik awal, obstacle, lampu, dan urutan depth layer.
 - [x] Menerapkan depth sorting berbasis posisi Y untuk pemain dan objek interaktif; UI/dialog berada pada layer terpisah di atas dunia.
 - [x] Menambahkan regression test untuk konfigurasi grid, urutan layer, dan pemuatan modul konfigurasi.
-
 - [x] Menambahkan environment kit modular non-canon di `public/src/environment-kit.js` untuk lantai/grid, reruntuhan sebagai props terpisah, dan lampu animasi.
 - [x] Memindahkan render dekorasi arena dari scene utama ke environment kit; data obstacle/lampu tetap berasal dari konfigurasi dunia.
 - [x] Memperbaiki layer marker interaksi dan seluruh elemen dialog agar memakai depth token yang konsisten.
-- [x] Memperbaiki assertion grid: tinggi arena 540 tidak habis dibagi 48, sehingga baris grid terakhir memang parsial.
 - [x] Menambahkan offset depth berbasis titik kaki/bagian terbawah visual untuk pemain, reruntuhan, NPC, terminal, dan beacon.
 - [x] Menambahkan empat variasi bentuk/material dekorasi reruntuhan secara deterministik; seluruhnya tetap placeholder non-canon.
 - [x] Menambahkan smoke assertions untuk render depth anchor dan variasi props.
@@ -33,15 +30,21 @@
 - [x] Mengaktifkan audio hanya setelah input pengguna agar mematuhi kebijakan autoplay browser.
 - [x] Menambahkan kontrol mute dan slider volume master pada antarmuka; audio uji berupa nada sintetis singkat hanya untuk interaksi.
 - [x] Menghubungkan satu instance audio manager ke scene dan kontrol UI; menambahkan test untuk fallback, unlock, pembatasan volume, mute, dan pemutaran nada.
+- [x] Memverifikasi GitHub Actions run #68 dan #69: smoke tests Node.js berhasil.
+- [x] Menambahkan Playwright 1.56.1 sebagai dev dependency dan konfigurasi Chromium.
+- [x] Menambahkan server statis lokal khusus tes browser.
+- [x] Menambahkan E2E untuk boot Phaser, gerak keyboard, interaksi NPC/dialog/objektif, serta mute dan volume audio.
+- [x] Memperbarui workflow GitHub Actions agar memasang Chromium dan menjalankan E2E setelah smoke tests.
 
 ## Validasi otomatis
-Workflow `.github/workflows/prototype-check.yml` menjalankan `node --test tests/prototype-smoke.test.cjs`.
-Cakupan: sintaks JavaScript, urutan pemuatan Phaser, kontrol mobile, fitur interaksi/dialog/quest, collision/batas arena, dan konfigurasi direktori aset Cloudflare.
-**Status:** Run #41 menemukan assertion yang keliru karena 540 tidak habis dibagi 48. Assertion tersebut diperbaiki; pengujian environment kit dan urutan pemuatan modul sedang diverifikasi pada CI terbaru. Smoke tests bukan pengganti uji browser/Android.
+Workflow `.github/workflows/prototype-check.yml` menjalankan:
+1. `npm run test:smoke` — tes struktur, sintaks, dan logika helper dengan Node.js.
+2. `npm run test:e2e` — uji browser Chromium menggunakan Playwright.
+**Status terakhir yang terverifikasi:** Run #69, smoke tests berhasil. Workflow Playwright baru sudah dikirim ke `main`, tetapi hasil browser CI belum terkonfirmasi. Tes browser CI juga bukan pengganti pengujian Android fisik.
 
 ## Belum dibuat
-- [ ] Uji browser otomatis end-to-end (Playwright belum dipasang).
-- [ ] Uji PC.
+- [ ] Verifikasi hasil workflow Playwright terbaru.
+- [ ] Audit visual runtime pada browser Android/PC.
 - [ ] Aset visual final, quest canon, battle, save, dan backend.
 
 ## Deployment
