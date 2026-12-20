@@ -204,6 +204,11 @@ test("environment kit is shared by browser and Node and uses configured props/li
   assert.deepEqual(Object.keys(environment.materials), ["weatheredAlloy", "fracturedPlate", "salvageSteel", "darkComposite"]);
   assert.equal(environment.getRubbleStyle(0), environment.materials.weatheredAlloy);
   assert.equal(environment.getRubbleStyle(4), environment.materials.weatheredAlloy);
+  assert.equal(environment.getRubbleStyle(-1), environment.materials.darkComposite);
+  assert.equal(environment.getRubbleStyle(-4), environment.materials.weatheredAlloy);
+  assert.equal(environment.getRubbleStyle(1.9), environment.materials.fracturedPlate);
+  assert.equal(environment.getRubbleStyle(Number.NaN), environment.materials.weatheredAlloy);
+  assert.equal(environment.getRubbleStyle(Number.POSITIVE_INFINITY), environment.materials.weatheredAlloy);
   assert.equal(environment.getRubbleStyle(1).detail, "plate");
   assert.equal(Object.isFrozen(environment.materials), true);
   assert.equal(Object.isFrozen(environment.getRubbleStyle(0)), true);
