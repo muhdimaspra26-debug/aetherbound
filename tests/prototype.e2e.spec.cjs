@@ -361,7 +361,6 @@ test("side-view battle supports vertical lane movement and lane-aware attacks", 
   const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.y);
   await page.keyboard.down("ArrowUp");
   await page.waitForTimeout(500);
-  await page.waitForTimeout(500);
   const during = await page.evaluate(() => window.aetherboundBattleScene.state.player.y);
   await page.keyboard.up("ArrowUp");
   expect(during).toBeLessThan(before - 10);
