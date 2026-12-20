@@ -1,6 +1,6 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Prototype 0.4 berhasil diuji pengguna pada Android. Infrastruktur pemeriksaan otomatis awal telah ditambahkan ke repository; hasil CI pertama menunggu eksekusi GitHub Actions.
+**Status umum:** Prototype 0.4 berhasil diuji pengguna pada Android. Pemeriksaan otomatis awal telah berhasil pada commit sebelumnya. Refactor helper gerak/quest terbaru sudah dikirim; hasil CI untuk perubahan terbaru belum muncul saat pemeriksaan terakhir.
 **Branch:** main
 **Target:** Browser Android dan PC
 
@@ -11,11 +11,13 @@
 - [x] Prototype 0.4: collision terhadap delapan reruntuhan.
 - [x] Pengguna mengonfirmasi fitur 0.1–0.4 berjalan pada Android.
 - [x] Menambahkan Node.js smoke tests dan GitHub Actions workflow untuk push/PR ke main.
+- [x] Memisahkan perhitungan gerak/collision dan progres quest ke `public/src/game-logic.js` agar dapat diuji tanpa browser.
+- [x] Menambahkan unit test untuk batas arena, collision, normalisasi diagonal, dan progres quest.
 
 ## Validasi otomatis
 Workflow `.github/workflows/prototype-check.yml` menjalankan `node --test tests/prototype-smoke.test.cjs`.
 Cakupan: sintaks JavaScript, urutan pemuatan Phaser, kontrol mobile, fitur interaksi/dialog/quest, collision/batas arena, dan konfigurasi direktori aset Cloudflare.
-**Status:** file test dan workflow sudah ada; hasil run pertama belum diverifikasi.
+**Status:** run GitHub Actions sebelumnya berhasil. Run untuk refactor helper terbaru masih menunggu/ belum terdeteksi.
 
 ## Belum dibuat
 - [ ] Uji browser otomatis end-to-end (Playwright belum dipasang).
