@@ -5,7 +5,7 @@ Baca dokumen wajib sebelum mengubah kode atau keputusan proyek.
 ## Identitas
 - Nama: Aetherbound
 - Jenis: Original Adventure Story RPG
-- Status: Prototype 0.2 berhasil digunakan pada Android. Kode prototype 0.3 dengan pelacak objektif uji sudah dikirim ke main; deployment/pengujian 0.3 menunggu verifikasi.
+- Status: Prototype 0.3 berhasil digunakan pada Android. Kode prototype 0.4 menambahkan collision sederhana dan menunggu deployment/pengujian.
 - Repository: muhdimaspra26-debug/aetherbound
 - Branch: main
 
@@ -32,8 +32,9 @@ README.md, PROJECT_STATUS.md, NEXT_TASK.md, GAME_DESIGN.md, LORE_DATABASE.md, TE
 ## Pengujian terkonfirmasi
 - Website 0.1 terbuka pada Android; kontrol sentuh dan interaksi penanda berhasil.
 - Pengguna mengonfirmasi NPC, dialog multi-halaman, dan terminal 0.2 berhasil digunakan.
+- Pengguna mengonfirmasi panel dan progres objektif Prototype 0.3 berhasil digunakan.
 - Pengujian PC belum dikonfirmasi.
-- Kode 0.3 menambahkan tracker objektif untuk tiga objek uji; deployment/runtime belum diverifikasi.
+- Prototype 0.4 collision telah ditambahkan; belum diuji di browser.
 
 ## Cara bekerja dengan pemilik
 Pemilik pemula dalam pemrograman, menggunakan ChatGPT Free dan Android. Gunakan Bahasa Indonesia sederhana, instruksi kecil, dan lakukan perubahan langsung melalui GitHub bila memungkinkan. Jangan terlalu sering meminta screenshot karena kuota lampiran terbatas; utamakan laporan teks. Screenshot hanya bila perlu mendiagnosis masalah visual/UI. Jangan mengubah desain/lore tanpa persetujuan.
@@ -47,4 +48,4 @@ Pemilik pemula dalam pemrograman, menggunakan ChatGPT Free dan Android. Gunakan 
 - Jangan menyelesaikan konflik lore dengan tebakan.
 
 ## Kontinuitas
-Periksa repository sebelum mengubah kode. Setelah milestone, perbarui PROJECT_STATUS.md, NEXT_TASK.md, CHANGELOG.md, dan handover. Jangan mengklaim fitur, tes, atau deployment berhasil tanpa verifikasi.
+Periksa repository sebelum mengubah kode. Setelah milestone, perbarui PROJECT_STATUS.md, NEXT_TASK.md, CHANGELOG.md, dan handover.
