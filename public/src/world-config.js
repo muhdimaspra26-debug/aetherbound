@@ -14,6 +14,8 @@
       ui: 1000,
       dialog: 1100
     },
+    // Titik depth memakai garis kaki/bagian terbawah visual, bukan pusat container.
+    renderDepthOffsets: { player: 15, rubble: 9, npc: 20, terminal: 22, beacon: 47 },
     obstacles: [[120,120],[820,120],[140,430],[800,420],[470,90],[520,455],[350,470],[650,85]],
     lights: [[90,260],[870,280],[300,80],[700,470]]
   };
