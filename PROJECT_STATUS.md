@@ -1,6 +1,6 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Fondasi eksplorasi prototype 0.4 mencakup movement, interaksi, quest tracker sesi, collision, environment kit, responsive UI, audio manager awal, dan regression tests. Environment visual saat ini tetap placeholder non-canon. GitHub Actions runs #115–#118 berhasil penuh (smoke tests, instalasi Chromium, Playwright E2E). Runs #119–#120 sedang memvalidasi factory rubble reusable.
+**Status umum:** Fondasi eksplorasi prototype 0.4 mencakup movement, interaksi, quest tracker sesi, collision, environment kit, responsive DOM game UI, audio manager awal, dan regression tests. Environment visual dan UI saat ini tetap placeholder non-canon. GitHub Actions run #130 berhasil penuh: smoke tests, instalasi Chromium, dan browser E2E termasuk tes keterbacaan UI responsif.
 **Branch:** main
 **Target:** Browser Android dan PC
 
@@ -40,12 +40,13 @@
 Workflow `.github/workflows/prototype-check.yml` menjalankan:
 1. `npm run test:smoke` — tes struktur, sintaks, dan logika helper dengan Node.js.
 2. `npm run test:e2e` — uji browser Chromium menggunakan Playwright.
-**Status terakhir yang terverifikasi:** Runs #115–#118 berhasil penuh pada ketiga tahap: smoke tests, instalasi Chromium, dan browser E2E. Run #119 telah melewati smoke tests dan sedang menginstal Chromium; run #120 memvalidasi tes factory rubble. Tes browser CI bukan pengganti pengujian Android fisik.
+**Status terakhir yang terverifikasi:** Run #130 berhasil penuh pada ketiga tahap: smoke tests, instalasi Chromium, dan browser E2E. Tes baru memverifikasi ukuran teks minimum, lapisan overlay, dialog NPC, serta prompt yang tersembunyi selama dialog. Tes browser CI bukan pengganti pengujian Android fisik.
 
 ## Belum dibuat
 - [x] Verifikasi workflow Playwright run #79: smoke tests, instalasi Chromium, dan browser E2E berhasil.
 - [x] Verifikasi workflow run #91: smoke tests, instalasi Chromium, dan browser E2E berhasil; cakupan collision, batas arena, dialog, dan viewport mobile lulus.
 - [ ] Audit visual runtime pada browser Android/PC; viewport mobile di Chromium bukan validasi perangkat Android fisik.
+- [x] Memindahkan quest tracker, prompt interaksi, dan dialog dari teks Phaser yang ikut mengecil ke DOM overlay responsif; run #130 lulus smoke dan Chromium E2E untuk viewport 390px.
 - [x] Memoles skin UI prototype dengan palet teal/metal/gold, panel audio, tombol berlapis, dan fokus reduced-motion; tetap non-canon.
 - [x] Menambah keterbacaan material props reruntuhan melalui layer bayangan, bevel, seam/plate, dan rivet dekoratif; ukuran collision tidak berubah.
 - [x] Memoles layout DOM untuk kontrol sentuh pada layar sempit, safe-area inset, dan indikator fokus keyboard.
