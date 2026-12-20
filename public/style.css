@@ -187,7 +187,7 @@ button:active { transform: translateY(1px); }
 .battle-party-slot[data-party-member="test-ally-01"] progress { accent-color:#7eabd0; }
 .battle-party-slot[data-party-member="test-ally-02"] progress { accent-color:#c1a16c; }
 .battle-party-slot [data-party-hp-label] { color:#cbd9de;font:9px ui-monospace,monospace; }
-.battle-party-slot select { width:100%;min-width:0;min-height:32px;padding:3px;border:1px solid #526d78;border-radius:5px;background:#243a46;color:#e8edf2;font-size:10px; }
+.battle-party-slot select { width:100%;min-width:0;min-height:44px;padding:3px;border:1px solid #526d78;border-radius:5px;background:#243a46;color:#e8edf2;font-size:10px; }
 
 .battle-actions { display:flex;gap:8px; }
 .battle-actions button { flex:1;min-height:46px;padding:8px 6px;border:1px solid #526d78;border-radius:7px;background:#263e49;color:#e8edf2;font-weight:800;font-size:12px; }
