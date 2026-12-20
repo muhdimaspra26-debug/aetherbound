@@ -253,8 +253,8 @@ const battleUi = document.getElementById("battle-ui");
 battleLaunch.addEventListener("click", () => {
   document.body.classList.add("battle-active");
   battleUi.hidden = false;
-  game.scene.stop("ExplorationScene");
-  game.scene.start("BattlePrototypeScene");
+  // ScenePlugin.start queues the outgoing shutdown and incoming start as one transition.
+  game.scene.getScene("ExplorationScene").scene.start("BattlePrototypeScene");
 });
 document.getElementById("battle-dodge").addEventListener("click", () => {
   window.aetherboundBattleScene?.performDodge();
@@ -269,11 +269,11 @@ for (const eventName of ["pointerup", "pointercancel", "lostpointercapture"]) {
   battleGuard.addEventListener(eventName, () => setBattleGuard(false));
 }
 function exitBattlePrototype() {
-  game.scene.stop("BattlePrototypeScene");
+  // Start from the active scene plugin so Phaser performs an atomic scene handoff.
+  window.aetherboundBattleScene?.scene.start("ExplorationScene");
   document.body.classList.remove("battle-active");
   battleUi.hidden = true;
   document.getElementById("game-ui").hidden = false;
-  game.scene.start("ExplorationScene");
 }
 document.getElementById("battle-exit").addEventListener("click", exitBattlePrototype);
 
