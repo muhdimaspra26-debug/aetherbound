@@ -1,31 +1,40 @@
 # NEXT TASK — AETHERBOUND
 
 ## Milestone terakhir
-UI gameplay penting sudah dipindahkan dari teks kanvas Phaser ke DOM overlay responsif. GitHub Actions run #130 berhasil penuh: smoke tests, instalasi Chromium, dan seluruh browser E2E, termasuk tes UI mobile.
+Fondasi Battle Prototype side-view non-canon sudah ditambahkan sebagai scene Phaser terpisah dari eksplorasi.
 
-## Perubahan terbaru
-- Dialog NPC, quest tracker, dan prompt interaksi kini dirender sebagai elemen DOM yang tidak ikut mengecil bersama kanvas 960×540.
-- CSS mengatur tipografi, panel, wrapping, dan batas scroll untuk layar sempit.
-- Dialog menyembunyikan prompt saat aktif dan mengembalikannya saat ditutup.
-- Pengujian E2E memeriksa ukuran font pada viewport 390px, overlay, dan interaksi NPC.
-- Run #130: smoke tests, Chromium install, dan browser E2E berhasil.
-- Semua tampilan dan konten masih prototype non-canon; tidak ada perubahan lore, world config, collision, atau gameplay.
+## Implementasi battle yang tersedia
+- Arena side-view industrial generik dan dua dummy teknis.
+- Pergerakan horizontal dengan keyboard dan D-pad sentuh.
+- Serangan dengan validasi arah, jangkauan, damage, dan cooldown.
+- Tombol bertahan untuk mengurangi damage masuk; mendukung tekan/tahan.
+- AI dummy lawan mendekati pemain dan menyerang ketika dekat.
+- HP bar, status menang/kalah, tombol mulai/keluar.
+- Battle logic dipisah ke `public/src/battle-logic.js`, visual scene di `public/src/battle-scene.js`.
+- Keluar dari battle mengembalikan game ke ExplorationScene.
+- Tombol serang UI kini memproses aksi secara deterministik, bukan hanya mengantre input untuk frame berikutnya.
 
-## Tugas berikutnya
-1. Perluas pengujian UI ke viewport 320px, 390px, tablet, dan landscape; cek overflow, keterpotongan dialog, serta benturan visual antara quest panel dan prompt.
-2. Audit aksesibilitas dialog: urutan fokus keyboard, semantik dialog, dan pengumuman perubahan halaman tanpa mengganggu kontrol permainan.
-3. Evaluasi layout overlay di desktop dan layar pendek; pertahankan dunia game dan koordinat logis 960×540.
-4. Setelah UI responsif stabil, mulai prototipe kerangka battle side-view sebagai eksperimen teknis non-canon, tanpa menetapkan angka balancing atau lore baru.
-5. Terapkan manifest dan loader aset setelah aset produksi pertama disetujui.
+## Validasi terakhir
+- Run #145: smoke tests lulus; instalasi Chromium/E2E belum selesai ketika dokumen ini diperbarui.
+- Run #143–#144: 12 tes browser lama lulus; tes battle gagal karena serangan UI tidak mengurangi HP sesuai ekspektasi. Jalur serangan tombol telah diperbaiki di commit setelahnya; wajib verifikasi run #145 sebelum menyatakan battle lulus.
+- Smoke tests menguji logika helper, bukan browser runtime.
+- Playwright CI menguji Chromium desktop/viewport emulasi dan simulasi touchscreen; bukan perangkat Android fisik.
+- Jangan menyatakan Cloudflare deployment berhasil tanpa verifikasi deployment tersendiri.
+
+## Prioritas berikutnya
+1. Selesaikan dan periksa browser E2E run #145; diagnosis log bila gagal.
+2. Tambah E2E untuk kontrol battle di viewport mobile: D-pad bergerak, serang, guard tekan/tahan, dan tombol keluar.
+3. Perbaiki model tempur menjadi lane/depth-aware: pemain dan lawan dapat berpindah pada sumbu kedalaman arena, dan serangan hanya mengenai target dalam toleransi lane. Jangan ubah skala dunia eksplorasi.
+4. Tambahkan dodge teknis dan telegraph serangan lawan setelah validasi input stabil.
+5. Tambahkan hitbox/hurtbox terpisah dari visual dummy dan tes untuk edge/range/lane.
+6. Setelah fondasi battle stabil, rancang API party tiga anggota dan perintah taktis tanpa mengunci balancing final atau identitas karakter.
+7. Lanjutkan audit visual dan audio; aset final menunggu persetujuan art direction dan pipeline.
 
 ## Pipeline aset
-Spesifikasi teknis awal tersedia di `ASSET_PIPELINE_SPEC.md`: struktur source/runtime, naming/versioning, manifest provenance/lisensi, format ekspor sprite/audio, pivot dan collision bounds, loading/performance, serta acceptance checklist. Dokumen ini belum menyetujui atau membuat aset produksi.
+Spesifikasi teknis tersedia di `ASSET_PIPELINE_SPEC.md`. Tidak ada aset produksi yang disetujui/dibuat melalui milestone ini.
 
 ## Batas canon
-Arena, NPC, terminal, beacon, dialog, tugas uji, dan seluruh detail environment saat ini adalah placeholder teknis. Jangan menetapkan lokasi playable canon, membuat dialog cerita, atau mengubah lore tanpa persetujuan.
-
-## Batas validasi
-Smoke tests memeriksa struktur, sintaks, helper, dan mock konstruksi Phaser. Playwright menguji browser Chromium desktop/viewport emulasi dan simulasi touchscreen di CI; ini bukan pengujian perangkat Android fisik. Jangan menyatakan deployment Cloudflare berhasil tanpa verifikasi deployment tersendiri.
+Arena, NPC, terminal, beacon, dialog, quest, dummy, dan angka tempur adalah placeholder teknis. Jangan menetapkan lokasi playable canon, membuat dialog cerita, mengunci balancing, atau mengubah lore tanpa persetujuan.
 
 ## Aturan kerja
 Kerjakan langsung melalui GitHub bila memungkinkan. Minimalkan permintaan tindakan manual. Berikan laporan ketika ada perkembangan signifikan dan jelaskan batas pengujian secara jujur.

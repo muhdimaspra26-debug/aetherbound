@@ -40,7 +40,7 @@
 Workflow `.github/workflows/prototype-check.yml` menjalankan:
 1. `npm run test:smoke` — tes struktur, sintaks, dan logika helper dengan Node.js.
 2. `npm run test:e2e` — uji browser Chromium menggunakan Playwright.
-**Status terakhir yang terverifikasi:** Run #130 berhasil penuh pada ketiga tahap: smoke tests, instalasi Chromium, dan browser E2E. Tes baru memverifikasi ukuran teks minimum, lapisan overlay, dialog NPC, serta prompt yang tersembunyi selama dialog. Tes browser CI bukan pengganti pengujian Android fisik.
+**Validasi historis:** Run #130 berhasil penuh pada smoke tests, instalasi Chromium, dan browser E2E untuk DOM overlay. Run #145 untuk Battle Prototype: smoke tests berhasil dan E2E masih menunggu hasil pada saat pembaruan ini. Run #143–#144 gagal hanya pada tes serangan UI pertama (12 tes lain lulus); implementasi input serangan kemudian diperbaiki agar serangan tombol diproses deterministik. Tes browser CI bukan pengganti pengujian Android fisik.
 
 ## Belum dibuat
 - [x] Verifikasi workflow Playwright run #79: smoke tests, instalasi Chromium, dan browser E2E berhasil.
@@ -53,14 +53,15 @@ Workflow `.github/workflows/prototype-check.yml` menjalankan:
 - [x] Menambahkan skin UI prototype non-canon dengan palet teal/metal/gold, panel audio, tombol berlapis, dan reduced-motion.
 - [x] Memusatkan empat variasi material rubble placeholder ke material registry immutable dan pemilihan deterministik; geometri collision tetap tidak berubah.
 - [x] Menambahkan E2E untuk memeriksa overflow horizontal dan ukuran target sentuh pada viewport 390px dan 320px (runs #101–#102 telah berhasil penuh).
-- [ ] Aset visual final, quest canon, battle, save, dan backend.
+- [x] Fondasi Battle Prototype side-view non-canon: arena uji, dummy pemain/lawan, gerak horizontal, serangan, cooldown, guard, AI mendekat/menyerang, HP HUD, dan keluar kembali ke eksplorasi. Validasi browser khusus battle masih menunggu hasil run #145.
+- [ ] Animasi tempur produksi, hitbox/hurtbox terpisah, dodge, party tiga anggota, save, backend, dan aset visual/audio produksi.
 
 ## Deployment
 Worker: aetherbound — https://aetherbound.danprap1991.workers.dev
 Wrangler menerbitkan hanya folder `public/`. Jangan mengubah proyek undangan pernikahan lama.
 
 ## Catatan prototype
-Objek, dialog, dan tugas versi 0.2–0.4 adalah placeholder teknis non-canon. Progres tugas uji hanya tersimpan selama sesi browser. Phaser dimuat melalui CDN. Tidak ada akun atau data pemain.
+Objek, dialog, tugas, arena, dummy karakter, dan angka tempur versi 0.2–0.5 adalah placeholder teknis non-canon. Progres tugas uji hanya tersimpan selama sesi browser. Phaser dimuat melalui CDN. Tidak ada akun atau data pemain.
 
 ## Lore
 LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jangan mengubah canon tanpa persetujuan.
