@@ -13,20 +13,32 @@
     enemyTelegraphMs: 420,
     playerDodgeCooldownMs: 900,
     playerDodgeDurationMs: 520,
-    guardMultiplier: 0.35
+    guardMultiplier: 0.35,
+    allySpeed: 150,
+    allyDamage: 12,
+    allyRange: 72,
+    allyCooldownMs: 760,
+    allyGuardShare: 0.65
   });
 
   function makeCombatant(id, side, x, hp, speed) {
     return { id, side, x, y: BATTLE_BOUNDS.groundY, hp, maxHp: hp, speed,
-      facing: side === "player" ? 1 : -1, attackCooldown: 0, attackMs: 0, hitFlash: 0, guarding: false,
+      facing: side === "enemy" ? -1 : 1, attackCooldown: 0, attackMs: 0, hitFlash: 0, guarding: false,
       dodgeCooldown: 0, dodgeMs: 0, telegraphMs: 0 };
   }
 
-  function createBattleState() {
+  function createBattleState(partyState = null) {
+    const activeIds = Array.isArray(partyState?.active)
+      ? partyState.active.filter(id => id !== "kaelen").slice(0, 2) : [];
+    const allies = activeIds.map((id, index) =>
+      makeCombatant(id, "ally", 220 - index * 64, 100, COMBAT_RULES.allySpeed));
     return {
       elapsedMs: 0,
       result: null,
+      partyLeaderId: "kaelen",
+      partyCommands: { ...(partyState?.commands || {}) },
       player: makeCombatant("player-dummy", "player", 300, 100, COMBAT_RULES.playerSpeed),
+      allies,
       enemy: makeCombatant("enemy-dummy", "enemy", 660, 100, COMBAT_RULES.enemySpeed)
     };
   }
@@ -65,6 +77,9 @@
       elapsedMs: previous.elapsedMs + dt,
       result: null,
       player: { ...previous.player },
+      allies: (previous.allies || []).map(ally => ({ ...ally })),
+      partyLeaderId: previous.partyLeaderId || "kaelen",
+      partyCommands: { ...(previous.partyCommands || {}) },
       enemy: { ...previous.enemy }
     };
     for (const actor of [state.player, state.enemy]) {
@@ -87,18 +102,55 @@
       state.player.y = Math.max(BATTLE_BOUNDS.minY,
         Math.min(BATTLE_BOUNDS.maxY, state.player.y + laneDirection * state.player.speed * dt / 1000));
     }
-    state.player.guarding = Boolean(input.guard);
+    const leaderCommand = state.partyCommands[state.partyLeaderId] || { type: "AUTO" };
+    const leaderFocusValid = leaderCommand.type !== "FOCUS" || leaderCommand.targetId === state.enemy.id;
+    state.player.guarding = Boolean(input.guard || leaderCommand.type === "DEFEND");
     if (input.dodge && state.player.dodgeCooldown <= 0) {
       state.player.dodgeMs = COMBAT_RULES.playerDodgeDurationMs;
       state.player.dodgeCooldown = COMBAT_RULES.playerDodgeCooldownMs;
     }
 
-    if (input.attack && state.player.attackCooldown <= 0) {
+    if ((input.attack || (leaderFocusValid && ["ATTACK", "FOCUS"].includes(leaderCommand.type))) && state.player.attackCooldown <= 0) {
       state.player.attackCooldown = COMBAT_RULES.playerCooldownMs;
       state.player.attackMs = 190;
       if (inFrontAndRange(state.player, state.enemy, COMBAT_RULES.playerRange)) {
         state.enemy.hp = Math.max(0, state.enemy.hp - COMBAT_RULES.playerDamage);
         state.enemy.hitFlash = 150;
+      }
+    }
+
+    // Active companions execute their tactical orders independently from
+    // Kaelen's direct controls. Test companion IDs are non-canon placeholders.
+    for (let index = 0; index < state.allies.length; index++) {
+      const ally = state.allies[index];
+      if (state.enemy.hp <= 0 || ally.hp <= 0) continue;
+      const command = state.partyCommands[ally.id] || { type: "AUTO", targetId: null };
+      if (command.type === "DEFEND") {
+        ally.guarding = true;
+        const followGap = state.player.x - ally.x;
+        if (Math.abs(followGap) > 76) {
+          ally.x += Math.sign(followGap) * ally.speed * dt / 1000;
+        }
+        ally.y += Math.sign(state.player.y - ally.y) * Math.min(
+          Math.abs(state.player.y - ally.y), ally.speed * dt / 1000);
+        continue;
+      }
+      if (command.type === "FOCUS" && command.targetId !== state.enemy.id) continue;
+
+      const allyGap = state.enemy.x - ally.x;
+      const allyLaneGap = state.enemy.y - ally.y;
+      ally.facing = allyGap >= 0 ? 1 : -1;
+      if (Math.abs(allyGap) > COMBAT_RULES.allyRange - 8) {
+        ally.x += Math.sign(allyGap) * ally.speed * dt / 1000;
+      } else if (Math.abs(allyLaneGap) > COMBAT_RULES.verticalTolerance) {
+        ally.y += Math.sign(allyLaneGap) * ally.speed * dt / 1000;
+      } else if (ally.attackCooldown <= 0) {
+        ally.attackCooldown = COMBAT_RULES.allyCooldownMs;
+        ally.attackMs = 180;
+        if (inFrontAndRange(ally, state.enemy, COMBAT_RULES.allyRange)) {
+          state.enemy.hp = Math.max(0, state.enemy.hp - COMBAT_RULES.allyDamage);
+          state.enemy.hitFlash = 150;
+        }
       }
     }
 
@@ -121,10 +173,18 @@
         state.enemy.attackCooldown = COMBAT_RULES.enemyCooldownMs;
         state.enemy.attackMs = 240;
         if (state.player.dodgeMs <= 0) {
-          const damage = Math.max(1, Math.round(COMBAT_RULES.enemyDamage *
-            (state.player.guarding ? COMBAT_RULES.guardMultiplier : 1)));
-          state.player.hp = Math.max(0, state.player.hp - damage);
+          const guardingAlly = state.allies.find(ally =>
+            ally.hp > 0 && state.partyCommands[ally.id]?.type === "DEFEND");
+          const guardShare = guardingAlly ? COMBAT_RULES.allyGuardShare : 0;
+          const playerDamage = Math.max(1, Math.round(COMBAT_RULES.enemyDamage *
+            (state.player.guarding ? COMBAT_RULES.guardMultiplier : 1) * (1 - guardShare)));
+          state.player.hp = Math.max(0, state.player.hp - playerDamage);
           state.player.hitFlash = 150;
+          if (guardingAlly) {
+            const allyDamage = Math.max(1, Math.round(COMBAT_RULES.enemyDamage * guardShare));
+            guardingAlly.hp = Math.max(0, guardingAlly.hp - allyDamage);
+            guardingAlly.hitFlash = 150;
+          }
         }
       } else {
         state.enemy.telegraphMs -= dt;
@@ -132,7 +192,7 @@
     }
 
     if (state.enemy.hp <= 0) state.result = "victory";
-    else if (state.player.hp <= 0) state.result = "defeat";
+    else if (state.player.hp <= 0 && state.allies.every(ally => ally.hp <= 0)) state.result = "defeat";
     return state;
   }
 
