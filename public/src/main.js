@@ -1,4 +1,5 @@
-const WORLD = { width: 960, height: 540 };
+const WORLD = window.AetherboundWorld;
+const DEPTH = WORLD.depth;
 const movement = { up: false, down: false, left: false, right: false };
 const { resolveMovement, completeQuestObjective, getQuestProgress, advanceDialog, findNearestInteractable } = window.AetherboundLogic;
 
@@ -22,18 +23,18 @@ class ExplorationScene extends Phaser.Scene {
   }
 
   drawWorld() {
-    const g = this.add.graphics();
+    const g = this.add.graphics().setDepth(DEPTH.ground);
     g.fillStyle(0x1c2d38, 1).fillRect(0, 0, WORLD.width, WORLD.height);
     g.lineStyle(1, 0x2b414d, 0.8);
-    for (let x = 0; x <= WORLD.width; x += 48) g.lineBetween(x, 0, x, WORLD.height);
-    for (let y = 0; y <= WORLD.height; y += 48) g.lineBetween(0, y, WORLD.width, y);
+    for (let x = 0; x <= WORLD.width; x += WORLD.tileSize) g.lineBetween(x, 0, x, WORLD.height);
+    for (let y = 0; y <= WORLD.height; y += WORLD.tileSize) g.lineBetween(0, y, WORLD.width, y);
 
     g.fillStyle(0x293d46, 1).fillEllipse(480, 270, 330, 180);
     g.fillStyle(0x344d55, 1).fillEllipse(480, 270, 230, 112);
     g.lineStyle(3, 0x5c7780, 0.8).strokeEllipse(480, 270, 330, 180);
 
     // Reruntuhan dekoratif sekaligus penghalang sederhana untuk uji collision.
-    this.obstacles = [[120,120],[820,120],[140,430],[800,420],[470,90],[520,455],[350,470],[650,85]];
+    this.obstacles = WORLD.obstacles;
     this.obstacles.forEach(([x,y]) => {
       g.fillStyle(0x52636a, 1).fillRect(x-15,y-9,30,18);
       g.lineStyle(2, 0x80939a, 0.8).strokeRect(x-15,y-9,30,18);
@@ -48,12 +49,12 @@ class ExplorationScene extends Phaser.Scene {
   }
 
   createPlayer() {
-    this.player = this.add.container(230, 300);
+    this.player = this.add.container(WORLD.playerStart.x, WORLD.playerStart.y);
     const shadow = this.add.ellipse(0, 13, 30, 12, 0x071017, 0.55);
     const body = this.add.rectangle(0, 0, 22, 30, 0x8dd9d0).setStrokeStyle(2, 0xd8fff8);
     const head = this.add.circle(0, -20, 9, 0xe6c9a5).setStrokeStyle(2, 0x382f2b);
     this.player.add([shadow, body, head]);
-    this.player.setDepth(10);
+    this.player.setDepth(DEPTH.actorBase + this.player.y);
   }
 
   createInteractables() {
@@ -118,19 +119,19 @@ class ExplorationScene extends Phaser.Scene {
   createInterface() {
     this.add.text(24, 20, "AREA: SHARD OUTSKIRTS  |  STATUS: EXPLORATION TEST", {
       fontFamily: "monospace", fontSize: "14px", color: "#c5d5df"
-    }).setScrollFactor(0).setDepth(30);
+    }).setScrollFactor(0).setDepth(DEPTH.ui);
 
     this.prompt = this.add.text(WORLD.width / 2, WORLD.height - 42, "Jelajahi area", {
       fontFamily: "system-ui", fontSize: "16px", color: "#8dd9d0",
       backgroundColor: "#101923cc", padding: { x: 12, y: 7 }
-    }).setOrigin(0.5).setDepth(30);
+    }).setOrigin(0.5).setDepth(DEPTH.ui);
 
     this.dialogPanel = this.add.rectangle(WORLD.width / 2, 425, 850, 158, 0x0b121b, 0.96)
-      .setStrokeStyle(2, 0x55717e).setDepth(40).setVisible(false);
+      .setStrokeStyle(2, 0x55717e).setDepth(DEPTH.dialog).setVisible(false);
     this.dialogTitle = this.add.text(80, 365, "", {
       fontFamily: "system-ui", fontSize: "20px", color: "#8dd9d0",
       fontStyle: "bold"
-    }).setDepth(41).setVisible(false);
+    }).setDepth(DEPTH.dialog + 1).setVisible(false);
     this.dialogBody = this.add.text(80, 402, "", {
       fontFamily: "system-ui", fontSize: "17px", color: "#eff4f7",
       wordWrap: { width: 790 }, lineSpacing: 5
@@ -152,7 +153,7 @@ class ExplorationScene extends Phaser.Scene {
       fontFamily: "system-ui", fontSize: "13px", color: "#e7f0f4",
       backgroundColor: "#101923dd", padding: { x: 10, y: 8 },
       lineSpacing: 4
-    }).setDepth(32);
+    }).setDepth(DEPTH.ui + 1);
     this.refreshQuestTracker();
   }
 
@@ -187,8 +188,8 @@ class ExplorationScene extends Phaser.Scene {
 
     // Gerak dan collision dihitung oleh helper yang dapat diuji terpisah.
     const position = resolveMovement(this.player.x, this.player.y, dx, dy, delta, this.speed,
-      this.obstacles, { minX: 28, maxX: WORLD.width - 28, minY: 55, maxY: WORLD.height - 28 });
-    this.player.setPosition(position.x, position.y);
+      this.obstacles, WORLD.bounds);
+    this.player.setPosition(position.x, position.y);\n    this.player.setDepth(DEPTH.actorBase + this.player.y);\n    for (const item of this.interactables) item.visual.setDepth(DEPTH.actorBase + item.y);
 
     for (const item of this.interactables) {
       const distance = Phaser.Math.Distance.Between(this.player.x, this.player.y, item.x, item.y);
