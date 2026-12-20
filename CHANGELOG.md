@@ -6,16 +6,18 @@ Tanggal menggunakan YYYY-MM-DD.
 - Menerima dan meninjau arsip Aetherbound_Project_Data_Lengkap.zip (28 file).
 - Menambahkan LORE_DATABASE.md berisi ringkasan sumber dan konflik lore terbuka.
 - Membuat prototype eksplorasi Phaser 3 versi 0.1.
-- Menyiapkan salinan file game di public/ agar terpisah dari dokumen internal.
-- Menambahkan wrangler.jsonc untuk menerbitkan public/ sebagai static assets melalui Cloudflare Workers Builds.
-- Build command tidak diperlukan; deploy command: npx wrangler deploy.
+- Memisahkan file game di public/ dan menambahkan wrangler.jsonc untuk deployment static assets.
 - Deployment Cloudflare Workers berhasil; workers.dev diaktifkan setelah diketahui masih Disabled.
-- Website berhasil dimuat di browser Android.
+- Website 0.1 berhasil dimuat di browser Android.
 - Pengguna mengonfirmasi kontrol sentuh berhasil menggerakkan karakter.
 - Pengguna mengonfirmasi tombol INTERAKSI berhasil menampilkan pesan interaksi.
-- Pengujian PC dan pengembangan fitur lanjutan belum dilakukan.
+- Menambahkan kode prototype 0.2 dengan sistem interaksi reusable berbasis data.
+- Menambahkan NPC Uji, Terminal Uji, dan Penanda Sinyal sebagai target interaksi placeholder.
+- Menambahkan dialog multi-halaman yang dapat dilanjutkan/ditutup dengan tombol layar, E, atau SPACE.
+- Menambahkan indikator objek terdekat dan lampu ambient sederhana.
+- Memperbarui instruksi dan label versi ke Prototype 0.2.
+- Deployment otomatis dan pengujian 0.2 belum diverifikasi.
 
 ## 2026-12-20
 - Repository GitHub private aetherbound terhubung ke konektor GitHub ChatGPT.
-- README.md diverifikasi dapat dibaca.
 - Menambahkan dokumentasi fondasi proyek.
