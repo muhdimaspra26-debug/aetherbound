@@ -18,5 +18,7 @@ button:active { background: #376174; }
 @media (min-width: 700px) { .touch-controls { max-width: 420px; margin: auto; } }
 
 .audio-controls { display: flex; justify-content: flex-end; align-items: center; gap: 10px; min-height: 42px; padding: 4px; }
+.audio-controls label { color: #91a4b5; font-size: 10px; letter-spacing: .06em; }
+#audio-volume { width: 100px; accent-color: #8dd9d0; }
 #audio-toggle { min-width: 108px; min-height: 34px; padding: 0 10px; font-size: 11px; letter-spacing: .06em; }
 #audio-status { color: #91a4b5; font-size: 11px; }
