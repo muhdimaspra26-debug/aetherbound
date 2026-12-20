@@ -1,6 +1,6 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Prototype eksplorasi browser 0.1 telah dibuat dan disiapkan untuk Cloudflare Workers Builds; belum diuji melalui browser live dan belum di-deploy.
+**Status umum:** Prototype eksplorasi browser 0.1 berhasil di-deploy dan diuji pada browser Android.
 **Branch:** main
 **Target:** Browser Android dan PC
 
@@ -11,16 +11,19 @@
 - [x] Prototype Phaser 3 dibuat: public/index.html, public/style.css, public/src/main.js.
 - [x] Konfigurasi Wrangler dibuat di wrangler.jsonc untuk menerbitkan folder public saja.
 - [x] Folder public memisahkan file game yang dipublikasikan dari dokumen dan data proyek di root repository.
+- [x] Cloudflare Workers Builds berhasil menjalankan deployment.
+- [x] workers.dev diaktifkan setelah awalnya Disabled.
+- [x] Website berhasil dibuka pada browser Android.
+- [x] Pengujian interaksi penanda berhasil: pesan "Sinyal penanda terdeteksi" muncul.
+- [x] Pengujian kontrol gerak sentuh berhasil menurut konfirmasi pengguna.
 
-## Belum diverifikasi
-- [ ] Deployment pertama melalui Cloudflare Workers Builds berhasil.
-- [ ] Prototype berhasil dimuat di browser live.
-- [ ] Kontrol sentuh diuji pada Android.
-- [ ] Tampilan diuji pada PC.
-- [ ] Aset visual final, dialog, quest, battle, save, dan backend belum dibuat.
+## Belum dilakukan
+- [ ] Uji tampilan dan kontrol pada PC.
+- [ ] Uji lintas ukuran layar/perangkat tambahan.
+- [ ] Aset visual final, dialog/quest sesungguhnya, battle, save, dan backend belum dibuat.
 
 ## Catatan deployment
-Pada form Workers Builds: Build command dikosongkan; Deploy command menggunakan `npx wrangler deploy`. Wrangler membaca `wrangler.jsonc` dan menerbitkan isi `public/` sebagai static assets. Pastikan proyek Cloudflare yang dibuat adalah untuk repository aetherbound dan jangan mengubah proyek undangan lama.
+Cloudflare Worker bernama aetherbound telah berhasil di-deploy dari repository GitHub. URL deployment yang terlihat pada log build adalah https://aetherbound.danprap1991.workers.dev. workers.dev semula Disabled dan kemudian diaktifkan. Jangan mengubah proyek undangan pernikahan lama.
 
 ## Catatan prototype
 Prototype 0.1 hanya uji teknis gerak dan interaksi dasar. Bentuk arena, karakter, dan penanda adalah placeholder geometris, bukan desain visual atau lore canon. Phaser dimuat melalui CDN eksternal. Tidak ada sistem akun atau data pemain.
