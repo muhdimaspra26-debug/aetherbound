@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
+const logic = require("../public/src/game-logic.js");
 
 const game = fs.readFileSync("public/src/main.js", "utf8");
 const html = fs.readFileSync("public/index.html", "utf8");
@@ -35,11 +36,34 @@ test("exploration interactions, dialogue and objectives exist", () => {
 
 test("movement has arena bounds and obstacle collision", () => {
   assert.match(game, /Phaser\.Math\.Clamp/);
-  assert.match(game, /isBlocked\(nextX, this\.player\.y\)/);
-  assert.match(game, /isBlocked\(this\.player\.x, nextY\)/);
-  assert.match(game, /this\.obstacles\.some/);
+  assert.match(game, /resolveMovement\(/);
+  assert.match(game, /this\.obstacles/);
 });
 
 test("Cloudflare publishes only the public game directory", () => {
   assert.match(config, /"directory"\s*:\s*"\.\/public"/);
+});
+
+
+test("movement helper enforces obstacle collision and arena bounds", () => {
+  const bounds = { minX: 28, maxX: 200, minY: 28, maxY: 200 };
+  assert.deepEqual(logic.resolveMovement(50, 100, 1, 0, 1000, 100, [[100, 100]], bounds), { x: 73, y: 100 });
+  assert.deepEqual(logic.resolveMovement(50, 50, -1, 0, 1000, 100, [], bounds), { x: 28, y: 50 });
+});
+
+test("diagonal movement is normalized", () => {
+  const p = logic.resolveMovement(100, 100, 1, 1, 1000, 100, [], { minX: 0, maxX: 500, minY: 0, maxY: 500 });
+  assert.ok(Math.abs(p.x - p.y) < 1e-9);
+  assert.ok(Math.abs(p.x - 100 - 100 / Math.sqrt(2)) < 1e-9);
+});
+
+test("quest objective completion is unique and progress is accurate", () => {
+  const objectives = { npc: "Meet NPC", beacon: "Inspect beacon" };
+  const completed = new Set();
+  assert.equal(logic.completeQuestObjective(completed, "npc", objectives), true);
+  assert.equal(logic.completeQuestObjective(completed, "npc", objectives), false);
+  assert.equal(logic.completeQuestObjective(completed, "unknown", objectives), false);
+  assert.deepEqual(logic.getQuestProgress(completed, objectives), { completed: 1, total: 2, allComplete: false });
+  logic.completeQuestObjective(completed, "beacon", objectives);
+  assert.equal(logic.getQuestProgress(completed, objectives).allComplete, true);
 });
