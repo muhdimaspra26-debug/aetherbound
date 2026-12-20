@@ -7,7 +7,7 @@ const logic = require("../public/src/game-logic.js");
 const game = fs.readFileSync("public/src/main.js", "utf8");
 const html = fs.readFileSync("public/index.html", "utf8");
 const css = fs.readFileSync("public/style.css", "utf8");
-const config = fs.readFileSync("wrangler.jsonc", "utf8");
+const config = fs.readFileSync("wrangler.jsonc", "utf8");\nconst worldConfigSource = fs.readFileSync("public/src/world-config.js", "utf8");\nconst world = require("../public/src/world-config.js");
 
 test("game JavaScript parses without syntax errors", () => {
   assert.doesNotThrow(() => new vm.Script(game));
@@ -103,4 +103,28 @@ test("interaction prompt reads the selected nearby target", () => {
 test("scene passes raw directional input for one-time diagonal normalization", () => {
   assert.doesNotMatch(game, /if \(dx && dy\) \{ dx \*= Math\.SQRT1_2/);
   assert.match(game, /Normalisasi diagonal dilakukan sekali di resolveMovement/);
+});
+
+test("world configuration defines a consistent exploration grid and layers", () => {
+  assert.equal(world.width, 960);
+  assert.equal(world.height, 540);
+  assert.equal(world.tileSize, 48);
+  assert.equal(world.width % world.tileSize, 0);
+  assert.equal(world.height % world.tileSize, 0);
+  assert.equal(world.obstacles.length, 8);
+  assert.ok(world.depth.ground < world.depth.groundDetails);
+  assert.ok(world.depth.groundDetails < world.depth.actorBase);
+  assert.ok(world.depth.actorBase < world.depth.markerBase);
+  assert.ok(world.depth.markerBase < world.depth.ui);
+  assert.ok(world.depth.ui < world.depth.dialog);
+  assert.match(html, /src="src\\/world-config\\.js"/);
+  assert.ok(html.indexOf('src="src/world-config.js"') < html.indexOf('src="src/main.js"'));
+  assert.match(main, /this\.player\.setDepth\(DEPTH\.actorBase \+ this\.player\.y\)/);
+});
+
+test("world config exposes a browser global and has valid syntax", () => {
+  assert.doesNotThrow(() => new vm.Script(worldConfigSource));
+  const sandbox = {};
+  vm.runInNewContext(worldConfigSource, sandbox);
+  assert.equal(sandbox.AetherboundWorld.tileSize, 48);
 });
