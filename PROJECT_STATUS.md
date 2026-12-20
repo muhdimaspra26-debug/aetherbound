@@ -1,6 +1,6 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Fondasi eksplorasi prototype 0.4 telah dikembangkan dengan environment kit modular, variasi visual reruntuhan non-canon, dan depth anchor berbasis kaki objek. Prototype 0.1–0.4 sebelumnya telah dikonfirmasi pengguna berjalan pada Android. Perubahan render terbaru sudah dikirim ke `main`; CI untuk commit terbaru belum terkonfirmasi.
+**Status umum:** Fondasi eksplorasi prototype 0.4 telah dikembangkan dengan environment kit modular, variasi visual reruntuhan non-canon, depth anchor berbasis kaki objek, dan audio manager awal. Prototype 0.1–0.4 sebelumnya telah dikonfirmasi pengguna berjalan pada Android. Integrasi audio dan kontrol volumenya sudah dikirim ke `main`; CI untuk commit terbaru belum terkonfirmasi.
 **Branch:** main
 **Target:** Browser Android dan PC
 
@@ -29,6 +29,10 @@
 - [x] Menambahkan offset depth berbasis titik kaki/bagian terbawah visual untuk pemain, reruntuhan, NPC, terminal, dan beacon.
 - [x] Menambahkan empat variasi bentuk/material dekorasi reruntuhan secara deterministik; seluruhnya tetap placeholder non-canon.
 - [x] Menambahkan smoke assertions untuk render depth anchor dan variasi props.
+- [x] Menambahkan `public/src/audio-manager.js` dengan bus master/music/ambience/SFX, pengaturan volume, mute, dan fallback senyap saat Web Audio tidak tersedia.
+- [x] Mengaktifkan audio hanya setelah input pengguna agar mematuhi kebijakan autoplay browser.
+- [x] Menambahkan kontrol mute dan slider volume master pada antarmuka; audio uji berupa nada sintetis singkat hanya untuk interaksi.
+- [x] Menghubungkan satu instance audio manager ke scene dan kontrol UI; menambahkan test untuk fallback, unlock, pembatasan volume, mute, dan pemutaran nada.
 
 ## Validasi otomatis
 Workflow `.github/workflows/prototype-check.yml` menjalankan `node --test tests/prototype-smoke.test.cjs`.
