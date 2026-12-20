@@ -1,6 +1,6 @@
 const WORLD = { width: 960, height: 540 };
 const movement = { up: false, down: false, left: false, right: false };
-const { resolveMovement, completeQuestObjective, getQuestProgress } = window.AetherboundLogic;
+const { resolveMovement, completeQuestObjective, getQuestProgress, advanceDialog, findNearestInteractable } = window.AetherboundLogic;
 
 class ExplorationScene extends Phaser.Scene {
   constructor() { super("ExplorationScene"); }
@@ -190,17 +190,12 @@ class ExplorationScene extends Phaser.Scene {
       this.obstacles, { minX: 28, maxX: WORLD.width - 28, minY: 55, maxY: WORLD.height - 28 });
     this.player.setPosition(position.x, position.y);
 
-    let nearest = null;
-    let nearestDistance = Infinity;
     for (const item of this.interactables) {
       const distance = Phaser.Math.Distance.Between(this.player.x, this.player.y, item.x, item.y);
-      if (distance < item.range && distance < nearestDistance) {
-        nearest = item;
-        nearestDistance = distance;
-      }
       item.marker.setVisible(distance < item.range);
     }
-    this.nearbyTarget = nearest;
+    this.nearbyTarget = findNearestInteractable(this.player.x, this.player.y, this.interactables,
+      (x1, y1, x2, y2) => Phaser.Math.Distance.Between(x1, y1, x2, y2));
     this.prompt.setText(nearest
       ? "Tekan INTERAKSI / E untuk: " + nearest.name
       : "Jelajahi area dan dekati objek atau NPC");
@@ -211,11 +206,11 @@ class ExplorationScene extends Phaser.Scene {
 
   handleAction() {
     if (this.dialog) {
-      this.dialogPage += 1;
-      if (this.dialogPage >= this.dialog.pages.length) {
-        this.closeDialog();
-      } else {
-        this.dialogBody.setText(this.dialog.pages[this.dialogPage]);
+      const step = advanceDialog(this.dialog, this.dialogPage);
+      if (step.closed) this.closeDialog();
+      else {
+        this.dialogPage = step.page;
+        this.dialogBody.setText(step.text);
       }
       return;
     }
