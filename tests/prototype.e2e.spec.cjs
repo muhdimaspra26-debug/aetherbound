@@ -380,11 +380,19 @@ test("side-view battle supports vertical lane movement and lane-aware attacks", 
   await expect(canvas).toBeFocused();
   await page.evaluate(() => {
     const scene = window.aetherboundBattleScene;
-    const step = scene.logic.stepBattle.bind(scene.logic);
+    const originalLogic = scene.logic;
+    const step = originalLogic.stepBattle.bind(originalLogic);
     scene.__inputProbe = [];
-    scene.logic.stepBattle = (state, input, delta) => {
+    scene.logic = { ...originalLogic, stepBattle: (state, input, delta) => {
       scene.__inputProbe.push({ input: { ...input }, delta });
       return step(state, input, delta);
+    } };
+    const originalUpdate = scene.update.bind(scene);
+    scene.__frameProbe = { count: 0, errors: [] };
+    scene.update = (time, delta) => {
+      scene.__frameProbe.count += 1;
+      try { return originalUpdate(time, delta); }
+      catch (error) { scene.__frameProbe.errors.push(String(error?.stack || error)); throw error; }
     };
   });
   const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.y);
