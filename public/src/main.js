@@ -33,7 +33,7 @@ class ExplorationScene extends Phaser.Scene {
     const body = this.add.rectangle(0, 0, 22, 30, 0x8dd9d0).setStrokeStyle(2, 0xd8fff8);
     const head = this.add.circle(0, -20, 9, 0xe6c9a5).setStrokeStyle(2, 0x382f2b);
     this.player.add([shadow, body, head]);
-    this.player.setDepth(DEPTH.actorBase + this.player.y);
+    this.player.setDepth(DEPTH.actorBase + this.player.y + WORLD.renderDepthOffsets.player);
   }
 
   createInteractables() {
@@ -46,7 +46,7 @@ class ExplorationScene extends Phaser.Scene {
     this.tweens.add({ targets: beaconGlow, alpha: 0.45, scale: 1.2,
       duration: 1100, yoyo: true, repeat: -1 });
     this.registerInteractable({
-      id: "signal_beacon", name: "Penanda Sinyal", x: 690, y: 245, visual: beacon,
+      id: "signal_beacon", name: "Penanda Sinyal", x: 690, y: 245, depthY: 245 + WORLD.renderDepthOffsets.beacon, visual: beacon,
       range: 76,
       questKey: "beacon",
       pages: [
@@ -62,7 +62,7 @@ class ExplorationScene extends Phaser.Scene {
       this.add.circle(13, 22, 3, 0x8dd9d0)
     ]);
     this.registerInteractable({
-      id: "test_terminal", name: "Terminal Uji", x: 790, y: 390, visual: terminal,
+      id: "test_terminal", name: "Terminal Uji", x: 790, y: 390, depthY: 390 + WORLD.renderDepthOffsets.terminal, visual: terminal,
       range: 76,
       questKey: "terminal",
       pages: [
@@ -79,7 +79,7 @@ class ExplorationScene extends Phaser.Scene {
       this.add.rectangle(0, -4, 8, 18, 0x354c60)
     ]);
     this.registerInteractable({
-      id: "test_npc", name: "NPC Uji", x: 445, y: 205, visual: npc,
+      id: "test_npc", name: "NPC Uji", x: 445, y: 205, depthY: 205 + WORLD.renderDepthOffsets.npc, visual: npc,
       range: 82,
       questKey: "npc",
       pages: [
@@ -169,8 +169,8 @@ class ExplorationScene extends Phaser.Scene {
     const position = resolveMovement(this.player.x, this.player.y, dx, dy, delta, this.speed,
       this.obstacles, WORLD.bounds);
     this.player.setPosition(position.x, position.y);
-    this.player.setDepth(DEPTH.actorBase + this.player.y);
-    for (const item of this.interactables) item.visual.setDepth(DEPTH.actorBase + item.y);
+    this.player.setDepth(DEPTH.actorBase + this.player.y + WORLD.renderDepthOffsets.player);
+    for (const item of this.interactables) item.visual.setDepth(DEPTH.actorBase + (item.depthY ?? item.y));
 
     for (const item of this.interactables) {
       const distance = Phaser.Math.Distance.Between(this.player.x, this.player.y, item.x, item.y);
