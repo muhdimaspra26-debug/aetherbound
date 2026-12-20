@@ -2,12 +2,24 @@
   function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
   function resolveMovement(x, y, dx, dy, deltaMs, speed, obstacles, bounds) {
     const scale = dx !== 0 && dy !== 0 ? Math.SQRT1_2 : 1;
-    const nextX = clamp(x + dx * scale * speed * deltaMs / 1000, bounds.minX, bounds.maxX);
-    const nextY = clamp(y + dy * scale * speed * deltaMs / 1000, bounds.minY, bounds.maxY);
-    const blocked = (px, py) => obstacles.some(([ox, oy]) => Math.abs(px - ox) < 27 && Math.abs(py - oy) < 21);
-    let resultX = x, resultY = y;
-    if (!blocked(nextX, y)) resultX = nextX;
-    if (!blocked(resultX, nextY)) resultY = nextY;
+    const totalX = dx * scale * speed * Math.max(0, deltaMs) / 1000;
+    const totalY = dy * scale * speed * Math.max(0, deltaMs) / 1000;
+    // Substeps prevent fast frames from tunneling through thin obstacle hitboxes.
+    const steps = Math.max(1, Math.ceil(Math.max(Math.abs(totalX), Math.abs(totalY)) / 8));
+    const stepX = totalX / steps;
+    const stepY = totalY / steps;
+    const blocked = (px, py) => obstacles.some(([ox, oy]) =>
+      Math.abs(px - ox) < 27 && Math.abs(py - oy) < 21
+    );
+
+    let resultX = clamp(x, bounds.minX, bounds.maxX);
+    let resultY = clamp(y, bounds.minY, bounds.maxY);
+    for (let i = 0; i < steps; i++) {
+      const nextX = clamp(resultX + stepX, bounds.minX, bounds.maxX);
+      const nextY = clamp(resultY + stepY, bounds.minY, bounds.maxY);
+      if (!blocked(nextX, resultY)) resultX = nextX;
+      if (!blocked(resultX, nextY)) resultY = nextY;
+    }
     return { x: resultX, y: resultY };
   }
   function completeQuestObjective(completed, key, objectives) {
