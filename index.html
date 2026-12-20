@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101923">
+  <title>Aetherbound — Prototype</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+</head>
+<body>
+  <main id="game-shell">
+    <header class="topbar">
+      <span class="brand">AETHERBOUND</span>
+      <span class="build">PROTOTYPE 0.1</span>
+    </header>
+    <div id="game"></div>
+    <p class="hint">Gerakkan penjelajah dengan WASD / tombol panah atau kontrol sentuh. Dekati penanda untuk mencoba interaksi.</p>
+    <div class="touch-controls" aria-label="Kontrol sentuh">
+      <div class="dpad">
+        <button data-dir="up" aria-label="Atas">▲</button>
+        <div><button data-dir="left" aria-label="Kiri">◀</button><button data-dir="down" aria-label="Bawah">▼</button><button data-dir="right" aria-label="Kanan">▶</button></div>
+      </div>
+      <button id="interact" class="action">INTERAKSI</button>
+    </div>
+  </main>
+  <script src="src/main.js"></script>
+</body>
+</html>
