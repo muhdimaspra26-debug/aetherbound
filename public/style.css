@@ -16,3 +16,7 @@ button { min-width: 48px; min-height: 44px; border: 1px solid #526a7b; border-ra
 button:active { background: #376174; }
 .action { padding: 0 18px; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #101923; background: #8dd9d0; }
 @media (min-width: 700px) { .touch-controls { max-width: 420px; margin: auto; } }
+
+.audio-controls { display: flex; justify-content: flex-end; align-items: center; gap: 10px; min-height: 42px; padding: 4px; }
+#audio-toggle { min-width: 108px; min-height: 34px; padding: 0 10px; font-size: 11px; letter-spacing: .06em; }
+#audio-status { color: #91a4b5; font-size: 11px; }
