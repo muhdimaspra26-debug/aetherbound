@@ -278,6 +278,13 @@ battleGuard.addEventListener("pointerdown", event => { event.preventDefault(); s
 for (const eventName of ["pointerup", "pointercancel", "lostpointercapture"]) {
   battleGuard.addEventListener(eventName, () => setBattleGuard(false));
 }
+document.querySelectorAll("[data-party-command]").forEach(select => {
+  select.addEventListener("change", () => {
+    window.aetherboundBattleScene?.setPartyCommand(
+      select.dataset.partyCommand, select.value);
+  });
+});
+
 function exitBattlePrototype() {
   // Start from the active scene plugin so Phaser performs an atomic scene handoff.
   window.aetherboundBattleScene?.scene.start("ExplorationScene");
