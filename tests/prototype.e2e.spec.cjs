@@ -344,6 +344,8 @@ test("side-view battle prototype launches, damages a target, and returns to expl
   expect(await page.evaluate(() => window.aetherboundBattleScene.sys.game.loop.frame)).toBeGreaterThan(25);
   await page.evaluate(() => {
     const scene = window.aetherboundBattleScene;
+    scene.setPartyCommand("test-ally-01", "DEFEND");
+    scene.setPartyCommand("test-ally-02", "DEFEND");
     scene.state = {
       ...scene.state,
       enemy: { ...scene.state.enemy, x: scene.state.player.x + 60, y: scene.state.player.y, facing: -1, attackCooldown: 10000 },
@@ -431,6 +433,8 @@ test("side-view battle supports vertical lane movement and lane-aware attacks", 
 
   await page.evaluate(() => {
     const scene = window.aetherboundBattleScene;
+    scene.setPartyCommand("test-ally-01", "DEFEND");
+    scene.setPartyCommand("test-ally-02", "DEFEND");
     scene.state = {
       ...scene.state,
       player: { ...scene.state.player, x: 300, y: 360, facing: 1, attackCooldown: 0 },
