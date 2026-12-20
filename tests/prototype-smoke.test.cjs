@@ -98,3 +98,9 @@ test("interaction prompt reads the selected nearby target", () => {
   assert.match(game, /this\.prompt\.setText\(this\.nearbyTarget/);
   assert.doesNotMatch(game, /this\.prompt\.setText\(nearest/);
 });
+
+
+test("scene passes raw directional input for one-time diagonal normalization", () => {
+  assert.doesNotMatch(game, /if \(dx && dy\) \{ dx \*= Phaser\.Math/);
+  assert.match(game, /Normalisasi diagonal dilakukan sekali di resolveMovement/);
+});
