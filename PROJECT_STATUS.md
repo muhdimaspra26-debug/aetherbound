@@ -1,6 +1,6 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Fondasi eksplorasi prototype 0.4 telah dikembangkan dengan environment kit modular, variasi visual reruntuhan non-canon, depth anchor berbasis kaki objek, dan audio manager awal. Prototype 0.1–0.4 sebelumnya telah dikonfirmasi pengguna berjalan pada Android. Integrasi audio dan kontrol volumenya sudah dikirim ke `main`; CI untuk commit terbaru belum terkonfirmasi.
+**Status umum:** Fondasi eksplorasi prototype 0.4 telah dikembangkan dengan environment kit modular, variasi visual reruntuhan non-canon, depth anchor berbasis kaki objek, dan audio manager awal. Prototype 0.1–0.4 sebelumnya telah dikonfirmasi pengguna berjalan pada Android. Integrasi audio dan kontrol volumenya sudah dikirim ke `main`; GitHub Actions run #68 untuk smoke tests audio dan eksplorasi berhasil.
 **Branch:** main
 **Target:** Browser Android dan PC
 
