@@ -1,19 +1,19 @@
 # NEXT TASK — AETHERBOUND
 
 ## Milestone terakhir
-Prototype 0.4 telah diuji pengguna pada Android. Helper gerak/quest/dialog/target sudah dipisahkan dan diuji otomatis. Rencana visual/audio awal ada di `VISUAL_AUDIO_PRODUCTION_PLAN.md`.
+Prototype 0.4 dan fondasi audio telah dikembangkan. Smoke tests Node.js berhasil pada GitHub Actions run #69. Fondasi Playwright Chromium E2E telah ditambahkan untuk boot Phaser, gerak keyboard, dialog/interaksi NPC, dan kontrol audio.
 
 ## Tugas berikutnya
-1. Verifikasi CI untuk audio manager, fallback, kontrol volume, dan render environment terbaru.
-2. Audit visual runtime untuk memastikan depth sorting dan kontrol audio terasa benar pada browser Android/PC.
-3. Rancang uji browser otomatis (Playwright) untuk alur gerak, interaksi, dialog, dan kontrol audio.
-4. Setelah fondasi runtime stabil, siapkan pipeline aset audio berlisensi; jangan menambahkan musik/ambience final sebelum arahan produksi disetujui.
+1. Verifikasi workflow GitHub Actions terbaru: instalasi dependensi, Chromium, smoke tests, dan Playwright E2E.
+2. Perbaiki kegagalan E2E bila ada, lalu pastikan tes stabil tanpa bergantung pada input manual.
+3. Setelah browser CI lolos, audit visual/runtime Android dan PC; tetap bedakan hasil CI browser dari pengujian perangkat fisik.
+4. Setelah fondasi runtime stabil, siapkan pipeline aset audio berlisensi. Jangan menambahkan musik/ambience final sebelum arahan produksi disetujui.
 
 ## Batas canon
 Arena, NPC, terminal, beacon, dialog, dan tugas uji saat ini adalah placeholder teknis. Jangan menetapkan lokasi playable canon atau membuat dialog cerita baru sebelum sumber lore yang relevan dipastikan.
 
 ## Batas validasi
-Smoke tests memeriksa struktur, sintaks, dan logika helper. Itu bukan pengganti pengujian browser nyata atau Android. Jangan klaim runtime berhasil hanya dari tes statis.
+Smoke tests memeriksa struktur, sintaks, dan logika helper. Playwright menguji browser Chromium desktop di CI, bukan Android fisik. Jangan klaim runtime perangkat berhasil hanya dari tes statis atau CI.
 
 ## Aturan
 Kerjakan langsung melalui GitHub bila memungkinkan. Minimalkan permintaan screenshot dan tindakan manual. Laporkan pekerjaan dan batas pengujiannya secara jujur.
