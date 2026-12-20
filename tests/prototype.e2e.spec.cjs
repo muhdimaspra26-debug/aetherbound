@@ -1,5 +1,11 @@
 const { test, expect } = require("@playwright/test");
 
+async function pressGameKey(page, key) {
+  await page.keyboard.down(key);
+  await page.waitForTimeout(100);
+  await page.keyboard.up(key);
+}
+
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
   await page.waitForFunction(() => Boolean(
@@ -32,13 +38,13 @@ test("NPC interaction opens, advances and closes dialogue while completing its t
   });
   await page.waitForTimeout(80);
 
-  await page.keyboard.press("e");
+  await pressGameKey(page, "e");
   await expect.poll(() => page.evaluate(() => window.aetherboundScene.dialog?.id)).toBe("test_npc");
   await expect.poll(() => page.evaluate(() => window.aetherboundScene.questCompleted.has("npc"))).toBe(true);
 
-  await page.keyboard.press("e");
+  await pressGameKey(page, "e");
   await expect.poll(() => page.evaluate(() => window.aetherboundScene.dialogPage)).toBe(1);
-  await page.keyboard.press("e");
+  await pressGameKey(page, "e");
   await expect.poll(() => page.evaluate(() => window.aetherboundScene.dialog)).toBe(null);
 });
 
@@ -51,8 +57,11 @@ test("audio mute button and master volume slider update the shared audio manager
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   await expect(toggle).toContainText("AUDIO: AKTIF");
 
-  await slider.fill("40");
+  await slider.evaluate(element => {
+    element.value = "40";
+    element.dispatchEvent(new Event("input", { bubbles: true }));
+  });
   await expect.poll(() => page.evaluate(
     () => window.aetherboundScene.audio.getState().volumes.master
-  )).toBeCloseTo(0.4, 2);
+  )).toBe(0.4);
 });
