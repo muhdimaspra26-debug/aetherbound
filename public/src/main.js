@@ -135,7 +135,7 @@ class ExplorationScene extends Phaser.Scene {
     this.dialogBody = this.add.text(80, 402, "", {
       fontFamily: "system-ui", fontSize: "17px", color: "#eff4f7",
       wordWrap: { width: 790 }, lineSpacing: 5
-    }).setDepth(41).setVisible(false);
+    }).setDepth(DEPTH.dialog + 1).setVisible(false);
     this.dialogHint = this.add.text(880, 486, "INTERAKSI / E / SPACE  •  LANJUT", {
       fontFamily: "monospace", fontSize: "11px", color: "#a9bbc5"
     }).setOrigin(1, 0.5).setDepth(41).setVisible(false);
@@ -189,7 +189,9 @@ class ExplorationScene extends Phaser.Scene {
     // Gerak dan collision dihitung oleh helper yang dapat diuji terpisah.
     const position = resolveMovement(this.player.x, this.player.y, dx, dy, delta, this.speed,
       this.obstacles, WORLD.bounds);
-    this.player.setPosition(position.x, position.y);\n    this.player.setDepth(DEPTH.actorBase + this.player.y);\n    for (const item of this.interactables) item.visual.setDepth(DEPTH.actorBase + item.y);
+    this.player.setPosition(position.x, position.y);
+    this.player.setDepth(DEPTH.actorBase + this.player.y);
+    for (const item of this.interactables) item.visual.setDepth(DEPTH.actorBase + item.y);
 
     for (const item of this.interactables) {
       const distance = Phaser.Math.Distance.Between(this.player.x, this.player.y, item.x, item.y);
