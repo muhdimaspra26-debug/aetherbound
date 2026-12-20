@@ -505,6 +505,11 @@ test("battle runtime controls a three-member party and tactical orders", async (
   expect(result.defenderHp).toBe(94);
   expect(result.defenderLabel).toBe("94 / 100");
   await page.locator("#battle-exit").click();
+  await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
+  await expect(page.locator('[data-party-command="test-ally-01"]')).toHaveValue("AUTO");
+  await expect(page.locator('[data-party-command="test-ally-02"]')).toHaveValue("AUTO");
+  await page.locator("#battle-exit").click();
 });
 
 test("battle dodge button avoids an enemy telegraphed strike", async ({ page }) => {
