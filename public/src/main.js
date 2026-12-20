@@ -10,6 +10,7 @@ class ExplorationScene extends Phaser.Scene {
     this.createPlayer();
     this.createInteractables();
     this.createInterface();
+    this.createQuestTracker();
 
     this.keys = this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,SPACE,E");
     this.speed = 190;
@@ -65,6 +66,7 @@ class ExplorationScene extends Phaser.Scene {
     this.registerInteractable({
       id: "signal_beacon", name: "Penanda Sinyal", x: 690, y: 245, visual: beacon,
       range: 76,
+      questKey: "beacon",
       pages: [
         "Sebuah penanda sinyal masih memancarkan cahaya redup.",
         "Perangkat ini belum terhubung ke sistem misi. Interaksi dasar berhasil."
@@ -80,6 +82,7 @@ class ExplorationScene extends Phaser.Scene {
     this.registerInteractable({
       id: "test_terminal", name: "Terminal Uji", x: 790, y: 390, visual: terminal,
       range: 76,
+      questKey: "terminal",
       pages: [
         "Terminal uji — objek interaktif kedua.",
         "Sistem interaksi memakai data objek yang terpisah dari kode dialog, sehingga objek baru dapat ditambahkan tanpa membuat ulang sistemnya."
@@ -96,6 +99,7 @@ class ExplorationScene extends Phaser.Scene {
     this.registerInteractable({
       id: "test_npc", name: "NPC Uji", x: 445, y: 205, visual: npc,
       range: 82,
+      questKey: "npc",
       pages: [
         "Halo, penjelajah. Ini adalah percakapan NPC untuk menguji sistem dialog Aetherbound.",
         "Dialog ini masih teks uji dan bukan bagian dari cerita atau lore resmi."
@@ -132,6 +136,34 @@ class ExplorationScene extends Phaser.Scene {
     this.dialogHint = this.add.text(880, 486, "INTERAKSI / E / SPACE  •  LANJUT", {
       fontFamily: "monospace", fontSize: "11px", color: "#a9bbc5"
     }).setOrigin(1, 0.5).setDepth(41).setVisible(false);
+  }
+
+
+  createQuestTracker() {
+    this.questObjectives = {
+      npc: "Temui NPC Uji",
+      terminal: "Periksa Terminal Uji",
+      beacon: "Periksa Penanda Sinyal"
+    };
+    this.questCompleted = new Set();
+    this.questPanel = this.add.text(24, 52, "", {
+      fontFamily: "system-ui", fontSize: "13px", color: "#e7f0f4",
+      backgroundColor: "#101923dd", padding: { x: 10, y: 8 },
+      lineSpacing: 4
+    }).setDepth(32);
+    this.refreshQuestTracker();
+  }
+
+  refreshQuestTracker() {
+    const keys = Object.keys(this.questObjectives);
+    const count = this.questCompleted.size;
+    const lines = keys.map(key =>
+      (this.questCompleted.has(key) ? "✓ " : "○ ") + this.questObjectives[key]
+    );
+    this.questPanel.setText(
+      "TUGAS UJI  " + count + "/" + keys.length + "\n" + lines.join("\n") +
+      (count === keys.length ? "\n\nUJI EKSPLORASI SELESAI" : "")
+    );
   }
 
   update(_, delta) {
@@ -184,6 +216,10 @@ class ExplorationScene extends Phaser.Scene {
     }
     if (!this.nearbyTarget) return;
     this.dialog = this.nearbyTarget;
+    if (this.dialog.questKey && !this.questCompleted.has(this.dialog.questKey)) {
+      this.questCompleted.add(this.dialog.questKey);
+      this.refreshQuestTracker();
+    }
     this.dialogPage = 0;
     this.dialogTitle.setText(this.dialog.name);
     this.dialogBody.setText(this.dialog.pages[0]);
