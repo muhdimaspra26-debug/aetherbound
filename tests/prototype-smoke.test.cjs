@@ -200,6 +200,15 @@ test("audio manager exposes safe browser and Node API with volume, mute and tone
 test("environment kit is shared by browser and Node and uses configured props/lights", () => {
   assert.doesNotThrow(() => new vm.Script(environmentSource));
   assert.equal(typeof environment.drawTestEnvironment, "function");
+  assert.equal(typeof environment.getRubbleStyle, "function");
+  assert.deepEqual(Object.keys(environment.materials), ["weatheredAlloy", "fracturedPlate", "salvageSteel", "darkComposite"]);
+  assert.equal(environment.getRubbleStyle(0), environment.materials.weatheredAlloy);
+  assert.equal(environment.getRubbleStyle(4), environment.materials.weatheredAlloy);
+  assert.equal(environment.getRubbleStyle(1).detail, "plate");
+  assert.equal(Object.isFrozen(environment.materials), true);
+  assert.equal(Object.isFrozen(environment.getRubbleStyle(0)), true);
+  assert.match(environmentSource, /MATERIAL_SEQUENCE/);
+  assert.match(environmentSource, /getRubbleStyle/);
   assert.match(environmentSource, /world\.obstacles\.map/);
   assert.match(environmentSource, /world\.lights\.map/);
   assert.match(environmentSource, /propStyles/);
