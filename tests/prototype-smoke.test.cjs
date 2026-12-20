@@ -428,3 +428,16 @@ test("dodge cooldown blocks immediate reactivation", () => {
   assert.equal(state.player.dodgeCooldown, cooldown - 16);
   assert.equal(state.player.dodgeMs, battleLogic.COMBAT_RULES.playerDodgeDurationMs - 16);
 });
+
+
+test("battle hitbox and hurtbox geometry is separate from rendered actors", () => {
+  const state = battleLogic.createBattleState();
+  const attack = battleLogic.getAttackHitbox(state.player, battleLogic.COMBAT_RULES.playerRange);
+  const hurt = battleLogic.getHurtbox({ ...state.enemy, x: state.player.x + 60 });
+  assert.equal(battleLogic.intersectsAabb(attack, hurt), true);
+  assert.equal(battleLogic.intersectsAabb(
+    battleLogic.getAttackHitbox(state.player, 30), hurt
+  ), false);
+  const rearTarget = { ...state.enemy, x: state.player.x - 20 };
+  assert.equal(battleLogic.inFrontAndRange(state.player, rearTarget, 78), false);
+});
