@@ -307,12 +307,13 @@ test("side-view battle supports mobile D-pad movement and held guard input", asy
 
   await page.evaluate(() => {
     const scene = window.aetherboundBattleScene;
-    const step = scene.logic.stepBattle.bind(scene.logic);
+    const originalLogic = scene.logic;
+    const step = originalLogic.stepBattle.bind(originalLogic);
     scene.__inputProbe = [];
-    scene.logic.stepBattle = (state, input, delta) => {
+    scene.logic = { ...originalLogic, stepBattle: (state, input, delta) => {
       scene.__inputProbe.push({ input: { ...input }, delta });
       return step(state, input, delta);
-    };
+    } };
   });
   const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.x);
   const right = await rightButton.evaluate(element => {
