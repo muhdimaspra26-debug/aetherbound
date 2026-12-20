@@ -183,3 +183,23 @@ test("audio mute button and master volume slider update the shared audio manager
     () => window.aetherboundScene.audio.getState().volumes.master
   )).toBe(0.4);
 });
+
+test("mobile game dialogue and quest UI remain readable DOM overlays", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const metrics = await page.evaluate(() => ({
+    bodyFont: parseFloat(getComputedStyle(document.querySelector("#dialog-body")).fontSize),
+    questFont: parseFloat(getComputedStyle(document.querySelector("#quest-panel")).fontSize),
+    overlayPosition: getComputedStyle(document.querySelector("#game-ui")).position,
+    canvasWidth: document.querySelector("#game canvas").getBoundingClientRect().width
+  }));
+  expect(metrics.bodyFont).toBeGreaterThanOrEqual(14);
+  expect(metrics.questFont).toBeGreaterThanOrEqual(11);
+  expect(metrics.overlayPosition).toBe("absolute");
+  expect(metrics.canvasWidth).toBeGreaterThan(300);
+  await page.evaluate(() => window.aetherboundScene.player.setPosition(445, 205));
+  await page.waitForTimeout(80);
+  await page.locator("#interact").click();
+  await expect(page.locator("#dialog-overlay")).toBeVisible();
+  await expect(page.locator("#dialog-body")).toContainText("Halo, penjelajah");
+  await expect(page.locator("#interaction-prompt")).toBeHidden();
+});

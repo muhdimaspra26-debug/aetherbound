@@ -113,7 +113,7 @@ test("nearest interactable respects range and chooses the closest target", () =>
 
 
 test("interaction prompt reads the selected nearby target", () => {
-  assert.match(game, /this\.prompt\.setText\(this\.nearbyTarget/);
+  assert.match(game, /this\.prompt\.textContent = this\.nearbyTarget/);
   assert.doesNotMatch(game, /this\.prompt\.setText\(nearest/);
 });
 
@@ -280,4 +280,16 @@ test("environment kit is shared by browser and Node and uses configured props/li
   assert.match(environmentSource, /const bevel = scene\.add\.rectangle/);
   assert.match(environmentSource, /const rivets = \[/);
   assert.match(game, /window\.AetherboundEnvironment\.drawTestEnvironment/);
+});
+
+test("critical in-game UI uses responsive accessible DOM overlays", () => {
+  for (const id of ["game-ui", "quest-panel", "interaction-prompt", "dialog-overlay", "dialog-title", "dialog-body", "dialog-hint"]) {
+    assert.ok(html.includes(`id="${id}"`), `missing DOM UI element: ${id}`);
+  }
+  assert.match(css, /#game-ui\\s*\\{/);
+  assert.match(css, /font-size:\\s*clamp\\(14px/);
+  assert.match(game, /getElementById\\("dialog-overlay"\\)/);
+  assert.match(game, /this\\.dialogOverlay\\.hidden = false/);
+  assert.match(game, /this\\.questPanel\\.textContent/);
+  assert.doesNotMatch(game, /this\\.add\\.text\\(/);
 });

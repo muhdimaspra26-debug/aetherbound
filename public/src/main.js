@@ -99,28 +99,14 @@ class ExplorationScene extends Phaser.Scene {
   }
 
   createInterface() {
-    this.add.text(24, 20, "AREA: SHARD OUTSKIRTS  |  STATUS: EXPLORATION TEST", {
-      fontFamily: "monospace", fontSize: "14px", color: "#c5d5df"
-    }).setScrollFactor(0).setDepth(DEPTH.ui);
-
-    this.prompt = this.add.text(WORLD.width / 2, WORLD.height - 42, "Jelajahi area", {
-      fontFamily: "system-ui", fontSize: "16px", color: "#8dd9d0",
-      backgroundColor: "#101923cc", padding: { x: 12, y: 7 }
-    }).setOrigin(0.5).setDepth(DEPTH.ui);
-
-    this.dialogPanel = this.add.rectangle(WORLD.width / 2, 425, 850, 158, 0x0b121b, 0.96)
-      .setStrokeStyle(2, 0x55717e).setDepth(DEPTH.dialog).setVisible(false);
-    this.dialogTitle = this.add.text(80, 365, "", {
-      fontFamily: "system-ui", fontSize: "20px", color: "#8dd9d0",
-      fontStyle: "bold"
-    }).setDepth(DEPTH.dialog + 1).setVisible(false);
-    this.dialogBody = this.add.text(80, 402, "", {
-      fontFamily: "system-ui", fontSize: "17px", color: "#eff4f7",
-      wordWrap: { width: 790 }, lineSpacing: 5
-    }).setDepth(DEPTH.dialog + 1).setVisible(false);
-    this.dialogHint = this.add.text(880, 486, "INTERAKSI / E / SPACE  •  LANJUT", {
-      fontFamily: "monospace", fontSize: "11px", color: "#a9bbc5"
-    }).setOrigin(1, 0.5).setDepth(DEPTH.dialog + 1).setVisible(false);
+    this.prompt = document.getElementById("interaction-prompt");
+    this.dialogOverlay = document.getElementById("dialog-overlay");
+    this.dialogTitle = document.getElementById("dialog-title");
+    this.dialogBody = document.getElementById("dialog-body");
+    this.dialogHint = document.getElementById("dialog-hint");
+    if (!this.prompt || !this.dialogOverlay || !this.dialogTitle || !this.dialogBody || !this.dialogHint) {
+      throw new Error("Responsive game UI elements are missing from the page.");
+    }
   }
 
 
@@ -131,11 +117,8 @@ class ExplorationScene extends Phaser.Scene {
       beacon: "Periksa Penanda Sinyal"
     };
     this.questCompleted = new Set();
-    this.questPanel = this.add.text(24, 52, "", {
-      fontFamily: "system-ui", fontSize: "13px", color: "#e7f0f4",
-      backgroundColor: "#101923dd", padding: { x: 10, y: 8 },
-      lineSpacing: 4
-    }).setDepth(DEPTH.ui + 1);
+    this.questPanel = document.getElementById("quest-panel");
+    if (!this.questPanel) throw new Error("Quest panel is missing from the page.");
     this.refreshQuestTracker();
   }
 
@@ -146,10 +129,9 @@ class ExplorationScene extends Phaser.Scene {
     const lines = keys.map(key =>
       (this.questCompleted.has(key) ? "✓ " : "○ ") + this.questObjectives[key]
     );
-    this.questPanel.setText(
+    this.questPanel.textContent =
       "TUGAS UJI  " + count + "/" + keys.length + "\n" + lines.join("\n") +
-      (progress.allComplete ? "\n\nUJI EKSPLORASI SELESAI" : "")
-    );
+      (progress.allComplete ? "\n\nUJI EKSPLORASI SELESAI" : "");
   }
 
   update(_, delta) {
@@ -181,9 +163,9 @@ class ExplorationScene extends Phaser.Scene {
     }
     this.nearbyTarget = findNearestInteractable(this.player.x, this.player.y, this.interactables,
       (x1, y1, x2, y2) => Phaser.Math.Distance.Between(x1, y1, x2, y2));
-    this.prompt.setText(this.nearbyTarget
+    this.prompt.textContent = this.nearbyTarget
       ? "Tekan INTERAKSI / E untuk: " + this.nearbyTarget.name
-      : "Jelajahi area dan dekati objek atau NPC");
+      : "Jelajahi area dan dekati objek atau NPC";
     if (Phaser.Input.Keyboard.JustDown(k.SPACE) || Phaser.Input.Keyboard.JustDown(k.E)) {
       this.handleAction();
     }
@@ -196,7 +178,7 @@ class ExplorationScene extends Phaser.Scene {
       if (step.closed) this.closeDialog();
       else {
         this.dialogPage = step.page;
-        this.dialogBody.setText(step.text);
+        this.dialogBody.textContent = step.text;
       }
       return;
     }
@@ -206,16 +188,16 @@ class ExplorationScene extends Phaser.Scene {
       this.refreshQuestTracker();
     }
     this.dialogPage = 0;
-    this.dialogTitle.setText(this.dialog.name);
-    this.dialogBody.setText(this.dialog.pages[0]);
-    [this.dialogPanel, this.dialogTitle, this.dialogBody, this.dialogHint]
-      .forEach(element => element.setVisible(true));
+    this.dialogTitle.textContent = this.dialog.name;
+    this.dialogBody.textContent = this.dialog.pages[0];
+    this.dialogOverlay.hidden = false;
+    this.prompt.hidden = true;
   }
 
   closeDialog() {
     this.dialog = null;
-    [this.dialogPanel, this.dialogTitle, this.dialogBody, this.dialogHint]
-      .forEach(element => element.setVisible(false));
+    this.dialogOverlay.hidden = true;
+    this.prompt.hidden = false;
   }
 }
 

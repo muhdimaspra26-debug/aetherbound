@@ -14,7 +14,16 @@
       <span class="brand">AETHERBOUND</span>
       <span class="build">PROTOTYPE 0.4</span>
     </header>
-    <div id="game"></div>
+    <div id="game" aria-label="Area permainan Aetherbound">
+      <div id="game-ui">
+        <section id="quest-panel" class="game-overlay quest-overlay" aria-live="polite" aria-label="Tugas uji"></section>
+        <p id="interaction-prompt" class="game-overlay interaction-prompt" aria-live="polite">Jelajahi area</p>
+        <section id="dialog-overlay" class="game-overlay dialog-overlay" role="dialog" aria-label="Dialog" hidden>
+          <h2 id="dialog-title"></h2><p id="dialog-body"></p>
+          <p id="dialog-hint">INTERAKSI / E / SPACE • LANJUT</p>
+        </section>
+      </div>
+    </div>
     <div class="audio-controls"><button id="audio-toggle" type="button" aria-pressed="false">AUDIO: MATI</button><label for="audio-volume">VOLUME</label><input id="audio-volume" type="range" min="0" max="100" value="65" aria-label="Volume utama"><span id="audio-status" role="status">Audio menunggu input</span></div>
     <p class="hint">Gerakkan penjelajah dengan WASD, tombol panah, atau kontrol sentuh. Dekati NPC, penanda, atau terminal untuk berinteraksi, membaca dialog, dan menyelesaikan tugas uji.</p>
     <div class="touch-controls" aria-label="Kontrol sentuh">
