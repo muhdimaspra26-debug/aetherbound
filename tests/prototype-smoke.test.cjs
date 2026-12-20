@@ -155,6 +155,7 @@ test("audio manager exposes safe browser and Node API with volume, mute and tone
   assert.equal(manager.setVolume("master", 2), true);
   assert.equal(manager.getState().volumes.master, 1);
   assert.equal(manager.setVolume("unknown", 0.5), false);
+  assert.equal(manager.setVolume("toString", 0.5), false);
   assert.equal(manager.toggleMuted(), true);
   assert.equal(manager.getState().muted, true);
 
