@@ -203,6 +203,9 @@ test("environment kit is shared by browser and Node and uses configured props/li
   assert.match(environmentSource, /strokeRect\(332, 218, 296, 104\)/);
   assert.match(environmentSource, /floorDetails\.lineBetween\(170, 285, 300, 285\)/);
   assert.match(environmentSource, /world\.renderDepthOffsets\?\.rubble/);
-  assert.match(environmentSource, /prop\.add\(\[block, detail\]\)/);
+  assert.match(environmentSource, /prop\.add\(\[shadow, block, bevel, detail, \.\.\.rivets\]\)/);
+  assert.match(environmentSource, /scene\.add\.ellipse\(2, style\.height \* 0\.42/);
+  assert.match(environmentSource, /const bevel = scene\.add\.rectangle/);
+  assert.match(environmentSource, /const rivets = \[/);
   assert.match(game, /window\.AetherboundEnvironment\.drawTestEnvironment/);
 });
