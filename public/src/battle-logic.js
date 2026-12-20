@@ -1,0 +1,88 @@
+(function (root) {
+  const BATTLE_BOUNDS = Object.freeze({ minX: 64, maxX: 896, groundY: 390 });
+  const COMBAT_RULES = Object.freeze({
+    playerSpeed: 220,
+    enemySpeed: 82,
+    playerDamage: 24,
+    enemyDamage: 9,
+    playerRange: 78,
+    enemyRange: 54,
+    verticalTolerance: 34,
+    playerCooldownMs: 420,
+    enemyCooldownMs: 1050,
+    guardMultiplier: 0.35
+  });
+
+  function makeCombatant(id, side, x, hp, speed) {
+    return { id, side, x, y: BATTLE_BOUNDS.groundY, hp, maxHp: hp, speed,
+      facing: side === "player" ? 1 : -1, attackCooldown: 0, hitFlash: 0, guarding: false };
+  }
+
+  function createBattleState() {
+    return {
+      elapsedMs: 0,
+      result: null,
+      player: makeCombatant("player-dummy", "player", 300, 100, COMBAT_RULES.playerSpeed),
+      enemy: makeCombatant("enemy-dummy", "enemy", 660, 100, COMBAT_RULES.enemySpeed)
+    };
+  }
+
+  function inFrontAndRange(attacker, target, range) {
+    const dx = (target.x - attacker.x) * attacker.facing;
+    return dx >= 0 && dx <= range && Math.abs(target.y - attacker.y) <= COMBAT_RULES.verticalTolerance;
+  }
+
+  function stepBattle(previous, input = {}, deltaMs = 16) {
+    if (previous.result) return previous;
+    const dt = Math.max(0, Math.min(100, Number.isFinite(deltaMs) ? deltaMs : 0));
+    const state = {
+      elapsedMs: previous.elapsedMs + dt,
+      result: null,
+      player: { ...previous.player },
+      enemy: { ...previous.enemy }
+    };
+    for (const actor of [state.player, state.enemy]) {
+      actor.attackCooldown = Math.max(0, actor.attackCooldown - dt);
+      actor.hitFlash = Math.max(0, actor.hitFlash - dt);
+      actor.guarding = false;
+    }
+
+    const direction = input.move < 0 ? -1 : input.move > 0 ? 1 : 0;
+    if (direction) {
+      state.player.facing = direction;
+      state.player.x = Math.max(BATTLE_BOUNDS.minX,
+        Math.min(BATTLE_BOUNDS.maxX, state.player.x + direction * state.player.speed * dt / 1000));
+    }
+    state.player.guarding = Boolean(input.guard);
+
+    if (input.attack && state.player.attackCooldown <= 0) {
+      state.player.attackCooldown = COMBAT_RULES.playerCooldownMs;
+      if (inFrontAndRange(state.player, state.enemy, COMBAT_RULES.playerRange)) {
+        state.enemy.hp = Math.max(0, state.enemy.hp - COMBAT_RULES.playerDamage);
+        state.enemy.hitFlash = 150;
+      }
+    }
+
+    const gap = state.player.x - state.enemy.x;
+    if (Math.abs(gap) > COMBAT_RULES.enemyRange - 6) {
+      state.enemy.facing = gap < 0 ? -1 : 1;
+      state.enemy.x += state.enemy.facing * state.enemy.speed * dt / 1000;
+      state.enemy.x = Math.max(BATTLE_BOUNDS.minX,
+        Math.min(BATTLE_BOUNDS.maxX, state.enemy.x));
+    } else if (state.enemy.attackCooldown <= 0) {
+      state.enemy.attackCooldown = COMBAT_RULES.enemyCooldownMs;
+      const damage = Math.max(1, Math.round(COMBAT_RULES.enemyDamage *
+        (state.player.guarding ? COMBAT_RULES.guardMultiplier : 1)));
+      state.player.hp = Math.max(0, state.player.hp - damage);
+      state.player.hitFlash = 150;
+    }
+
+    if (state.enemy.hp <= 0) state.result = "victory";
+    else if (state.player.hp <= 0) state.result = "defeat";
+    return state;
+  }
+
+  const api = Object.freeze({ BATTLE_BOUNDS, COMBAT_RULES, createBattleState, stepBattle, inFrontAndRange });
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.AetherboundBattleLogic = api;
+})(typeof window !== "undefined" ? window : globalThis);

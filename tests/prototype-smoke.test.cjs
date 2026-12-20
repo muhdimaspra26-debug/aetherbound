@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 const logic = require("../public/src/game-logic.js");
+const battleLogic = require("../public/src/battle-logic.js");
 
 const game = fs.readFileSync("public/src/main.js", "utf8");
 const html = fs.readFileSync("public/index.html", "utf8");
@@ -302,4 +303,61 @@ test("quest overlay is constrained on short game viewports and hidden during dia
   assert.match(css, /max-height:42%;overflow:auto/);
   assert.match(game, /this\.questPanel\.hidden = true/);
   assert.match(game, /this\.questPanel\.hidden = false/);
+});
+
+
+test("side-view battle logic creates isolated combatants and clamps movement", () => {
+  const state = battleLogic.createBattleState();
+  assert.equal(state.player.hp, 100);
+  assert.equal(state.enemy.hp, 100);
+  const moved = battleLogic.stepBattle(state, { move: -1 }, 1000);
+  assert.ok(moved.player.x >= battleLogic.BATTLE_BOUNDS.minX);
+  assert.ok(moved.player.x < state.player.x);
+  assert.equal(state.player.x, 300, "simulation must not mutate its input state");
+});
+
+test("player attacks only hit a target in front and within range", () => {
+  let state = battleLogic.createBattleState();
+  state = battleLogic.stepBattle(state, { move: 1 }, 1000);
+  const before = state.enemy.hp;
+  state = battleLogic.stepBattle(state, { attack: true }, 16);
+  assert.equal(state.enemy.hp, before - battleLogic.COMBAT_RULES.playerDamage);
+  const reversed = battleLogic.createBattleState();
+  const missed = battleLogic.stepBattle(reversed, { move: -1, attack: true }, 16);
+  assert.equal(missed.enemy.hp, 100);
+});
+
+test("attack cooldown prevents repeated hits until it expires", () => {
+  let state = battleLogic.createBattleState();
+  state = battleLogic.stepBattle(state, { move: 1 }, 1000);
+  state = battleLogic.stepBattle(state, { attack: true }, 16);
+  const once = state.enemy.hp;
+  state = battleLogic.stepBattle(state, { attack: true }, 16);
+  assert.equal(state.enemy.hp, once);
+  state = battleLogic.stepBattle(state, {}, battleLogic.COMBAT_RULES.playerCooldownMs);
+  state = battleLogic.stepBattle(state, { attack: true }, 16);
+  assert.equal(state.enemy.hp, once - battleLogic.COMBAT_RULES.playerDamage);
+});
+
+test("guard reduces incoming enemy damage and battle resolves on knockout", () => {
+  let state = battleLogic.createBattleState();
+  state = battleLogic.stepBattle(state, { move: 1 }, 1000);
+  const hp = state.player.hp;
+  state = battleLogic.stepBattle(state, { guard: true }, 16);
+  assert.ok(state.player.hp > hp - battleLogic.COMBAT_RULES.enemyDamage);
+  state = { ...state, enemy: { ...state.enemy, hp: 1 } };
+  state = battleLogic.stepBattle(state, { attack: true }, 16);
+  assert.equal(state.result, "victory");
+  assert.equal(state.enemy.hp, 0);
+});
+
+test("enemy approaches player and attacks when in range", () => {
+  let state = battleLogic.createBattleState();
+  const start = state.enemy.x;
+  state = battleLogic.stepBattle(state, {}, 100);
+  assert.ok(state.enemy.x < start);
+  state = { ...state, enemy: { ...state.enemy, x: state.player.x + 40, attackCooldown: 0 } };
+  const hp = state.player.hp;
+  state = battleLogic.stepBattle(state, {}, 16);
+  assert.ok(state.player.hp < hp);
 });
