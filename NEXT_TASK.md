@@ -1,26 +1,25 @@
 # NEXT TASK — AETHERBOUND
 
 ## Milestone terakhir
-Kode prototype eksplorasi Phaser 3 versi 0.2 telah dikirim ke branch main:
-- Sistem interaksi reusable untuk penanda, terminal uji, dan NPC uji.
-- Dialog multi-halaman.
-- Interaksi memakai tombol INTERAKSI pada layar, E, atau SPACE.
-- Indikator objek yang bisa didekati dan efek cahaya ambient sederhana.
-- Semua teks dan objek NPC/terminal adalah placeholder, bukan canon.
+Prototype 0.2 berhasil digunakan menurut konfirmasi pengguna: NPC, dialog multi-halaman, dan terminal uji berfungsi.
+Prototype 0.3 sudah dikirim ke branch main:
+- Panel pelacak objektif eksplorasi uji.
+- Tiga objektif: temui NPC Uji, periksa Terminal Uji, periksa Penanda Sinyal.
+- Progres bertambah saat pemain berinteraksi dengan masing-masing target.
+- Semua konten tetap placeholder non-canon.
 
 ## Tugas berikutnya
 1. Tunggu Cloudflare Workers Builds menyelesaikan deployment otomatis dari commit terbaru.
-2. Muat ulang website Aetherbound. Jika browser menyimpan versi lama, lakukan refresh.
-3. Uji NPC Uji: dekati karakter ungu di tengah arena, tekan INTERAKSI, lalu tekan lagi untuk berpindah halaman dialog dan menutupnya.
-4. Uji Terminal Uji: dekati terminal di sisi kanan bawah arena dan tekan INTERAKSI.
-5. Uji Penanda Sinyal dan kontrol gerak sentuh.
-6. Catat hasil melalui teks; jangan meminta screenshot kecuali ada masalah visual yang tidak dapat dijelaskan.
+2. Muat ulang website Aetherbound.
+3. Periksa apakah panel "TUGAS UJI 0/3" tampil.
+4. Interaksi dengan NPC Uji, Terminal Uji, dan Penanda Sinyal; pastikan progres berubah menjadi 1/3, 2/3, lalu 3/3.
+5. Laporkan hasil dengan teks saja; screenshot hanya jika ada masalah yang tidak bisa dijelaskan.
 
-## Setelah versi 0.2 stabil
+## Setelah tracker stabil
 - Perbaiki collision dan navigasi arena.
-- Rancang area eksplorasi pertama memakai lokasi canon setelah memeriksa dokumen sumber.
-- Kembangkan sistem quest/dialog dengan persetujuan narasi.
+- Rancang area eksplorasi pertama menggunakan lokasi canon setelah memeriksa dokumen sumber.
+- Buat sistem quest/dialog produksi setelah alur cerita disetujui.
 - Siapkan battle prototype terpisah sesuai baseline combat Aetherbound.
 
 ## Aturan
-Jangan mengubah lore canon. Jangan mengklaim deployment atau pengujian 0.2 berhasil sampai terverifikasi.
+Jangan mengubah lore canon. Jangan mengklaim deployment atau pengujian 0.3 berhasil sampai terverifikasi.
