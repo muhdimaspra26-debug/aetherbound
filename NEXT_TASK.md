@@ -1,7 +1,7 @@
 # NEXT TASK — AETHERBOUND
 
 ## Milestone terakhir
-GitHub Actions runs #91–#100 berhasil penuh: Node smoke tests, instalasi Chromium, dan Playwright E2E. Perubahan environment dan simulasi touchscreen sudah tervalidasi di CI. Runs #101–#102 sedang menguji perbaikan layout mobile dan target sentuh.
+GitHub Actions runs #91–#102 berhasil penuh: Node smoke tests, instalasi Chromium, dan Playwright E2E. Runs #103 dan #105 sedang menjalankan E2E; #106–#107 telah melewati smoke tests dan sedang memasang Chromium.
 
 Perubahan terbaru:
 - Menambahkan detail lantai industri modular non-canon pada environment kit: panel, jalur kabel, marka keselamatan, dan baut dekoratif.
@@ -11,12 +11,13 @@ Perubahan terbaru:
 - Mengubah tes kontrol mobile agar menggunakan simulasi touchscreen Chromium melalui CDP, bukan mouse event.
 - Memoles responsive layout DOM, safe-area inset, fokus keyboard, dan ukuran kontrol pada layar kecil.
 - Menambah E2E untuk memeriksa overflow horizontal serta ukuran target sentuh pada viewport 390px dan 320px.
+- Memoles skin UI prototype: palet teal/metal/gold, topbar, panel audio, tombol berlapis, dan dukungan prefers-reduced-motion.
 - Mencatat panduan skala placeholder sementara (grid 48 unit) tanpa mengunci ukuran aset final.
 
 ## Tugas berikutnya
-1. Verifikasi runs #101–#102; cek browser E2E untuk layout 390px dan 320px.
+1. Verifikasi penyelesaian runs #103–#107 dan periksa hasil browser E2E.
 2. Audit visual runtime desktop dan viewport mobile Chromium; cek keterbacaan props dan UI pada ukuran sempit.
-2. Lanjutkan kit visual eksplorasi non-canon: material sheet, modular props, UI skin, dan aturan skala; jangan mengganti placeholder dengan aset final tanpa arahan produksi yang jelas.
+3. Lanjutkan kit visual eksplorasi non-canon: material sheet, modular props, dan aturan skala; jangan mengganti placeholder dengan aset final tanpa arahan produksi yang jelas.
 3. Siapkan pipeline aset audio berlisensi. Jangan menambahkan musik/ambience final sebelum arahan produksi disetujui.
 4. Rencanakan validasi Android fisik hanya bila benar-benar diperlukan; jangan menyamakan viewport mobile Chromium dengan perangkat Android.
 
