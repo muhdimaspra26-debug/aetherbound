@@ -74,9 +74,16 @@
       const head = this.add.rectangle(0, -78, 24, 20, trimColor).setStrokeStyle(2, 0x17232d);
       const arm = this.add.rectangle(22, -48, 12, 30, bodyColor).setStrokeStyle(2, trimColor);
       const accent = this.add.rectangle(0, -48, 5, 31, 0x26343d);
-      root.add([shadow, legs, torso, head, arm, accent]);
+      const shield = this.add.rectangle(34, -48, 13, 34, 0x79c8d4, 0.95)
+        .setStrokeStyle(3, 0xd8fff8).setVisible(false);
+      const slash = this.add.graphics().setVisible(false);
+      slash.lineStyle(5, 0xe9fbff, 0.95);
+      slash.beginPath();
+      slash.arc(0, -48, 39, Phaser.Math.DegToRad(-58), Phaser.Math.DegToRad(42), false);
+      slash.strokePath();
+      root.add([shadow, legs, torso, head, arm, accent, shield, slash]);
       root.setDepth(10);
-      return { root, torso };
+      return { root, torso, arm, shield, slash };
     }
 
     queueAttack() { this.attackQueued = true; }
@@ -113,14 +120,27 @@
       this.playerVisual.root.setDepth(10 + this.state.player.y);
       this.playerVisual.torso.setFillStyle(this.state.player.hitFlash > 0 ? 0xffffff : 0x8dd9d0);
       this.playerVisual.root.setAlpha(this.state.player.dodgeMs > 0 ? 0.55 : 1);
+      this.syncCombatPose(this.playerVisual, this.state.player);
+      this.playerVisual.root.setRotation(this.state.player.dodgeMs > 0
+        ? -0.16 * Math.sin((this.state.player.dodgeMs / 520) * Math.PI) : 0);
       this.enemyVisual.root.setPosition(this.state.enemy.x, this.state.enemy.y);
       this.enemyVisual.root.setScale(this.state.enemy.facing, 1);
       this.enemyVisual.root.setDepth(10 + this.state.enemy.y);
       this.enemyVisual.torso.setFillStyle(this.state.enemy.hitFlash > 0 ? 0xffffff : 0xc9826d);
+      this.syncCombatPose(this.enemyVisual, this.state.enemy);
+      this.enemyVisual.root.setRotation(0);
       this.telegraphLabel.setPosition(this.state.enemy.x, this.state.enemy.y - 112);
       this.telegraphLabel.setVisible(this.state.enemy.telegraphMs > 0);
       this.telegraphLabel.setDepth(1000 + this.state.enemy.y);
       this.syncHud();
+    }
+
+    syncCombatPose(visual, actor) {
+      const attacking = actor.attackMs > 0;
+      visual.arm.setAngle(actor.guarding ? 48 : attacking ? -62 : 0);
+      visual.shield.setVisible(Boolean(actor.guarding));
+      visual.slash.setVisible(Boolean(attacking && !actor.guarding));
+      visual.slash.setAlpha(Math.min(1, actor.attackMs / 95));
     }
 
     syncHud() {
