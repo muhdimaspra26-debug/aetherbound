@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const logic = require("../public/src/game-logic.js");
 const battleLogic = require("../public/src/battle-logic.js");
+const battleSceneSource = fs.readFileSync("public/src/battle-scene.js", "utf8");
 
 const game = fs.readFileSync("public/src/main.js", "utf8");
 const html = fs.readFileSync("public/index.html", "utf8");
@@ -360,4 +361,20 @@ test("enemy approaches player and attacks when in range", () => {
   const hp = state.player.hp;
   state = battleLogic.stepBattle(state, {}, 16);
   assert.ok(state.player.hp < hp);
+});
+
+
+test("side-view battle scene is wired to isolated DOM controls and combat logic", () => {
+  assert.match(html, /id="battle-launch"/);
+  assert.match(html, /id="battle-ui"/);
+  assert.match(html, /id="battle-attack"/);
+  assert.match(html, /id="battle-guard"/);
+  assert.match(html, /id="battle-exit"/);
+  assert.match(html, /src="src\/battle-logic\.js"/);
+  assert.match(html, /src="src\/battle-scene\.js"/);
+  assert.match(game, /scene: \[ExplorationScene, window\.AetherboundBattleScene\]/);
+  assert.match(game, /game\.scene\.start\("BattlePrototypeScene"\)/);
+  assert.match(battleSceneSource, /class BattlePrototypeScene extends Phaser\.Scene/);
+  assert.match(battleSceneSource, /AetherboundBattleLogic\.stepBattle/);
+  assert.match(battleSceneSource, /queueAttack\(\)/);
 });

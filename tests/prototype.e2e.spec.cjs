@@ -265,3 +265,24 @@ test("dialogue announces updated text and restores keyboard focus", async ({ pag
   await expect(dialog).toBeHidden();
   await expect(interact).toBeFocused();
 });
+
+
+test("side-view battle prototype launches, damages a target, and returns to exploration", async ({ page }) => {
+  await page.locator("#battle-launch").click();
+  await expect(page.locator("#battle-ui")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => Boolean(window.aetherboundBattleScene))).toBe(true);
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.state = {
+      ...scene.state,
+      enemy: { ...scene.state.enemy, x: scene.state.player.x + 60, facing: -1, attackCooldown: 10000 }
+    };
+  });
+  await page.locator("#battle-attack").click();
+  await expect.poll(() => page.evaluate(() => window.aetherboundBattleScene.state.enemy.hp)).toBe(76);
+  await expect(page.locator("#battle-enemy-hp-label")).toHaveText("76 / 100");
+  await page.locator("#battle-exit").click();
+  await expect(page.locator("#battle-ui")).toBeHidden();
+  await expect.poll(() => page.evaluate(() => Boolean(window.aetherboundScene?.player))).toBe(true);
+  await expect(page.locator("#battle-launch")).toBeVisible();
+});

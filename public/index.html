@@ -12,7 +12,7 @@
   <main id="game-shell">
     <header class="topbar">
       <span class="brand">AETHERBOUND</span>
-      <span class="build">PROTOTYPE 0.4</span>
+      <span class="build">PROTOTYPE 0.5</span>
     </header>
     <div id="game" aria-label="Area permainan Aetherbound">
       <div id="game-ui">
@@ -24,9 +24,18 @@
         </section>
       </div>
     </div>
+    <section class="prototype-actions"><button id="battle-launch" type="button">UJI PERTARUNGAN</button></section>
+    <section id="battle-ui" aria-label="Antarmuka uji pertarungan" hidden>
+      <div class="battle-status"><strong>SIMULASI PERTARUNGAN</strong><span id="battle-status" role="status" aria-live="polite">Siap bertarung</span></div>
+      <div class="battle-bars">
+        <label>UNIT PEMAIN <progress id="battle-player-hp" max="100" value="100"></progress><span id="battle-player-hp-label">100 / 100</span></label>
+        <label>DUMMY LAWAN <progress id="battle-enemy-hp" max="100" value="100"></progress><span id="battle-enemy-hp-label">100 / 100</span></label>
+      </div>
+      <div class="battle-actions"><button id="battle-attack" type="button">SERANG</button><button id="battle-guard" type="button">BERTAHAN</button><button id="battle-exit" type="button">KELUAR</button></div>
+    </section>
     <div class="audio-controls"><button id="audio-toggle" type="button" aria-pressed="false">AUDIO: MATI</button><label for="audio-volume">VOLUME</label><input id="audio-volume" type="range" min="0" max="100" value="65" aria-label="Volume utama"><span id="audio-status" role="status">Audio menunggu input</span></div>
     <p class="hint">Gerakkan penjelajah dengan WASD, tombol panah, atau kontrol sentuh. Dekati NPC, penanda, atau terminal untuk berinteraksi, membaca dialog, dan menyelesaikan tugas uji.</p>
-    <div class="touch-controls" aria-label="Kontrol sentuh">
+    <div id="touch-controls" class="touch-controls" aria-label="Kontrol sentuh">
       <div class="dpad">
         <button data-dir="up" aria-label="Atas">▲</button>
         <div><button data-dir="left" aria-label="Kiri">◀</button><button data-dir="down" aria-label="Bawah">▼</button><button data-dir="right" aria-label="Kanan">▶</button></div>
@@ -38,6 +47,8 @@
   <script src="src/world-config.js"></script>
   <script src="src/environment-kit.js"></script>
   <script src="src/audio-manager.js"></script>
+  <script src="src/battle-logic.js"></script>
+  <script src="src/battle-scene.js"></script>
   <script src="src/main.js"></script>
 </body>
 </html>

@@ -217,9 +217,35 @@ const config = {
   height: WORLD.height,
   backgroundColor: "#17232d",
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  scene: [ExplorationScene]
+  scene: [ExplorationScene, window.AetherboundBattleScene]
 };
-new Phaser.Game(config);
+const game = new Phaser.Game(config);
+
+const battleLaunch = document.getElementById("battle-launch");
+const battleUi = document.getElementById("battle-ui");
+battleLaunch.addEventListener("click", () => {
+  document.body.classList.add("battle-active");
+  battleUi.hidden = false;
+  game.scene.stop("ExplorationScene");
+  game.scene.start("BattlePrototypeScene");
+});
+document.getElementById("battle-attack").addEventListener("click", () => {
+  window.aetherboundBattleScene?.queueAttack();
+});
+const battleGuard = document.getElementById("battle-guard");
+const setBattleGuard = active => { window.aetherboundBattleScene?.setGuard(active); };
+battleGuard.addEventListener("pointerdown", event => { event.preventDefault(); setBattleGuard(true); });
+for (const eventName of ["pointerup", "pointercancel", "lostpointercapture"]) {
+  battleGuard.addEventListener(eventName, () => setBattleGuard(false));
+}
+function exitBattlePrototype() {
+  game.scene.stop("BattlePrototypeScene");
+  document.body.classList.remove("battle-active");
+  battleUi.hidden = true;
+  document.getElementById("game-ui").hidden = false;
+  game.scene.start("ExplorationScene");
+}
+document.getElementById("battle-exit").addEventListener("click", exitBattlePrototype);
 
 const audioToggle = document.getElementById("audio-toggle");
 const audioStatus = document.getElementById("audio-status");

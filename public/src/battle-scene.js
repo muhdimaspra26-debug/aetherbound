@@ -1,0 +1,94 @@
+(function (root) {
+  class BattlePrototypeScene extends Phaser.Scene {
+    constructor() { super("BattlePrototypeScene"); }
+
+    create() {
+      this.logic = root.AetherboundBattleLogic;
+      this.state = this.logic.createBattleState();
+      this.keys = this.input.keyboard.addKeys("A,D,LEFT,RIGHT,J,K,SPACE");
+      this.guardTouch = false;
+      this.attackQueued = false;
+      this.drawArena();
+      this.playerVisual = this.createDummy(0x8dd9d0, 0xd8fff8, 0x354c60);
+      this.enemyVisual = this.createDummy(0xc9826d, 0xffd5c8, 0x583c42);
+      this.playerHp = document.getElementById("battle-player-hp");
+      this.enemyHp = document.getElementById("battle-enemy-hp");
+      this.playerHpLabel = document.getElementById("battle-player-hp-label");
+      this.enemyHpLabel = document.getElementById("battle-enemy-hp-label");
+      this.statusLabel = document.getElementById("battle-status");
+      root.aetherboundBattleScene = this;
+      this.syncHud();
+      this.events.once("shutdown", () => {
+        if (root.aetherboundBattleScene === this) root.aetherboundBattleScene = null;
+      });
+    }
+
+    drawArena() {
+      this.cameras.main.setBackgroundColor("#17232d");
+      const g = this.add.graphics();
+      g.fillStyle(0x1c2b35, 1).fillRect(0, 0, 960, 540);
+      g.fillStyle(0x243741, 1).fillRect(0, 0, 960, 340);
+      g.lineStyle(2, 0x40545d, 0.8);
+      for (let x = 48; x < 960; x += 96) {
+        g.lineBetween(x, 40, x, 330);
+        g.lineBetween(x, 330, x + 48, 390);
+      }
+      g.fillStyle(0x101920, 1).fillRect(0, 390, 960, 150);
+      g.lineStyle(3, 0x6b8588, 0.9).lineBetween(0, 390, 960, 390);
+      for (let x = 80; x < 960; x += 160) {
+        g.fillStyle(0x344852, 1).fillRect(x, 354, 54, 36);
+        g.lineStyle(2, 0x647b82, 0.7).strokeRect(x, 354, 54, 36);
+      }
+      for (let x = 90; x < 900; x += 180) {
+        g.fillStyle(0x738d91, 0.25).fillCircle(x, 90, 4);
+      }
+    }
+
+    createDummy(bodyColor, trimColor, legColor) {
+      const root = this.add.container(0, 0);
+      const shadow = this.add.ellipse(0, 0, 54, 16, 0x05090c, 0.55);
+      const legs = this.add.rectangle(0, -15, 25, 26, legColor).setStrokeStyle(2, 0x17232d);
+      const torso = this.add.rectangle(0, -47, 34, 42, bodyColor).setStrokeStyle(3, trimColor);
+      const head = this.add.rectangle(0, -78, 24, 20, trimColor).setStrokeStyle(2, 0x17232d);
+      const arm = this.add.rectangle(22, -48, 12, 30, bodyColor).setStrokeStyle(2, trimColor);
+      const accent = this.add.rectangle(0, -48, 5, 31, 0x26343d);
+      root.add([shadow, legs, torso, head, arm, accent]);
+      root.setDepth(10);
+      return { root, torso };
+    }
+
+    queueAttack() { this.attackQueued = true; }
+    setGuard(active) { this.guardTouch = Boolean(active); }
+
+    update(_, delta) {
+      const k = this.keys;
+      const left = k.A.isDown || k.LEFT.isDown || movement.left;
+      const right = k.D.isDown || k.RIGHT.isDown || movement.right;
+      const move = (right ? 1 : 0) - (left ? 1 : 0);
+      const attack = this.attackQueued || Phaser.Input.Keyboard.JustDown(k.J) ||
+        Phaser.Input.Keyboard.JustDown(k.SPACE);
+      const guard = this.guardTouch || k.K.isDown;
+      this.attackQueued = false;
+      this.state = this.logic.stepBattle(this.state, { move, attack, guard }, delta);
+
+      this.playerVisual.root.setPosition(this.state.player.x, this.state.player.y);
+      this.playerVisual.root.setScaleX(this.state.player.facing);
+      this.playerVisual.torso.setFillStyle(this.state.player.hitFlash > 0 ? 0xffffff : 0x8dd9d0);
+      this.enemyVisual.root.setPosition(this.state.enemy.x, this.state.enemy.y);
+      this.enemyVisual.root.setScaleX(this.state.enemy.facing);
+      this.enemyVisual.torso.setFillStyle(this.state.enemy.hitFlash > 0 ? 0xffffff : 0xc9826d);
+      this.syncHud();
+    }
+
+    syncHud() {
+      this.playerHp.value = this.state.player.hp;
+      this.enemyHp.value = this.state.enemy.hp;
+      this.playerHpLabel.textContent = this.state.player.hp + " / " + this.state.player.maxHp;
+      this.enemyHpLabel.textContent = this.state.enemy.hp + " / " + this.state.enemy.maxHp;
+      this.statusLabel.textContent = this.state.result === "victory" ? "UJI SELESAI — TARGET DINETRALKAN" :
+        this.state.result === "defeat" ? "UNIT PEMAIN TUMBANG — UJI SELESAI" :
+        this.state.player.guarding ? "BERTAHAN" : "Pertarungan simulasi aktif";
+    }
+  }
+  root.AetherboundBattleScene = BattlePrototypeScene;
+})(window);
