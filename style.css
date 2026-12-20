@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #0b1118; color: #e8edf2; font-family: system-ui, sans-serif; }
+body { display: flex; justify-content: center; }
+#game-shell { width: min(100%, 960px); padding: 12px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 10px 4px; letter-spacing: .12em; }
+.brand { font-weight: 800; color: #8dd9d0; }
+.build { font-size: 11px; color: #91a4b5; }
+#game { width: 100%; overflow: hidden; border: 1px solid #344653; border-radius: 8px; background: #17232d; touch-action: none; }
+#game canvas { display: block; width: 100%; height: auto; }
+.hint { color: #aab8c4; font-size: 13px; line-height: 1.5; text-align: center; }
+.touch-controls { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 8px 4px 20px; }
+.dpad { display: grid; gap: 5px; }
+.dpad > button { justify-self: center; }
+.dpad div { display: flex; gap: 5px; }
+button { min-width: 48px; min-height: 44px; border: 1px solid #526a7b; border-radius: 9px; background: #203342; color: #eff8ff; font-size: 18px; touch-action: none; }
+button:active { background: #376174; }
+.action { padding: 0 18px; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #101923; background: #8dd9d0; }
+@media (min-width: 700px) { .touch-controls { max-width: 420px; margin: auto; } }
