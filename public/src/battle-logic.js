@@ -82,7 +82,7 @@
       partyCommands: { ...(previous.partyCommands || {}) },
       enemy: { ...previous.enemy }
     };
-    for (const actor of [state.player, state.enemy]) {
+    for (const actor of [state.player, ...state.allies, state.enemy]) {
       actor.attackCooldown = Math.max(0, actor.attackCooldown - dt);
       actor.attackMs = Math.max(0, actor.attackMs - dt);
       actor.hitFlash = Math.max(0, actor.hitFlash - dt);
@@ -133,6 +133,8 @@
         }
         ally.y += Math.sign(state.player.y - ally.y) * Math.min(
           Math.abs(state.player.y - ally.y), ally.speed * dt / 1000);
+        ally.x = Math.max(BATTLE_BOUNDS.minX, Math.min(BATTLE_BOUNDS.maxX, ally.x));
+        ally.y = Math.max(BATTLE_BOUNDS.minY, Math.min(BATTLE_BOUNDS.maxY, ally.y));
         continue;
       }
       if (command.type === "FOCUS" && command.targetId !== state.enemy.id) continue;
@@ -152,20 +154,22 @@
           state.enemy.hitFlash = 150;
         }
       }
+      ally.x = Math.max(BATTLE_BOUNDS.minX, Math.min(BATTLE_BOUNDS.maxX, ally.x));
+      ally.y = Math.max(BATTLE_BOUNDS.minY, Math.min(BATTLE_BOUNDS.maxY, ally.y));
     }
 
     const gap = state.player.x - state.enemy.x;
     const laneGap = state.player.y - state.enemy.y;
-    if (Math.abs(gap) > COMBAT_RULES.enemyRange - 6) {
+    if (state.enemy.hp > 0 && Math.abs(gap) > COMBAT_RULES.enemyRange - 6) {
       state.enemy.facing = gap < 0 ? -1 : 1;
       state.enemy.x += state.enemy.facing * state.enemy.speed * dt / 1000;
       state.enemy.x = Math.max(BATTLE_BOUNDS.minX,
         Math.min(BATTLE_BOUNDS.maxX, state.enemy.x));
-    } else if (Math.abs(laneGap) > COMBAT_RULES.verticalTolerance) {
+    } else if (state.enemy.hp > 0 && Math.abs(laneGap) > COMBAT_RULES.verticalTolerance) {
       state.enemy.y += Math.sign(laneGap) * state.enemy.speed * dt / 1000;
       state.enemy.y = Math.max(BATTLE_BOUNDS.minY,
         Math.min(BATTLE_BOUNDS.maxY, state.enemy.y));
-    } else if (state.enemy.attackCooldown <= 0) {
+    } else if (state.enemy.hp > 0 && state.enemy.attackCooldown <= 0) {
       if (state.enemy.telegraphMs <= 0) {
         state.enemy.telegraphMs = COMBAT_RULES.enemyTelegraphMs;
       } else if (state.enemy.telegraphMs <= dt) {
