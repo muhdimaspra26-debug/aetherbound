@@ -212,6 +212,47 @@ test("audio activation failure is clearly reported without interrupting gameplay
   expect(after.x).toBeLessThan(before.x);
 });
 
+test("exploration interactions dispatch distinct cues and quest completion feedback", async ({ page }) => {
+  await page.evaluate(() => {
+    window.__explorationSounds = [];
+    window.aetherboundScene.audio = {
+      playTone(options) {
+        window.__explorationSounds.push(options);
+        return true;
+      }
+    };
+    window.aetherboundScene.player.setPosition(445, 205);
+  });
+  await expect.poll(() => page.evaluate(() => window.aetherboundScene.nearbyTarget?.id))
+    .toBe("test_npc");
+  await page.locator("#interact").click();
+  await expect.poll(() => page.evaluate(() => {
+    const frequencies = window.__explorationSounds.map(sound => sound.frequency);
+    return frequencies.includes(660) && frequencies.includes(960);
+  })).toBe(true);
+
+  await page.evaluate(() => {
+    const scene = window.aetherboundScene;
+    scene.closeDialog();
+    scene.nearbyTarget = scene.interactables.find(item => item.id === "test_terminal");
+    scene.handleAction();
+  });
+  await expect.poll(() => page.evaluate(() =>
+    window.__explorationSounds.some(sound => sound.frequency === 520)
+  )).toBe(true);
+
+  await page.evaluate(() => {
+    const scene = window.aetherboundScene;
+    scene.closeDialog();
+    scene.nearbyTarget = scene.interactables.find(item => item.id === "signal_beacon");
+    scene.handleAction();
+  });
+  await expect.poll(() => page.evaluate(() =>
+    window.__explorationSounds.some(sound => sound.frequency === 780) &&
+    window.__explorationSounds.some(sound => sound.frequency === 390)
+  )).toBe(true);
+});
+
 test("mobile game dialogue and quest UI remain readable DOM overlays", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const metrics = await page.evaluate(() => ({
