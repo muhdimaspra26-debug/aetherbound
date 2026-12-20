@@ -433,5 +433,10 @@ test("battle attacks and guard produce visible combat poses", async ({ page }) =
     return visual.shield.visible && visual.arm.angle > 20;
   })).toBe(true);
   await page.evaluate(() => window.aetherboundBattleScene.setGuard(false));
+  await page.locator("#battle-dodge").click();
+  await expect.poll(() => page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    return scene.playerVisual.root.alpha < 1 && Math.abs(scene.playerVisual.root.rotation) > 0.001;
+  })).toBe(true);
   await page.locator("#battle-exit").click();
 });
