@@ -427,12 +427,32 @@ test("side-view battle supports vertical lane movement and lane-aware attacks", 
       scene.__frameProbe.systemStepCalls = (scene.__frameProbe.systemStepCalls || 0) + 1;
       return originalSysStep(time, delta);
     };
-    const manager = scene.sys.game.scene;
+    const game = scene.sys.game;
+    const manager = game.scene;
     const originalManagerUpdate = manager.update.bind(manager);
     manager.update = (time, delta) => {
       scene.__frameProbe.managerUpdateCalls = (scene.__frameProbe.managerUpdateCalls || 0) + 1;
       return originalManagerUpdate(time, delta);
     };
+    const loop = game.loop;
+    for (const method of ["tick", "step"]) {
+      if (typeof loop[method] !== "function") continue;
+      const original = loop[method].bind(loop);
+      loop[method] = (...args) => {
+        const key = method + "Calls";
+        scene.__frameProbe[key] = (scene.__frameProbe[key] || 0) + 1;
+        return original(...args);
+      };
+    }
+    scene.__frameProbe.loopFields = {
+      running: loop.running, paused: loop.paused,
+      hasTick: typeof loop.tick === "function",
+      hasStep: typeof loop.step === "function",
+      rafId: loop.raf, tickRequest: loop.tickRequest
+    };
+    scene.__frameProbe.heartbeat = 0;
+    const heartbeat = window.setInterval(() => { scene.__frameProbe.heartbeat += 1; }, 50);
+    scene.events.once("shutdown", () => window.clearInterval(heartbeat));
     window.addEventListener("error", event => {
       scene.__frameProbe.errors.push(String(event.error?.stack || event.message));
     });
@@ -447,6 +467,12 @@ test("side-view battle supports vertical lane movement and lane-aware attacks", 
     elapsedMs: window.aetherboundBattleScene.state.elapsedMs,
     frameProbe: window.aetherboundBattleScene.__frameProbe,
     liveGameLoopFrame: window.aetherboundBattleScene.sys.game.loop.frame,
+    liveLoop: {
+      running: window.aetherboundBattleScene.sys.game.loop.running,
+      paused: window.aetherboundBattleScene.sys.game.loop.paused,
+      raf: window.aetherboundBattleScene.sys.game.loop.raf,
+      tickRequest: window.aetherboundBattleScene.sys.game.loop.tickRequest
+    },
     active: window.aetherboundBattleScene.sys.isActive(),
     status: window.aetherboundBattleScene.sys.settings.status
   }));
