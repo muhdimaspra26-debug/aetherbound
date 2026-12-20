@@ -450,6 +450,63 @@ test("side-view battle supports vertical lane movement and lane-aware attacks", 
 });
 
 
+test("battle runtime controls a three-member party and tactical orders", async ({ page }) => {
+  await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
+  const initial = await page.evaluate(() => ({
+    active: window.aetherboundBattleScene.partyState.active,
+    allies: window.aetherboundBattleScene.state.allies.map(ally => ally.id),
+    slots: [...document.querySelectorAll("[data-party-member]")].length
+  }));
+  expect(initial.active).toHaveLength(3);
+  expect(initial.allies).toEqual(["test-ally-01", "test-ally-02"]);
+  expect(initial.slots).toBe(3);
+
+  await page.locator('[data-party-command="test-ally-01"]').selectOption("ATTACK");
+  await page.locator('[data-party-command="test-ally-02"]').selectOption("DEFEND");
+  await page.locator('[data-party-command="kaelen"]').selectOption("AUTO");
+  await expect.poll(() => page.evaluate(() => {
+    const commands = window.aetherboundBattleScene.state.partyCommands;
+    return commands["test-ally-01"]?.type === "ATTACK" &&
+      commands["test-ally-02"]?.type === "DEFEND";
+  })).toBe(true);
+
+  const result = await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    const playerX = scene.state.player.x;
+    const playerY = scene.state.player.y;
+    scene.state = {
+      ...scene.state,
+      enemy: { ...scene.state.enemy, x: playerX + 90, y: playerY,
+        facing: -1, attackCooldown: 10000, telegraphMs: 0 },
+      allies: scene.state.allies.map((ally, index) => index === 0
+        ? { ...ally, x: playerX + 20, y: playerY, facing: 1, attackCooldown: 0 }
+        : ally)
+    };
+    scene.state = scene.logic.stepBattle(scene.state, {}, 100);
+    const enemyAfterAllyAttack = scene.state.enemy.hp;
+
+    scene.state = {
+      ...scene.state,
+      enemy: { ...scene.state.enemy, x: playerX + 40, y: playerY,
+        facing: -1, attackCooldown: 0, telegraphMs: 50 }
+    };
+    scene.state = scene.logic.stepBattle(scene.state, {}, 100);
+    scene.syncHud();
+    return {
+      enemyAfterAllyAttack,
+      playerHp: scene.state.player.hp,
+      defenderHp: scene.state.allies.find(ally => ally.id === "test-ally-02").hp,
+      defenderLabel: document.querySelector('[data-party-member="test-ally-02"] [data-party-hp-label]').textContent
+    };
+  });
+  expect(result.enemyAfterAllyAttack).toBeLessThan(100);
+  expect(result.playerHp).toBe(97);
+  expect(result.defenderHp).toBe(94);
+  expect(result.defenderLabel).toBe("94 / 100");
+  await page.locator("#battle-exit").click();
+});
+
 test("battle dodge button avoids an enemy telegraphed strike", async ({ page }) => {
   await page.locator("#battle-launch").click();
   await waitForBattleScene(page);
