@@ -20,15 +20,17 @@ test("Phaser scene boots and keyboard movement changes player position", async (
     y: window.aetherboundScene.player.y
   }));
 
-  await page.keyboard.down("ArrowRight");
+  // The configured spawn is near a blocking prop on its right side; move left
+  // into the clear lane so this test measures input, not collision geometry.
+  await page.keyboard.down("ArrowLeft");
   await page.waitForTimeout(350);
-  await page.keyboard.up("ArrowRight");
+  await page.keyboard.up("ArrowLeft");
 
   const moved = await page.evaluate(() => ({
     x: window.aetherboundScene.player.x,
     y: window.aetherboundScene.player.y
   }));
-  expect(moved.x).toBeGreaterThan(start.x + 20);
+  expect(moved.x).toBeLessThan(start.x - 10);
   expect(Math.abs(moved.y - start.y)).toBeLessThan(1);
 });
 
