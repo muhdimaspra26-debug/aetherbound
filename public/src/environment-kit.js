@@ -11,8 +11,11 @@
   ]);
 
   function getRubbleStyle(index) {
-    const key = MATERIAL_SEQUENCE[Math.abs(Math.trunc(index)) % MATERIAL_SEQUENCE.length];
-    return MATERIALS[key];
+    // Indeks negatif berputar secara konsisten; input non-finite kembali ke material pertama.
+    const safeIndex = Number.isFinite(index) ? Math.trunc(index) : 0;
+    const sequenceIndex = ((safeIndex % MATERIAL_SEQUENCE.length) + MATERIAL_SEQUENCE.length)
+      % MATERIAL_SEQUENCE.length;
+    return MATERIALS[MATERIAL_SEQUENCE[sequenceIndex]];
   }
 
   function drawTestEnvironment(scene, world, depth) {
