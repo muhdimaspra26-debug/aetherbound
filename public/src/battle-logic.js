@@ -31,9 +31,31 @@
     };
   }
 
+  // Geometry is independent from Phaser display objects: gameplay tests use
+  // these boxes, while character art can change without changing combat rules.
+  function getHurtbox(actor) {
+    return { left: actor.x - 16, right: actor.x + 16,
+      top: actor.y - 82, bottom: actor.y - 8 };
+  }
+
+  function getAttackHitbox(attacker, range) {
+    return attacker.facing >= 0
+      ? { left: attacker.x + 8, right: attacker.x + range,
+          top: attacker.y - 70, bottom: attacker.y - 20 }
+      : { left: attacker.x - range, right: attacker.x - 8,
+          top: attacker.y - 70, bottom: attacker.y - 20 };
+  }
+
+  function intersectsAabb(a, b) {
+    return a.left <= b.right && a.right >= b.left &&
+      a.top <= b.bottom && a.bottom >= b.top;
+  }
+
   function inFrontAndRange(attacker, target, range) {
     const dx = (target.x - attacker.x) * attacker.facing;
-    return dx >= 0 && dx <= range && Math.abs(target.y - attacker.y) <= COMBAT_RULES.verticalTolerance;
+    if (dx < 0 || dx > range ||
+        Math.abs(target.y - attacker.y) > COMBAT_RULES.verticalTolerance) return false;
+    return intersectsAabb(getAttackHitbox(attacker, range), getHurtbox(target));
   }
 
   function stepBattle(previous, input = {}, deltaMs = 16) {
@@ -111,7 +133,7 @@
     return state;
   }
 
-  const api = Object.freeze({ BATTLE_BOUNDS, COMBAT_RULES, createBattleState, stepBattle, inFrontAndRange });
+  const api = Object.freeze({ BATTLE_BOUNDS, COMBAT_RULES, createBattleState, stepBattle, inFrontAndRange, getHurtbox, getAttackHitbox, intersectsAabb });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.AetherboundBattleLogic = api;
 })(typeof window !== "undefined" ? window : globalThis);
