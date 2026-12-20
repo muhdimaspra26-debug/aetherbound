@@ -232,7 +232,11 @@ new Phaser.Game(config);
 
 const audioToggle = document.getElementById("audio-toggle");
 const audioStatus = document.getElementById("audio-status");
+const audioVolume = document.getElementById("audio-volume");
 const audioManager = AUDIO_MANAGER;
+audioVolume.addEventListener("input", () => {
+  audioManager.setVolume("master", Number(audioVolume.value) / 100);
+});
 
 async function unlockGameAudio() {
   const unlocked = await audioManager.unlock();
