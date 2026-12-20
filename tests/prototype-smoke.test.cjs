@@ -32,6 +32,9 @@ test("mobile controls are present and styled", () => {
   }
   assert.match(html, /id="interact"/);
   assert.match(css, /touch-controls/);
+  assert.match(css, /audio-controls\s*\{[^}]*flex-wrap:\s*wrap/s);
+  assert.match(css, /@media \(min-width:\s*700px\)/);
+  assert.match(html, /name="viewport" content="width=device-width, initial-scale=1"/);
 });
 
 test("exploration interactions, dialogue and objectives exist", () => {
