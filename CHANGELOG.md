@@ -8,12 +8,12 @@ Tanggal menggunakan YYYY-MM-DD.
 - Membuat prototype eksplorasi Phaser 3 versi 0.1 dan menyiapkan folder public/ untuk deployment.
 - Deployment Cloudflare Workers berhasil; workers.dev diaktifkan.
 - Website 0.1 berhasil dimuat di browser Android; pengguna mengonfirmasi kontrol sentuh dan interaksi penanda berhasil.
-- Prototype 0.2 menambahkan sistem interaksi reusable untuk NPC, terminal, dan penanda.
-- Prototype 0.2 menambahkan dialog multi-halaman, indikator target terdekat, dan lampu ambient.
+- Prototype 0.2 menambahkan sistem interaksi reusable untuk NPC, terminal, dan penanda, serta dialog multi-halaman.
 - Pengguna mengonfirmasi NPC, dialog, dan terminal versi 0.2 berhasil digunakan.
 - Prototype 0.3 menambahkan panel pelacak tiga objektif eksplorasi uji.
-- Pemeriksaan sintaks JavaScript prototype 0.3 berhasil.
-- Deployment dan pengujian runtime prototype 0.3 menunggu verifikasi.
+- Pengguna mengonfirmasi Prototype 0.3 berhasil digunakan.
+- Prototype 0.4 menambahkan collision sederhana antara pemain dan delapan reruntuhan penghalang.
+- Pemeriksaan sintaks JavaScript prototype 0.4 berhasil; deployment dan pengujian runtime menunggu verifikasi.
 
 ## 2026-12-20
 - Repository GitHub private aetherbound terhubung ke konektor GitHub ChatGPT.
