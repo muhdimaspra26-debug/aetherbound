@@ -1,7 +1,7 @@
 # NEXT TASK — AETHERBOUND
 
 ## Milestone terakhir
-GitHub Actions runs #91–#102 berhasil penuh: Node smoke tests, instalasi Chromium, dan Playwright E2E. Runs #103 dan #105 sedang menjalankan E2E; #106–#107 telah melewati smoke tests dan sedang memasang Chromium.
+GitHub Actions runs #91–#107 berhasil penuh. Runs #108–#109 telah melewati smoke tests dan instalasi Chromium, E2E masih berjalan; #110–#111 sedang memvalidasi perubahan material registry.
 
 Perubahan terbaru:
 - Menambahkan detail lantai industri modular non-canon pada environment kit: panel, jalur kabel, marka keselamatan, dan baut dekoratif.
@@ -12,10 +12,11 @@ Perubahan terbaru:
 - Memoles responsive layout DOM, safe-area inset, fokus keyboard, dan ukuran kontrol pada layar kecil.
 - Menambah E2E untuk memeriksa overflow horizontal serta ukuran target sentuh pada viewport 390px dan 320px.
 - Memoles skin UI prototype: palet teal/metal/gold, topbar, panel audio, tombol berlapis, dan dukungan prefers-reduced-motion.
+- Memusatkan empat variasi material rubble placeholder dalam registry immutable; pemilihan style deterministik dan tidak mengubah collision.
 - Mencatat panduan skala placeholder sementara (grid 48 unit) tanpa mengunci ukuran aset final.
 
 ## Tugas berikutnya
-1. Verifikasi penyelesaian runs #103–#107 dan periksa hasil browser E2E.
+1. Verifikasi penyelesaian runs #108–#111 dan periksa hasil browser E2E.
 2. Audit visual runtime desktop dan viewport mobile Chromium; cek keterbacaan props dan UI pada ukuran sempit.
 3. Lanjutkan kit visual eksplorasi non-canon: material sheet, modular props, dan aturan skala; jangan mengganti placeholder dengan aset final tanpa arahan produksi yang jelas.
 3. Siapkan pipeline aset audio berlisensi. Jangan menambahkan musik/ambience final sebelum arahan produksi disetujui.
