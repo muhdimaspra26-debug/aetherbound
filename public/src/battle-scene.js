@@ -161,6 +161,18 @@
       this.enemyVisual.torso.setFillStyle(this.state.enemy.hitFlash > 0 ? 0xffffff : 0xc9826d);
       this.syncCombatPose(this.enemyVisual, this.state.enemy);
       this.enemyVisual.root.setRotation(0);
+      for (const entry of this.allyVisuals) {
+        const actor = this.state.allies.find(item => item.id === entry.id);
+        if (!actor) continue;
+        const visual = entry.visual;
+        visual.root.setPosition(actor.x, actor.y);
+        visual.root.setScale(actor.facing, 1);
+        visual.root.setDepth(10 + actor.y + (entry.id === "test-ally-01" ? 0 : 1));
+        visual.torso.setFillStyle(actor.hitFlash > 0 ? 0xffffff :
+          (entry.id === "test-ally-01" ? 0x7eabd0 : 0xc1a16c));
+        visual.root.setAlpha(actor.hp > 0 ? 1 : 0.35);
+        this.syncCombatPose(visual, actor);
+      }
       this.telegraphLabel.setPosition(this.state.enemy.x, this.state.enemy.y - 112);
       this.telegraphLabel.setVisible(this.state.enemy.telegraphMs > 0);
       this.telegraphLabel.setDepth(1000 + this.state.enemy.y);
@@ -169,7 +181,8 @@
 
     playCombatFeedback(previous, current, input) {
       if (!this.audio) return;
-      if (input.attack && current.player.attackMs > 0 && previous.player.attackCooldown <= 0) {
+      if (current.player.attackMs > 0 && previous.player.attackMs <= 0 &&
+          previous.player.attackCooldown <= 0) {
         this.audio.playTone({ frequency: 185, duration: 0.11, wave: "sawtooth", bus: "sfx" });
         this.audio.playTone({ frequency: 420, duration: 0.07, wave: "triangle", bus: "sfx" });
       }
