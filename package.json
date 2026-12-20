@@ -1,0 +1,13 @@
+{
+  "name": "aetherbound-prototype",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Aetherbound browser prototype checks",
+  "scripts": {
+    "test:smoke": "node --test tests/prototype-smoke.test.cjs",
+    "test:e2e": "playwright test --config=playwright.config.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}
