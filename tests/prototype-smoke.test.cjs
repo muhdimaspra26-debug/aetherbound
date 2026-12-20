@@ -12,6 +12,8 @@ const worldConfigSource = fs.readFileSync("public/src/world-config.js", "utf8");
 const world = require("../public/src/world-config.js");
 const environmentSource = fs.readFileSync("public/src/environment-kit.js", "utf8");
 const environment = require("../public/src/environment-kit.js");
+const audioSource = fs.readFileSync("public/src/audio-manager.js", "utf8");
+const audio = require("../public/src/audio-manager.js");
 
 test("game JavaScript parses without syntax errors", () => {
   assert.doesNotThrow(() => new vm.Script(game));
@@ -139,6 +141,26 @@ test("world config exposes a browser global and has valid syntax", () => {
   const sandbox = {};
   vm.runInNewContext(worldConfigSource, sandbox);
   assert.equal(sandbox.AetherboundWorld.tileSize, 48);
+});
+
+test("audio manager exposes safe browser and Node API with volume, mute and tone controls", async () => {
+  assert.doesNotThrow(() => new vm.Script(audioSource));
+  assert.equal(typeof audio.createAudioManager, "function");
+  assert.deepEqual({ ...audio.defaultVolumes }, { master: 0.65, music: 0.7, ambience: 0.35, sfx: 0.3 });
+  const silentHost = {};
+  const manager = audio.createAudioManager(silentHost);
+  assert.equal(await manager.unlock(), false);
+  assert.equal(manager.getState().supported, false);
+  assert.equal(manager.playTone(), false);
+  assert.equal(manager.setVolume("master", 2), true);
+  assert.equal(manager.getState().volumes.master, 1);
+  assert.equal(manager.setVolume("unknown", 0.5), false);
+  assert.equal(manager.toggleMuted(), true);
+  assert.equal(manager.getState().muted, true);
+  assert.match(html, /src="src\/audio-manager.js"/);
+  assert.match(main, /window\.AetherboundAudio\.createAudioManager/);
+  assert.match(main, /unlockGameAudio/);
+  assert.match(css, /audio-controls/);
 });
 
 test("environment kit is shared by browser and Node and uses configured props/lights", () => {
