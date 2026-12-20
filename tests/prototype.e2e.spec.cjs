@@ -97,7 +97,7 @@ test("NPC interaction opens, advances and closes dialogue while completing its t
   await expect.poll(() => page.evaluate(() => window.aetherboundScene.dialog)).toBe(null);
 });
 
-test("mobile-sized viewport exposes touch controls and directional input moves the player", async ({ page }) => {
+test("mobile viewport and simulated touchscreen input move the player with touch controls", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const controls = page.locator(".touch-controls");
   const left = page.locator('[data-dir="left"]');
@@ -107,10 +107,17 @@ test("mobile-sized viewport exposes touch controls and directional input moves t
 
   const before = await getPlayerPosition(page);
   const box = await left.boundingBox();
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  await page.mouse.down();
+  const touchX = box.x + box.width / 2;
+  const touchY = box.y + box.height / 2;
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true });
+  await cdp.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [{ x: touchX, y: touchY, id: 1 }]
+  });
   await page.waitForTimeout(300);
-  await page.mouse.up();
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await cdp.detach();
 
   const after = await getPlayerPosition(page);
   expect(after.x).toBeLessThan(before.x - 10);
