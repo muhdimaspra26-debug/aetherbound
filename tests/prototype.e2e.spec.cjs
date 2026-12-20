@@ -287,3 +287,45 @@ test("side-view battle prototype launches, damages a target, and returns to expl
   await expect.poll(() => page.evaluate(() => Boolean(window.aetherboundScene?.player))).toBe(true);
   await expect(page.locator("#battle-launch")).toBeVisible();
 });
+
+
+test("side-view battle supports mobile D-pad movement and held guard input", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator("#battle-launch").click();
+  await expect(page.locator("#battle-ui")).toBeVisible();
+  await expect(page.locator(".touch-controls")).toBeVisible();
+
+  const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.x);
+  const right = await page.locator('[data-dir="right"]').boundingBox();
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true });
+  await cdp.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [{ x: right.x + right.width / 2, y: right.y + right.height / 2, id: 1 }]
+  });
+  await page.waitForTimeout(240);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  const after = await page.evaluate(() => window.aetherboundBattleScene.state.player.x);
+  expect(after).toBeGreaterThan(before + 10);
+
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.state = {
+      ...scene.state,
+      enemy: { ...scene.state.enemy, x: scene.state.player.x + 40, facing: -1, attackCooldown: 0 }
+    };
+  });
+  const guard = await page.locator("#battle-guard").boundingBox();
+  await cdp.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [{ x: guard.x + guard.width / 2, y: guard.y + guard.height / 2, id: 2 }]
+  });
+  await page.waitForTimeout(80);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await cdp.detach();
+
+  const hp = await page.evaluate(() => window.aetherboundBattleScene.state.player.hp);
+  expect(hp).toBe(97);
+  await page.locator("#battle-exit").click();
+  await expect(page.locator("#battle-ui")).toBeHidden();
+});
