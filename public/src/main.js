@@ -261,6 +261,9 @@ const game = new Phaser.Game(config);
 const battleLaunch = document.getElementById("battle-launch");
 const battleUi = document.getElementById("battle-ui");
 battleLaunch.addEventListener("click", () => {
+  document.querySelectorAll("[data-party-command]").forEach(select => {
+    select.value = "AUTO";
+  });
   document.body.classList.add("battle-active");
   battleUi.hidden = false;
   // ScenePlugin.start queues the outgoing shutdown and incoming start as one transition.
