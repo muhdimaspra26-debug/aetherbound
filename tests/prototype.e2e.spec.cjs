@@ -147,6 +147,25 @@ test("mobile viewport and simulated touchscreen input move the player with touch
   expect(Math.abs(after.y - before.y)).toBeLessThan(1);
 });
 
+test("mobile interaction button supports pointer and keyboard activation", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => {
+    window.aetherboundScene.player.setPosition(445, 205);
+  });
+  await page.waitForTimeout(80);
+
+  const interact = page.locator("#interact");
+  await interact.click();
+  await expect.poll(() => page.evaluate(() => window.aetherboundScene.dialog?.id)).toBe("test_npc");
+
+  await interact.focus();
+  await interact.press("Enter");
+  await expect.poll(() => page.evaluate(() => window.aetherboundScene.dialogPage)).toBe(1);
+
+  await interact.press("Enter");
+  await expect.poll(() => page.evaluate(() => window.aetherboundScene.dialog)).toBe(null);
+});
+
 test("audio mute button and master volume slider update the shared audio manager", async ({ page }) => {
   const toggle = page.locator("#audio-toggle");
   const slider = page.locator("#audio-volume");
