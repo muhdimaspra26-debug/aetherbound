@@ -295,11 +295,21 @@ async function unlockGameAudio() {
 
 audioToggle.addEventListener("click", async () => {
   await unlockGameAudio();
+  const state = audioManager.getState();
+  // Never claim audio is active when the browser/device could not unlock it.
+  if (!state.supported || !state.unlocked) {
+    audioManager.setMuted(true);
+    audioToggle.textContent = "AUDIO: TIDAK TERSEDIA";
+    audioToggle.setAttribute("aria-pressed", "false");
+    audioStatus.textContent = !state.supported
+      ? "Perangkat/browser tidak mendukung audio — game tetap berjalan"
+      : "Audio belum dapat diaktifkan — coba lagi setelah interaksi";
+    return;
+  }
   const muted = audioManager.toggleMuted();
   audioToggle.textContent = muted ? "AUDIO: MATI" : "AUDIO: AKTIF";
   audioToggle.setAttribute("aria-pressed", String(!muted));
-  audioStatus.textContent = muted ? "Audio dibisukan" :
-    (audioManager.getState().unlocked ? "Audio siap" : "Audio tidak tersedia — game tetap berjalan");
+  audioStatus.textContent = muted ? "Audio dibisukan" : "Audio siap";
   if (!muted) audioManager.playTone({ frequency: 740, duration: 0.08 });
 });
 
