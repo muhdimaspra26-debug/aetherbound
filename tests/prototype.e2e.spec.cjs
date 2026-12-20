@@ -314,13 +314,15 @@ test("side-view battle supports mobile D-pad movement and held guard input", asy
       scene.__inputProbe.push({ input: { ...input }, delta });
       return step(state, input, delta);
     } };
-    const originalUpdate = scene.update.bind(scene);
-    scene.__frameProbe = { count: 0, errors: [] };
-    scene.update = (time, delta) => {
-      scene.__frameProbe.count += 1;
-      try { return originalUpdate(time, delta); }
-      catch (error) { scene.__frameProbe.errors.push(String(error?.stack || error)); throw error; }
-    };
+    scene.__frameProbe = { count: 0, updateEvents: 0, postUpdateEvents: 0, errors: [] };
+    scene.events.on("update", () => { scene.__frameProbe.updateEvents += 1; });
+    scene.events.on("postupdate", () => { scene.__frameProbe.postUpdateEvents += 1; });
+    scene.events.on("shutdown", () => { scene.__frameProbe.shutdown = true; });
+    scene.__frameProbe.active = scene.sys.isActive();
+    scene.__frameProbe.status = scene.sys.settings.status;
+    window.addEventListener("error", event => {
+      scene.__frameProbe.errors.push(String(event.error?.stack || event.message));
+    });
   });
   const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.x);
   const right = await rightButton.evaluate(element => {
@@ -403,7 +405,9 @@ test("side-view battle supports vertical lane movement and lane-aware attacks", 
     input: window.AetherboundBattleInputState.up,
     samples: window.aetherboundBattleScene.__inputProbe.slice(-8),
     elapsedMs: window.aetherboundBattleScene.state.elapsedMs,
-    frameProbe: window.aetherboundBattleScene.__frameProbe
+    frameProbe: window.aetherboundBattleScene.__frameProbe,
+    active: window.aetherboundBattleScene.sys.isActive(),
+    status: window.aetherboundBattleScene.sys.settings.status
   }));
   console.log("BATTLE_KEY_INPUT_PROBE", JSON.stringify(during));
   await page.keyboard.up("ArrowUp");
