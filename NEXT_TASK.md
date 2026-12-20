@@ -1,7 +1,7 @@
 # NEXT TASK — AETHERBOUND
 
 ## Milestone terakhir
-Fondasi Battle Prototype side-view non-canon sudah ditambahkan sebagai scene Phaser terpisah dari eksplorasi.
+Fondasi party logic telah diperketat: ID rekrut dinormalisasi, target FOCUS wajib berupa ID non-kosong, dan pembaruan state diuji immutable. Battle Prototype tetap non-canon dan terpisah dari eksplorasi.
 
 ## Implementasi battle yang tersedia
 - Arena side-view industrial generik dan dua dummy teknis.
@@ -15,20 +15,19 @@ Fondasi Battle Prototype side-view non-canon sudah ditambahkan sebagai scene Pha
 - Tombol serang UI kini memproses aksi secara deterministik, bukan hanya mengantre input untuk frame berikutnya.\n- Dodge dengan cooldown dan jendela evasi; telegraph visual sebelum serangan lawan dilepaskan.\n- Geometri hitbox/hurtbox terpisah dari visual Phaser.\n- Modul party logic: roster 15, party aktif 3, perintah AUTO/ATTACK/DEFEND/FOCUS; belum dihubungkan ke battle runtime.
 
 ## Validasi terakhir
-- Run #145: seluruh workflow berhasil — smoke tests, instalasi Chromium, dan browser E2E.
-- Run #143–#144: 12 tes browser lama lulus; tes battle gagal karena serangan UI tidak mengurangi HP sesuai ekspektasi. Jalur serangan tombol telah diperbaiki di commit setelahnya; wajib verifikasi run #145 sebelum menyatakan battle lulus.
+- Run #160: smoke tests dan instalasi Chromium berhasil; browser E2E menghasilkan 13 lulus dan 3 gagal.
+- Regresi yang perlu diperbaiki: D-pad sentuh battle tidak menggerakkan pemain, input keyboard untuk lane tidak mengubah Y, dan telegraph serangan lawan tidak terinisiasi pada skenario E2E dodge.
+- Run #145 adalah validasi penuh terakhir; jangan menganggap run #160 lulus.
 - Smoke tests menguji logika helper, bukan browser runtime.
 - Playwright CI menguji Chromium desktop/viewport emulasi dan simulasi touchscreen; bukan perangkat Android fisik.
 - Jangan menyatakan Cloudflare deployment berhasil tanpa verifikasi deployment tersendiri.
 
 ## Prioritas berikutnya
-1. Selesaikan dan periksa browser E2E run #145; diagnosis log bila gagal.
-2. Tambah E2E untuk kontrol battle di viewport mobile: D-pad bergerak, serang, guard tekan/tahan, dan tombol keluar.
-3. Perbaiki model tempur menjadi lane/depth-aware: pemain dan lawan dapat berpindah pada sumbu kedalaman arena, dan serangan hanya mengenai target dalam toleransi lane. Jangan ubah skala dunia eksplorasi.
-4. Tambahkan dodge teknis dan telegraph serangan lawan setelah validasi input stabil.
-5. Tambahkan hitbox/hurtbox terpisah dari visual dummy dan tes untuk edge/range/lane.
-6. Setelah fondasi battle stabil, rancang API party tiga anggota dan perintah taktis tanpa mengunci balancing final atau identitas karakter.
-7. Lanjutkan audit visual dan audio; aset final menunggu persetujuan art direction dan pipeline.
+1. Diagnosis dan perbaiki tiga kegagalan browser E2E run #160 (D-pad, lane keyboard, telegraph dodge); pertahankan tes yang benar-benar menguji input browser.
+2. Jalankan ulang seluruh workflow hingga smoke, Chromium, dan E2E lulus.
+3. Integrasikan party roster/active slots ke battle runtime setelah input battle stabil, termasuk perilaku AUTO/ATTACK/DEFEND/FOCUS yang dapat diuji.
+4. Tambahkan E2E party HUD dan perintah taktis pada viewport mobile.
+5. Lanjutkan audit visual/audio; aset final menunggu persetujuan art direction dan pipeline.
 
 ## Pipeline aset
 Spesifikasi teknis tersedia di `ASSET_PIPELINE_SPEC.md`. Tidak ada aset produksi yang disetujui/dibuat melalui milestone ini.

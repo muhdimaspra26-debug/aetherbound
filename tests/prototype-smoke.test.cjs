@@ -476,3 +476,23 @@ test("party tactical commands are restricted to active members and valid targets
   assert.equal(partyLogic.setMemberCommand(state, "not-active", "ATTACK").reason, "member-not-active");
   assert.equal(partyLogic.setMemberCommand(state, "ally-1", "FOCUS").reason, "invalid-command");
 });
+
+
+test("party updates are immutable and reject malformed IDs or focus targets", () => {
+  const original = partyLogic.createPartyState();
+  const recruited = partyLogic.recruitMember(original, "  ally-immutable  ");
+  assert.equal(recruited.ok, true);
+  assert.deepEqual(original.roster, ["kaelen"]);
+  assert.ok(recruited.state.roster.includes("ally-immutable"));
+  assert.equal(partyLogic.recruitMember(recruited.state, "ally-immutable").reason, "already-recruited");
+  assert.equal(partyLogic.recruitMember(original, "   ").reason, "invalid-id");
+
+  const active = partyLogic.setActiveParty(recruited.state, ["kaelen", "ally-immutable"]);
+  const invalidFocus = partyLogic.setMemberCommand(active.state, "ally-immutable", "FOCUS", "   ");
+  assert.equal(invalidFocus.ok, false);
+  assert.equal(invalidFocus.reason, "invalid-command");
+  const focus = partyLogic.setMemberCommand(active.state, "ally-immutable", "FOCUS", " enemy-dummy ");
+  assert.equal(focus.ok, true);
+  assert.equal(focus.state.commands["ally-immutable"].targetId, "enemy-dummy");
+  assert.equal(active.state.commands["ally-immutable"].type, "AUTO");
+});

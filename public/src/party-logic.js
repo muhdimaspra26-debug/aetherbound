@@ -15,6 +15,7 @@
     if (typeof memberId !== "string" || !memberId.trim()) {
       return { ok: false, reason: "invalid-id", state: previous };
     }
+    memberId = memberId.trim();
     if (previous.roster.includes(memberId)) {
       return { ok: false, reason: "already-recruited", state: previous };
     }
@@ -45,7 +46,8 @@
     if (!previous.active.includes(memberId)) {
       return { ok: false, reason: "member-not-active", state: previous };
     }
-    if (!COMMANDS.includes(type) || (type === "FOCUS" && !targetId)) {
+    if (!COMMANDS.includes(type) || (type === "FOCUS" &&
+        (typeof targetId !== "string" || !targetId.trim()))) {
       return { ok: false, reason: "invalid-command", state: previous };
     }
     return {
@@ -55,7 +57,7 @@
         ...previous,
         commands: {
           ...previous.commands,
-          [memberId]: { type, targetId: type === "FOCUS" ? targetId : null }
+          [memberId]: { type, targetId: type === "FOCUS" ? targetId.trim() : null }
         }
       }
     };

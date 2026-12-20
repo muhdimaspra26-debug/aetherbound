@@ -40,7 +40,7 @@
 Workflow `.github/workflows/prototype-check.yml` menjalankan:
 1. `npm run test:smoke` — tes struktur, sintaks, dan logika helper dengan Node.js.
 2. `npm run test:e2e` — uji browser Chromium menggunakan Playwright.
-**Validasi historis:** Run #130 berhasil penuh pada smoke tests, instalasi Chromium, dan browser E2E untuk DOM overlay. Run #145: seluruh workflow (smoke, Chromium, browser E2E) berhasil setelah perbaikan tombol serang. Runs #149–#159 memuat beberapa kegagalan/pending ketika dodge, telegraph, lane, dan hitbox ditambahkan; smoke tests pada beberapa run terbaru lulus, tetapi hasil E2E terbaru belum terkonfirmasi. Beberapa run tampak tertahan pada instalasi Chromium/E2E; jangan menganggapnya sukses. Tes browser CI bukan pengganti pengujian Android fisik.
+**Validasi terbaru:** Run #160 menjalankan smoke tests dan instalasi Chromium dengan sukses, tetapi browser E2E gagal: 13 tes lulus dan 3 gagal. Kegagalan terisolasi pada input D-pad sentuh saat battle, gerak lane melalui keyboard, dan inisiasi telegraph dodge. Run #145 sebelumnya tetap menjadi validasi penuh terakhir; jangan menyatakan battle runtime terbaru lulus sebelum tiga regresi ini diperbaiki. Tes browser CI bukan pengganti pengujian Android fisik.
 
 ## Belum dibuat
 - [x] Verifikasi workflow Playwright run #79: smoke tests, instalasi Chromium, dan browser E2E berhasil.
@@ -56,6 +56,7 @@ Workflow `.github/workflows/prototype-check.yml` menjalankan:
 - [x] Fondasi Battle Prototype side-view non-canon: arena uji, dummy pemain/lawan, gerak horizontal dan lane/depth, serangan berbasis arah/jarak/lane, cooldown, guard, AI mendekat dan menyelaraskan lane, HP HUD, dan keluar kembali ke eksplorasi.
 - [x] Battle lane/depth movement dengan batas Y, depth sorting dummy, validasi serangan berdasarkan toleransi lane, dan AI penyelarasan lane; smoke tests ditambahkan.
 - [x] Fondasi logika party: roster maksimal 15 (Kaelen + 14 slot ally), maksimal 3 anggota aktif, dan perintah AUTO/ATTACK/DEFEND/FOCUS dengan validasi target; belum terhubung ke simulasi tempur.
+- [x] Memperketat normalisasi ID anggota dan validasi target FOCUS agar input kosong/spasi tidak masuk ke state party; menambah tes immutability dan validasi input.
 - [x] Geometri hitbox/hurtbox terpisah, dodge, dan telegraph tersedia pada battle logic; validasi browser terbaru masih menunggu hasil workflow.
 - [ ] Animasi tempur produksi, integrasi party ke battle runtime, save, backend, dan aset visual/audio produksi.
 
