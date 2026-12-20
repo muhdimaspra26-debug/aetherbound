@@ -24,6 +24,7 @@ window.addEventListener("blur", () => {
 const { resolveMovement, completeQuestObjective, getQuestProgress, advanceDialog, findNearestInteractable } = window.AetherboundLogic;
 const AUDIO_MANAGER = window.AetherboundAudio.createAudioManager(window);
 AUDIO_MANAGER.setMuted(true);
+window.AetherboundAudioManager = AUDIO_MANAGER;
 
 class ExplorationScene extends Phaser.Scene {
   constructor() { super("ExplorationScene"); }
