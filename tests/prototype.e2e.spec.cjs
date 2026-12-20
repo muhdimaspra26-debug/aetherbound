@@ -314,6 +314,13 @@ test("side-view battle supports mobile D-pad movement and held guard input", asy
       scene.__inputProbe.push({ input: { ...input }, delta });
       return step(state, input, delta);
     } };
+    const originalUpdate = scene.update.bind(scene);
+    scene.__frameProbe = { count: 0, errors: [] };
+    scene.update = (time, delta) => {
+      scene.__frameProbe.count += 1;
+      try { return originalUpdate(time, delta); }
+      catch (error) { scene.__frameProbe.errors.push(String(error?.stack || error)); throw error; }
+    };
   });
   const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.x);
   const right = await rightButton.evaluate(element => {
@@ -387,7 +394,8 @@ test("side-view battle supports vertical lane movement and lane-aware attacks", 
     y: window.aetherboundBattleScene.state.player.y,
     input: window.AetherboundBattleInputState.up,
     samples: window.aetherboundBattleScene.__inputProbe.slice(-8),
-    elapsedMs: window.aetherboundBattleScene.state.elapsedMs
+    elapsedMs: window.aetherboundBattleScene.state.elapsedMs,
+    frameProbe: window.aetherboundBattleScene.__frameProbe
   }));
   console.log("BATTLE_KEY_INPUT_PROBE", JSON.stringify(during));
   await page.keyboard.up("ArrowUp");
