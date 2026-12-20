@@ -461,6 +461,15 @@ test("battle runtime controls a three-member party and tactical orders", async (
   expect(initial.active).toHaveLength(3);
   expect(initial.allies).toEqual(["test-ally-01", "test-ally-02"]);
   expect(initial.slots).toBe(3);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobileParty = await page.evaluate(() => ({
+    overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    commandHeight: document.querySelector('[data-party-command="test-ally-01"]').getBoundingClientRect().height,
+    allyVisuals: window.aetherboundBattleScene.allyVisuals.length
+  }));
+  expect(mobileParty.overflow).toBe(false);
+  expect(mobileParty.commandHeight).toBeGreaterThanOrEqual(40);
+  expect(mobileParty.allyVisuals).toBe(2);
 
   await page.locator('[data-party-command="test-ally-01"]').selectOption("ATTACK");
   await page.locator('[data-party-command="test-ally-02"]').selectOption("DEFEND");
