@@ -18,7 +18,7 @@
 
   function makeCombatant(id, side, x, hp, speed) {
     return { id, side, x, y: BATTLE_BOUNDS.groundY, hp, maxHp: hp, speed,
-      facing: side === "player" ? 1 : -1, attackCooldown: 0, hitFlash: 0, guarding: false,
+      facing: side === "player" ? 1 : -1, attackCooldown: 0, attackMs: 0, hitFlash: 0, guarding: false,
       dodgeCooldown: 0, dodgeMs: 0, telegraphMs: 0 };
   }
 
@@ -69,6 +69,7 @@
     };
     for (const actor of [state.player, state.enemy]) {
       actor.attackCooldown = Math.max(0, actor.attackCooldown - dt);
+      actor.attackMs = Math.max(0, actor.attackMs - dt);
       actor.hitFlash = Math.max(0, actor.hitFlash - dt);
       actor.guarding = false;
       actor.dodgeCooldown = Math.max(0, actor.dodgeCooldown - dt);
@@ -94,6 +95,7 @@
 
     if (input.attack && state.player.attackCooldown <= 0) {
       state.player.attackCooldown = COMBAT_RULES.playerCooldownMs;
+      state.player.attackMs = 190;
       if (inFrontAndRange(state.player, state.enemy, COMBAT_RULES.playerRange)) {
         state.enemy.hp = Math.max(0, state.enemy.hp - COMBAT_RULES.playerDamage);
         state.enemy.hitFlash = 150;
@@ -117,6 +119,7 @@
       } else if (state.enemy.telegraphMs <= dt) {
         state.enemy.telegraphMs = 0;
         state.enemy.attackCooldown = COMBAT_RULES.enemyCooldownMs;
+        state.enemy.attackMs = 240;
         if (state.player.dodgeMs <= 0) {
           const damage = Math.max(1, Math.round(COMBAT_RULES.enemyDamage *
             (state.player.guarding ? COMBAT_RULES.guardMultiplier : 1)));
