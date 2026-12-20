@@ -5,7 +5,7 @@ Titik awal untuk AI/sesi berikutnya. Baca dokumen wajib sebelum mengubah kode at
 ## Identitas
 - Nama: Aetherbound
 - Jenis: Original Adventure Story RPG
-- Status: Fondasi proyek; audit awal arsip lore selesai; implementasi game belum dimulai.
+- Status: Prototype eksplorasi browser 0.1 disiapkan untuk Cloudflare Workers Builds; deployment belum diverifikasi.
 - Repository: muhdimaspra26-debug/aetherbound
 - Branch: main
 
@@ -25,8 +25,13 @@ README.md, PROJECT_STATUS.md, NEXT_TASK.md, GAME_DESIGN.md, LORE_DATABASE.md, TE
 - Leaderboard global direncanakan; PvP langsung bukan prioritas awal.
 - Inspirasi hanya tingkat konsep; IP dan aset harus orisinal.
 
-## Teknologi
-Target browser Android dan PC; Phaser 3 + JavaScript + HTML5; Cloudflare Pages untuk frontend; Workers, D1, R2 hanya bila dibutuhkan. Bangun prototype kecil dahulu.
+## Teknologi dan deployment
+- Target browser Android dan PC.
+- Phaser 3 + JavaScript + HTML5.
+- File game untuk deployment berada di public/.
+- wrangler.jsonc menerbitkan ./public sebagai static assets.
+- Cloudflare Workers Builds: Build command kosong; Deploy command npx wrangler deploy.
+- Workers, D1, dan R2 ditambahkan hanya bila kebutuhan backend/data/aset sudah jelas.
 
 ## Cara bekerja dengan pemilik
 Pemilik pemula dalam pemrograman, menggunakan ChatGPT Free dan perangkat Android. Gunakan Bahasa Indonesia sederhana, satu langkah kecil setiap kali. Hindari salin-tempel kode panjang bila GitHub connector dapat mengubah file. Jelaskan dan verifikasi perubahan. Jangan mengubah desain/lore tanpa persetujuan.
