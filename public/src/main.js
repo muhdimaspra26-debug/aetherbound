@@ -23,29 +23,8 @@ class ExplorationScene extends Phaser.Scene {
   }
 
   drawWorld() {
-    const g = this.add.graphics().setDepth(DEPTH.ground);
-    g.fillStyle(0x1c2d38, 1).fillRect(0, 0, WORLD.width, WORLD.height);
-    g.lineStyle(1, 0x2b414d, 0.8);
-    for (let x = 0; x <= WORLD.width; x += WORLD.tileSize) g.lineBetween(x, 0, x, WORLD.height);
-    for (let y = 0; y <= WORLD.height; y += WORLD.tileSize) g.lineBetween(0, y, WORLD.width, y);
-
-    g.fillStyle(0x293d46, 1).fillEllipse(480, 270, 330, 180);
-    g.fillStyle(0x344d55, 1).fillEllipse(480, 270, 230, 112);
-    g.lineStyle(3, 0x5c7780, 0.8).strokeEllipse(480, 270, 330, 180);
-
-    // Reruntuhan dekoratif sekaligus penghalang sederhana untuk uji collision.
+    this.environment = window.AetherboundEnvironment.drawTestEnvironment(this, WORLD, DEPTH);
     this.obstacles = WORLD.obstacles;
-    this.obstacles.forEach(([x,y]) => {
-      g.fillStyle(0x52636a, 1).fillRect(x-15,y-9,30,18);
-      g.lineStyle(2, 0x80939a, 0.8).strokeRect(x-15,y-9,30,18);
-    });
-
-    // Lampu lingkungan dekoratif untuk memberi sedikit kehidupan pada arena.
-    [[90,260],[870,280],[300,80],[700,470]].forEach(([x,y], index) => {
-      const light = this.add.circle(x, y, 3, 0x8dd9d0, 0.65);
-      this.tweens.add({ targets: light, alpha: 0.18, duration: 900 + index * 170,
-        yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
-    });
   }
 
   createPlayer() {
@@ -112,7 +91,7 @@ class ExplorationScene extends Phaser.Scene {
 
   registerInteractable(data) {
     const marker = this.add.circle(data.x, data.y - 48, 5, 0xf2d58a, 0.9)
-      .setStrokeStyle(1, 0xfff0c4).setVisible(false);
+      .setStrokeStyle(1, 0xfff0c4).setDepth(DEPTH.markerBase + data.y).setVisible(false);
     this.interactables.push({ ...data, marker });
   }
 
@@ -138,7 +117,7 @@ class ExplorationScene extends Phaser.Scene {
     }).setDepth(DEPTH.dialog + 1).setVisible(false);
     this.dialogHint = this.add.text(880, 486, "INTERAKSI / E / SPACE  •  LANJUT", {
       fontFamily: "monospace", fontSize: "11px", color: "#a9bbc5"
-    }).setOrigin(1, 0.5).setDepth(41).setVisible(false);
+    }).setOrigin(1, 0.5).setDepth(DEPTH.dialog + 1).setVisible(false);
   }
 
 
