@@ -3,14 +3,14 @@
 Tanggal menggunakan YYYY-MM-DD.
 
 ## 2026-12-21
-- Menerima dan memeriksa arsip Aetherbound_Project_Data_Lengkap.zip (28 file).
-- Meninjau outline Grand Plot dan Season 1–4, Web Novel Bab 1–10, profil karakter, daftar aset, spesifikasi DCR dan Omni-Anchor, re-konsep The Weaver, DOCX kompilasi, serta draft lama.
-- Menambahkan LORE_DATABASE.md berisi ringkasan lore berbasis sumber, prioritas versi, dan konflik yang belum diputuskan.
-- Memperbarui status proyek, tugas berikutnya, dan panduan handover.
-- Belum ada implementasi game atau deployment yang diverifikasi.
+- Menerima dan meninjau arsip Aetherbound_Project_Data_Lengkap.zip (28 file).
+- Menambahkan LORE_DATABASE.md berisi ringkasan sumber dan konflik lore terbuka.
+- Membuat prototype eksplorasi Phaser 3 versi 0.1: index.html, style.css, src/main.js.
+- Prototype mencakup arena placeholder, karakter placeholder, kontrol keyboard/tombol sentuh, dan interaksi penanda.
+- Memperbarui status, technical guide, dan tugas berikutnya.
+- Prototype belum diuji di browser live dan belum di-deploy ke Cloudflare Pages.
 
 ## 2026-12-20
-- Repository GitHub private aetherbound berhasil dihubungkan ke konektor GitHub ChatGPT.
+- Repository GitHub private aetherbound terhubung ke konektor GitHub ChatGPT.
 - README.md diverifikasi dapat dibaca.
-- Menambahkan dokumentasi fondasi proyek: AI handover, status, baseline desain game, dan arah teknis.
-- Belum ada implementasi game atau deployment yang diverifikasi.
+- Menambahkan dokumentasi fondasi proyek.
