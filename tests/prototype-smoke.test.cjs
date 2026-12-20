@@ -290,6 +290,10 @@ test("critical in-game UI uses responsive accessible DOM overlays", () => {
   assert.ok(css.includes("font-size:clamp(14px"));
   assert.ok(game.includes('getElementById("dialog-overlay")'));
   assert.ok(game.includes("this.dialogOverlay.hidden = false"));
+  assert.match(html, /aria-labelledby="dialog-title" aria-describedby="dialog-body" tabindex="-1"/);
+  assert.match(html, /id="dialog-body" aria-live="polite" aria-atomic="true"/);
+  assert.ok(game.includes("this.dialogOverlay.focus()"));
+  assert.ok(game.includes("this.dialogReturnFocus.focus()"));
   assert.ok(game.includes("this.questPanel.textContent"));
   assert.ok(!game.includes("this.add.text("));
 });
