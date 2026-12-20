@@ -201,8 +201,8 @@ class ExplorationScene extends Phaser.Scene {
   }
 
   handleAction() {
-    this.audio?.playTone({ frequency: this.dialog ? 520 : 660, duration: 0.07, bus: "sfx" });
     if (this.dialog) {
+      this.audio?.playTone({ frequency: 520, duration: 0.065, bus: "sfx" });
       const step = advanceDialog(this.dialog, this.dialogPage);
       if (step.closed) this.closeDialog();
       else {
@@ -212,9 +212,17 @@ class ExplorationScene extends Phaser.Scene {
       return;
     }
     if (!this.nearbyTarget) return;
+    const interactionTones = { test_npc: 660, test_terminal: 520, signal_beacon: 780 };
+    this.audio?.playTone({
+      frequency: interactionTones[this.nearbyTarget.id] || 620,
+      duration: 0.085,
+      wave: "triangle",
+      bus: "sfx"
+    });
     this.dialog = this.nearbyTarget;
     if (completeQuestObjective(this.questCompleted, this.dialog.questKey, this.questObjectives)) {
       this.refreshQuestTracker();
+      this.audio?.playTone({ frequency: 960, duration: 0.12, wave: "sine", bus: "sfx" });
     }
     this.dialogPage = 0;
     this.dialogTitle.textContent = this.dialog.name;
@@ -227,6 +235,7 @@ class ExplorationScene extends Phaser.Scene {
   }
 
   closeDialog() {
+    this.audio?.playTone({ frequency: 390, duration: 0.075, wave: "sine", bus: "sfx" });
     this.dialog = null;
     this.dialogOverlay.hidden = true;
     if (this.dialogReturnFocus?.isConnected && typeof this.dialogReturnFocus.focus === "function") {
