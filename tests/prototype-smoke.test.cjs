@@ -211,7 +211,8 @@ test("environment kit is shared by browser and Node and uses configured props/li
   assert.match(environmentSource, /getRubbleStyle/);
   assert.match(environmentSource, /world\.obstacles\.map/);
   assert.match(environmentSource, /world\.lights\.map/);
-  assert.match(environmentSource, /propStyles/);
+  assert.match(environmentSource, /MATERIALS/);
+  assert.match(environmentSource, /MATERIAL_SEQUENCE/);
   assert.match(environmentSource, /floorDetails/);
   assert.match(environmentSource, /strokeRect\(332, 218, 296, 104\)/);
   assert.match(environmentSource, /floorDetails\.lineBetween\(170, 285, 300, 285\)/);
