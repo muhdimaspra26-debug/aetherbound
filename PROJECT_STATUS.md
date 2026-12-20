@@ -1,6 +1,6 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Prototype eksplorasi 0.1 berhasil di-deploy dan diuji pada Android. Kode prototype 0.2 sudah dikirim ke GitHub; deployment otomatis dan pengujian versi 0.2 belum diverifikasi.
+**Status umum:** Prototype 0.2 berhasil digunakan menurut konfirmasi pengguna. Kode prototype 0.3 dengan pelacak objektif eksplorasi telah dikirim ke GitHub; deployment dan pengujian 0.3 belum diverifikasi.
 **Branch:** main
 **Target:** Browser Android dan PC
 
@@ -10,29 +10,26 @@
 - [x] Dokumentasi fondasi, handover, status, dan changelog dibuat.
 - [x] Prototype Phaser 3 tersedia di public/index.html, public/style.css, public/src/main.js.
 - [x] Wrangler menerbitkan hanya folder public sebagai static assets.
-- [x] Cloudflare Workers Builds berhasil menjalankan deployment 0.1; workers.dev diaktifkan.
+- [x] Cloudflare Workers deployment berhasil; workers.dev diaktifkan.
 - [x] Website 0.1 berhasil dibuka pada browser Android.
-- [x] Pengguna mengonfirmasi kontrol sentuh menggerakkan karakter.
-- [x] Pengguna mengonfirmasi interaksi penanda menampilkan pesan.
-- [x] Kode prototype 0.2 ditambahkan: sistem interaksi reusable berbasis data untuk penanda, terminal uji, dan NPC uji.
-- [x] Dialog multi-halaman dengan tombol INTERAKSI / tombol E / SPACE ditambahkan.
-- [x] Gerakan pemain dihentikan selama dialog terbuka.
-- [x] Indikator objek terdekat dan efek cahaya lingkungan sederhana ditambahkan.
-- [x] Label halaman diperbarui menjadi Prototype 0.2.
+- [x] Pengguna mengonfirmasi kontrol sentuh dan interaksi penanda 0.1 berhasil.
+- [x] Prototype 0.2: sistem interaksi reusable untuk penanda, terminal uji, dan NPC uji.
+- [x] Prototype 0.2: dialog multi-halaman, tombol INTERAKSI / E / SPACE, indikator objek terdekat.
+- [x] Pengguna mengonfirmasi fitur interaksi NPC, dialog, dan terminal versi 0.2 berhasil digunakan.
+- [x] Prototype 0.3: pelacak tiga objektif eksplorasi uji (NPC, terminal, penanda) ditambahkan.
+- [x] Pemeriksaan sintaks JavaScript prototype 0.3 berhasil.
 
 ## Belum diverifikasi
-- [ ] Cloudflare menyelesaikan deployment otomatis dari commit prototype 0.2.
-- [ ] Dialog NPC uji dapat dibuka dan dilanjutkan pada Android.
-- [ ] Interaksi terminal uji dan penanda dapat digunakan.
-- [ ] Kontrol sentuh tetap berjalan baik pada 0.2.
+- [ ] Deployment otomatis dan tampilan prototype 0.3 pada Cloudflare.
+- [ ] Pelacak objektif 0.3 tampil dan progres berubah saat berinteraksi.
 - [ ] Uji tampilan dan kontrol pada PC.
-- [ ] Aset visual final, quest sungguhan, battle, save, dan backend belum dibuat.
+- [ ] Aset visual final, quest canon, battle, save, dan backend belum dibuat.
 
 ## Catatan deployment
 Worker bernama aetherbound menggunakan repository GitHub dan workers.dev. URL: https://aetherbound.danprap1991.workers.dev. Jangan mengubah proyek undangan pernikahan lama.
 
 ## Catatan prototype
-Semua bentuk visual dan dialog NPC/terminal pada versi 0.2 adalah placeholder teknis, bukan karakter, lokasi, atau dialog canon. Phaser dimuat melalui CDN eksternal. Tidak ada sistem akun atau data pemain.
+Objek, dialog, dan tugas versi 0.2–0.3 adalah placeholder teknis, bukan karakter, lokasi, quest, atau dialog canon. Progres quest uji hanya tersimpan selama sesi browser dan akan reset saat halaman dimuat ulang. Phaser dimuat melalui CDN eksternal. Tidak ada akun atau data pemain.
 
 ## Lore
 LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Tidak ada konflik lore yang diselesaikan atau diubah pada milestone ini.
