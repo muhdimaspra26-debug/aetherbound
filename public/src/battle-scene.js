@@ -90,10 +90,10 @@
     queueAttack() { this.attackQueued = true; }
     performAttack() {
       if (this.state.result) return;
-      this.state = this.logic.stepBattle(this.state, {
-        attack: true,
-        guard: this.guardTouch || this.keys.K.isDown
-      }, 0);
+      const previous = this.state;
+      const guard = this.guardTouch || this.keys.K.isDown;
+      this.state = this.logic.stepBattle(previous, { attack: true, guard }, 0);
+      this.playCombatFeedback(previous, this.state, { attack: true, guard, dodge: false });
       this.syncHud();
     }
     setGuard(active) { this.guardTouch = Boolean(active); }
