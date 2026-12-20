@@ -1,26 +1,18 @@
 # NEXT TASK — AETHERBOUND
 
 ## Milestone terakhir
-Prototype 0.3 berhasil digunakan menurut konfirmasi pengguna: panel tugas uji dan progres objektif berjalan.
-Kode prototype 0.4 telah dikirim ke branch main:
-- Delapan reruntuhan visual kini menjadi penghalang.
-- Collision diperiksa terpisah pada sumbu horizontal dan vertikal agar pemain dapat menyusuri sisi penghalang.
-- Batas arena tetap membatasi gerakan pemain.
-- Semua elemen lingkungan tetap placeholder non-canon.
+Prototype 0.4 telah diuji pengguna pada Android. Pemeriksaan otomatis awal telah ditambahkan:
+- `.github/workflows/prototype-check.yml`
+- `tests/prototype-smoke.test.cjs`
 
 ## Tugas berikutnya
-1. Tunggu Cloudflare Workers Builds menyelesaikan deployment otomatis.
-2. Muat ulang website Aetherbound.
-3. Coba gerakkan pemain ke salah satu reruntuhan kecil di area arena; pastikan pemain tidak menembusnya.
-4. Coba bergerak menyusuri sisi reruntuhan; pastikan pemain masih bisa lewat.
-5. Pastikan kontrol sentuh, dialog, dan tracker tetap berfungsi.
-6. Laporkan hasil dengan teks saja; screenshot hanya jika ada masalah yang tidak bisa dijelaskan.
+1. Periksa hasil GitHub Actions untuk commit terbaru.
+2. Jika smoke tests lolos, lanjutkan refactor sistem interaksi/quest agar berbasis data dan mudah diperluas.
+3. Tambahkan tes unit untuk aturan gerak, collision, dan progres quest.
+4. Setelah fondasi stabil, rancang area eksplorasi pertama berdasarkan sumber lore yang telah diaudit. Jangan mengubah canon.
 
-## Setelah collision stabil
-- Rapikan navigasi dan tata letak arena.
-- Pelajari kembali dokumen sumber sebelum membuat area eksplorasi pertama yang memakai lokasi canon.
-- Rancang sistem quest produksi tanpa mengubah cerita atau lore tanpa persetujuan.
-- Buat battle prototype terpisah sesuai baseline combat.
+## Batas validasi
+Smoke tests memeriksa struktur, sintaks, dan keberadaan fitur. Itu bukan pengganti pengujian browser nyata atau Android. Jangan klaim runtime berhasil hanya dari tes statis.
 
 ## Aturan
-Jangan mengubah lore canon. Jangan mengklaim deployment atau pengujian 0.4 berhasil sampai terverifikasi.
+Kerjakan langsung melalui GitHub bila memungkinkan. Minimalkan permintaan screenshot dan tindakan manual. Laporkan pekerjaan dan batas pengujiannya secara jujur.
