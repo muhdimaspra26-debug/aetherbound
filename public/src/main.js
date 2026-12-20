@@ -1,7 +1,25 @@
 const WORLD = window.AetherboundWorld;
 const DEPTH = WORLD.depth;
 const movement = { up: false, down: false, left: false, right: false };
+const battleMovement = { up: false, down: false, left: false, right: false };
 window.AetherboundInputState = movement;
+window.AetherboundBattleInputState = battleMovement;
+
+const battleKeyMap = {
+  KeyW: "up", ArrowUp: "up", KeyS: "down", ArrowDown: "down",
+  KeyA: "left", ArrowLeft: "left", KeyD: "right", ArrowRight: "right"
+};
+window.addEventListener("keydown", event => {
+  const direction = battleKeyMap[event.code];
+  if (direction) battleMovement[direction] = true;
+});
+window.addEventListener("keyup", event => {
+  const direction = battleKeyMap[event.code];
+  if (direction) battleMovement[direction] = false;
+});
+window.addEventListener("blur", () => {
+  for (const direction of Object.keys(battleMovement)) battleMovement[direction] = false;
+});
 const { resolveMovement, completeQuestObjective, getQuestProgress, advanceDialog, findNearestInteractable } = window.AetherboundLogic;
 const AUDIO_MANAGER = window.AetherboundAudio.createAudioManager(window);
 AUDIO_MANAGER.setMuted(true);
@@ -292,11 +310,15 @@ document.querySelectorAll("[data-dir]").forEach(button => {
   const press = event => {
     event.preventDefault();
     movement[dir] = true;
-    if (button.setPointerCapture) button.setPointerCapture(event.pointerId);
+    battleMovement[dir] = true;
+    if (button.setPointerCapture && event.pointerId !== undefined) {
+      try { button.setPointerCapture(event.pointerId); } catch (_) { /* touch fallback remains active */ }
+    }
   };
   const release = event => {
     event.preventDefault();
     movement[dir] = false;
+    battleMovement[dir] = false;
   };
   button.addEventListener("pointerdown", press);
   button.addEventListener("pointerup", release);

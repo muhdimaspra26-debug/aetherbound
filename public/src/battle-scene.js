@@ -73,10 +73,11 @@
 
     update(_, delta) {
       const k = this.keys;
-      const left = k.A.isDown || k.LEFT.isDown || root.AetherboundInputState?.left;
-      const right = k.D.isDown || k.RIGHT.isDown || root.AetherboundInputState?.right;
-      const up = k.W.isDown || k.UP.isDown || root.AetherboundInputState?.up;
-      const down = k.S.isDown || k.DOWN.isDown || root.AetherboundInputState?.down;
+      const touch = root.AetherboundBattleInputState || root.AetherboundInputState || {};
+      const left = k.A.isDown || k.LEFT.isDown || touch.left;
+      const right = k.D.isDown || k.RIGHT.isDown || touch.right;
+      const up = k.W.isDown || k.UP.isDown || touch.up;
+      const down = k.S.isDown || k.DOWN.isDown || touch.down;
       const move = (right ? 1 : 0) - (left ? 1 : 0);
       const moveY = (down ? 1 : 0) - (up ? 1 : 0);
       const attack = this.attackQueued || Phaser.Input.Keyboard.JustDown(k.J) ||

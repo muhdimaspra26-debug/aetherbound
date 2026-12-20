@@ -6,6 +6,13 @@ async function pressGameKey(page, key) {
   await page.keyboard.up(key);
 }
 
+async function waitForBattleScene(page) {
+  await expect.poll(() => page.evaluate(() => Boolean(
+    window.aetherboundBattleScene?.playerVisual &&
+    window.aetherboundBattleScene?.state
+  ))).toBe(true);
+}
+
 async function getPlayerPosition(page) {
   return page.evaluate(() => ({
     x: window.aetherboundScene.player.x,
@@ -293,6 +300,7 @@ test("side-view battle supports mobile D-pad movement and held guard input", asy
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator("#battle-launch").click();
   await expect(page.locator("#battle-ui")).toBeVisible();
+  await waitForBattleScene(page);
   await expect(page.locator(".touch-controls")).toBeVisible();
 
   const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.x);
@@ -334,6 +342,7 @@ test("side-view battle supports mobile D-pad movement and held guard input", asy
 test("side-view battle supports vertical lane movement and lane-aware attacks", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
   const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.y);
   await pressGameKey(page, "w");
   await page.waitForTimeout(220);
@@ -364,6 +373,7 @@ test("side-view battle supports vertical lane movement and lane-aware attacks", 
 
 test("battle dodge button avoids an enemy telegraphed strike", async ({ page }) => {
   await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
   await page.evaluate(() => {
     const scene = window.aetherboundBattleScene;
     scene.state = { ...scene.state,

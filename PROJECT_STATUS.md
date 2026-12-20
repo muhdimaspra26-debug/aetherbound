@@ -40,7 +40,7 @@
 Workflow `.github/workflows/prototype-check.yml` menjalankan:
 1. `npm run test:smoke` — tes struktur, sintaks, dan logika helper dengan Node.js.
 2. `npm run test:e2e` — uji browser Chromium menggunakan Playwright.
-**Validasi terbaru:** Run #160 menjalankan smoke tests dan instalasi Chromium dengan sukses, tetapi browser E2E gagal: 13 tes lulus dan 3 gagal. Kegagalan terisolasi pada input D-pad sentuh saat battle, gerak lane melalui keyboard, dan inisiasi telegraph dodge. Run #145 sebelumnya tetap menjadi validasi penuh terakhir; jangan menyatakan battle runtime terbaru lulus sebelum tiga regresi ini diperbaiki. Tes browser CI bukan pengganti pengujian Android fisik.
+**Validasi terbaru:** Run #160 smoke tests dan instalasi Chromium lulus, tetapi browser E2E gagal pada tiga skenario battle. Perbaikan berikutnya menambahkan input keyboard global yang terpisah untuk battle, state sentuh khusus battle, dan sinkronisasi E2E agar menunggu scene benar-benar siap sebelum memberi input. Hasil pengujian ulang masih menunggu workflow commit ini. Run #145 tetap validasi penuh terakhir. Tes browser CI bukan pengganti pengujian Android fisik.
 
 ## Belum dibuat
 - [x] Verifikasi workflow Playwright run #79: smoke tests, instalasi Chromium, dan browser E2E berhasil.
@@ -57,6 +57,8 @@ Workflow `.github/workflows/prototype-check.yml` menjalankan:
 - [x] Battle lane/depth movement dengan batas Y, depth sorting dummy, validasi serangan berdasarkan toleransi lane, dan AI penyelarasan lane; smoke tests ditambahkan.
 - [x] Fondasi logika party: roster maksimal 15 (Kaelen + 14 slot ally), maksimal 3 anggota aktif, dan perintah AUTO/ATTACK/DEFEND/FOCUS dengan validasi target; belum terhubung ke simulasi tempur.
 - [x] Memperketat normalisasi ID anggota dan validasi target FOCUS agar input kosong/spasi tidak masuk ke state party; menambah tes immutability dan validasi input.
+- [x] Memisahkan state input battle dari eksplorasi, menambahkan keyboard global untuk gerak battle dan mereset input saat window kehilangan fokus; kontrol sentuh juga memperbarui state khusus battle.
+- [x] Menambahkan sinkronisasi E2E agar skenario battle menunggu visual dan state scene siap sebelum simulasi input.
 - [x] Geometri hitbox/hurtbox terpisah, dodge, dan telegraph tersedia pada battle logic; validasi browser terbaru masih menunggu hasil workflow.
 - [ ] Animasi tempur produksi, integrasi party ke battle runtime, save, backend, dan aset visual/audio produksi.
 
