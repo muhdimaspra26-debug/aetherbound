@@ -116,6 +116,7 @@ test("world configuration defines a consistent exploration grid and layers", () 
   assert.equal(world.width % world.tileSize, 0);
   assert.ok(world.height % world.tileSize < world.tileSize);
   assert.equal(world.obstacles.length, 8);
+  assert.deepEqual(world.renderDepthOffsets, { player: 15, rubble: 9, npc: 20, terminal: 22, beacon: 47 });
   assert.ok(world.depth.ground < world.depth.groundDetails);
   assert.ok(world.depth.groundDetails < world.depth.actorBase);
   assert.ok(world.depth.actorBase < world.depth.markerBase);
@@ -126,7 +127,11 @@ test("world configuration defines a consistent exploration grid and layers", () 
   assert.ok(html.indexOf('src="src/environment-kit.js"') < html.indexOf('src="src/main.js"'));
   assert.match(game, /window\.AetherboundEnvironment\.drawTestEnvironment/);
   assert.match(game, /DEPTH\.markerBase \+ data\.y/);
-  assert.match(game, /this\.player\.setDepth\(DEPTH\.actorBase \+ this\.player\.y\)/);
+  assert.match(game, /this\.player\.setDepth\(DEPTH\.actorBase \+ this\.player\.y \+ WORLD\.renderDepthOffsets\.player\)/);
+  assert.match(game, /item\.visual\.setDepth\(DEPTH\.actorBase \+ \(item\.depthY \?\? item\.y\)\)/);
+  assert.match(game, /depthY: 245 \+ WORLD\.renderDepthOffsets\.beacon/);
+  assert.match(game, /depthY: 390 \+ WORLD\.renderDepthOffsets\.terminal/);
+  assert.match(game, /depthY: 205 \+ WORLD\.renderDepthOffsets\.npc/);
 });
 
 test("world config exposes a browser global and has valid syntax", () => {
@@ -141,5 +146,8 @@ test("environment kit is shared by browser and Node and uses configured props/li
   assert.equal(typeof environment.drawTestEnvironment, "function");
   assert.match(environmentSource, /world\.obstacles\.map/);
   assert.match(environmentSource, /world\.lights\.map/);
+  assert.match(environmentSource, /propStyles/);
+  assert.match(environmentSource, /world\.renderDepthOffsets\?\.rubble/);
+  assert.match(environmentSource, /prop\.add\(\[block, detail\]\)/);
   assert.match(game, /window\.AetherboundEnvironment\.drawTestEnvironment/);
 });
