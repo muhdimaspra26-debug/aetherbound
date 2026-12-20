@@ -106,10 +106,20 @@
     }
 
     queueAttack() { this.attackQueued = true; }
+    setPartyCommand(memberId, type) {
+      const result = this.partyLogic.setMemberCommand(
+        this.partyState, memberId, type, type === "FOCUS" ? "enemy-dummy" : null);
+      if (!result.ok) return false;
+      this.partyState = result.state;
+      this.state.partyCommands = { ...this.partyState.commands };
+      this.syncHud();
+      return true;
+    }
     performAttack() {
       if (this.state.result) return;
       const previous = this.state;
-      const guard = this.guardTouch || this.keys.K.isDown;
+      const guard = this.guardTouch || this.keys.K.isDown ||
+        this.partyState.commands.kaelen?.type === "DEFEND";
       this.state = this.logic.stepBattle(previous, { attack: true, guard }, 0);
       this.playCombatFeedback(previous, this.state, { attack: true, guard, dodge: false });
       this.syncHud();
@@ -128,7 +138,8 @@
       const moveY = (down ? 1 : 0) - (up ? 1 : 0);
       const attack = this.attackQueued || Phaser.Input.Keyboard.JustDown(k.J) ||
         Phaser.Input.Keyboard.JustDown(k.SPACE);
-      const guard = this.guardTouch || k.K.isDown;
+      const guard = this.guardTouch || k.K.isDown ||
+        this.partyState.commands.kaelen?.type === "DEFEND";
       const dodge = this.dodgeQueued || Phaser.Input.Keyboard.JustDown(k.L);
       this.attackQueued = false;
       this.dodgeQueued = false;
