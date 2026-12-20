@@ -223,6 +223,18 @@
       this.enemyHp.value = this.state.enemy.hp;
       this.playerHpLabel.textContent = this.state.player.hp + " / " + this.state.player.maxHp;
       this.enemyHpLabel.textContent = this.state.enemy.hp + " / " + this.state.enemy.maxHp;
+      for (const slot of this.partySlots) {
+        const id = slot.dataset.partyMember;
+        const actor = id === "kaelen" ? this.state.player :
+          this.state.allies.find(ally => ally.id === id);
+        const hp = slot.querySelector("[data-party-hp]");
+        const label = slot.querySelector("[data-party-hp-label]");
+        if (actor && hp && label) {
+          hp.value = actor.hp;
+          hp.max = actor.maxHp;
+          label.textContent = actor.hp + " / " + actor.maxHp;
+        }
+      }
       this.statusLabel.textContent = this.state.result === "victory" ? "UJI SELESAI — TARGET DINETRALKAN" :
         this.state.result === "defeat" ? "UNIT PEMAIN TUMBANG — UJI SELESAI" :
         this.state.player.dodgeMs > 0 ? "MENGHINDAR" :
