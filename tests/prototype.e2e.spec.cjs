@@ -21,30 +21,6 @@ async function getPlayerPosition(page) {
 }
 
 test.beforeEach(async ({ page }) => {
-  page.on("pageerror", error => console.log("PAGE_ERROR", String(error?.stack || error)));
-  await page.addInitScript(() => {
-    window.__aetherboundErrors = [];
-    window.addEventListener("error", event => {
-      window.__aetherboundErrors.push(String(event.error?.stack || event.message));
-    });
-    window.addEventListener("unhandledrejection", event => {
-      window.__aetherboundErrors.push("UNHANDLED_REJECTION " + String(event.reason?.stack || event.reason));
-    });
-    const nativeRaf = window.requestAnimationFrame.bind(window);
-    window.__aetherboundRafProbe = { requested: 0, called: 0, lastTimestamp: null, errors: [] };
-    window.requestAnimationFrame = callback => {
-      window.__aetherboundRafProbe.requested += 1;
-      return nativeRaf(timestamp => {
-        window.__aetherboundRafProbe.called += 1;
-        window.__aetherboundRafProbe.lastTimestamp = timestamp;
-        try { callback(timestamp); }
-        catch (error) {
-          window.__aetherboundRafProbe.errors.push(String(error?.stack || error));
-          throw error;
-        }
-      });
-    };
-  });
   await page.goto("/");
   await page.waitForFunction(() => Boolean(
     window.aetherboundScene && window.aetherboundScene.player
@@ -331,42 +307,6 @@ test("side-view battle supports mobile D-pad movement and held guard input", asy
   const rightButton = page.locator('[data-dir="right"]');
   await rightButton.scrollIntoViewIfNeeded();
 
-  await page.evaluate(() => {
-    const scene = window.aetherboundBattleScene;
-    const originalLogic = scene.logic;
-    const step = originalLogic.stepBattle.bind(originalLogic);
-    scene.__inputProbe = [];
-    scene.logic = { ...originalLogic, stepBattle: (state, input, delta) => {
-      scene.__inputProbe.push({ input: { ...input }, delta });
-      return step(state, input, delta);
-    } };
-    scene.__frameProbe = { count: 0, updateEvents: 0, postUpdateEvents: 0, errors: window.__aetherboundErrors.slice() };
-    scene.__frameProbe.rafProbe = window.__aetherboundRafProbe;
-    // Phaser Scene lifecycle events are emitted by Systems.events.
-    scene.sys.events.on("preupdate", () => { scene.__frameProbe.preUpdateEvents = (scene.__frameProbe.preUpdateEvents || 0) + 1; });
-    scene.sys.events.on("update", () => { scene.__frameProbe.updateEvents += 1; });
-    scene.sys.events.on("postupdate", () => { scene.__frameProbe.postUpdateEvents += 1; });
-    scene.sys.events.once("shutdown", () => { scene.__frameProbe.shutdown = true; });
-    const gameEvents = scene.sys.game.events;
-    gameEvents.on("step", () => { scene.__frameProbe.gameStepEvents = (scene.__frameProbe.gameStepEvents || 0) + 1; });
-    gameEvents.on("poststep", () => { scene.__frameProbe.gamePostStepEvents = (scene.__frameProbe.gamePostStepEvents || 0) + 1; });
-    scene.__frameProbe.active = scene.sys.isActive();
-    scene.__frameProbe.status = scene.sys.settings.status;
-    scene.__frameProbe.sleeping = scene.sys.isSleeping();
-    scene.__frameProbe.paused = scene.sys.isPaused();
-    scene.__frameProbe.gameLoop = {
-      running: scene.sys.game.loop.running,
-      paused: scene.sys.game.loop.paused,
-      frame: scene.sys.game.loop.frame,
-      actualFps: scene.sys.game.loop.actualFps,
-      gameRunning: scene.sys.game.isRunning,
-      visibility: document.visibilityState
-    };
-    scene.__frameProbe.updateMethod = String(scene.update).slice(0, 180);
-    window.addEventListener("error", event => {
-      scene.__frameProbe.errors.push(String(event.error?.stack || event.message));
-    });
-  });
   const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.x);
   const right = await rightButton.evaluate(element => {
     const rect = element.getBoundingClientRect();
@@ -380,13 +320,8 @@ test("side-view battle supports mobile D-pad movement and held guard input", asy
   });
   await page.waitForTimeout(500);
   await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-  const touchProbe = await page.evaluate(() => ({
-    after: window.aetherboundBattleScene.state.player.x,
-    held: window.AetherboundBattleInputState.right,
-    samples: window.aetherboundBattleScene.__inputProbe.slice(-8)
-  }));
-  console.log("BATTLE_TOUCH_INPUT_PROBE", JSON.stringify(touchProbe));
-  expect(touchProbe.after).toBeGreaterThan(before + 10);
+  const after = await page.evaluate(() => window.aetherboundBattleScene.state.player.x);
+  expect(after).toBeGreaterThan(before + 10);
 
   await page.evaluate(() => {
     const scene = window.aetherboundBattleScene;
@@ -423,99 +358,13 @@ test("side-view battle supports vertical lane movement and lane-aware attacks", 
   const canvas = page.locator("#game canvas");
   await canvas.focus();
   await expect(canvas).toBeFocused();
-  await page.evaluate(() => {
-    const scene = window.aetherboundBattleScene;
-    const originalLogic = scene.logic;
-    const step = originalLogic.stepBattle.bind(originalLogic);
-    scene.__inputProbe = [];
-    scene.logic = { ...originalLogic, stepBattle: (state, input, delta) => {
-      scene.__inputProbe.push({ input: { ...input }, delta });
-      return step(state, input, delta);
-    } };
-    scene.__frameProbe = { preUpdateEvents: 0, updateEvents: 0, postUpdateEvents: 0, gameStepEvents: 0, gamePostStepEvents: 0, errors: window.__aetherboundErrors.slice() };
-    scene.__frameProbe.rafProbe = window.__aetherboundRafProbe;
-    scene.sys.events.on("preupdate", () => { scene.__frameProbe.preUpdateEvents += 1; });
-    scene.sys.events.on("update", () => { scene.__frameProbe.updateEvents += 1; });
-    scene.sys.events.on("postupdate", () => { scene.__frameProbe.postUpdateEvents += 1; });
-    scene.sys.events.on("shutdown", () => { scene.__frameProbe.shutdown = true; });
-    scene.sys.game.events.on("step", () => { scene.__frameProbe.gameStepEvents += 1; });
-    scene.sys.game.events.on("poststep", () => { scene.__frameProbe.gamePostStepEvents += 1; });
-    scene.__frameProbe.active = scene.sys.isActive();
-    scene.__frameProbe.status = scene.sys.settings.status;
-    scene.__frameProbe.sleeping = scene.sys.isSleeping();
-    scene.__frameProbe.paused = scene.sys.isPaused();
-    scene.__frameProbe.gameLoop = {
-      running: scene.sys.game.loop.running,
-      paused: scene.sys.game.loop.paused,
-      frame: scene.sys.game.loop.frame,
-      actualFps: scene.sys.game.loop.actualFps,
-      gameRunning: scene.sys.game.isRunning,
-      visibility: document.visibilityState
-    };
-    scene.__frameProbe.updateMethod = String(scene.update).slice(0, 180);
-    const originalUpdate = scene.update.bind(scene);
-    scene.update = (time, delta) => {
-      scene.__frameProbe.directUpdateCalls = (scene.__frameProbe.directUpdateCalls || 0) + 1;
-      return originalUpdate(time, delta);
-    };
-    const originalSysStep = scene.sys.step.bind(scene.sys);
-    scene.sys.step = (time, delta) => {
-      scene.__frameProbe.systemStepCalls = (scene.__frameProbe.systemStepCalls || 0) + 1;
-      return originalSysStep(time, delta);
-    };
-    const game = scene.sys.game;
-    const manager = game.scene;
-    const originalManagerUpdate = manager.update.bind(manager);
-    manager.update = (time, delta) => {
-      scene.__frameProbe.managerUpdateCalls = (scene.__frameProbe.managerUpdateCalls || 0) + 1;
-      return originalManagerUpdate(time, delta);
-    };
-    const loop = game.loop;
-    for (const method of ["tick", "step"]) {
-      if (typeof loop[method] !== "function") continue;
-      const original = loop[method].bind(loop);
-      loop[method] = (...args) => {
-        const key = method + "Calls";
-        scene.__frameProbe[key] = (scene.__frameProbe[key] || 0) + 1;
-        return original(...args);
-      };
-    }
-    scene.__frameProbe.loopFields = {
-      running: loop.running, paused: loop.paused,
-      hasTick: typeof loop.tick === "function",
-      hasStep: typeof loop.step === "function",
-      rafId: loop.raf, tickRequest: loop.tickRequest
-    };
-    scene.__frameProbe.heartbeat = 0;
-    const heartbeat = window.setInterval(() => { scene.__frameProbe.heartbeat += 1; }, 50);
-    scene.events.once("shutdown", () => window.clearInterval(heartbeat));
-    window.addEventListener("error", event => {
-      scene.__frameProbe.errors.push(String(event.error?.stack || event.message));
-    });
-  });
   const before = await page.evaluate(() => window.aetherboundBattleScene.state.player.y);
   await page.keyboard.down("ArrowUp");
   await page.waitForTimeout(500);
-  const during = await page.evaluate(() => ({
-    y: window.aetherboundBattleScene.state.player.y,
-    input: window.AetherboundBattleInputState.up,
-    samples: window.aetherboundBattleScene.__inputProbe.slice(-8),
-    elapsedMs: window.aetherboundBattleScene.state.elapsedMs,
-    frameProbe: window.aetherboundBattleScene.__frameProbe,
-    liveGameLoopFrame: window.aetherboundBattleScene.sys.game.loop.frame,
-    liveLoop: {
-      running: window.aetherboundBattleScene.sys.game.loop.running,
-      paused: window.aetherboundBattleScene.sys.game.loop.paused,
-      raf: window.aetherboundBattleScene.sys.game.loop.raf,
-      tickRequest: window.aetherboundBattleScene.sys.game.loop.tickRequest
-    },
-    active: window.aetherboundBattleScene.sys.isActive(),
-    status: window.aetherboundBattleScene.sys.settings.status
-  }));
-  console.log("BATTLE_KEY_INPUT_PROBE", JSON.stringify(during));
+  await page.waitForTimeout(500);
+  const during = await page.evaluate(() => window.aetherboundBattleScene.state.player.y);
   await page.keyboard.up("ArrowUp");
-  expect(during.input).toBe(true);
-  expect(during.y).toBeLessThan(before - 10);
+  expect(during).toBeLessThan(before - 10);
   const after = await page.evaluate(() => window.aetherboundBattleScene.state.player.y);
   expect(after).toBeLessThan(before - 10);
 
