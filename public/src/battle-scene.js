@@ -5,7 +5,16 @@
     create() {
       this.logic = root.AetherboundBattleLogic;
       this.audio = root.AetherboundAudioManager || null;
-      this.state = this.logic.createBattleState();
+      this.partyLogic = root.AetherboundPartyLogic;
+      this.partyState = this.partyLogic.createPartyState();
+      // Explicit non-canon test companions exercise party runtime before
+      // story recruitment and final ally assets are approved.
+      for (const id of ["test-ally-01", "test-ally-02"]) {
+        this.partyState = this.partyLogic.recruitMember(this.partyState, id).state;
+      }
+      this.partyState = this.partyLogic.setActiveParty(
+        this.partyState, ["kaelen", "test-ally-01", "test-ally-02"]).state;
+      this.state = this.logic.createBattleState(this.partyState);
       this.keys = this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,J,K,L,SPACE");
       // Keep keyboard input routed to Phaser after the launch button loses focus.
       const canvas = this.game.canvas;
