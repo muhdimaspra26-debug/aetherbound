@@ -5,17 +5,16 @@ Titik awal untuk AI/sesi berikutnya. Baca dokumen wajib sebelum mengubah kode at
 ## Identitas
 - Nama: Aetherbound
 - Jenis: Original Adventure Story RPG
-- Status: Prototype eksplorasi browser 0.1 berhasil di-deploy dan diuji pada Android.
+- Status: Prototype 0.1 telah di-deploy dan diuji pada Android. Kode prototype 0.2 telah dikirim ke main; deployment/pengujian 0.2 menunggu verifikasi.
 - Repository: muhdimaspra26-debug/aetherbound
 - Branch: main
 
 ## Dokumen wajib
 README.md, PROJECT_STATUS.md, NEXT_TASK.md, GAME_DESIGN.md, LORE_DATABASE.md, TECHNICAL_GUIDE.md.
 
-## Baseline game yang disepakati
+## Baseline game
 - Adventure Story RPG, bukan PvP-first.
-- Visual 2.5D HD pixel art.
-- Eksplorasi top-down 3/4; battle side-view 2.5D.
+- Visual 2.5D HD pixel art; eksplorasi top-down 3/4; battle side-view 2.5D.
 - Combat hybrid real-time (AI/perilaku otomatis + perintah taktis/manual).
 - Party aktif 3 karakter; roster aliansi maksimal 15 termasuk Kaelen.
 - Rekrut sekutu lewat NPC, cerita, side quest, recruitment quest, syarat, dan pilihan; tidak ada gacha karakter.
@@ -28,29 +27,27 @@ README.md, PROJECT_STATUS.md, NEXT_TASK.md, GAME_DESIGN.md, LORE_DATABASE.md, TE
 ## Teknologi dan deployment
 - Target browser Android dan PC.
 - Phaser 3 + JavaScript + HTML5.
-- File game untuk deployment berada di public/.
-- wrangler.jsonc menerbitkan ./public sebagai static assets.
+- File game di public/; wrangler.jsonc menerbitkan ./public sebagai static assets.
 - Cloudflare Workers Builds: Build command kosong; Deploy command npx wrangler deploy.
-- Worker publik melalui workers.dev; proyek undangan pernikahan lama harus tetap terpisah.
-- Workers, D1, dan R2 ditambahkan hanya bila kebutuhan backend/data/aset sudah jelas.
+- Worker publik melalui workers.dev; jangan mengubah proyek undangan pernikahan lama.
+- Workers, D1, dan R2 hanya ditambahkan saat kebutuhan jelas.
 
 ## Pengujian terkonfirmasi
-- Cloudflare deployment berhasil.
-- Website terbuka di browser Android.
-- Tombol INTERAKSI menampilkan pesan interaksi.
-- Kontrol arah sentuh berhasil menggerakkan karakter (konfirmasi pengguna).
+- Deployment 0.1 berhasil dan website terbuka di Android.
+- Kontrol arah sentuh dan interaksi penanda 0.1 berhasil menurut konfirmasi pengguna.
 - Pengujian PC belum dikonfirmasi.
+- Kode 0.2 menambah sistem interaksi reusable, NPC/terminal uji, dialog multi-halaman, dan indikator target. Deployment/pengujian 0.2 belum diverifikasi.
 
 ## Cara bekerja dengan pemilik
-Pemilik pemula dalam pemrograman, menggunakan ChatGPT Free dan perangkat Android. Gunakan Bahasa Indonesia sederhana, satu langkah kecil setiap kali. Hindari salin-tempel kode panjang bila GitHub connector dapat mengubah file. Jangan terlalu sering meminta screenshot karena kuota lampiran terbatas; utamakan instruksi dan laporan teks. Minta screenshot hanya bila benar-benar diperlukan untuk mendiagnosis masalah UI/visual. Jelaskan dan verifikasi perubahan. Jangan mengubah desain/lore tanpa persetujuan.
+Pemilik pemula dalam pemrograman, menggunakan ChatGPT Free dan Android. Gunakan Bahasa Indonesia sederhana dan instruksi kecil. Kerjakan kode langsung melalui GitHub bila memungkinkan. Jangan terlalu sering meminta screenshot karena kuota lampiran terbatas; utamakan laporan teks dan minta gambar hanya bila benar-benar perlu untuk mendiagnosis masalah visual/UI. Jangan mengubah desain/lore tanpa persetujuan.
 
 ## Status arsip lore
 - Arsip Aetherbound_Project_Data_Lengkap.zip diterima dan diaudit; 28 file.
 - LORE_DATABASE.md merangkum lore dan konflik yang belum diputuskan.
 - Season 3 revisi dan Season 4 final diprioritaskan atas draft lama.
 - The Weaver terbaru: Bio-Digital Maintenance Unit / Unit 00 - Nexus Custodian. Deskripsi wanita/alat tenun di Web Novel Bab 9 adalah versi lama yang perlu revisi editorial.
-- NFT/marketplace di materi naratif bukan keputusan implementasi game; baseline game tidak menetapkan blockchain/NFT.
+- NFT/marketplace dalam materi naratif bukan keputusan implementasi; baseline game tidak menetapkan blockchain/NFT.
 - Jangan menyelesaikan konflik lore dengan tebakan.
 
-## Kontinuitas dan kejujuran
-Periksa repository terkini sebelum mengedit. Setelah milestone, perbarui PROJECT_STATUS.md, NEXT_TASK.md, CHANGELOG.md, dan handover bila perlu. Jangan mengklaim fitur, pengujian, atau deployment berhasil tanpa verifikasi.
+## Kontinuitas
+Periksa repository sebelum mengubah kode. Setelah milestone, perbarui PROJECT_STATUS.md, NEXT_TASK.md, CHANGELOG.md, dan handover. Jangan mengklaim fitur, tes, atau deployment berhasil tanpa verifikasi.
