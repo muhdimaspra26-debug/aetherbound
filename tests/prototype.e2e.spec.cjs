@@ -203,3 +203,47 @@ test("mobile game dialogue and quest UI remain readable DOM overlays", async ({ 
   await expect(page.locator("#dialog-body")).toContainText("Halo, penjelajah");
   await expect(page.locator("#interaction-prompt")).toBeHidden();
 });
+
+test("responsive game overlays fit narrow, landscape, and desktop viewports", async ({ page }) => {
+  const viewports = [
+    { width: 320, height: 568 },
+    { width: 390, height: 844 },
+    { width: 667, height: 375 },
+    { width: 768, height: 1024 },
+    { width: 1280, height: 720 }
+  ];
+  for (const viewport of viewports) {
+    await page.setViewportSize(viewport);
+    const metrics = await page.evaluate(() => {
+      const game = document.querySelector("#game").getBoundingClientRect();
+      const ui = document.querySelector("#game-ui").getBoundingClientRect();
+      const quest = document.querySelector("#quest-panel").getBoundingClientRect();
+      return {
+        viewportWidth: window.innerWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        gameWidth: game.width,
+        uiWidth: ui.width,
+        questWidth: quest.width,
+        questHeight: quest.height,
+        gameHeight: game.height
+      };
+    });
+    expect(metrics.documentWidth).toBeLessThanOrEqual(metrics.viewportWidth);
+    expect(Math.abs(metrics.uiWidth - metrics.gameWidth)).toBeLessThanOrEqual(2);
+    expect(metrics.questWidth).toBeLessThan(metrics.gameWidth * 0.52);
+    expect(metrics.questHeight).toBeLessThanOrEqual(metrics.gameHeight * 0.44);
+  }
+
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.evaluate(() => window.aetherboundScene.player.setPosition(445, 205));
+  await page.waitForTimeout(80);
+  await page.locator("#interact").click();
+  await expect(page.locator("#dialog-overlay")).toBeVisible();
+  await expect(page.locator("#quest-panel")).toBeHidden();
+  const dialog = await page.locator("#dialog-overlay").boundingBox();
+  const game = await page.locator("#game").boundingBox();
+  expect(dialog.x).toBeGreaterThanOrEqual(game.x);
+  expect(dialog.y).toBeGreaterThanOrEqual(game.y);
+  expect(dialog.x + dialog.width).toBeLessThanOrEqual(game.x + game.width);
+  expect(dialog.y + dialog.height).toBeLessThanOrEqual(game.y + game.height);
+});

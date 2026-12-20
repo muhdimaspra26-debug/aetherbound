@@ -137,6 +137,7 @@ button:active { transform: translateY(1px); }
  padding:9px 11px;border:1px solid rgba(112,151,164,.72);border-radius:4px;
  background:rgba(9,18,26,.88);color:#e7f0f4;
  font-size:clamp(11px,1.45vw,14px);line-height:1.45;white-space:pre-line;
+ max-height:42%;overflow:auto;
 }
 .interaction-prompt {
  left:50%;bottom:clamp(9px,2.2%,18px);transform:translateX(-50%);

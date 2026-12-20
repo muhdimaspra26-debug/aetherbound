@@ -192,12 +192,14 @@ class ExplorationScene extends Phaser.Scene {
     this.dialogBody.textContent = this.dialog.pages[0];
     this.dialogOverlay.hidden = false;
     this.prompt.hidden = true;
+    this.questPanel.hidden = true;
   }
 
   closeDialog() {
     this.dialog = null;
     this.dialogOverlay.hidden = true;
     this.prompt.hidden = false;
+    this.questPanel.hidden = false;
   }
 }
 
