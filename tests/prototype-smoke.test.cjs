@@ -35,6 +35,7 @@ test("mobile controls are present and styled", () => {
     assert.ok(html.includes(`data-dir="${direction}"`), `missing ${direction} control`);
   }
   assert.match(html, /id="interact"/);
+  assert.match(game, /getElementById\("interact"\)\.addEventListener\("click"/);
   assert.match(css, /touch-controls/);
   assert.match(css, /audio-controls\s*\{[^}]*flex-wrap:\s*wrap/s);
   assert.match(css, /@media \(min-width:\s*700px\)/);
