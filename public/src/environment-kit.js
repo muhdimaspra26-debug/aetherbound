@@ -18,6 +18,30 @@
     return MATERIALS[MATERIAL_SEQUENCE[sequenceIndex]];
   }
 
+  // Factory prop terpisah agar variasi rubble dapat dipakai ulang oleh area lain.
+  // Fungsi ini hanya membuat visual; collision tetap dikelola world.obstacles.
+  function createRubbleProp(scene, x, y, index, depth, world) {
+    const style = getRubbleStyle(index);
+    const prop = scene.add.container(x, y);
+    const shadow = scene.add.ellipse(2, style.height * 0.42, style.width + 9,
+      Math.max(8, style.height * 0.55), 0x071017, 0.48);
+    const block = scene.add.rectangle(0, 0, style.width, style.height, style.color)
+      .setStrokeStyle(2, style.trim);
+    const bevel = scene.add.rectangle(0, -style.height / 2 + 2, style.width - 6, 3,
+      style.trim, 0.72);
+    const detail = style.detail === "seam"
+      ? scene.add.rectangle(0, -style.height / 2 + 7, style.width - 10, 2, 0x172630, 0.78)
+      : scene.add.rectangle(0, 1, style.width - 10, style.height - 9, style.trim, 0.14)
+          .setStrokeStyle(1, style.trim, 0.8);
+    const rivets = [
+      scene.add.circle(-style.width / 2 + 4, -style.height / 2 + 4, 1.4, 0xc0cdd0, 0.9),
+      scene.add.circle(style.width / 2 - 4, style.height / 2 - 4, 1.4, 0x172630, 0.9)
+    ];
+    prop.add([shadow, block, bevel, detail, ...rivets]);
+    prop.setDepth(depth.actorBase + y + (world.renderDepthOffsets?.rubble ?? 0));
+    return prop;
+  }
+
   function drawTestEnvironment(scene, world, depth) {
     const floor = scene.add.graphics().setDepth(depth.ground);
     floor.fillStyle(0x1c2d38, 1).fillRect(0, 0, world.width, world.height);
@@ -58,27 +82,8 @@
     // Props reruntuhan ini murni dekorasi uji; bukan objek atau lokasi canon.
     // Skala props mengikuti unit dunia; collision tetap ditentukan world.obstacles.
     // Layer bayangan, badan, bevel, dan detail membuat material lebih terbaca tanpa aset final.
-    const props = world.obstacles.map(([x, y], index) => {
-      const prop = scene.add.container(x, y);
-      const style = getRubbleStyle(index);
-      const shadow = scene.add.ellipse(2, style.height * 0.42, style.width + 9,
-        Math.max(8, style.height * 0.55), 0x071017, 0.48);
-      const block = scene.add.rectangle(0, 0, style.width, style.height, style.color)
-        .setStrokeStyle(2, style.trim);
-      const bevel = scene.add.rectangle(0, -style.height / 2 + 2, style.width - 6, 3,
-        style.trim, 0.72);
-      const detail = style.detail === "seam"
-        ? scene.add.rectangle(0, -style.height / 2 + 7, style.width - 10, 2, 0x172630, 0.78)
-        : scene.add.rectangle(0, 1, style.width - 10, style.height - 9, style.trim, 0.14)
-            .setStrokeStyle(1, style.trim, 0.8);
-      const rivets = [
-        scene.add.circle(-style.width / 2 + 4, -style.height / 2 + 4, 1.4, 0xc0cdd0, 0.9),
-        scene.add.circle(style.width / 2 - 4, style.height / 2 - 4, 1.4, 0x172630, 0.9)
-      ];
-      prop.add([shadow, block, bevel, detail, ...rivets]);
-      prop.setDepth(depth.actorBase + y + (world.renderDepthOffsets?.rubble ?? 0));
-      return prop;
-    });
+    const props = world.obstacles.map(([x, y], index) =>
+      createRubbleProp(scene, x, y, index, depth, world));
     const lights = world.lights.map(([x, y], index) => {
       const light = scene.add.circle(x, y, 3, 0x8dd9d0, 0.65).setDepth(depth.groundDetails);
       scene.tweens.add({ targets: light, alpha: 0.18, duration: 900 + index * 170,
@@ -87,7 +92,7 @@
     });
     return { floor, floorDetails, props, lights };
   }
-  const api = Object.freeze({ drawTestEnvironment, getRubbleStyle, materials: MATERIALS });
+  const api = Object.freeze({ drawTestEnvironment, createRubbleProp, getRubbleStyle, materials: MATERIALS });
   root.AetherboundEnvironment = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
