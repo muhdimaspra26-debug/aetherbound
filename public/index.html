@@ -31,6 +31,38 @@
         <label>UNIT PEMAIN <progress id="battle-player-hp" max="100" value="100"></progress><span id="battle-player-hp-label">100 / 100</span></label>
         <label>DUMMY LAWAN <progress id="battle-enemy-hp" max="100" value="100"></progress><span id="battle-enemy-hp-label">100 / 100</span></label>
       </div>
+      <section class="battle-party" aria-label="Party uji non-kanon">
+        <div class="battle-party-heading"><strong>PARTY AKTIF</strong><span>UNIT UJI • NON-KANON</span></div>
+        <div class="battle-party-slots">
+          <label class="battle-party-slot" data-party-member="kaelen">
+            <span class="party-name">KAELEN</span>
+            <progress data-party-hp max="100" value="100"></progress>
+            <span data-party-hp-label>100 / 100</span>
+            <select data-party-command="kaelen" aria-label="Perintah Kaelen">
+              <option value="AUTO">AUTO</option><option value="ATTACK">ATTACK</option>
+              <option value="DEFEND">DEFEND</option><option value="FOCUS">FOCUS</option>
+            </select>
+          </label>
+          <label class="battle-party-slot" data-party-member="test-ally-01">
+            <span class="party-name">UNIT UJI 01</span>
+            <progress data-party-hp max="100" value="100"></progress>
+            <span data-party-hp-label>100 / 100</span>
+            <select data-party-command="test-ally-01" aria-label="Perintah unit uji 01">
+              <option value="AUTO">AUTO</option><option value="ATTACK">ATTACK</option>
+              <option value="DEFEND">DEFEND</option><option value="FOCUS">FOCUS</option>
+            </select>
+          </label>
+          <label class="battle-party-slot" data-party-member="test-ally-02">
+            <span class="party-name">UNIT UJI 02</span>
+            <progress data-party-hp max="100" value="100"></progress>
+            <span data-party-hp-label>100 / 100</span>
+            <select data-party-command="test-ally-02" aria-label="Perintah unit uji 02">
+              <option value="AUTO">AUTO</option><option value="ATTACK">ATTACK</option>
+              <option value="DEFEND">DEFEND</option><option value="FOCUS">FOCUS</option>
+            </select>
+          </label>
+        </div>
+      </section>
       <div class="battle-actions"><button id="battle-attack" type="button">SERANG</button><button id="battle-dodge" type="button">DODGE</button><button id="battle-guard" type="button">BERTAHAN</button><button id="battle-exit" type="button">KELUAR</button></div>
     </section>
     <div class="audio-controls"><button id="audio-toggle" type="button" aria-pressed="false">AUDIO: MATI</button><label for="audio-volume">VOLUME</label><input id="audio-volume" type="range" min="0" max="100" value="65" aria-label="Volume utama"><span id="audio-status" role="status">Audio menunggu input</span></div>
