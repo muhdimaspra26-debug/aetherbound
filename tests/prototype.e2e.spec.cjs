@@ -320,6 +320,17 @@ test("side-view battle supports mobile D-pad movement and held guard input", asy
     scene.events.on("shutdown", () => { scene.__frameProbe.shutdown = true; });
     scene.__frameProbe.active = scene.sys.isActive();
     scene.__frameProbe.status = scene.sys.settings.status;
+    scene.__frameProbe.sleeping = scene.sys.isSleeping();
+    scene.__frameProbe.paused = scene.sys.isPaused();
+    scene.__frameProbe.gameLoop = {
+      running: scene.sys.game.loop.running,
+      paused: scene.sys.game.loop.paused,
+      frame: scene.sys.game.loop.frame,
+      actualFps: scene.sys.game.loop.actualFps,
+      gameRunning: scene.sys.game.isRunning,
+      visibility: document.visibilityState
+    };
+    scene.__frameProbe.updateMethod = String(scene.update).slice(0, 180);
     window.addEventListener("error", event => {
       scene.__frameProbe.errors.push(String(event.error?.stack || event.message));
     });
