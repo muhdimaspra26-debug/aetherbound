@@ -1,6 +1,7 @@
 const WORLD = window.AetherboundWorld;
 const DEPTH = WORLD.depth;
 const movement = { up: false, down: false, left: false, right: false };
+window.AetherboundInputState = movement;
 const { resolveMovement, completeQuestObjective, getQuestProgress, advanceDialog, findNearestInteractable } = window.AetherboundLogic;
 const AUDIO_MANAGER = window.AetherboundAudio.createAudioManager(window);
 AUDIO_MANAGER.setMuted(true);
@@ -235,6 +236,9 @@ battleLaunch.addEventListener("click", () => {
   battleUi.hidden = false;
   game.scene.stop("ExplorationScene");
   game.scene.start("BattlePrototypeScene");
+});
+document.getElementById("battle-dodge").addEventListener("click", () => {
+  window.aetherboundBattleScene?.performDodge();
 });
 document.getElementById("battle-attack").addEventListener("click", () => {
   window.aetherboundBattleScene?.performAttack();
