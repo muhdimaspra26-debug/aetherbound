@@ -359,7 +359,10 @@ test("guard reduces incoming enemy damage and battle resolves on knockout", () =
   const hp = state.player.hp;
   for (let i = 0; i < 6; i++) state = battleLogic.stepBattle(state, { guard: true }, 100);
   assert.equal(state.player.hp, hp - 3, "guard should reduce the telegraphed strike to three damage");
-  state = { ...state, enemy: { ...state.enemy, hp: 1 } };
+  state = { ...state,
+    enemies: state.enemies.map((enemy, index) => index === 1 ? { ...enemy, hp: 0 } : enemy),
+    enemy: { ...state.enemy, hp: 1 }
+  };
   state = battleLogic.stepBattle(state, { attack: true }, 16);
   assert.equal(state.result, "victory");
   assert.equal(state.enemy.hp, 0);
