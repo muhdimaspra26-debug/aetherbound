@@ -61,3 +61,12 @@ No lore, character identity, timeline, world canon, game balance, monetization, 
 - Workflow hardening (read-only `contents`, pinned action SHAs, 25-minute timeout) is now CI-verified.
 - Non-blocking CI observations: Playwright's configured `test-results/` directory contained no files after the successful run, so no diagnostic artifact was uploaded; Node emitted a `punycode` deprecation notice; GitHub runner warned the pinned actions target Node.js 20 and are being forced to Node.js 24. Review reporter configuration and update action runtime versions in a later maintenance pass.
 - These results establish Chromium CI behavior only; they do not establish physical Android behavior, speaker output, or Cloudflare deployment.
+
+
+## Repository content and asset surface scan — 2026-12-21
+
+- Inspected the complete, non-truncated tracked-file tree at the current feature-branch head: 37 text files across documentation, runtime, tests, configuration, and workflow.
+- Ran a heuristic content scan over those 37 files for common private-key headers, GitHub token formats, AWS access-key IDs, credential assignments, and credential-bearing URLs. **No matches were found.** This is a limited pattern scan, not a comprehensive secret/PII assessment; it does not cover every token format, binary assets, Git history, deleted files, branches outside the inspected head, or semantic personal-data review.
+- Runtime asset surface observed: Phaser 3.80.1 is loaded from jsDelivr in `public/index.html`. The game currently draws its environment procedurally; audio is synthesized through Web Audio API. No external font, image, or audio file URLs were found in the inspected runtime entry point and modules.
+- Phaser is therefore the principal third-party runtime asset/CDN dependency currently identified. Its version is explicit, but the script tag has no Subresource Integrity hash and no self-hosted fallback. License/provenance evidence and CDN integrity strategy remain open before production release.
+- No production asset manifest or approved runtime artwork/audio bundle exists yet. The existing environment shapes and generated tones remain prototype placeholders; do not describe them as final art or recorded sound assets.
