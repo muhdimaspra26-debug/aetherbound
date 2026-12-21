@@ -29,8 +29,14 @@
       <div class="battle-status"><strong>SIMULASI PERTARUNGAN</strong><span id="battle-status" role="status" aria-live="polite">Siap bertarung</span></div>
       <div class="battle-bars">
         <label>UNIT PEMAIN <progress id="battle-player-hp" max="100" value="100"></progress><span id="battle-player-hp-label">100 / 100</span></label>
-        <label>DUMMY LAWAN <progress id="battle-enemy-hp" max="100" value="100"></progress><span id="battle-enemy-hp-label">100 / 100</span></label>
+        <label><span id="battle-enemy-heading">DUMMY LAWAN 01</span><progress id="battle-enemy-hp" max="100" value="100"></progress><span id="battle-enemy-hp-label">100 / 100</span></label>
       </div>
+      <label class="battle-target-label" for="battle-target">TARGET AKTIF
+        <select id="battle-target" aria-label="Pilih target lawan">
+          <option value="enemy-dummy">DUMMY LAWAN 01</option>
+          <option value="enemy-dummy-02">DUMMY LAWAN 02</option>
+        </select>
+      </label>
       <section class="battle-party" aria-label="Party uji non-kanon">
         <div class="battle-party-heading"><strong>PARTY AKTIF</strong><span>UNIT UJI • NON-KANON</span></div>
         <div class="battle-party-slots">
