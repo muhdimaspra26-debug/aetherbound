@@ -160,3 +160,9 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - Current-tree scan refreshed at commit `ed38d9c`: **40/40 tracked file blobs** scanned, zero matches for tested patterns.
 - Workflow now fetches full history and stores a security audit artifact; the next run validates fail-on-findings enforcement.
 - Remaining Phase 4 risks: semantic PII review, confirming every intended ref is included, lore-source traceability, production asset license/provenance, and Cloudflare deployment verification.
+
+
+## Season 1 source alignment — 2026-12-21
+
+- Added `SEASON1_EPISODE_CHAPTER_MAP.md` mapping 12 outline episodes to Web Novel Bab 1–10, including absent Episode 8 and the major Episode 12 gold-vs-violet divergence. No canon edits.
+- Cloudflare Workers Builds has failed on multiple feature-branch commits; GitHub Actions remains green. The build check summary does not expose the failure cause. Cloudflare build settings/logs are managed in the Cloudflare dashboard/API, separately from `wrangler.jsonc`; deployment is not verified.

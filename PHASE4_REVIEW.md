@@ -196,3 +196,10 @@ No lore, character identity, timeline, world canon, game balance, monetization, 
 - Lore: archive identity and selected primary-source conflicts verified; full chronology and all-source editorial alignment remain open.
 - Design/assets: baseline and pipeline specification reviewed; production asset provenance is not applicable to current runtime because no production asset bundle exists, but approval/pipeline gates remain open.
 - **Phase 4 estimated completion: 49%.** This is a gate-based estimate, not a percentage of game implementation. Phase 5 remains blocked until the Phase 4 review is accepted.
+
+
+## Season 1 episode-to-chapter mapping — 2026-12-21
+
+- Added `SEASON1_EPISODE_CHAPTER_MAP.md`, comparing all 12 outline episodes against Web Novel Bab 1–10.
+- Direct alignment is strongest for Episode 1 (Bab 1) and Episode 7 (Bab 3). Partial matches exist for Episodes 2–6 and 9–11. Episode 8 (Ghost Market/NFT trading) has no clear Web Novel chapter match. Episode 12 has a major divergence: outline gold Core finale vs novel's second Master Core, DCR, Hybrid/Violet fusion, Valerius/Sovereign battle, and early Shard convergence.
+- This is an editorial traceability map only. No source manuscript, outline, or canon was modified. Owner decision is still required before any reconciliation.

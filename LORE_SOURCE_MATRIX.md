@@ -83,7 +83,11 @@ Status: inventaris dan peta keputusan berbasis arsip sumber proyek. Dokumen ini 
 - Season 4 final menamai Episode 10 **The Hard Reset**, sementara uraian peristiwanya menyebut **Hard Reboot** seluruh sistem planet. Catatan ini mempertahankan kedua istilah sebagaimana tertulis; istilah tunggal belum dipilih.
 - Season 1 outline memuat NFT sebagai bahasa materi trading/strategi; hal ini tidak sama dengan keputusan arsitektur game. Baseline game tetap tidak menetapkan blockchain.
 
-## 6. Aturan tindak lanjut
+## 6. Adaptasi Season 1
+
+Pemetaan episode-to-chapter terperinci tersedia di `SEASON1_EPISODE_CHAPTER_MAP.md`. Pemetaan mencatat kecocokan langsung, parsial, absensi, dan divergensi finale tanpa mengubah outline atau naskah.
+
+## 7. Aturan tindak lanjut
 
 1. Jangan mengubah dialog, nama, identitas, timeline, atau canon dari matriks ini tanpa persetujuan pemilik.
 2. Gunakan sumber bertanda FINAL/REVISI dan README sebagai prioritas; simpan versi lama untuk sejarah, bukan untuk menggantikan revisi.

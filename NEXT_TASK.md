@@ -140,3 +140,8 @@ The latest recursive tree has 40 tracked file blobs. All **40/40** were scanned 
 - Fase 4 diperkirakan **49%**. Masih terbuka: episode-to-chapter map Season 1, kronologi lintas Season, review lengkap Season 2/3, glossary Core, semantic PII review, konfirmasi cakupan ref Git, dan verifikasi build/deployment Cloudflare.
 - Check `Workers Builds: aetherbound` masih tercatat gagal pada commit `5dea43a`, terpisah dari GitHub Actions yang lulus. Pengaturan build CI Cloudflare disimpan di Workers Builds, bukan di `wrangler.jsonc`; log penyebab spesifik belum tersedia melalui akses GitHub. Jangan mengubah konfigurasi atau mengklaim deployment berhasil berdasarkan dugaan.
 - Fase 5 tetap ditahan sampai review Fase 4 diterima. Tidak ada perubahan lore/canon, tidak ada penghapusan file legacy, dan tidak ada merge.
+
+
+## Season 1 adaptation mapping — 2026-12-21
+
+`SEASON1_EPISODE_CHAPTER_MAP.md` compares all 12 outline episodes against Web Novel Bab 1–10. It flags Episode 8 as absent from the novel and Episode 12 as a major divergence (gold Core finale vs violet Hybrid/Valerius/Sovereign arc). No narrative text was changed.

@@ -34,12 +34,12 @@ The repository currently contains:
 All battle arenas, dummy characters, companion fixtures, test dialogue/quests, and combat numbers are technical placeholders, not approved canon or production assets.
 
 ## Automated validation
-Latest completed GitHub Actions run #339 (PR #1, branch head `5dea43a`):
+Latest completed GitHub Actions run #342 (PR #1, branch head `a676b79`):
 - Node.js smoke tests: **63 passed, 0 failed**
 - Playwright Chromium browser E2E: **26 passed, 0 failed**
 - Dependency install: `npm ci` from the committed `package-lock.json` passed.
 - Phaser 3.80.1 CDN script uses a verified SHA-384 SRI hash and `crossorigin="anonymous"`.
-- Git-history audit: **480 text blobs scanned, 0 skipped, 0 heuristic findings** across nine credential pattern families.
+- Git-history audit: **478 text blobs scanned, 0 skipped, 0 heuristic findings** across nine credential pattern families.
 
 Chromium viewport/touch emulation is not a substitute for testing on a physical Android device. Audio dispatch tests do not verify audible output on every device. Cloudflare deployment must be verified separately; a GitHub commit does not automatically prove that the latest build is live.
 
@@ -67,3 +67,6 @@ The original lore archive has been reopened and its SHA-256 verified against the
 The Git-history heuristic scan in run #339 covered 480 reachable text blobs, skipped no binary or oversized blobs, and returned zero findings across nine credential-pattern families. This does not replace semantic PII review or confirmation that every intended ref was fetched. A current recursive tree at commit `a676b79` contains 41 tracked blobs; historical 40/40 current-tree scan counts refer to an earlier snapshot and are not presented as current coverage.
 
 Cloudflare Workers Builds remains a separate open gate: the external `Workers Builds: aetherbound` check failed on commit `5dea43a`, while GitHub Actions run #339 passed. Workers Builds settings and logs are managed separately from repository CI; no successful deployment is claimed.
+
+
+Season 1's 12-episode outline has been mapped against the 10 Web Novel chapters in `SEASON1_EPISODE_CHAPTER_MAP.md`. The map records gaps and divergences without changing source narrative.

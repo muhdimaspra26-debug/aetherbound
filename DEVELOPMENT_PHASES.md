@@ -132,3 +132,13 @@ The initial 32-file heuristic scan omitted four CommonJS files due to its extens
 - Lockfile committed dan workflow memakai `npm ci`; Phaser 3.80.1 memakai SHA-384 SRI; third-party notices sudah ditambahkan.
 - Run #337 memvalidasi mode `--fail-on-findings`. Semantic PII review, konfirmasi cakupan refs, lore-source traceability, lisensi/provenance aset produksi, dan Cloudflare deployment masih terbuka.
 - Estimasi Fase 4: **47%**. Fase 5 belum dimulai; canon dan file legacy tidak diubah.
+
+
+## Status otoritatif terbaru — 2026-12-21
+
+- Arsip lore 28 file diverifikasi; `LORE_SOURCE_MATRIX.md` memetakan seluruh sumber dan konflik.
+- `SEASON1_EPISODE_CHAPTER_MAP.md` kini memetakan 12 episode terhadap 10 bab novel. Episode 8 tidak memiliki padanan jelas; Episode 12 berbeda besar (gold Core vs violet Hybrid arc). Tidak ada canon yang diubah.
+- Run #337–#342 GitHub Actions lulus; history scan 473–480 reachable text blobs, 0 findings; 63 smoke + 26 Chromium E2E per run.
+- Current-tree scan 41/41 file blobs pada snapshot commit `5dea43a`; setelah file peta baru ditambahkan, scan terbaru perlu diperbarui.
+- Cloudflare Workers Builds check gagal pada commit `5dea43a`, `a676b79`, dan `7a1b9a0`; alasan spesifik tidak tersedia pada ringkasan GitHub check. Ini terpisah dari GitHub Actions dan menjadi blocker deployment. Build settings tersimpan di Cloudflare Workers Builds, bukan `wrangler.jsonc`.
+- Fase 4 estimasi **49%**. Sisa: full episode/timeline alignment, glossary Core, semantic PII/ref review, asset provenance, dan diagnosis Cloudflare build. PR #1 tetap Draft; `main` tidak berubah.
