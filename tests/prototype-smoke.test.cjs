@@ -735,7 +735,7 @@ test("defend command increases aggro and target selection has hysteresis", () =>
   const defender = { id: "defender", x: 360, y: 390, hp: 100 };
   const enemy = { id: "enemy", x: 340, y: 390, targetId: "player" };
   assert.equal(battleLogic.selectEnemyTarget(enemy, player, [defender], party.commands).id, "defender");
-  const farEnemy = { ...enemy, x: 700, targetId: "player" };
+  const farEnemy = { ...enemy, x: 200, targetId: "player" };
   assert.equal(battleLogic.selectEnemyTarget(farEnemy, player, [defender], {}).id, "player");
   const deadDefender = { ...defender, hp: 0 };
   assert.equal(battleLogic.selectEnemyTarget(enemy, player, [deadDefender], party.commands).id, "player");
