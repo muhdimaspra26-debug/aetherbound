@@ -41,7 +41,11 @@
       this.attackQueued = false;
       this.drawArena();
       this.playerVisual = this.createDummy(0x8dd9d0, 0xd8fff8, 0x354c60);
-      this.enemyVisual = this.createDummy(0xc9826d, 0xffd5c8, 0x583c42);
+      const enemyPalettes = [[0xc9826d, 0xffd5c8, 0x583c42], [0x9d8bc7, 0xe5dcff, 0x493e62]];
+      this.enemyVisuals = this.state.enemies.map((enemy, index) => ({
+        id: enemy.id, visual: this.createDummy(...enemyPalettes[index % enemyPalettes.length])
+      }));
+      this.enemyVisual = this.enemyVisuals[0].visual;
       const allyPalettes = [
         [0x7eabd0, 0xd8efff, 0x354b68],
         [0xc1a16c, 0xffe8b7, 0x5c4a32]
@@ -55,6 +59,8 @@
       this.enemyHp = document.getElementById("battle-enemy-hp");
       this.playerHpLabel = document.getElementById("battle-player-hp-label");
       this.enemyHpLabel = document.getElementById("battle-enemy-hp-label");
+      this.targetSelect = document.getElementById("battle-target");
+      this.targetSelect?.addEventListener("change", () => this.setTarget(this.targetSelect.value));
       this.statusLabel = document.getElementById("battle-status");
       this.telegraphLabel = this.add.text(0, 0, "!", { fontFamily: "monospace", fontSize: "24px", color: "#ffd58a", stroke: "#17232d", strokeThickness: 4 }).setOrigin(0.5).setVisible(false);
       root.aetherboundBattleScene = this;
@@ -105,10 +111,20 @@
       return { root, torso, arm, shield, slash };
     }
 
+    setTarget(targetId) {
+      const target = this.state.enemies?.find(enemy => enemy.id === targetId && enemy.hp > 0);
+      if (!target) return false;
+      this.state.selectedTargetId = targetId;
+      this.state.enemy = target;
+      if (this.targetSelect) this.targetSelect.value = targetId;
+      this.syncHud();
+      return true;
+    }
+
     queueAttack() { this.attackQueued = true; }
     setPartyCommand(memberId, type) {
       const result = this.partyLogic.setMemberCommand(
-        this.partyState, memberId, type, type === "FOCUS" ? "enemy-dummy" : null);
+        this.partyState, memberId, type, type === "FOCUS" ? this.state.selectedTargetId : null);
       if (!result.ok) return false;
       this.partyState = result.state;
       this.state.partyCommands = { ...this.partyState.commands };
@@ -155,12 +171,20 @@
       this.syncCombatPose(this.playerVisual, this.state.player);
       this.playerVisual.root.setRotation(this.state.player.dodgeMs > 0
         ? -0.16 * Math.sin((this.state.player.dodgeMs / 520) * Math.PI) : 0);
-      this.enemyVisual.root.setPosition(this.state.enemy.x, this.state.enemy.y);
-      this.enemyVisual.root.setScale(this.state.enemy.facing, 1);
-      this.enemyVisual.root.setDepth(10 + this.state.enemy.y);
-      this.enemyVisual.torso.setFillStyle(this.state.enemy.hitFlash > 0 ? 0xffffff : 0xc9826d);
-      this.syncCombatPose(this.enemyVisual, this.state.enemy);
-      this.enemyVisual.root.setRotation(0);
+      for (const entry of this.enemyVisuals) {
+        const actor = this.state.enemies.find(item => item.id === entry.id);
+        if (!actor) continue;
+        const visual = entry.visual;
+        visual.root.setPosition(actor.x, actor.y);
+        visual.root.setScale(actor.facing, 1);
+        visual.root.setDepth(10 + actor.y);
+        visual.torso.setFillStyle(actor.hitFlash > 0 ? 0xffffff :
+          (entry.id === "enemy-dummy" ? 0xc9826d : 0x9d8bc7));
+        visual.root.setAlpha(actor.hp > 0 ? 1 : 0.3);
+        this.syncCombatPose(visual, actor);
+        visual.root.setRotation(0);
+      }
+      this.enemyVisual = this.enemyVisuals.find(entry => entry.id === this.state.selectedTargetId)?.visual || this.enemyVisual;
       for (const entry of this.allyVisuals) {
         const actor = this.state.allies.find(item => item.id === entry.id);
         if (!actor) continue;
@@ -221,6 +245,12 @@
     syncHud() {
       this.playerHp.value = this.state.player.hp;
       this.enemyHp.value = this.state.enemy.hp;
+      if (this.targetSelect && this.targetSelect.value !== this.state.selectedTargetId) {
+        this.targetSelect.value = this.state.selectedTargetId;
+      }
+      const enemyHeading = document.getElementById("battle-enemy-heading");
+      if (enemyHeading) enemyHeading.textContent = this.state.enemy.id === "enemy-dummy-02"
+        ? "DUMMY LAWAN 02" : "DUMMY LAWAN 01";
       this.playerHpLabel.textContent = this.state.player.hp + " / " + this.state.player.maxHp;
       this.enemyHpLabel.textContent = this.state.enemy.hp + " / " + this.state.enemy.maxHp;
       for (const slot of this.partySlots) {
@@ -235,7 +265,7 @@
           label.textContent = actor.hp + " / " + actor.maxHp;
         }
       }
-      this.statusLabel.textContent = this.state.result === "victory" ? "UJI SELESAI — TARGET DINETRALKAN" :
+      this.statusLabel.textContent = this.state.result === "victory" ? "UJI SELESAI — SEMUA TARGET DINETRALKAN" :
         this.state.result === "defeat" ? "UNIT PEMAIN TUMBANG — UJI SELESAI" :
         this.state.player.dodgeMs > 0 ? "MENGHINDAR" :
         this.state.enemy.telegraphMs > 0 ? "LAWAN MENYIAPKAN SERANGAN" :
