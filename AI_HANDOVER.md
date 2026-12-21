@@ -5,7 +5,7 @@
 - Repository: muhdimaspra26-debug/aetherbound, branch `main`.
 - Prototype eksplorasi 0.1–0.4 telah digunakan dan dikonfirmasi berhasil oleh pengguna pada Android.
 - Battle prototype 0.5, party runtime 0.6, dan multi-enemy target registry 0.7 dan skill/ability runtime 0.8 tersedia; arena/dummy/companion uji tetap non-canon.
-- CI terbaru: run `50726327817`, commit `5de2fe9` — smoke tests 42/42 dan Playwright Chromium E2E 24/24 lulus.
+- CI terbaru: run `50731268192`, commit `68bdcef11bc246e1e4322b638830e09b9db14970` — smoke tests 47/47 dan Playwright Chromium E2E 25/25 lulus.
 
 ## Dokumen wajib
 README.md, PROJECT_STATUS.md, NEXT_TASK.md, GAME_DESIGN.md, LORE_DATABASE.md, TECHNICAL_GUIDE.md.
@@ -30,14 +30,14 @@ README.md, PROJECT_STATUS.md, NEXT_TASK.md, GAME_DESIGN.md, LORE_DATABASE.md, TE
 - Eksplorasi: gerak/collision, interaksi, dialog multi-halaman, quest tracker, environment kit, depth sorting.
 - Battle: movement/lane, hitbox/hurtbox, attack, guard, dodge, enemy telegraph/AI, HP/result, SFX.
 - Party runtime: Kaelen + dua companion uji non-canon; AUTO follows/regroups then engages, ATTACK pursues, DEFEND escorts/intercepts damage, FOCUS attacks selected target; three-slot HUD and HP bars.
-- Multi-enemy: registry dua dummy non-canon, selectedTargetId, target selector, target-specific HP/visual, all-enemies victory condition. state.enemy remains backward-compatible alias. Setiap musuh hidup menjalankan movement/lane alignment/telegraph/attack cooldown independen. Target acquisition dinamis terhadap companion belum ada; musuh saat ini mengejar Kaelen.
-- Skill runtime 0.8: Arc Pulse for player; energy 100 max, cost 35, regen 8/s, damage 38, cooldown 3200ms, range 170, validates selected target/lane through hitbox/hurtbox; energy HUD, disabled cooldown button, visual pulse and synthetic SFX. It is a technical test skill, not approved canon/balancing.
+- Multi-enemy: registry dua dummy non-canon, selectedTargetId, target selector, target-specific HP/visual, all-enemies victory condition. state.enemy remains backward-compatible alias. Setiap musuh hidup menjalankan movement/lane alignment/telegraph/attack cooldown independen dan memilih target party hidup secara dinamis. DEFEND memberi aggro bonus dalam radius, target switching memakai hysteresis, dan damage diarahkan ke target aktual. Visual TARGET menandai anggota party yang sedang diincar.
+- Skill runtime 0.8 + data-driven ability framework 1.0: registry kemampuan immutable di `public/src/ability-config.js`; Arc Pulse for player; energy 100 max, cost 35, regen 8/s, damage 38, cooldown 3200ms, range 170, validates selected target/lane through hitbox/hurtbox; energy HUD, disabled cooldown button, visual pulse and synthetic SFX. It is a technical test skill, not approved canon/balancing.
 - Audio: master/music/ambience/SFX, mute/volume, browser user-gesture unlock, battle/exploration cues, managed synthetic ambience. Browser tests verify state/dispatch, not physical speaker output.
 - `test-ally-01` dan `test-ally-02` adalah fixture non-canon, bukan karakter cerita atau rekrutan canon.
-- Save/load, backend, skill/resource system, extended multi-enemy AI, data-driven ability framework, final art/animation/audio assets belum dibuat.
+- Save/load, backend, final art/animation/audio assets belum dibuat. Registry ability, resource uji, extended multi-enemy AI, dan dynamic aggro sudah tersedia; perluas coverage sebelum menambah kompleksitas.
 
 ## Pengujian dan batas
-- Run `50726327817` pada commit `5de2fe9`: smoke 42/42, Chromium E2E 24/24.
+- Run `50731268192` pada commit `68bdcef11bc246e1e4322b638830e09b9db14970`: smoke 47/47, Chromium E2E 25/25.
 - E2E mencakup simulasi viewport mobile dan input touchscreen; bukan uji Android fisik.
 - Audio dispatch/ambience state teruji otomatis; output speaker fisik belum diverifikasi.
 - Jangan menyatakan deployment Cloudflare terbaru berhasil tanpa memeriksa deployment terpisah.
@@ -47,3 +47,9 @@ Pemilik pemula, menggunakan Android dan memiliki kuota lampiran terbatas. Kerjak
 
 ## Lore
 Arsip 28 file telah diaudit dan diringkas di `LORE_DATABASE.md`. Season 3 revisi dan Season 4 final diprioritaskan atas draft lama. The Weaver terbaru adalah Bio-Digital Maintenance Unit / Unit 00 - Nexus Custodian. Konflik lore yang belum diputuskan harus tetap terbuka. NFT/marketplace bukan keputusan implementasi game.
+
+## Update 2026-12-21 — verifikasi ability/aggro
+- Browser E2E baru: enemy menargetkan companion yang dekat, mengurangi HP companion, membiarkan HP Kaelen tetap, menyimpan `targetId` yang benar, dan menampilkan marker TARGET.
+- Run `50731268192` sukses penuh; seluruh 25 E2E dan 47 smoke tests lulus.
+- Tidak ada lore/canon yang diubah. Semua unit uji dan angka ability tetap non-canon.
+- Batas: ini Chromium CI, bukan Android fisik; belum membuktikan audio speaker atau deployment Cloudflare.
