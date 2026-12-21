@@ -231,3 +231,13 @@ No lore, character identity, timeline, world canon, game balance, monetization, 
 - Current-tree heuristic scan snapshot at commit `a74c84f` covered **43/43 tracked file blobs** with no matches. Run #347's history scan includes subsequent documentation updates and the cross-season map.
 - `CROSS_SEASON_CONTINUITY_MAP.md` includes flags C-11–C-20, including The Great Vault's absence from the revised Season 3 outline.
 - Cloudflare Workers Builds failed again on commit `1d677ad`, build ID `d203f79d-b8fb-4c6f-9f07-207e2757c221`. GitHub exposes no private log content; the build blocker remains unresolved. No deployment is claimed.
+
+
+## Latest branch-head validation — run #348 — 2026-12-21
+
+- Run #348 / ID `50763866177` validated branch head `89797a5f6ca5e9c06ab4aa3d2e0e1d773f5b6594`.
+- Git-history heuristic scanner completed with `--fail-on-findings`: **512 reachable text blobs scanned, 0 binary blobs skipped, 0 oversized blobs skipped, 0 findings** across nine credential-pattern families.
+- Smoke suite: **63 passed, 0 failed**. Chromium Playwright E2E: **26 passed, 0 failed** in 1.8 minutes. Dependency installation used `npm ci` from the committed lockfile. Total automated tests: **89/89**.
+- The scanner scope is the unique Git blobs reachable from refs present in the checkout (`fetch-depth: 0`); it is heuristic credential detection, not semantic PII review or proof that every possible remote ref is present. Binary/oversized blobs were not skipped in this run, but other blind spots listed in the scanner report remain.
+- The independent Cloudflare check `Workers Builds: aetherbound` failed on this exact commit. Build ID: `7ad1d061-7461-496e-8a3a-2731a02ed684`. GitHub's check-run summary exposes the dashboard URL but no private build log or annotations. No root cause is inferred, no Cloudflare setting was changed, and no deployment is claimed.
+- This checkpoint supersedes the earlier statement that run #347 was the latest completed CI result. It does not close the Cloudflare deployment gate, physical Android/audio validation, semantic PII review, or owner decisions on lore conflicts.

@@ -21,7 +21,7 @@ Aetherbound is an original adventure story RPG featuring a 2.5D HD pixel-art wor
 - Dungeons, bosses, headquarters, and progression systems
 
 ## Current prototype status
-The battle test runtime includes a three-member test party (two companions are non-canon fixtures), two selectable dummy enemies, target-specific attacks/FOCUS commands, Arc Pulse, independent multi-enemy AI, and dynamic aggro toward living party members. Combat action resolution, event derivation, and presentation feedback are separated into testable modules. Latest completed CI run #324 (PR #1 merge-test commit for branch head `e6f1071`) passed **63/63 smoke tests** and **26/26 Chromium E2E tests**. Run #321 on the preceding documentation commit also passed the same 89 checks. The workflow's checkout v5, setup-node v5, and upload-artifact v6 actions are pinned to immutable SHAs and were exercised successfully in this run. Browser automation is not a physical Android device test, and the current test units/enemies are not story canon.
+The battle test runtime includes a three-member test party (two companions are non-canon fixtures), two selectable dummy enemies, target-specific attacks/FOCUS commands, Arc Pulse, independent multi-enemy AI, and dynamic aggro toward living party members. Combat action resolution, event derivation, and presentation feedback are separated into testable modules. Latest completed GitHub Actions run #348 on branch head `89797a5` passed **63/63 smoke tests** and **26/26 Chromium E2E tests**. The workflow's checkout v5, setup-node v5, and upload-artifact v6 actions are pinned to immutable SHAs. Browser automation is not a physical Android device test, and the current test units/enemies are not story canon.
 
 ## Repository prototype
 The repository currently contains:
@@ -34,12 +34,12 @@ The repository currently contains:
 All battle arenas, dummy characters, companion fixtures, test dialogue/quests, and combat numbers are technical placeholders, not approved canon or production assets.
 
 ## Automated validation
-Latest completed GitHub Actions run #347 (PR #1, branch head `1d677ad`):
+Latest completed GitHub Actions run #348 (PR #1, branch head `89797a5`):
 - Node.js smoke tests: **63 passed, 0 failed**
 - Playwright Chromium browser E2E: **26 passed, 0 failed**
 - Dependency install: `npm ci` from the committed `package-lock.json` passed.
 - Phaser 3.80.1 CDN script uses a verified SHA-384 SRI hash and `crossorigin="anonymous"`.
-- Git-history audit: **507 text blobs scanned, 0 skipped, 0 heuristic findings** across nine credential pattern families.
+- Git-history audit: **512 reachable text blobs scanned, 0 binary/oversized blobs skipped, 0 heuristic findings** across nine credential pattern families.
 
 Chromium viewport/touch emulation is not a substitute for testing on a physical Android device. Audio dispatch tests do not verify audible output on every device. Cloudflare deployment must be verified separately; a GitHub commit does not automatically prove that the latest build is live.
 
@@ -79,3 +79,6 @@ The current-tree heuristic scan at `a74c84f` covered 43/43 tracked file blobs. C
 
 
 `CROSS_SEASON_CONTINUITY_MAP.md` records transitions and unresolved continuity flags across all four Seasons. Run #347 passed 89/89 with 507 reachable text blobs scanned and zero heuristic findings. Cloudflare Workers Builds failed separately on this commit; deployment remains unverified.
+
+
+Latest branch-head verification: GitHub Actions run #348 / ID `50763866177` passed all 89 automated checks and scanned 512 reachable text blobs with zero heuristic secret-pattern findings. The separate Cloudflare Workers Builds check failed on this same head (build ID `7ad1d061-7461-496e-8a3a-2731a02ed684`); its private build log is not exposed in GitHub, so no deployment is claimed. See `PHASE4_REVIEW.md`.
