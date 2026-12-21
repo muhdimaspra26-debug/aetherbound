@@ -6,7 +6,7 @@
 - Semua musuh hidup menjalankan AI secara independen dan memilih target party hidup (Kaelen atau companion). DEFEND memberi bonus aggro saat companion berada dalam radius; hysteresis mengurangi target switching yang bergetar.
 - Serangan musuh diarahkan ke target aktual. Guard interception tetap berlaku saat Kaelen menjadi target; dodge hanya menghindari serangan yang memang menargetkan Kaelen.
 - Visual TARGET muncul pada anggota party yang sedang diincar.
-- CI run `50731268192`, commit `68bdcef11bc246e1e4322b638830e09b9db14970`: **47/47 smoke** dan **25/25 Chromium E2E** lulus.
+- CI run #314 / ID `50751088033`, commit `f9dc2965ed02e565eb5b66c808cf9db4054579a5`: **63/63 smoke** dan **26/26 Chromium E2E** lulus pada PR #1.
 
 ## Fondasi sebelumnya — Multi-Enemy AI Runtime 0.9
 Dua musuh bergerak, menyelaraskan lane, melakukan telegraph, dan menyerang secara independen. Target acquisition kini sudah diperluas ke anggota party, bukan hanya Kaelen.
@@ -35,12 +35,14 @@ Dua target dummy terdaftar; target dapat dipilih dari HUD; serangan pemain dan F
 - Chromium bukan pengganti uji Android fisik. Audio dispatch bukan bukti speaker fisik terdengar pada semua perangkat.
 - Deployment Cloudflare terbaru belum diverifikasi; jangan klaim perubahan sudah live tanpa pemeriksaan deployment.
 
-## Prioritas berikutnya
-1. Jalankan/verifikasi CI untuk regression coverage terbaru: target mati, dua musuh memilih target party berbeda dalam satu combat step (smoke + browser E2E); lanjutkan test pergantian aggro antar companion.
-2. Perluas ability framework dengan beberapa ability teknis uji (tanpa mengunci lore/balancing) dan validasi input/efek agar tiap ability punya perilaku yang teruji.
-3. Pisahkan sistem combat action/effect dari Phaser scene agar lebih mudah diuji dan kelak diganti aset produksi.
-4. Rancang save/load dan skema data sebelum backend; progres quest saat ini hanya hidup dalam sesi browser.
-5. Lanjutkan animasi, visual, dan audio produksi mengikuti art direction serta pipeline aset yang disetujui.
+## Prioritas berikutnya — Fase 4 Review Data Menyeluruh
+1. Audit lore dari arsip sumber asli dan pastikan precedence/versi; catat konflik tanpa memutuskan canon sendiri.
+2. Audit game design terhadap implementasi: core loop, combat/party, progression, equipment economy/gacha, quest, platform, dan UX; tandai keputusan final vs usulan.
+3. Audit engineering: modul, state/event/action boundary, dependencies, workflow permissions, lockfile, test coverage, dan struktur file legacy.
+4. Audit data/assets: ID/schema, placeholder vs canon, provenance, lisensi, format, dan kesiapan pipeline.
+5. Audit security/publication: seluruh riwayat Git, isi file, secrets/PII, dependency, workflow actions, dan lisensi pihak ketiga. Repository sudah Public; jangan menganggap pemeriksaan nama file saja cukup.
+6. Hasilkan matriks sumber → keputusan → status → konflik → tindakan; minta persetujuan sebelum perubahan canon atau penghapusan file legacy.
+7. Setelah Fase 4 disetujui, baru masuk produksi visual/audio skala penuh (Fase 5). Save/load dan backend tetap dirancang setelah schema audit.
 
 ## Pipeline aset
 Spesifikasi tersedia di `ASSET_PIPELINE_SPEC.md`. Belum ada aset produksi yang disetujui/dibuat.
@@ -73,3 +75,10 @@ Repository saat ini masih Private. Standard GitHub-hosted runner seperti ubuntu-
 2. Pertahankan CI hijau untuk setiap perubahan dan sinkronkan status dokumentasi.
 3. Setelah Fase 3 stabil, mulai Fase 4 review seluruh data sebelum produksi aset.
 4. Jalankan security/publication audit sebelum repository dijadikan Public.
+
+
+## Status fase — 2026-12-21
+- Fase 3 selesai pada branch `feature/combat-effects`: actions, events, feedback/presentation dipisah; run #314 lulus 63 smoke + 26 Chromium E2E.
+- PR #1 masih menunggu review/merge pemilik: https://github.com/muhdimaspra26-debug/aetherbound/pull/1.
+- Fase 4 dimulai; review matrix dan temuan awal ada di `PHASE4_REVIEW.md`.
+- Repository telah diverifikasi Public, bukan Private seperti catatan lama. Full history/security/license audit belum selesai.

@@ -1,7 +1,7 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Eksplorasi 0.4, battle prototype 0.5, audio prototype, party runtime 0.6, multi-enemy target registry 0.7, skill runtime 0.8, multi-enemy AI 0.9, data-driven ability framework, dan dynamic enemy aggro telah diimplementasikan. Dua companion dan dua musuh adalah fixture uji non-canon. CI run `50731268192`, commit `68bdcef`: smoke tests **47/47** dan browser E2E Chromium **25/25** lulus.
-**Branch:** main
+**Status umum:** Fondasi eksplorasi 0.4, battle 0.5, party 0.6, multi-enemy 0.7–0.9, ability framework 1.0, dynamic aggro, serta pemisahan combat actions/events/feedback telah diimplementasikan. Dua companion dan dua musuh adalah fixture uji non-canon. Validasi terbaru pada PR #1: run #314, smoke **63/63**, Chromium E2E **26/26**, 0 gagal.
+**Branch kerja:** `feature/combat-effects` (PR #1 menuju `main`; belum di-merge).
 **Target:** Browser Android dan PC
 
 ## Milestone selesai
@@ -55,7 +55,7 @@
 - [x] Regression test logika dan browser memeriksa telegraph serta serangan independen dua musuh.
 - [x] CI run `50726327817`, commit `5de2fe9`: smoke 42/42 dan Playwright Chromium E2E 24/24 lulus.
 
-**Batas fase:** pemilihan aggro dinamis terhadap anggota party (target acquisition) belum dibuat; saat ini musuh mengejar Kaelen dan mekanik DEFEND tetap membagi damage sesuai aturan prototipe.
+**Batas fase (catatan historis):** target acquisition dinamis yang disebut belum tersedia pada milestone awal kini sudah diimplementasikan pada runtime multi-enemy AI 1.0; lihat update 0.9–1.0 di bawah.
 
 ## Milestone terbaru — Skill & Ability Runtime 0.8
 - [x] Menambahkan Arc Pulse sebagai kemampuan aktif pertama untuk Kaelen, tetap sebagai mekanik uji non-canon.
@@ -127,3 +127,18 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - [x] Browser E2E: skenario multi-musuh menyerang dua anggota party berbeda pada satu combat step.
 - Commit test terbaru: `4fb8725ee4e756ffa2312c1d1020c991772760da`.
 - Status verifikasi: perubahan test sudah tersimpan di `main`; pemeriksaan Actions untuk commit ini belum mengembalikan workflow run/status. Jangan menghitung tambahan test ini sebagai lulus sampai ada hasil CI.
+
+
+## Update stabilitas arsitektur — Fase 3 selesai (2026-12-21)
+- [x] Memisahkan resolusi combat action ke `public/src/combat-actions.js` dan mendelegasikan aksi battle dari `battle-logic.js`.
+- [x] Memisahkan derivasi event ke `public/src/combat-events.js`.
+- [x] Memisahkan pemetaan event menjadi deskripsi audio/visual ke `public/src/combat-feedback.js`; Phaser scene bertindak sebagai adapter presentasi.
+- [x] Event ability membawa target ID; Arc Pulse memvisualisasikan target terpilih dan lifecycle efek aktif dapat diamati serta dibersihkan.
+- [x] Smoke coverage **63/63** dan Chromium E2E **26/26** lulus pada GitHub Actions run #314 (ID `50751088033`), commit `f9dc2965ed02e565eb5b66c808cf9db4054579a5`.
+- PR #1: https://github.com/muhdimaspra26-debug/aetherbound/pull/1. `main` tidak diubah oleh pekerjaan ini.
+
+## Status fase kerja
+- Fase 0–2: fondasi proyek, eksplorasi, combat/party tersedia; uji Android fisik terbaru belum dilakukan ulang.
+- Fase 3: **100% gerbang fase terpenuhi** untuk batas modul, regression tests, dan CI browser pada branch fitur. Tidak berarti QA Android fisik/audio speaker/deployment selesai.
+- Fase 4: **audit awal berjalan**. Matriks dan temuan awal dicatat di `PHASE4_REVIEW.md`; audit lengkap riwayat Git, secret scan, lisensi, lore sumber, dan data masih terbuka.
+- Fase 5–7: belum dimulai; produksi aset besar ditahan sampai review Fase 4 disetujui.

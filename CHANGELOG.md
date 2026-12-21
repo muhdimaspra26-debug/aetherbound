@@ -26,3 +26,12 @@
 - Menambahkan `findNearestInteractable` untuk memilih objek terdekat dalam jangkauan.
 - Scene Phaser memakai kedua helper; unit test mencakup urutan dialog, penutupan dialog, pemilihan objek terdekat, dan kondisi tanpa target.
 - Hasil CI untuk commit helper gerak/quest sebelumnya: berhasil. Hasil CI untuk perubahan terbaru masih menunggu verifikasi.
+
+
+## 2026-12-21 — Combat architecture stabilization
+- Extracted pure combat action resolution, combat event derivation, and audio/visual feedback descriptors into separate modules.
+- Phaser battle scene now adapts presentation descriptors to audio and Phaser effects; Arc Pulse visual feedback follows the event target ID.
+- Fixed the Arc Pulse effect observability/lifecycle regression found by Chromium E2E.
+- GitHub Actions run #314: 63/63 smoke tests and 26/26 Chromium E2E passed.
+- Work is on `feature/combat-effects` and proposed through PR #1; no merge to `main` performed.
+- Began Phase 4 review; no lore/canon changes.

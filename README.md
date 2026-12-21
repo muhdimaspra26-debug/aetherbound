@@ -21,7 +21,7 @@ Aetherbound is an original adventure story RPG featuring a 2.5D HD pixel-art wor
 - Dungeons, bosses, headquarters, and progression systems
 
 ## Current prototype status
-The battle test runtime now includes a three-member test party (two companions are non-canon fixtures), two selectable dummy enemies, target-specific attacks/FOCUS commands, and Arc Pulse (energy, range validation, damage, cooldown, HUD, visual/audio feedback). Victory requires all targets to be defeated; both dummy enemies run independent movement, lane alignment, telegraph, and attack cycles; dynamic aggro targeting of companions remains future work. Latest GitHub Actions validation: 42/42 smoke tests and 24/24 Chromium browser E2E tests passed (run 50726327817, commit 5de2fe9). Browser automation is not a physical Android device test, and the current test units/enemies are not story canon.
+The battle test runtime includes a three-member test party (two companions are non-canon fixtures), two selectable dummy enemies, target-specific attacks/FOCUS commands, Arc Pulse, independent multi-enemy AI, and dynamic aggro toward living party members. Combat action resolution, event derivation, and presentation feedback are separated into testable modules. Latest PR validation: 63/63 smoke tests and 26/26 Chromium browser E2E tests passed (run #314, commit f9dc296). Browser automation is not a physical Android device test, and the current test units/enemies are not story canon.
 
 ## Repository prototype
 The repository currently contains:
@@ -34,9 +34,9 @@ The repository currently contains:
 All battle arenas, dummy characters, companion fixtures, test dialogue/quests, and combat numbers are technical placeholders, not approved canon or production assets.
 
 ## Automated validation
-Latest GitHub Actions run `50723225163` (commit `fad1ad8`):
-- Node.js smoke tests: **36 passed, 0 failed**
-- Playwright Chromium browser E2E: **21 passed, 0 failed**
+Latest GitHub Actions run #314 (`50751088033`, PR #1, commit `f9dc296`):
+- Node.js smoke tests: **63 passed, 0 failed**
+- Playwright Chromium browser E2E: **26 passed, 0 failed**
 
 Chromium viewport/touch emulation is not a substitute for testing on a physical Android device. Audio dispatch tests do not verify audible output on every device. Cloudflare deployment must be verified separately; a GitHub commit does not automatically prove that the latest build is live.
 
@@ -53,3 +53,7 @@ Chromium viewport/touch emulation is not a substitute for testing on a physical 
 5. Do not change canon without approval.
 
 See `PROJECT_STATUS.md`, `NEXT_TASK.md`, and `AI_HANDOVER.md` for current progress and continuation instructions.
+
+
+## Development status
+Work continues on feature branch `feature/combat-effects` through PR #1; `main` remains the stable integration branch. Phase 3 architecture stabilization is complete on the feature branch. Phase 4 data/security/design review is underway before production asset work. The repository is Public; review `PHASE4_REVIEW.md` for open audit items.

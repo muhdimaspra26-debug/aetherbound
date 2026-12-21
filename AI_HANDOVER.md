@@ -2,10 +2,10 @@
 
 ## Identitas dan status
 - Original Adventure Story RPG; bukan PvP-first.
-- Repository: muhdimaspra26-debug/aetherbound, branch `main`.
+- Repository: muhdimaspra26-debug/aetherbound (saat ini Public). Branch kerja `feature/combat-effects`; PR #1 menuju `main`, belum di-merge.
 - Prototype eksplorasi 0.1–0.4 telah digunakan dan dikonfirmasi berhasil oleh pengguna pada Android.
 - Battle prototype 0.5, party runtime 0.6, dan multi-enemy target registry 0.7 dan skill/ability runtime 0.8 tersedia; arena/dummy/companion uji tetap non-canon.
-- CI terbaru: run `50731268192`, commit `68bdcef11bc246e1e4322b638830e09b9db14970` — smoke tests 47/47 dan Playwright Chromium E2E 25/25 lulus.
+- CI terbaru: run #314 / ID `50751088033`, commit `f9dc2965ed02e565eb5b66c808cf9db4054579a5` — smoke tests 63/63 dan Playwright Chromium E2E 26/26 lulus.
 
 ## Dokumen wajib
 README.md, PROJECT_STATUS.md, NEXT_TASK.md, GAME_DESIGN.md, LORE_DATABASE.md, TECHNICAL_GUIDE.md.
@@ -59,3 +59,14 @@ Arsip 28 file telah diaudit dan diringkas di `LORE_DATABASE.md`. Season 3 revisi
 - Ditambahkan browser E2E untuk dua musuh menyerang dua anggota party berbeda dalam satu combat step.
 - Commit terbaru: `4fb8725ee4e756ffa2312c1d1020c991772760da`.
 - Pemeriksaan workflow/status untuk commit tersebut belum mengembalikan run. Jangan mengklaim test baru lulus sebelum ada hasil CI.
+
+
+## Update Fase 3 dan awal Fase 4 — 2026-12-21
+- Branch aktif: `feature/combat-effects`; PR #1 https://github.com/muhdimaspra26-debug/aetherbound/pull/1. Jangan merge sebelum pemilik meninjau dan menyetujui.
+- Combat architecture: `combat-actions.js` untuk pure action resolution; `combat-events.js` untuk event derivation; `combat-feedback.js` untuk deskripsi audio/visual; `battle-scene.js` sebagai adapter Phaser.
+- Arc Pulse feedback membawa target ID dan efek aktif memiliki lifecycle cleanup yang diuji.
+- GitHub Actions run #314 sukses: 63/63 smoke, 26/26 Chromium E2E.
+- Fase 3 ditandai selesai pada branch fitur. Fase 4 audit data dimulai; lihat `PHASE4_REVIEW.md`.
+- Repo API mengonfirmasi visibility Public. Audit isi/riwayat Git dan secret scan belum selesai. Ada dokumen legacy `AI_HANDOVER.md.` yang stale; jangan gunakan sebagai sumber status aktif.
+- Tidak ada lore/canon yang diubah. Companion/dummy/angka Arc Pulse tetap non-canon.
+- Batas validasi: CI Chromium bukan Android fisik; output speaker dan deployment Cloudflare belum diverifikasi.
