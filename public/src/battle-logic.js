@@ -266,29 +266,24 @@
       enemy.telegraphMs = 0;
       enemy.attackCooldown = COMBAT_RULES.enemyCooldownMs;
       enemy.attackMs = 240;
-      if (target.id === state.player.id && state.player.dodgeMs > 0) continue;
-      if (target.id === state.player.id) {
-        const guardingAlly = state.allies.find(ally =>
+      const guardingAlly = target.id === state.player.id
+        ? state.allies.find(ally =>
           ally.hp > 0 && state.partyCommands[ally.id]?.type === "DEFEND" &&
           Math.abs(ally.x - state.player.x) <= COMBAT_RULES.defenderAggroRange * 1.5 &&
-          Math.abs(ally.y - state.player.y) <= COMBAT_RULES.verticalTolerance + 20);
-        const guardShare = guardingAlly ? COMBAT_RULES.allyGuardShare : 0;
-        const playerDamage = Math.max(1, Math.round(COMBAT_RULES.enemyDamage *
-          (state.player.guarding ? COMBAT_RULES.guardMultiplier : 1) * (1 - guardShare)));
-        state.player = COMBAT_ACTIONS.resolveDamage(state.player, playerDamage, 150).actor;
-        if (guardingAlly) {
-          const allyDamage = Math.max(1, Math.round(COMBAT_RULES.enemyDamage * guardShare));
-          const allyIndex = state.allies.findIndex(ally => ally.id === guardingAlly.id);
-          if (allyIndex >= 0) {
-            state.allies[allyIndex] = COMBAT_ACTIONS.resolveDamage(guardingAlly, allyDamage, 150).actor;
-          }
-        }
-      } else {
-        const targetDamage = COMBAT_ACTIONS.resolveDamage(target, COMBAT_RULES.enemyDamage, 150);
-        const allyIndex = state.allies.findIndex(ally => ally.id === target.id);
-        if (target.id === state.player.id) state.player = targetDamage.actor;
-        else if (allyIndex >= 0) state.allies[allyIndex] = targetDamage.actor;
-      }
+          Math.abs(ally.y - state.player.y) <= COMBAT_RULES.verticalTolerance + 20)
+        : null;
+      const incoming = COMBAT_ACTIONS.resolveIncomingAttack(state.player, state.allies, target.id, {
+        damage: COMBAT_RULES.enemyDamage,
+        playerGuarding: state.player.guarding,
+        playerDodging: state.player.dodgeMs > 0,
+        guardMultiplier: COMBAT_RULES.guardMultiplier,
+        allyGuardShare: COMBAT_RULES.allyGuardShare,
+        guardingAllyId: guardingAlly?.id || null,
+        hitFlashMs: 150
+      });
+      if (incoming.dodged) continue;
+      state.player = incoming.player;
+      state.allies = incoming.allies;
     }
 
     state.enemies[selectedIndex] = state.enemy;
