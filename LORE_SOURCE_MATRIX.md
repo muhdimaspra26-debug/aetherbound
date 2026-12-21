@@ -72,7 +72,18 @@ Status: inventaris dan peta keputusan berbasis arsip sumber proyek. Dokumen ini 
 - **C-09 — Angka teknis:** Output DCR, stability, Omni-Anchor 15.000 TR, dan risiko Aetherization adalah angka sumber fiksi; tidak boleh dipindahkan langsung ke gameplay balancing.
 - **C-10 — Kronologi dan penyatuan Shard:** Grand Plot, outline Season 1, Web Novel Bab 10, dan Season 4 final menggambarkan penyatuan Shard pada tahapan berbeda. Timeline lintas Season perlu dipetakan.
 
-## 5. Aturan tindak lanjut
+## 5. Validasi langsung terhadap arsip sumber — 2026-12-21
+
+- Arsip asli di Library berhasil dibuka dan diperiksa sebagai ZIP, bukan hanya mengandalkan ringkasan repo. SHA-256 aktual cocok dengan hash di atas: `91fd496492d41c1358c3dc4e14a9efb432a33a0ed1c1a5d20ec69bfc5e64f701`.
+- Inventaris aktual berisi 28 file: 26 Markdown dan 2 DOCX. Kedua DOCX adalah kompilasi; file Markdown per bagian menjadi sumber pelacakan yang lebih rinci.
+- **Koreksi metadata arsip:** README ZIP menyebut nama arsip lama `Profil_dan_Daftar_Aset_Versi_Awal.md`, tetapi nama file yang benar-benar ada di ZIP adalah `99_Arsip_Draft_Lama/Profil_dan_The_Weaver_Versi_Awal.md`. Matriks ini memakai nama aktual dari ZIP.
+- Bab 9 Web Novel memang masih menggambarkan The Weaver sebagai wanita di depan alat tenun energi; catatan editorial di bab yang sama secara eksplisit menyatakan deskripsi itu dapat disesuaikan ke Bio-Digital Maintenance Unit. Ini konflik editorial yang telah diakui oleh sumber primer, bukan keputusan baru.
+- Profil karakter dan dokumen Anti-TVA sama-sama mendefinisikan The Weaver sebagai Bio-Digital Maintenance Unit / Unit 00 dengan protokol WEAVER. Re-konsep ini menjadi rujukan terbaru sesuai hierarki README.
+- Season 4 final menyebut kegagalan reaktor kuno akibat kesalahan manusia sebagai asal The Fracture; Season 1 menyebut eksperimen Aether-Corp gagal; Grand Plot menyebut sabotase. Ketiga pernyataan belum cukup untuk menyimpulkan satu rantai sebab-akibat tanpa keputusan penulis.
+- Season 4 final menamai Episode 10 **The Hard Reset**, sementara uraian peristiwanya menyebut **Hard Reboot** seluruh sistem planet. Catatan ini mempertahankan kedua istilah sebagaimana tertulis; istilah tunggal belum dipilih.
+- Season 1 outline memuat NFT sebagai bahasa materi trading/strategi; hal ini tidak sama dengan keputusan arsitektur game. Baseline game tetap tidak menetapkan blockchain.
+
+## 6. Aturan tindak lanjut
 
 1. Jangan mengubah dialog, nama, identitas, timeline, atau canon dari matriks ini tanpa persetujuan pemilik.
 2. Gunakan sumber bertanda FINAL/REVISI dan README sebagai prioritas; simpan versi lama untuk sejarah, bukan untuk menggantikan revisi.
