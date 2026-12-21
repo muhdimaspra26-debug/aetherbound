@@ -174,3 +174,17 @@ Cloudflare Workers Builds failed on this same commit (build ID `697f8c95-d9ea-4f
 - GitHub Actions #347 passed **89/89** (63 smoke + 26 Chromium E2E).
 - Full-history heuristic scan: **507 text blobs**, 0 binary/oversized skipped, 0 findings, with `--fail-on-findings` active.
 - Cloudflare Workers Builds still failed on the latest commit (build ID `d203f79d-b8fb-4c6f-9f07-207e2757c221`). The actual private build log is required to diagnose; do not change settings based on guesswork.
+
+
+## Branch-head checkpoint — 2026-12-21
+
+- Perbaikan Cloudflare PR Preview pada commit `501953726147ca882b668e352a3ceadd7f9cf664`: menambahkan blok `previews` yang diwajibkan oleh `wrangler preview`. Check Cloudflare selesai **success**; komentar Cloudflare menandai Preview **Deployed**: https://7f728897-aetherbound.danpra1991.workers.dev . Ini bukan URL production.
+- GitHub Actions run #350 / ID `50769730004`: **63/63 smoke + 26/26 Chromium E2E = 89/89 lulus**.
+- History scan: **517 text blobs**, 0 binary/oversized skipped, 0 heuristic findings. Scan tetap heuristik dan belum menggantikan semantic PII review atau konfirmasi semua refs.
+- PR #1 tetap Draft dan belum di-merge; `main` tetap tidak berubah. Fase 4 tetap **53%**.
+
+## Prioritas kerja berikutnya
+1. Lanjutkan semantic PII review pada konten repository publik dan verifikasi cakupan refs/objek riwayat yang benar-benar terjangkau oleh CI.
+2. Lengkapi traceability Season 2/3, glossary Core, dan daftar keputusan lore yang membutuhkan persetujuan pemilik; jangan mengubah canon.
+3. Selesaikan provenance/lisensi aset produksi dan dokumentasikan pipeline aset sebelum Fase 5.
+4. Pertahankan PR #1 sebagai Draft sampai review pemilik. Preview branch sudah ter-deploy; jangan menganggap production berubah.

@@ -252,3 +252,13 @@ No lore, character identity, timeline, world canon, game balance, monetization, 
 - No repo-side speculative change was made to `wrangler.jsonc`, deploy commands, Worker name, or credentials. The missing evidence is the Cloudflare Build Details log for build `9108ef94-bba8-4746-876a-421acf66cbda`. Cloudflare retains build logs for 90 days. Once that log is visible, match its first fatal error against the remote settings above before changing anything.
 - Documentation used: Cloudflare Workers [Troubleshooting builds](https://developers.cloudflare.com/workers/ci-cd/builds/troubleshoot/) and [Build configuration](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/). The documentation states that build/root/command/token settings are managed in Workers Builds and not in Wrangler configuration.
 - Run #349 / ID `50764612487` on commit `8476bace`: **63/63 smoke**, **26/26 Chromium E2E**, and history scan **514 text blobs / 0 skipped / 0 findings**. The Cloudflare check failed independently on this same commit. No deployment is claimed.
+
+
+## Cloudflare Preview and branch-head validation — 2026-12-21
+
+- Commit `501953726147ca882b668e352a3ceadd7f9cf664` menambahkan `"previews": {}` ke `wrangler.jsonc` setelah log Cloudflare menunjukkan bahwa perintah PR Preview `npx wrangler preview` membutuhkan blok tersebut.
+- Check Cloudflare `Workers Builds: aetherbound` pada commit ini selesai **success**. Komentar resmi Cloudflare pada PR #1 menandai deployment **Deployed** dan memberikan URL Preview: https://7f728897-aetherbound.danpra1991.workers.dev . Ini adalah deployment preview untuk branch fitur, bukan bukti perubahan production Worker.
+- GitHub Actions run #350 / ID `50769730004` selesai **success** pada PR merge-test commit. Smoke: **63 passed, 0 failed**. Chromium Playwright E2E: **26 passed, 0 failed**. Total **89/89**.
+- History heuristic scan: **517 reachable text blobs**, 0 binary skipped, 0 oversized skipped, 0 heuristic findings across nine credential-pattern families. Cakupan tetap dibatasi pada refs yang tersedia di checkout dan pola heuristik; ini bukan semantic PII review.
+- PR #1 tetap Draft, open, mergeable, dan belum merged. `main` tidak diubah. Preview berhasil dibangun; production deployment dan uji fisik Android/audio speaker belum diverifikasi.
+- Fase 4 tetap **53%**; penutupan blocker Preview tidak menutup gate semantic PII, ref coverage, owner decisions untuk konflik lore, dan provenance aset produksi. Fase 5 tetap ditahan.

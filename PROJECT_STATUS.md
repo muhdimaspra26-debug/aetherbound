@@ -192,3 +192,13 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - Run #347: 63/63 smoke + 26/26 Chromium E2E passed; full-history heuristic scan 507 text blobs, 0 skipped, 0 findings.
 - Cross-season continuity map C-11–C-20 and Season 1 episode-to-chapter map are committed; no canon changes.
 - Cloudflare Workers Builds failed on commit `1d677ad` (build ID `d203f79d-b8fb-4c6f-9f07-207e2757c221`). Private logs are not visible in GitHub's check summary; deployment is not verified.
+
+
+## Verifikasi branch terbaru — 2026-12-21
+
+- Commit `501953726147ca882b668e352a3ceadd7f9cf664` menambahkan `"previews": {}` ke `wrangler.jsonc` sesuai error eksplisit dari Cloudflare PR Preview.
+- Cloudflare `Workers Builds: aetherbound`: **success**. Komentar bot Cloudflare menandai deployment Preview **Deployed** dan memberikan URL https://7f728897-aetherbound.danpra1991.workers.dev . Ini hanya preview branch, bukan deployment production.
+- GitHub Actions run #350 / ID `50769730004`: smoke **63/63**, Chromium Playwright E2E **26/26**, total **89/89** lulus.
+- History scan pada run yang sama: **517 text blobs**, 0 binary/oversized skipped, 0 heuristic findings dari sembilan keluarga pola kredensial. Batas heuristik dan refs checkout tetap berlaku; semantic PII review belum selesai.
+- PR #1 masih Draft, open, dan belum merged. `main` tidak berubah. Uji Android fisik dan output speaker belum dilakukan ulang.
+- Fase 4 tetap **53%**. Gate yang masih terbuka: semantic PII/ref review, keputusan pemilik atas konflik lore, dan provenance/lisensi aset produksi. Fase 5 belum dimulai.
