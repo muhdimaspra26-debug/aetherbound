@@ -1,8 +1,10 @@
 # LORE DATABASE — AETHERBOUND
 
-Status: Ringkasan berbasis arsip yang diunggah 2026-12-21. Dokumen ini mengindeks sumber, bukan menggantikan naskah asli. Materi yang belum jelas ditandai terbuka, bukan diisi dengan tebakan.
+Status: Ringkasan berbasis arsip sumber proyek. Dua entri Library bernama `Aetherbound_Project_Data_Lengkap.zip` dan `Aetherbound_Project_Data_Lengkap(1).zip` telah diverifikasi byte-identical (28 file; SHA-256 `91fd496492d41c1358c3dc4e14a9efb432a33a0ed1c1a5d20ec69bfc5e64f701`). Dokumen ini mengindeks sumber, bukan menggantikan naskah asli. Materi yang belum jelas ditandai terbuka, bukan diisi dengan tebakan.
 
 ## 1. Arsip dan prioritas sumber
+
+Matriks 28 file sumber, fungsi, tingkat otoritas, dan konflik lintas dokumen tersedia di `LORE_SOURCE_MATRIX.md`. Matriks tersebut adalah alat keterlacakan, bukan keputusan canon baru.
 ZIP berisi 28 file: README, Grand Plot 4 Season, outline Season 1–4, Web Novel Season 1 Bab 1–10 (file per bab dan gabungan), profil karakter, opsi nama SEO, daftar aset, spesifikasi DCR, spesifikasi Omni-Anchor, dokumen re-konsep The Weaver, dua DOCX kompilasi, serta draft lama.
 
 Prioritas: (1) file yang ditandai FINAL/REVISI dan README; (2) profil dan spesifikasi terbaru; (3) Grand Plot; (4) Web Novel sebagai naskah Season 1, dengan catatan konsep lama yang tertulis di dalamnya; (5) folder arsip draft lama hanya untuk sejarah revisi. DOCX adalah kompilasi siap Google Docs; Markdown per bagian menjadi rujukan pelacakan.
