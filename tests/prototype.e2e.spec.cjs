@@ -471,7 +471,12 @@ test("mobile battle attack, skill, and dodge controls respond to touchscreen tap
   )).toBe(62);
   await expect(page.locator("#battle-energy-label")).toHaveText("65 / 100");
 
-  await page.evaluate(() => {
+  const dodgeButton = page.locator("#battle-dodge");
+  const dodgeBox = await dodgeButton.boundingBox();
+  if (!dodgeBox) throw new Error("Dodge touch target is not visible");
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true });
+  const hpBeforeDodge = await page.evaluate(() => {
     const scene = window.aetherboundBattleScene;
     scene.state.player = { ...scene.state.player, hp: 100, dodgeMs: 0 };
     scene.state.enemies = scene.state.enemies.map((enemy, index) => index === 0
@@ -480,14 +485,18 @@ test("mobile battle attack, skill, and dodge controls respond to touchscreen tap
       : { ...enemy, hp: 0, telegraphMs: 0 });
     scene.state.enemy = scene.state.enemies.find(enemy => enemy.id === scene.state.selectedTargetId);
     scene.state = scene.logic.stepBattle(scene.state, {}, 16);
+    return scene.state.player.hp;
   });
+  await cdp.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [{ x: dodgeBox.x + dodgeBox.width / 2, y: dodgeBox.y + dodgeBox.height / 2, id: 1 }]
+  });
+  await page.waitForTimeout(35);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await cdp.detach();
   await expect.poll(() => page.evaluate(
-    () => window.aetherboundBattleScene.state.enemy.telegraphMs
+    () => window.aetherboundBattleScene.state.player.dodgeMs
   )).toBeGreaterThan(0);
-  const hpBeforeDodge = await page.evaluate(
-    () => window.aetherboundBattleScene.state.player.hp
-  );
-  await tapWithTouch(page, "#battle-dodge");
   await page.waitForTimeout(450);
   const hpAfterDodge = await page.evaluate(
     () => window.aetherboundBattleScene.state.player.hp
@@ -495,7 +504,6 @@ test("mobile battle attack, skill, and dodge controls respond to touchscreen tap
   expect(hpAfterDodge).toBe(hpBeforeDodge);
   await page.locator("#battle-exit").click();
 });
-
 
 test("side-view battle supports vertical lane movement and lane-aware attacks", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
