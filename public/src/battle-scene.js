@@ -62,7 +62,8 @@
       this.targetSelect = document.getElementById("battle-target");
       this.targetSelect?.addEventListener("change", () => this.setTarget(this.targetSelect.value));
       this.statusLabel = document.getElementById("battle-status");
-      this.telegraphLabel = this.add.text(0, 0, "!", { fontFamily: "monospace", fontSize: "24px", color: "#ffd58a", stroke: "#17232d", strokeThickness: 4 }).setOrigin(0.5).setVisible(false);
+      this.telegraphLabels = this.state.enemies.map(enemy => ({ id: enemy.id, label: this.add.text(0, 0, "!", { fontFamily: "monospace", fontSize: "24px", color: "#ffd58a", stroke: "#17232d", strokeThickness: 4 }).setOrigin(0.5).setVisible(false) }));
+      this.telegraphLabel = this.telegraphLabels[0]?.label || null;
       root.aetherboundBattleScene = this;
       this.syncHud();
       this.events.once("shutdown", () => {
@@ -214,9 +215,14 @@
         visual.root.setAlpha(actor.hp > 0 ? 1 : 0.35);
         this.syncCombatPose(visual, actor);
       }
-      this.telegraphLabel.setPosition(this.state.enemy.x, this.state.enemy.y - 112);
-      this.telegraphLabel.setVisible(this.state.enemy.telegraphMs > 0);
-      this.telegraphLabel.setDepth(1000 + this.state.enemy.y);
+      for (const entry of this.telegraphLabels) {
+        const enemy = this.state.enemies.find(item => item.id === entry.id);
+        if (!enemy) continue;
+        entry.label.setPosition(enemy.x, enemy.y - 112);
+        entry.label.setVisible(enemy.hp > 0 && enemy.telegraphMs > 0);
+        entry.label.setDepth(1000 + enemy.y);
+      }
+      this.telegraphLabel = this.telegraphLabels.find(entry => entry.id === this.state.selectedTargetId)?.label || this.telegraphLabel;
       this.syncHud();
     }
 
@@ -245,7 +251,9 @@
       }
       // A short warning cue makes the enemy telegraph readable without relying
       // only on the visual marker, including on small mobile screens.
-      if (current.enemy.telegraphMs > 0 && previous.enemy.telegraphMs <= 0) {
+      const startedTelegraph = current.enemies.some(enemy => enemy.telegraphMs > 0 &&
+        (previous.enemies.find(oldEnemy => oldEnemy.id === enemy.id)?.telegraphMs || 0) <= 0);
+      if (startedTelegraph) {
         this.audio.playTone({ frequency: 540, duration: 0.09, wave: "triangle", bus: "sfx" });
       }
       if (current.result && !previous.result) {
