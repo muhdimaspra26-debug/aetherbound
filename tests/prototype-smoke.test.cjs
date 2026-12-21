@@ -22,6 +22,52 @@ const audioSource = fs.readFileSync("public/src/audio-manager.js", "utf8");
 const audio = require("../public/src/audio-manager.js");
 
 
+
+test("combat action module resolves ability costs, cooldowns and damage without mutating inputs", () => {
+  const actor = { id: "player", energy: 100, maxEnergy: 100, abilityCooldowns: {}, skillCooldownMs: 0 };
+  const target = { id: "enemy", hp: 50, hitFlash: 0 };
+  const ability = abilityConfig.getAbility("arc-pulse");
+  const result = combatActions.resolveAbilityCast(actor, target, ability, abilityConfig, () => true);
+  assert.equal(result.ok, true);
+  assert.equal(result.actor.energy, 65);
+  assert.equal(result.actor.skillCooldownMs, 3200);
+  assert.equal(result.actor.abilityCooldowns["arc-pulse"], 3200);
+  assert.equal(result.target.hp, 12);
+  assert.equal(actor.energy, 100);
+  assert.equal(target.hp, 50);
+  const blocked = combatActions.resolveAbilityCast(actor, target, ability, abilityConfig, () => false);
+  assert.equal(blocked.ok, false);
+  assert.equal(blocked.reason, "out-of-range");
+  assert.equal(blocked.target, target);
+});
+
+test("combat action module resolves melee hit and miss with deterministic cooldown", () => {
+  const attacker = { id: "ally", attackCooldown: 0, attackMs: 0 };
+  const target = { id: "enemy", hp: 10, hitFlash: 0 };
+  const hit = combatActions.resolveMeleeStrike(attacker, target, {
+    cooldownMs: 760, attackMs: 180, damage: 12, canHit: () => true
+  });
+  assert.equal(hit.hit, true);
+  assert.equal(hit.damage, 10);
+  assert.equal(hit.defeated, true);
+  assert.equal(hit.attacker.attackCooldown, 760);
+  assert.equal(hit.target.hp, 0);
+  assert.equal(attacker.attackCooldown, 0);
+  const miss = combatActions.resolveMeleeStrike(attacker, target, {
+    cooldownMs: 420, canHit: () => false, damage: 24
+  });
+  assert.equal(miss.hit, false);
+  assert.equal(miss.target, target);
+  assert.equal(miss.attacker.attackCooldown, 420);
+});
+
+test("battle logic delegates ability and melee resolution to combat action module", () => {
+  assert.match(battleLogic.toString(), /resolveAbilityCast/);
+  assert.match(battleLogic.toString(), /resolveMeleeStrike/);
+  assert.match(battleLogic.toString(), /COMBAT_ACTIONS\.resolveAbilityCast/);
+  assert.match(battleLogic.toString(), /COMBAT_ACTIONS\.resolveMeleeStrike/);
+});
+
 test("combat action damage resolution is pure, clamped, and reports defeat", () => {
   const target = { id: "target", hp: 20, hitFlash: 10, status: "active" };
   const result = combatActions.resolveDamage(target, 35, 240);

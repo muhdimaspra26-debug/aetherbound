@@ -171,24 +171,22 @@
     const abilityId = input.abilityId || (input.skill ? "arc-pulse" : null);
     const ability = abilityId ? ABILITIES?.getAbility(abilityId) : null;
     if (ability) {
-      const abilityStatus = ABILITIES.getAbilityStatus(state.player, state.enemy, ability,
+      const cast = COMBAT_ACTIONS.resolveAbilityCast(state.player, state.enemy, ability, ABILITIES,
         () => inFrontAndRange(state.player, state.enemy, ability.range));
-      if (abilityStatus.ok) {
-        state.player.energy -= ability.cost;
-        state.player.abilityCooldowns = { ...(state.player.abilityCooldowns || {}),
-          [ability.id]: ability.cooldownMs };
-        if (ability.id === "arc-pulse") state.player.skillCooldownMs = ability.cooldownMs;
-        state.player.attackMs = ability.effectDurationMs;
-        setSelectedEnemy(COMBAT_ACTIONS.resolveDamage(state.enemy, ability.damage, 240).actor);
+      if (cast.ok) {
+        state.player = cast.actor;
+        setSelectedEnemy(cast.target);
       }
     }
 
     if ((input.attack || (leaderFocusValid && ["ATTACK", "FOCUS"].includes(leaderCommand.type))) && state.player.attackCooldown <= 0) {
-      state.player.attackCooldown = COMBAT_RULES.playerCooldownMs;
-      state.player.attackMs = 190;
-      if (inFrontAndRange(state.player, state.enemy, COMBAT_RULES.playerRange)) {
-        setSelectedEnemy(COMBAT_ACTIONS.resolveDamage(state.enemy, COMBAT_RULES.playerDamage, 150).actor);
-      }
+      const strike = COMBAT_ACTIONS.resolveMeleeStrike(state.player, state.enemy, {
+        cooldownMs: COMBAT_RULES.playerCooldownMs, attackMs: 190,
+        damage: COMBAT_RULES.playerDamage, hitFlashMs: 150,
+        canHit: () => inFrontAndRange(state.player, state.enemy, COMBAT_RULES.playerRange)
+      });
+      state.player = strike.attacker;
+      if (strike.hit) setSelectedEnemy(strike.target);
     }
 
     // Active companions execute their tactical orders independently from
@@ -230,11 +228,13 @@
       } else if (Math.abs(allyLaneGap) > COMBAT_RULES.verticalTolerance) {
         ally.y += Math.sign(allyLaneGap) * ally.speed * dt / 1000;
       } else if (ally.attackCooldown <= 0) {
-        ally.attackCooldown = COMBAT_RULES.allyCooldownMs;
-        ally.attackMs = 180;
-        if (inFrontAndRange(ally, state.enemy, COMBAT_RULES.allyRange)) {
-          setSelectedEnemy(COMBAT_ACTIONS.resolveDamage(state.enemy, COMBAT_RULES.allyDamage, 150).actor);
-        }
+        const strike = COMBAT_ACTIONS.resolveMeleeStrike(ally, state.enemy, {
+          cooldownMs: COMBAT_RULES.allyCooldownMs, attackMs: 180,
+          damage: COMBAT_RULES.allyDamage, hitFlashMs: 150,
+          canHit: () => inFrontAndRange(ally, state.enemy, COMBAT_RULES.allyRange)
+        });
+        Object.assign(ally, strike.attacker);
+        if (strike.hit) setSelectedEnemy(strike.target);
       }
       ally.x = Math.max(BATTLE_BOUNDS.minX, Math.min(BATTLE_BOUNDS.maxX, ally.x));
       ally.y = Math.max(BATTLE_BOUNDS.minY, Math.min(BATTLE_BOUNDS.maxY, ally.y));
