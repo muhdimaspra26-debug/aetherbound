@@ -1,6 +1,6 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Fondasi eksplorasi 0.4, battle prototype 0.5, audio prototype, dan party runtime 0.6 tersedia. Party battle memakai Kaelen dan dua unit uji non-canon. CI terbaru run `50687485575`, commit `53c0097`: smoke tests **36/36** dan browser E2E **21/21** lulus.
+**Status umum:** Eksplorasi 0.4, battle prototype 0.5, audio prototype, party runtime 0.6, dan multi-enemy target registry 0.7 tersedia. Dua companion dan dua musuh adalah fixture uji non-canon. CI terbaru run `50721182322`, commit `b2ef90f`: smoke tests **38/38** dan browser E2E **22/22** lulus.
 **Branch:** main
 **Target:** Browser Android dan PC
 
@@ -38,11 +38,21 @@
 - [x] Menambahkan E2E untuk boot Phaser, gerak keyboard, interaksi NPC/dialog/objektif, serta mute dan volume audio.
 - [x] Memperbarui workflow GitHub Actions agar memasang Chromium dan menjalankan E2E setelah smoke tests.
 
+## Milestone terbaru — Multi-Enemy Target Registry 0.7
+- [x] Battle state memiliki registry dua target dummy non-canon dengan selectedTargetId.
+- [x] state.enemy dipertahankan sebagai alias kompatibilitas untuk target terpilih.
+- [x] Pemilih target HUD mengubah target aktif; HP/label dan visual mengikuti target terpilih.
+- [x] Serangan pemain dan perintah FOCUS party diarahkan ke target aktif.
+- [x] Encounter hanya menang setelah seluruh musuh dikalahkan.
+- [x] Dua musuh divisualisasikan terpisah. Hanya target terpilih yang menjalankan AI pada prototipe ini.
+- [x] Tes regresi kompatibilitas target tunggal, registry, target switching, HUD, dan victory.
+- [x] CI run 50721182322, commit b2ef90f: smoke 38/38, Playwright Chromium E2E 22/22 lulus.
+
 ## Validasi otomatis
 Workflow `.github/workflows/prototype-check.yml` menjalankan:
 1. `npm run test:smoke` — tes struktur, sintaks, dan logika helper dengan Node.js.
 2. `npm run test:e2e` — uji browser Chromium menggunakan Playwright.
-**Validasi terbaru:** Run `50687485575` (commit `53c00974`) sukses: smoke tests **36 lulus, 0 gagal**; Playwright Chromium **21 lulus, 0 gagal**. E2E mencakup eksplorasi, collision, dialog/quest, audio dispatch, mobile viewport/touch, battle movement/attack/guard/dodge/lane, party HUD/AI/commands, dan reset command. Chromium/touch emulation bukan pengujian Android fisik atau verifikasi output speaker.
+**Validasi terbaru:** Run `50721182322` (commit `b2ef90f`) sukses: smoke tests **38 lulus, 0 gagal**; Playwright Chromium **22 lulus, 0 gagal**. E2E mencakup eksplorasi, collision, dialog/quest, audio dispatch, mobile viewport/touch, battle movement/attack/guard/dodge/lane, party HUD/AI/commands, dan reset command. Chromium/touch emulation bukan pengujian Android fisik atau verifikasi output speaker.
 
 ## Belum dibuat
 - [x] Verifikasi workflow Playwright run #79: smoke tests, instalasi Chromium, dan browser E2E berhasil.
