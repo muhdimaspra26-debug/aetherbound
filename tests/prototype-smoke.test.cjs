@@ -708,3 +708,35 @@ test("battle logic casts registered abilities and preserves legacy Arc Pulse fie
   assert.equal(blocked.enemy.hp, 62);
   assert.equal(blocked.player.energy, 65);
 });
+
+test("enemy aggro selects nearby living party members and damages only its acquired target", () => {
+  let party = partyLogic.createPartyState();
+  party = partyLogic.recruitMember(party, "test-ally-01").state;
+  party = partyLogic.setActiveParty(party, ["kaelen", "test-ally-01"]).state;
+  let state = battleLogic.createBattleState(party);
+  state.player = { ...state.player, x: 500, y: 390 };
+  state.allies = state.allies.map(ally => ({ ...ally, x: 320, y: 390, hp: 100 }));
+  state.enemies = state.enemies.map((enemy, index) => index === 0
+    ? { ...enemy, x: 300, y: 390, facing: 1, attackCooldown: 0, telegraphMs: 50 }
+    : { ...enemy, hp: 0 });
+  state.enemy = state.enemies[0];
+  state = battleLogic.stepBattle(state, {}, 100);
+  assert.equal(state.enemies[0].targetId, "test-ally-01");
+  assert.equal(state.allies[0].hp, 91, "the acquired companion receives the strike");
+  assert.equal(state.player.hp, 100, "Kaelen is not damaged by an attack aimed at a companion");
+});
+
+test("defend command increases aggro and target selection has hysteresis", () => {
+  let party = partyLogic.createPartyState();
+  party = partyLogic.recruitMember(party, "defender").state;
+  party = partyLogic.setActiveParty(party, ["kaelen", "defender"]).state;
+  party = partyLogic.setMemberCommand(party, "defender", "DEFEND").state;
+  const player = { id: "player", x: 300, y: 390, hp: 100 };
+  const defender = { id: "defender", x: 360, y: 390, hp: 100 };
+  const enemy = { id: "enemy", x: 340, y: 390, targetId: "player" };
+  assert.equal(battleLogic.selectEnemyTarget(enemy, player, [defender], party.commands).id, "defender");
+  const farEnemy = { ...enemy, x: 700, targetId: "player" };
+  assert.equal(battleLogic.selectEnemyTarget(farEnemy, player, [defender], {}).id, "player");
+  const deadDefender = { ...defender, hp: 0 };
+  assert.equal(battleLogic.selectEnemyTarget(enemy, player, [deadDefender], party.commands).id, "player");
+});
