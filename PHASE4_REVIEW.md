@@ -276,3 +276,12 @@ No lore, character identity, timeline, world canon, game balance, monetization, 
 
 - Repository bersifat Public. History scanner CI memeriksa blob teks yang reachable dari refs yang tersedia pada checkout dengan sembilan pola kredensial; ini bukan semantic PII scan.
 - Belum ada kesimpulan menyeluruh bahwa seluruh lore/dokumen aman dipublikasikan. Audit semantik atas setiap dokumen dan konfirmasi pemilik atas materi yang boleh publik masih merupakan gate terbuka. Jangan mencatat atau menyalin nilai pribadi yang ditemukan ke laporan; laporkan hanya path/kategori dan lakukan remediasi privat jika kelak ada temuan.
+
+
+## Checkpoint CI terbaru — 2026-12-21
+
+- GitHub Actions run #353 / ID `50770926157` pada commit `ef4aca7` selesai **success**. Smoke suite: **63/63**; Chromium Playwright E2E: **26/26**; total **89/89** lulus.
+- History heuristic scan pada run ini memeriksa **524 text blobs**, melewati **0** binary dan **0** oversized blobs, serta menemukan **0** pola kredensial dari sembilan keluarga heuristik. Hasil ini bukan semantic PII review dan hanya mencakup blob/ref yang reachable pada checkout.
+- Cloudflare Workers Builds pada commit `ef4aca7` berhasil dan PR Preview tersedia di https://c5dbc069-aetherbound.danpra1991.workers.dev . Ini preview branch, bukan bukti production deployment.
+- PR #1 tetap Draft, open, dan belum merged; `main` tidak berubah. Fase 4 tetap **53%**; gate semantic PII/ref review, keputusan pemilik atas konflik lore, dan persetujuan publikasi tetap terbuka. Fase 5 tetap ditahan.
+- Validasi ini berjalan di Chromium CI; bukan uji Android fisik atau konfirmasi output speaker.

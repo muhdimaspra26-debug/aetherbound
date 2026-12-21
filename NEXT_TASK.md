@@ -197,3 +197,12 @@ Cloudflare Workers Builds failed on this same commit (build ID `697f8c95-d9ea-4f
 - Repo Public berarti seluruh file dan riwayat reachable adalah materi publik. Heuristic scanner bukan semantic PII review; audit semantik dokumen dan persetujuan pemilik atas publikasi konten masih terbuka.
 - Preview Cloudflare untuk commit dokumentasi `3ee90ae` terkonfirmasi Deployed di https://ed492a5f-aetherbound.danpra1991.workers.dev . Gunakan URL ini sebagai Preview branch; jangan samakan dengan production.
 - Run #351 dan #352 sedang berjalan saat pembaruan ini dibuat. Jangan tandai hasil final sampai checks completed.
+
+
+## Checkpoint CI terbaru — 2026-12-21
+
+- GitHub Actions run #353 / ID `50770926157` pada commit `ef4aca7` selesai **success**. Smoke suite: **63/63**; Chromium Playwright E2E: **26/26**; total **89/89** lulus.
+- History heuristic scan pada run ini memeriksa **524 text blobs**, melewati **0** binary dan **0** oversized blobs, serta menemukan **0** pola kredensial dari sembilan keluarga heuristik. Hasil ini bukan semantic PII review dan hanya mencakup blob/ref yang reachable pada checkout.
+- Cloudflare Workers Builds pada commit `ef4aca7` berhasil dan PR Preview tersedia di https://c5dbc069-aetherbound.danpra1991.workers.dev . Ini preview branch, bukan bukti production deployment.
+- PR #1 tetap Draft, open, dan belum merged; `main` tidak berubah. Fase 4 tetap **53%**; gate semantic PII/ref review, keputusan pemilik atas konflik lore, dan persetujuan publikasi tetap terbuka. Fase 5 tetap ditahan.
+- Validasi ini berjalan di Chromium CI; bukan uji Android fisik atau konfirmasi output speaker.

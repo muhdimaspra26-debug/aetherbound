@@ -82,3 +82,12 @@ Arsip 28 file telah diaudit dan diringkas di `LORE_DATABASE.md`. Season 3 revisi
 - Audit runtime assets pada tree saat ini: `public/` berisi HTML, CSS, dan JS; belum ada file image, font, audio, atau spritesheet produksi. Phaser 3.80.1 adalah satu-satunya runtime dependency eksternal yang tampak di `public/index.html`, memakai SHA-384 SRI dan CORS anonymous. Audio saat ini disintesis melalui Web Audio API; belum ada file musik/SFX berlisensi yang di-bundle.
 - Repository berstatus Public. Semua konten dan riwayat yang reachable harus dianggap publik. Semantic PII review tetap terbuka; jangan menyimpulkan aman hanya dari heuristic scan.
 - Fase 4 tetap 53%. Gate tersisa: semantic PII/ref review, keputusan pemilik atas konflik lore, dan provenance/lisensi aset produksi. Fase 5 tetap ditahan. Uji Android fisik dan output speaker belum diverifikasi.
+
+
+## Checkpoint CI terbaru — 2026-12-21
+
+- GitHub Actions run #353 / ID `50770926157` pada commit `ef4aca7` selesai **success**. Smoke suite: **63/63**; Chromium Playwright E2E: **26/26**; total **89/89** lulus.
+- History heuristic scan pada run ini memeriksa **524 text blobs**, melewati **0** binary dan **0** oversized blobs, serta menemukan **0** pola kredensial dari sembilan keluarga heuristik. Hasil ini bukan semantic PII review dan hanya mencakup blob/ref yang reachable pada checkout.
+- Cloudflare Workers Builds pada commit `ef4aca7` berhasil dan PR Preview tersedia di https://c5dbc069-aetherbound.danpra1991.workers.dev . Ini preview branch, bukan bukti production deployment.
+- PR #1 tetap Draft, open, dan belum merged; `main` tidak berubah. Fase 4 tetap **53%**; gate semantic PII/ref review, keputusan pemilik atas konflik lore, dan persetujuan publikasi tetap terbuka. Fase 5 tetap ditahan.
+- Validasi ini berjalan di Chromium CI; bukan uji Android fisik atau konfirmasi output speaker.
