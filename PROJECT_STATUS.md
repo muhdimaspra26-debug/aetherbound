@@ -1,6 +1,6 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Eksplorasi 0.4, battle prototype 0.5, audio prototype, party runtime 0.6, multi-enemy target registry 0.7, dan skill/ability runtime 0.8 tersedia. Dua companion dan dua musuh adalah fixture uji non-canon. CI terbaru run `50723225163`, commit `fad1ad8`: smoke tests **40/40** dan browser E2E **23/23** lulus.
+**Status umum:** Eksplorasi 0.4, battle prototype 0.5, audio prototype, party runtime 0.6, multi-enemy AI runtime 0.9, target registry 0.7, dan skill runtime 0.8 tersedia. Dua companion dan dua musuh adalah fixture uji non-canon. CI terbaru run `50726327817`, commit `5de2fe9`: smoke tests **42/42** dan browser E2E Chromium **24/24** lulus.
 **Branch:** main
 **Target:** Browser Android dan PC
 
@@ -48,6 +48,15 @@
 - [x] Tes regresi kompatibilitas target tunggal, registry, target switching, HUD, dan victory.
 - [x] CI run 50721182322, commit b2ef90f: smoke 38/38, Playwright Chromium E2E 22/22 lulus.
 
+## Milestone selesai — Multi-Enemy AI Runtime 0.9
+- [x] Setiap musuh hidup menjalankan movement, penyelarasan lane, telegraph, dan cooldown serangannya sendiri.
+- [x] Telegraph dua musuh dapat aktif bersamaan dan setiap serangan diselesaikan satu kali per siklus.
+- [x] Musuh yang bukan target terpilih tetap bertindak; pemilihan target hanya mengarahkan serangan ofensif pemain/party.
+- [x] Regression test logika dan browser memeriksa telegraph serta serangan independen dua musuh.
+- [x] CI run `50726327817`, commit `5de2fe9`: smoke 42/42 dan Playwright Chromium E2E 24/24 lulus.
+
+**Batas fase:** pemilihan aggro dinamis terhadap anggota party (target acquisition) belum dibuat; saat ini musuh mengejar Kaelen dan mekanik DEFEND tetap membagi damage sesuai aturan prototipe.
+
 ## Milestone terbaru — Skill & Ability Runtime 0.8
 - [x] Menambahkan Arc Pulse sebagai kemampuan aktif pertama untuk Kaelen, tetap sebagai mekanik uji non-canon.
 - [x] Resource energi maksimum 100; biaya 35; regenerasi 8 per detik.
@@ -62,7 +71,7 @@
 Workflow `.github/workflows/prototype-check.yml` menjalankan:
 1. `npm run test:smoke` — tes struktur, sintaks, dan logika helper dengan Node.js.
 2. `npm run test:e2e` — uji browser Chromium menggunakan Playwright.
-**Validasi terbaru:** Run `50723225163` (commit `fad1ad8`) sukses: smoke tests **40 lulus, 0 gagal**; Playwright Chromium **23 lulus, 0 gagal**. E2E mencakup eksplorasi, collision, dialog/quest, audio dispatch, mobile viewport/touch, battle movement/attack/guard/dodge/lane, party HUD/AI/commands, dan reset command. Chromium/touch emulation bukan pengujian Android fisik atau verifikasi output speaker.
+**Validasi terbaru:** Run `50726327817` (commit `5de2fe9`) sukses: smoke tests **42 lulus, 0 gagal**; Playwright Chromium **24 lulus, 0 gagal**. E2E mencakup eksplorasi, collision, dialog/quest, audio dispatch, mobile viewport/touch, battle movement/attack/guard/dodge/lane, party HUD/AI/commands, dan reset command. Chromium/touch emulation bukan pengujian Android fisik atau verifikasi output speaker.
 
 ## Belum dibuat
 - [x] Verifikasi workflow Playwright run #79: smoke tests, instalasi Chromium, dan browser E2E berhasil.
