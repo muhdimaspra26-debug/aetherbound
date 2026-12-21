@@ -64,4 +64,4 @@ Work continues on feature branch `feature/combat-effects` through PR #1; `main` 
 The current-tree heuristic secret-pattern scan covers all 36 tracked files with no matches for the tested patterns. This does not constitute a complete historical Git or semantic PII audit. Run #329 is validating the committed lockfile workflow.
 
 
-A smoke-test assertion now checks that the Phaser CDN URL, integrity hash, and CORS mode remain present. The current-tree heuristic scan covers 36/36 tracked files; the separate exact-path history checks are limited and do not replace a full historical content/PII review.
+A smoke-test assertion checks the Phaser CDN URL, integrity hash, and CORS mode. The current-tree scan covers 36/36 tracked files. Git-history run #336 scanned 467 reachable text blobs with zero findings across nine credential pattern families; semantic PII review and confirmation of every ref remain open.

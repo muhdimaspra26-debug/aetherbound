@@ -72,7 +72,7 @@ Repository sudah diverifikasi Public pada 2026-12-21. Semua konten dan riwayat G
 
 ## Prioritas berikutnya
 1. Selesaikan Fase 4: full Git-history content scan, semantic PII review, provenance/SRI CDN, dan lore-source traceability.
-2. Lanjutkan full historical content/PII audit dan lore-source traceability matrix; exact-path history checks tidak menggantikan pemeriksaan blob historis.
+2. Susun lore-source traceability matrix dari arsip sumber primer dan dokumentasikan setiap konflik tanpa mengubah canon.
 3. Audit lisensi/provenance seluruh aset dan verifikasi deployment Cloudflare secara independen. Phaser 3.80.1 sudah memakai SRI SHA-384; audit asset lainnya tetap terbuka.
 4. Pertahankan PR #1 sebagai Draft sampai review dan persetujuan pemilik; jangan merge ke `main`.
 
@@ -116,3 +116,11 @@ A follow-up reconciled the recursive tree inventory. The first pass covered 32 t
 - Smoke assertion baru menjaga URL, hash integrity, dan CORS attribute tetap hadir; run #333 sedang menunggu validasi.
 - 22 exact high-risk filename paths telah diperiksa pada riwayat `main` dan branch fitur tanpa matching commits. Ini bukan full history content/PII scan.
 - Prioritas tersisa: historical blobs/PII, lore-source matrix, asset/license audit lainnya, dan deployment verification.
+
+
+## Status otoritatif terbaru — 2026-12-21
+
+- Run #336 history audit: 467 unique text blobs scanned, 0 binary/oversized skipped, 0 findings across 9 credential pattern families.
+- The scanner is part of CI, checks reachable Git blobs from fetched refs, and fails on future pattern matches. Semantic PII review and exhaustive ref confirmation remain open.
+- Dependency lockfile, `npm ci`, Phaser SRI, and current third-party notices are implemented.
+- Remaining Phase 4 priorities: semantic PII review, lore-source matrix, production asset provenance/license review, and independent Cloudflare deployment verification.

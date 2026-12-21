@@ -110,3 +110,15 @@ The initial 32-file heuristic scan omitted four CommonJS files due to its extens
 - Current-tree pattern scan: 36/36 tracked blobs, tanpa temuan pada pola yang diuji. Exact-path history check untuk 22 nama berisiko pada `main` dan branch fitur tidak menemukan commit; ini bukan full history content scan.
 - Fase 4 masih terbuka untuk full historical content/PII review, lore-source traceability, seluruh asset provenance/license review, dan verifikasi deployment Cloudflare.
 - Fase 5 belum dimulai. Tidak ada perubahan canon atau penghapusan file legacy.
+
+
+## Status otoritatif terbaru — 2026-12-21, setelah Git-history audit awal
+
+- Fase 3 selesai pada branch fitur. PR #1 masih Draft, belum merge; `main` tidak berubah.
+- Lockfile committed dan CI memakai `npm ci`; run #329 lulus 89/89.
+- Phaser 3.80.1 dipin dengan SHA-384 SRI; run #332 lulus 89/89. Smoke assertion untuk SRI lolos pada run #334 (63/63 smoke; 26/26 Chromium E2E).
+- License inventory tersedia di `THIRD_PARTY_NOTICES.md`: Phaser MIT, Playwright Apache-2.0, fsevents MIT optional.
+- Git-history heuristic audit run #336 memeriksa 467/467 text blobs reachable dari refs checkout, 0 skipped, 0 findings pada 9 pattern families. Workflow kini menggunakan `--fail-on-findings`.
+- Current-tree pattern scan: 36/36 tracked file blobs. Exact-path history checks: 22 nama risiko, tanpa matching commits.
+- Sisa Fase 4: semantic PII review, konfirmasi ref coverage, lore-source traceability, audit lisensi/provenance aset produksi mendatang, dan verifikasi deployment Cloudflare.
+- Estimasi progres Fase 4: **45%**. Fase 5 belum dimulai; canon dan file legacy tidak diubah.

@@ -142,3 +142,13 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - Fase 3: **100% gerbang fase terpenuhi** untuk batas modul, regression tests, dan CI browser pada branch fitur. Tidak berarti QA Android fisik/audio speaker/deployment selesai.
 - Fase 4: **audit awal berjalan**. Matriks dan temuan awal dicatat di `PHASE4_REVIEW.md`; audit lengkap riwayat Git, secret scan, lisensi, lore sumber, dan data masih terbuka.
 - Fase 5–7: belum dimulai; produksi aset besar ditahan sampai review Fase 4 disetujui.
+
+
+## Phase 4 security and supply-chain update — 2026-12-21
+
+- Committed `package-lock.json`; CI installs via `npm ci`. Run #329 passed 63 smoke and 26 Chromium E2E tests.
+- Phaser 3.80.1 CDN is pinned with SHA-384 SRI and anonymous CORS. Run #332 passed 63 smoke and 26 Chromium E2E tests after the change; smoke assertion coverage passed in run #334.
+- `THIRD_PARTY_NOTICES.md` records Phaser MIT, Playwright Apache-2.0, and optional fsevents MIT licenses.
+- Git-history scan run #336 examined 467/467 reachable text blobs, skipped no binary or oversized blobs, and found zero matches across nine common credential pattern families. The scanner is now part of CI with fail-on-findings enabled.
+- Current-tree scan covers 36/36 tracked file blobs. Exact-path history checks cover 22 selected high-risk filenames.
+- Remaining: semantic PII review, confirm all refs included, lore-source traceability, production asset provenance, and independent Cloudflare deployment verification. No canon changes or legacy-file deletions.

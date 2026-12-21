@@ -157,3 +157,14 @@ No lore, character identity, timeline, world canon, game balance, monetization, 
 - Verified the upstream Phaser `LICENSE.md` at tag `v3.80.1`, the Playwright `LICENSE` at tag `v1.56.1`, and fsevents `LICENSE` at tag `v2.3.2`. The Phaser MIT notice is included in the repository notice file. Playwright tooling is development-only and not served from Wrangler's `public/` asset directory.
 - Phaser CDN source is pinned with SHA-384 SRI; run #332 passed 63 smoke and 26 Chromium E2E tests after the change.
 - This closes the current framework/test-tool license inventory only. Future production images, fonts, music, sound effects, and plugins still require provenance/license approval before addition.
+
+
+## First reachable Git-history secret-pattern audit — 2026-12-21
+
+- GitHub Actions run #336 / ID `50759608021` completed the history-audit step successfully and uploaded artifact `aetherbound-history-security-audit`.
+- Report scope: unique Git blobs reachable from refs available in the checkout. The workflow uses `actions/checkout` with `fetch-depth: 0` so historical branch/tag history is available to the scanner.
+- **467/467 blobs** were text and scanned. **0 binary blobs** and **0 blobs over 10 MiB** were skipped. **0 findings** were returned across 9 pattern families: private-key headers, GitHub tokens, AWS access-key IDs, Google API keys, Slack tokens, Stripe secret keys, JWT-like tokens, credential assignments, and credential-bearing URLs.
+- Scanner validation: a local temporary Git repository with a synthetic token in a subsequently deleted file was detected correctly; output identified only pattern, path, and blob SHA, never the token value.
+- The CI command now uses `--fail-on-findings`, so future matching credentials fail the audit step while the report artifact remains available for review.
+- This closes the first heuristic secret-pattern pass over the 467 blobs reachable in this workflow checkout. It is **not** semantic PII review, cannot recognize every token format, skips binary/oversized blobs, and only covers refs fetched into the checkout. Confirm the exact ref set in the completed workflow logs before treating every repository ref as included.
+- Separate exact-path history checks across `main` and `feature/combat-effects` covered 22 high-risk filenames and found no matching commits. These path checks do not replace content scanning.
