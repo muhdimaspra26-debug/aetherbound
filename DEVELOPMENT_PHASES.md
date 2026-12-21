@@ -171,3 +171,13 @@ The initial 32-file heuristic scan omitted four CommonJS files due to its extens
 - Lore: 28-file archive, source matrix, Season 1 episode map, dan cross-season continuity map C-11–C-20 tersedia; tidak ada canon yang diubah.
 - Cloudflare Workers Builds gagal pada commit terbaru `1d677ad`, build ID `d203f79d-b8fb-4c6f-9f07-207e2757c221`; log privat tidak tersedia dari GitHub. Deployment belum terverifikasi.
 - Fase 4 estimasi **52%**. Sisa: semantic PII/ref review, owner decisions, asset provenance, Cloudflare diagnosis. PR #1 Draft, belum merge; `main` tidak berubah.
+
+
+## Checkpoint otoritatif terbaru — 2026-12-21, commit 845c6b4
+
+- GitHub Actions run #356 / ID `50778339510`: **success**. Smoke tests **63/63**, Chromium Playwright E2E **26/26**, total **89/89** lulus; 0 smoke test gagal dan 0 dilewati.
+- History heuristic scan: **537 text blobs**, 0 binary/oversized skipped, 0 temuan pada sembilan keluarga pola credential. Ini bukan semantic PII review dan hanya mencakup blob yang reachable dari refs checkout.
+- Cloudflare Workers Builds untuk head ini sukses; PR Preview terkonfirmasi Deployed: https://8927ad2d-aetherbound.danpra1991.workers.dev . Preview bukan production deployment.
+- PR #1 tetap Draft, open, belum merged; branch `feature/combat-effects` berjarak 51 commit di depan dan 0 di belakang `main`. `main` tidak berubah.
+- Fase 4 tetap **58%**. Owner decisions D-01–D-17 belum disetujui; tidak ada canon, legacy file, atau Git history yang diubah tanpa persetujuan. Fase 5 tetap ditahan.
+- Batas validasi: Chromium CI bukan uji Android fisik; dispatch/state audio bukan bukti keluaran speaker; Preview bukan production deployment.
