@@ -748,27 +748,26 @@ test("Arc Pulse skill consumes energy, damages selected target, and enters coold
 test("enemy aggro visibly marks and attacks a nearby companion", async ({ page }) => {
   await page.locator("#battle-launch").click();
   await waitForBattleScene(page);
-  await page.evaluate(() => {
+  const outcome = await page.evaluate(() => {
     const scene = window.aetherboundBattleScene;
     const allies = scene.state.allies.map(ally => ({
       ...ally, x: 320, y: 390, hp: 100, attackCooldown: 10000
     }));
     const enemies = scene.state.enemies.map((enemy, index) => index === 0
       ? { ...enemy, x: 300, y: 390, facing: 1, hp: 100,
-          attackCooldown: 0, telegraphMs: 0, targetId: null }
+          attackCooldown: 0, telegraphMs: 100, targetId: null }
       : { ...enemy, hp: 0, telegraphMs: 0, targetId: null });
     scene.state = {
       ...scene.state,
       player: { ...scene.state.player, x: 600, y: 390, hp: 100 },
       allies, enemies, enemy: enemies[0]
     };
-  });
-  await expect.poll(() => page.evaluate(() => {
-    const scene = window.aetherboundBattleScene;
-    return scene.state.allies[0].hp;
-  })).toBeLessThan(100);
-  const outcome = await page.evaluate(() => {
-    const scene = window.aetherboundBattleScene;
+    // Freeze the real-time loop and advance one deterministic combat step.
+    // A 100 ms remaining telegraph resolves immediately, independent of
+    // browser frame pacing or background-tab throttling.
+    scene.scene.pause();
+    scene.state = scene.logic.stepBattle(scene.state, {}, 100);
+    scene.update(0, 16); // Refresh Phaser target marker from the resolved state.
     return {
       playerHp: scene.state.player.hp,
       allyHp: scene.state.allies[0].hp,
