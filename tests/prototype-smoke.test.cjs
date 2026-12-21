@@ -617,8 +617,8 @@ test("Arc Pulse consumes energy, damages selected target, and enforces cooldown"
   assert.equal(state.enemy.hp, 62, "cooldown prevents repeated casts");
   assert.equal(state.player.energy, 65);
 
-  state = battleLogic.stepBattle(state, {}, 1000);
-  assert.equal(state.player.energy, 73, "energy regenerates over time");
+  for (let tick = 0; tick < 10; tick++) state = battleLogic.stepBattle(state, {}, 100);
+  assert.equal(state.player.energy, 73, "energy regenerates over ten 100ms combat frames");
   assert.equal(state.player.skillCooldownMs, 2200);
 
   state.player = { ...state.player, energy: 20, skillCooldownMs: 0 };
