@@ -1,7 +1,7 @@
 # VISUAL & AUDIO PRODUCTION PLAN — AETHERBOUND
 
 Status: rencana produksi awal; bukan penetapan lore atau canon baru.
-Basis: GAME_DESIGN_BASELINE.md dan LORE_DATABASE.md. Jika nama/path dokumen baseline berbeda, isi rencana ini tetap mengikuti keputusan desain yang sudah tercatat.
+Basis: GAME_DESIGN.md (dokumen baseline desain) dan LORE_DATABASE.md.
 
 ## 1. Tujuan
 
