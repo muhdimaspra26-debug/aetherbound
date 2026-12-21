@@ -1,6 +1,9 @@
 # NEXT TASK — AETHERBOUND
 
-## Milestone terakhir — Skill & Ability Runtime 0.8
+## Milestone terakhir — Multi-Enemy AI Runtime 0.9
+Dua musuh kini masing-masing menjalankan gerakan, penyelarasan lane, telegraph, dan cooldown serangan secara independen. Keduanya dapat mengancam pada waktu yang sama; pemilih target tidak menghentikan AI musuh lain. CI run `50726327817` pada commit `5de2fe9`: 42/42 smoke dan 24/24 Chromium E2E lulus. Target acquisition/aggro dinamis terhadap companion belum termasuk fase ini.
+
+## Fondasi sebelumnya — Skill & Ability Runtime 0.8
 Arc Pulse kini tersedia sebagai kemampuan aktif pertama: 100 energi, biaya 35, regenerasi 8/detik, damage 38, cooldown 3.2 detik, validasi target/jangkauan/lane, HUD resource, efek visual/audio. Tetap mekanik uji non-canon.
 
 ## Fondasi sebelumnya — Multi-Enemy Target Registry 0.7
@@ -19,14 +22,14 @@ Party logic terhubung ke battle prototype. Runtime memakai Kaelen dan dua compan
 - Arena, dummy, dua companion, quest/dialog uji, dan angka tempur tetap placeholder non-canon.
 
 ## Validasi terakhir
-- GitHub Actions run `50723225163`, commit `fad1ad8`: **40/40 smoke tests** dan **23/23 Chromium E2E** lulus.
+- GitHub Actions run `50726327817`, commit `5de2fe9`: **42/42 smoke tests** dan **24/24 Chromium E2E** lulus.
 - E2E mencakup mobile viewport/touch emulation, D-pad, keyboard lane, attack, guard, dodge, party AI/commands, HP interception, HUD, dan reset command.
 - Chromium bukan pengganti uji Android fisik. Audio dispatch bukan bukti speaker fisik terdengar pada semua perangkat.
 - Deployment Cloudflare terbaru belum diverifikasi; jangan klaim perubahan sudah live tanpa pemeriksaan deployment.
 
 ## Prioritas berikutnya
-1. Perluas AI multi-musuh agar target non-terpilih juga dapat bertindak dengan aturan aggro/telegraph yang jelas; pastikan tidak ada serangan musuh yang diproses ganda.
-2. Bangun kerangka skill data-driven untuk beberapa kemampuan mendatang, dengan target rules dan efek yang dapat diuji tanpa Phaser; Arc Pulse saat ini baru satu skill uji.
+1. Bangun kerangka skill data-driven untuk beberapa kemampuan mendatang, dengan definisi biaya, cooldown, jangkauan, dan efek yang dapat diuji tanpa Phaser; Arc Pulse saat ini baru satu skill uji.
+2. Rancang target acquisition/aggro dinamis antara Kaelen dan companion, termasuk aturan DEFEND/interception tanpa double damage.
 3. Rancang pemilihan formasi/anggota aktif setelah data karakter cerita disetujui; jangan menganggap unit uji sebagai rekrutan canon.
 4. Rancang save/load dan skema data sebelum backend; progres quest saat ini hanya hidup dalam sesi browser.
 5. Lanjutkan animasi, visual, dan audio produksi mengikuti art direction serta pipeline aset yang disetujui.
