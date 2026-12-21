@@ -20,6 +20,9 @@ Aetherbound is an original adventure story RPG featuring a 2.5D HD pixel-art wor
 - Equipment collection; equipment gacha alongside drops, crafting, quests, and bosses
 - Dungeons, bosses, headquarters, and progression systems
 
+## Current prototype status
+The battle test runtime now includes a three-member test party (two companions are non-canon fixtures), two selectable dummy enemies, target-specific attacks/FOCUS commands, and a victory condition that requires all targets to be defeated. Only the selected dummy currently runs enemy AI. Latest GitHub Actions validation: 38/38 smoke tests and 22/22 Chromium browser E2E tests passed (run 50721182322). Browser automation is not a physical Android device test, and the current test units/enemies are not story canon.
+
 ## Repository prototype
 The repository currently contains:
 - Top-down exploration movement, obstacle collision, interaction prompts, multi-page test dialogue, and a test quest tracker.
