@@ -5,6 +5,7 @@ const vm = require("node:vm");
 const logic = require("../public/src/game-logic.js");
 const battleLogic = require("../public/src/battle-logic.js");
 const abilityConfig = require("../public/src/ability-config.js");
+const combatEvents = require("../public/src/combat-events.js");
 const partyLogic = require("../public/src/party-logic.js");
 const battleSceneSource = fs.readFileSync("public/src/battle-scene.js", "utf8");
 
@@ -18,6 +19,53 @@ const environmentSource = fs.readFileSync("public/src/environment-kit.js", "utf8
 const environment = require("../public/src/environment-kit.js");
 const audioSource = fs.readFileSync("public/src/audio-manager.js", "utf8");
 const audio = require("../public/src/audio-manager.js");
+
+test("combat event derivation stays pure and reports independent gameplay outcomes", () => {
+  const previous = {
+    player: { hp: 100, attackMs: 0, attackCooldown: 0, dodgeMs: 0,
+      dodgeCooldown: 0, guarding: false, abilityCooldowns: { "arc-pulse": 0 } },
+    enemies: [
+      { id: "enemy-a", hp: 100, telegraphMs: 0 },
+      { id: "enemy-b", hp: 100, telegraphMs: 0 }
+    ],
+    result: null
+  };
+  const current = {
+    player: { hp: 91, attackMs: 190, attackCooldown: 420, dodgeMs: 0,
+      dodgeCooldown: 900, guarding: true, abilityCooldowns: { "arc-pulse": 3200 } },
+    enemies: [
+      { id: "enemy-a", hp: 62, telegraphMs: 420 },
+      { id: "enemy-b", hp: 76, telegraphMs: 0 }
+    ],
+    result: "victory"
+  };
+  const events = combatEvents.deriveCombatEvents(previous, current,
+    { abilityId: "arc-pulse", attack: true, guard: true }, abilityConfig);
+  assert.deepEqual(events.map(event => event.type), [
+    "ability-cast", "player-attack", "player-guard", "enemy-hit",
+    "enemy-hit", "player-hit", "enemy-telegraph", "battle-end"
+  ]);
+  assert.deepEqual(events.filter(event => event.type === "enemy-hit")
+    .map(event => ({ id: event.targetId, damage: event.damage })), [
+      { id: "enemy-a", damage: 38 }, { id: "enemy-b", damage: 24 }
+    ]);
+  assert.equal(events.find(event => event.type === "battle-end").result, "victory");
+  assert.equal(previous.enemies[0].hp, 100, "derivation must not mutate the previous snapshot");
+  assert.equal(current.enemies[0].hp, 62, "derivation must not mutate the current snapshot");
+});
+
+test("combat event derivation ignores unchanged states and rejects duplicate transitions", () => {
+  const snapshot = {
+    player: { hp: 100, attackMs: 0, attackCooldown: 0, dodgeMs: 0,
+      dodgeCooldown: 0, guarding: false, abilityCooldowns: {} },
+    enemies: [{ id: "enemy-a", hp: 100, telegraphMs: 0 }],
+    result: null
+  };
+  assert.deepEqual(combatEvents.deriveCombatEvents(snapshot, snapshot, {}, abilityConfig), []);
+  const dead = { ...snapshot, enemies: [{ id: "enemy-a", hp: 0, telegraphMs: 0 }] };
+  assert.deepEqual(combatEvents.deriveCombatEvents(snapshot, dead, {}, abilityConfig)
+    .map(event => event.type), ["enemy-hit"]);
+});
 
 test("game JavaScript parses without syntax errors", () => {
   assert.doesNotThrow(() => new vm.Script(game));
