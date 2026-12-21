@@ -740,3 +740,9 @@ test("defend command increases aggro and target selection has hysteresis", () =>
   const deadDefender = { ...defender, hp: 0 };
   assert.equal(battleLogic.selectEnemyTarget(enemy, player, [deadDefender], party.commands).id, "player");
 });
+
+test("battle scene renders aggro markers for threatened party members", () => {
+  assert.match(battleSceneSource, /this\.aggroLabels =/);
+  assert.match(battleSceneSource, /enemy\.targetId === entry\.id/);
+  assert.match(battleSceneSource, /TARGET/);
+});
