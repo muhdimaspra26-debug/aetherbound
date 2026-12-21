@@ -119,3 +119,11 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - [x] Browser E2E membuktikan companion yang diincar kehilangan HP, HP Kaelen tidak berubah, targetId benar, dan marker terlihat.
 - [x] GitHub Actions run `50731268192` pada commit `68bdcef11bc246e1e4322b638830e09b9db14970`: smoke **47/47**, Chromium E2E **25/25**.
 - Batas validasi: Chromium CI bukan perangkat Android fisik; output speaker dan deployment Cloudflare tidak diverifikasi oleh run ini.
+
+
+## Regression coverage tambahan — 2026-12-21 (menunggu CI)
+- [x] Smoke test: dua musuh mengakuisisi target party berbeda dan memberikan damage pada Kaelen/companion yang benar dalam satu combat step.
+- [x] Smoke test: musuh mengakuisisi ulang target hidup ketika target sebelumnya mati.
+- [x] Browser E2E: skenario multi-musuh menyerang dua anggota party berbeda pada satu combat step.
+- Commit test terbaru: `4fb8725ee4e756ffa2312c1d1020c991772760da`.
+- Status verifikasi: perubahan test sudah tersimpan di `main`; pemeriksaan Actions untuk commit ini belum mengembalikan workflow run/status. Jangan menghitung tambahan test ini sebagai lulus sampai ada hasil CI.
