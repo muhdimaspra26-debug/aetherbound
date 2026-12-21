@@ -598,3 +598,42 @@ test("battle target selector is present and connected to scene target API", () =
   assert.match(battleSceneSource, /setTarget\(targetId\)/);
   assert.match(battleSceneSource, /selectedTargetId/);
 });
+
+
+test("Arc Pulse consumes energy, damages selected target, and enforces cooldown", () => {
+  let state = battleLogic.createBattleState();
+  state.player = { ...state.player, x: 540, y: state.enemy.y, facing: 1 };
+  state.enemies = state.enemies.map((enemy, index) => index === 0
+    ? { ...enemy, x: 660, facing: -1, attackCooldown: 10000 }
+    : { ...enemy, attackCooldown: 10000 });
+  state.enemy = state.enemies[0];
+  state.allies = state.allies.map(ally => ({ ...ally, hp: ally.hp, attackCooldown: 10000 }));
+  state = battleLogic.stepBattle(state, { skill: true }, 0);
+  assert.equal(state.enemy.hp, 62);
+  assert.equal(state.player.energy, 65);
+  assert.equal(state.player.skillCooldownMs, battleLogic.COMBAT_RULES.skillCooldownMs);
+
+  state = battleLogic.stepBattle(state, { skill: true }, 0);
+  assert.equal(state.enemy.hp, 62, "cooldown prevents repeated casts");
+  assert.equal(state.player.energy, 65);
+
+  state = battleLogic.stepBattle(state, {}, 1000);
+  assert.equal(state.player.energy, 73, "energy regenerates over time");
+  assert.equal(state.player.skillCooldownMs, 2200);
+
+  state.player = { ...state.player, energy: 20, skillCooldownMs: 0 };
+  state = battleLogic.stepBattle(state, { skill: true }, 0);
+  assert.equal(state.enemy.hp, 62, "insufficient energy prevents casting");
+  assert.equal(state.player.energy, 20);
+});
+
+test("Arc Pulse controls and feedback are wired into the battle scene", () => {
+  assert.match(html, /id="battle-energy"/);
+  assert.match(html, /id="battle-energy-label"/);
+  assert.match(html, /id="battle-skill"/);
+  assert.match(battleSceneSource, /performSkill\(\)/);
+  assert.match(battleSceneSource, /skillCooldownMs/);
+  assert.match(battleSceneSource, /this\.skillEffect = this\.add\.circle/);
+  assert.match(battleSceneSource, /frequency: 760/);
+  assert.match(game, /battle-skill/);
+});
