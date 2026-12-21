@@ -268,7 +268,7 @@
       if (target.id === state.player.id) {
         const guardingAlly = state.allies.find(ally =>
           ally.hp > 0 && state.partyCommands[ally.id]?.type === "DEFEND" &&
-          Math.abs(ally.x - state.player.x) <= COMBAT_RULES.defenderAggroRange &&
+          Math.abs(ally.x - state.player.x) <= COMBAT_RULES.defenderAggroRange * 1.5 &&
           Math.abs(ally.y - state.player.y) <= COMBAT_RULES.verticalTolerance + 20);
         const guardShare = guardingAlly ? COMBAT_RULES.allyGuardShare : 0;
         const playerDamage = Math.max(1, Math.round(COMBAT_RULES.enemyDamage *
