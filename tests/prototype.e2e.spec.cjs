@@ -621,3 +621,49 @@ test("battle actions dispatch distinct sound effects through shared audio manage
   )).toBe(true);
   await page.locator("#battle-exit").click();
 });
+
+
+test("battle can switch targets and victory requires every enemy to be defeated", async ({ page }) => {
+  await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
+  await page.locator("#battle-target").selectOption("enemy-dummy-02");
+  await expect.poll(() => page.evaluate(() => window.aetherboundBattleScene.state.selectedTargetId))
+    .toBe("enemy-dummy-02");
+
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.setPartyCommand("test-ally-01", "DEFEND");
+    scene.setPartyCommand("test-ally-02", "DEFEND");
+    const target = scene.state.enemies.find(enemy => enemy.id === "enemy-dummy-02");
+    scene.state.player = { ...scene.state.player, x: target.x - 55, y: target.y, facing: 1, attackCooldown: 0 };
+    scene.state.enemies = scene.state.enemies.map(enemy => enemy.id === target.id
+      ? { ...enemy, facing: -1, attackCooldown: 10000 } : enemy);
+    scene.state.enemy = scene.state.enemies.find(enemy => enemy.id === target.id);
+    scene.performAttack();
+  });
+  await expect.poll(() => page.evaluate(() => window.aetherboundBattleScene.state.enemy.hp))
+    .toBe(76);
+  await expect(page.locator("#battle-enemy-heading")).toHaveText("DUMMY LAWAN 02");
+  await expect(page.locator("#battle-enemy-hp-label")).toHaveText("76 / 100");
+
+  const firstCheck = await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.state.enemies = scene.state.enemies.map(enemy => enemy.id === "enemy-dummy-02"
+      ? { ...enemy, hp: 0 } : enemy);
+    scene.state.enemy = scene.state.enemies.find(enemy => enemy.id === "enemy-dummy-02");
+    scene.state = scene.logic.stepBattle(scene.state, {}, 16);
+    return { result: scene.state.result, remainingHp: scene.state.enemies[0].hp };
+  });
+  expect(firstCheck.result).toBe(null);
+  expect(firstCheck.remainingHp).toBe(100);
+
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.state.enemies = scene.state.enemies.map(enemy => ({ ...enemy, hp: 0 }));
+    scene.state.enemy = scene.state.enemies.find(enemy => enemy.id === scene.state.selectedTargetId);
+    scene.state = scene.logic.stepBattle(scene.state, {}, 16);
+  });
+  await expect.poll(() => page.evaluate(() => window.aetherboundBattleScene.state.result))
+    .toBe("victory");
+  await page.locator("#battle-exit").click();
+});
