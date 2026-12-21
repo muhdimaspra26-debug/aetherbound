@@ -1,5 +1,6 @@
 (function (root) {
   const ABILITIES = root.AetherboundAbilities || (typeof require === "function" ? require("./ability-config.js") : null);
+  const COMBAT_ACTIONS = root.AetherboundCombatActions || (typeof require === "function" ? require("./combat-actions.js") : null);
   const BATTLE_BOUNDS = Object.freeze({ minX: 64, maxX: 896, minY: 350, maxY: 430, groundY: 390 });
   const COMBAT_RULES = Object.freeze({
     playerSpeed: 220,
@@ -174,8 +175,7 @@
           [ability.id]: ability.cooldownMs };
         if (ability.id === "arc-pulse") state.player.skillCooldownMs = ability.cooldownMs;
         state.player.attackMs = ability.effectDurationMs;
-        state.enemy.hp = Math.max(0, state.enemy.hp - ability.damage);
-        state.enemy.hitFlash = 240;
+        state.enemy = COMBAT_ACTIONS.resolveDamage(state.enemy, ability.damage, 240).actor;
       }
     }
 
@@ -183,8 +183,7 @@
       state.player.attackCooldown = COMBAT_RULES.playerCooldownMs;
       state.player.attackMs = 190;
       if (inFrontAndRange(state.player, state.enemy, COMBAT_RULES.playerRange)) {
-        state.enemy.hp = Math.max(0, state.enemy.hp - COMBAT_RULES.playerDamage);
-        state.enemy.hitFlash = 150;
+        state.enemy = COMBAT_ACTIONS.resolveDamage(state.enemy, COMBAT_RULES.playerDamage, 150).actor;
       }
     }
 
@@ -230,8 +229,7 @@
         ally.attackCooldown = COMBAT_RULES.allyCooldownMs;
         ally.attackMs = 180;
         if (inFrontAndRange(ally, state.enemy, COMBAT_RULES.allyRange)) {
-          state.enemy.hp = Math.max(0, state.enemy.hp - COMBAT_RULES.allyDamage);
-          state.enemy.hitFlash = 150;
+          state.enemy = COMBAT_ACTIONS.resolveDamage(state.enemy, COMBAT_RULES.allyDamage, 150).actor;
         }
       }
       ally.x = Math.max(BATTLE_BOUNDS.minX, Math.min(BATTLE_BOUNDS.maxX, ally.x));
@@ -273,16 +271,19 @@
         const guardShare = guardingAlly ? COMBAT_RULES.allyGuardShare : 0;
         const playerDamage = Math.max(1, Math.round(COMBAT_RULES.enemyDamage *
           (state.player.guarding ? COMBAT_RULES.guardMultiplier : 1) * (1 - guardShare)));
-        state.player.hp = Math.max(0, state.player.hp - playerDamage);
-        state.player.hitFlash = 150;
+        state.player = COMBAT_ACTIONS.resolveDamage(state.player, playerDamage, 150).actor;
         if (guardingAlly) {
           const allyDamage = Math.max(1, Math.round(COMBAT_RULES.enemyDamage * guardShare));
-          guardingAlly.hp = Math.max(0, guardingAlly.hp - allyDamage);
-          guardingAlly.hitFlash = 150;
+          const allyIndex = state.allies.findIndex(ally => ally.id === guardingAlly.id);
+          if (allyIndex >= 0) {
+            state.allies[allyIndex] = COMBAT_ACTIONS.resolveDamage(guardingAlly, allyDamage, 150).actor;
+          }
         }
       } else {
-        target.hp = Math.max(0, target.hp - COMBAT_RULES.enemyDamage);
-        target.hitFlash = 150;
+        const targetDamage = COMBAT_ACTIONS.resolveDamage(target, COMBAT_RULES.enemyDamage, 150);
+        const allyIndex = state.allies.findIndex(ally => ally.id === target.id);
+        if (target.id === state.player.id) state.player = targetDamage.actor;
+        else if (allyIndex >= 0) state.allies[allyIndex] = targetDamage.actor;
       }
     }
 

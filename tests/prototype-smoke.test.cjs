@@ -6,6 +6,7 @@ const logic = require("../public/src/game-logic.js");
 const battleLogic = require("../public/src/battle-logic.js");
 const abilityConfig = require("../public/src/ability-config.js");
 const combatEvents = require("../public/src/combat-events.js");
+const combatActions = require("../public/src/combat-actions.js");
 const partyLogic = require("../public/src/party-logic.js");
 const battleSceneSource = fs.readFileSync("public/src/battle-scene.js", "utf8");
 
@@ -19,6 +20,31 @@ const environmentSource = fs.readFileSync("public/src/environment-kit.js", "utf8
 const environment = require("../public/src/environment-kit.js");
 const audioSource = fs.readFileSync("public/src/audio-manager.js", "utf8");
 const audio = require("../public/src/audio-manager.js");
+
+
+test("combat action damage resolution is pure, clamped, and reports defeat", () => {
+  const target = { id: "target", hp: 20, hitFlash: 10, status: "active" };
+  const result = combatActions.resolveDamage(target, 35, 240);
+  assert.deepEqual(result, {
+    actor: { id: "target", hp: 0, hitFlash: 240, status: "active" },
+    damage: 20,
+    defeated: true
+  });
+  assert.deepEqual(target, { id: "target", hp: 20, hitFlash: 10, status: "active" },
+    "source actor must remain unchanged");
+  assert.equal(combatActions.resolveDamage(target, -5).damage, 0);
+  assert.equal(combatActions.resolveDamage(target, Infinity).damage, 0);
+  assert.equal(combatActions.resolveDamage({ ...target, hp: 0 }, 10).defeated, false);
+});
+
+test("battle logic delegates all HP damage to the pure combat action module", () => {
+  const source = fs.readFileSync("public/src/battle-logic.js", "utf8");
+  assert.match(html, /src="src\/combat-actions\.js"/);
+  assert.ok(html.indexOf('src="src/combat-actions.js"') <
+    html.indexOf('src="src/battle-logic.js"'));
+  assert.match(source, /COMBAT_ACTIONS\.resolveDamage/);
+  assert.doesNotMatch(source, /\.hp = Math\.max\(0, .* - (?:ability\.damage|COMBAT_RULES\.(?:playerDamage|allyDamage|enemyDamage)|playerDamage|allyDamage)\)/);
+});
 
 test("combat event module loads before the scene and presentation consumes derived events", () => {
   assert.match(html, /src="src\/combat-events\.js"/);
