@@ -115,7 +115,6 @@
       actor.dodgeCooldown = Math.max(0, actor.dodgeCooldown - dt);
     }
     state.player.dodgeMs = Math.max(0, state.player.dodgeMs - dt);
-    for (const enemy of state.enemies) enemy.telegraphMs = Math.max(0, enemy.telegraphMs - dt);
 
     const direction = input.moveX < 0 || input.move < 0 ? -1 : input.moveX > 0 || input.move > 0 ? 1 : 0;
     const laneDirection = input.moveY < 0 ? -1 : input.moveY > 0 ? 1 : 0;
