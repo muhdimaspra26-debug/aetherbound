@@ -48,7 +48,7 @@ test("incoming combat action resolves dodge, guard interception, and direct comp
 });
 
 test("battle logic delegates enemy incoming hit resolution to pure combat actions", () => {
-  assert.match(battleLogicSource, /COMBAT_ACTIONS\\.resolveIncomingAttack/);
+  assert.ok(battleLogicSource.includes("COMBAT_ACTIONS.resolveIncomingAttack"));
 });
 
 test("combat action module resolves ability costs, cooldowns and damage without mutating inputs", () => {
