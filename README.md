@@ -34,12 +34,12 @@ The repository currently contains:
 All battle arenas, dummy characters, companion fixtures, test dialogue/quests, and combat numbers are technical placeholders, not approved canon or production assets.
 
 ## Automated validation
-Latest completed GitHub Actions run #336 (PR #1, branch head `a600d6a`):
+Latest completed GitHub Actions run #339 (PR #1, branch head `5dea43a`):
 - Node.js smoke tests: **63 passed, 0 failed**
 - Playwright Chromium browser E2E: **26 passed, 0 failed**
 - Dependency install: `npm ci` from the committed `package-lock.json` passed.
 - Phaser 3.80.1 CDN script uses a verified SHA-384 SRI hash and `crossorigin="anonymous"`.
-- Git-history audit: **467 text blobs scanned, 0 skipped, 0 heuristic findings** across nine credential pattern families.
+- Git-history audit: **480 text blobs scanned, 0 skipped, 0 heuristic findings** across nine credential pattern families.
 
 Chromium viewport/touch emulation is not a substitute for testing on a physical Android device. Audio dispatch tests do not verify audible output on every device. Cloudflare deployment must be verified separately; a GitHub commit does not automatically prove that the latest build is live.
 
@@ -62,7 +62,8 @@ See `PROJECT_STATUS.md`, `NEXT_TASK.md`, `AI_HANDOVER.md`, and `THIRD_PARTY_NOTI
 Work continues on feature branch `feature/combat-effects` through PR #1; `main` remains the stable integration branch. Phase 3 architecture stabilization is complete on the feature branch. Phase 4 data/security/design review is underway before production asset work. The repository is Public; review `PHASE4_REVIEW.md` for open audit items.
 
 
-The current-tree heuristic secret-pattern scan covers all 36 tracked files with no matches for the tested patterns. This does not constitute a complete historical Git or semantic PII audit. Run #329 is validating the committed lockfile workflow.
+The original lore archive has been reopened and its SHA-256 verified against the project traceability record. It contains 28 entries (26 Markdown sources and 2 DOCX compilations); see `LORE_SOURCE_MATRIX.md`. Selected primary-source conflicts are documented without changing canon.
 
+The Git-history heuristic scan in run #339 covered 480 reachable text blobs, skipped no binary or oversized blobs, and returned zero findings across nine credential-pattern families. This does not replace semantic PII review or confirmation that every intended ref was fetched. A current recursive tree at commit `a676b79` contains 41 tracked blobs; historical 40/40 current-tree scan counts refer to an earlier snapshot and are not presented as current coverage.
 
-A smoke-test assertion checks the Phaser CDN URL, integrity hash, and CORS mode. The current-tree scan covers 36/36 tracked files. Git-history run #336 scanned 467 reachable text blobs with zero findings across nine credential pattern families; semantic PII review and confirmation of every ref remain open.
+Cloudflare Workers Builds remains a separate open gate: the external `Workers Builds: aetherbound` check failed on commit `5dea43a`, while GitHub Actions run #339 passed. Workers Builds settings and logs are managed separately from repository CI; no successful deployment is claimed.
