@@ -20,6 +20,14 @@ const environment = require("../public/src/environment-kit.js");
 const audioSource = fs.readFileSync("public/src/audio-manager.js", "utf8");
 const audio = require("../public/src/audio-manager.js");
 
+test("combat event module loads before the scene and presentation consumes derived events", () => {
+  assert.match(html, /src="src\/combat-events\.js"/);
+  assert.ok(html.indexOf('src="src/combat-events.js"') <
+    html.indexOf('src="src/battle-scene.js"'));
+  assert.match(battleSceneSource, /this\.combatEvents\.deriveCombatEvents/);
+  assert.doesNotMatch(battleSceneSource, /const startedTelegraph = current\.enemies/);
+});
+
 test("combat event derivation stays pure and reports independent gameplay outcomes", () => {
   const previous = {
     player: { hp: 100, attackMs: 0, attackCooldown: 0, dodgeMs: 0,
