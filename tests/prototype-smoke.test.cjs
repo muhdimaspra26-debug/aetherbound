@@ -116,7 +116,9 @@ test("battle logic delegates all HP damage to the pure combat action module", ()
   assert.match(html, /src="src\/combat-actions\.js"/);
   assert.ok(html.indexOf('src="src/combat-actions.js"') <
     html.indexOf('src="src/battle-logic.js"'));
-  assert.match(source, /COMBAT_ACTIONS\.resolveDamage/);
+  assert.ok(source.includes("COMBAT_ACTIONS.resolveAbilityCast") &&
+    source.includes("COMBAT_ACTIONS.resolveMeleeStrike") &&
+    source.includes("COMBAT_ACTIONS.resolveIncomingAttack"));
   assert.doesNotMatch(source, /\.hp = Math\.max\(0, .* - (?:ability\.damage|COMBAT_RULES\.(?:playerDamage|allyDamage|enemyDamage)|playerDamage|allyDamage)\)/);
 });
 
