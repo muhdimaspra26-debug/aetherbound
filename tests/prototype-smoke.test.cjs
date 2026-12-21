@@ -772,6 +772,45 @@ test("enemy reacquires a living party member when its current target dies", () =
   assert.equal(battleLogic.selectEnemyTarget(enemy, player, [ally], {}).id, "player");
 });
 
+test("enemy reacquires and attacks a living party member after its current target dies", () => {
+  let party = partyLogic.createPartyState();
+  party = partyLogic.recruitMember(party, "test-ally-01").state;
+  party = partyLogic.setActiveParty(party, ["kaelen", "test-ally-01"]).state;
+  let state = battleLogic.createBattleState(party);
+  state.player = { ...state.player, x: 300, y: 390, hp: 100 };
+  state.allies = state.allies.map(ally => ({ ...ally, x: 700, y: 390, hp: 0 }));
+  state.enemies = state.enemies.map((enemy, index) => index === 0
+    ? { ...enemy, x: 340, y: 390, targetId: "test-ally-01",
+        facing: -1, attackCooldown: 0, telegraphMs: 50 }
+    : { ...enemy, hp: 0, telegraphMs: 0 });
+  state.enemy = state.enemies[0];
+
+  state = battleLogic.stepBattle(state, {}, 100);
+
+  assert.equal(state.enemies[0].targetId, "player-dummy");
+  assert.equal(state.player.hp, 91, "the living player receives the reacquired strike");
+  assert.equal(state.allies[0].hp, 0, "the defeated companion remains untouched");
+});
+
+test("enemy clears its target and telegraph when every party member is defeated", () => {
+  let party = partyLogic.createPartyState();
+  party = partyLogic.recruitMember(party, "test-ally-01").state;
+  party = partyLogic.setActiveParty(party, ["kaelen", "test-ally-01"]).state;
+  let state = battleLogic.createBattleState(party);
+  state.player = { ...state.player, hp: 0 };
+  state.allies = state.allies.map(ally => ({ ...ally, hp: 0 }));
+  state.enemies = state.enemies.map((enemy, index) => index === 0
+    ? { ...enemy, targetId: "player-dummy", telegraphMs: 180 }
+    : { ...enemy, hp: 0 });
+  state.enemy = state.enemies[0];
+
+  state = battleLogic.stepBattle(state, {}, 100);
+
+  assert.equal(state.enemies[0].targetId, null);
+  assert.equal(state.enemies[0].telegraphMs, 0);
+  assert.equal(state.result, "defeat");
+});
+
 test("battle scene renders aggro markers for threatened party members", () => {
   assert.match(battleSceneSource, /this\.aggroLabels =/);
   assert.match(battleSceneSource, /enemy\.targetId === entry\.id/);
