@@ -70,3 +70,15 @@ Arsip 28 file telah diaudit dan diringkas di `LORE_DATABASE.md`. Season 3 revisi
 - Repo API mengonfirmasi visibility Public. Audit isi/riwayat Git dan secret scan belum selesai. Ada dokumen legacy `AI_HANDOVER.md.` yang stale; jangan gunakan sebagai sumber status aktif.
 - Tidak ada lore/canon yang diubah. Companion/dummy/angka Arc Pulse tetap non-canon.
 - Batas validasi: CI Chromium bukan Android fisik; output speaker dan deployment Cloudflare belum diverifikasi.
+
+
+## Status otoritatif terbaru — 2026-12-21, setelah perbaikan Cloudflare Preview
+
+- Branch aktif: `feature/combat-effects`; PR #1 menuju `main`, masih Draft, open, dan belum merged. `main` tidak diubah.
+- Commit implementasi `501953726147ca882b668e352a3ceadd7f9cf664` menambahkan `"previews": {}` pada `wrangler.jsonc`, sesuai pesan error aktual `npx wrangler preview`.
+- Cloudflare Workers Builds pada commit dokumentasi `3ee90ae0225e96d234894ed8dc7bff363eb15055` selesai success. Komentar Cloudflare menandai PR Preview Deployed pada URL: https://ed492a5f-aetherbound.danpra1991.workers.dev . Ini Preview branch, bukan production URL. Status "Preview URL unavailable" pada payload deployment lama bukan status deployment saat ini; komentar tabel terbaru secara eksplisit menyediakan URL Preview.
+- GitHub Actions run #350 / ID `50769730004` pada commit `5019537`: 63/63 smoke dan 26/26 Chromium E2E lulus. Commit dokumentasi `3ee90ae` memicu run baru #351 / ID `50770372560`; smoke lulus, browser E2E masih berjalan pada saat catatan ini ditulis. Jangan menyatakan run #351 selesai sebelum status final.
+- Git-history heuristic scanner berjalan dalam workflow dan memindai blobs yang reachable dari refs checkout. Scan ini bukan semantic PII review dan tidak mencakup refs yang tidak di-fetch, format rahasia tak dikenal, atau data yang terpecah antar file.
+- Audit runtime assets pada tree saat ini: `public/` berisi HTML, CSS, dan JS; belum ada file image, font, audio, atau spritesheet produksi. Phaser 3.80.1 adalah satu-satunya runtime dependency eksternal yang tampak di `public/index.html`, memakai SHA-384 SRI dan CORS anonymous. Audio saat ini disintesis melalui Web Audio API; belum ada file musik/SFX berlisensi yang di-bundle.
+- Repository berstatus Public. Semua konten dan riwayat yang reachable harus dianggap publik. Semantic PII review tetap terbuka; jangan menyimpulkan aman hanya dari heuristic scan.
+- Fase 4 tetap 53%. Gate tersisa: semantic PII/ref review, keputusan pemilik atas konflik lore, dan provenance/lisensi aset produksi. Fase 5 tetap ditahan. Uji Android fisik dan output speaker belum diverifikasi.
