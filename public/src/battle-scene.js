@@ -15,7 +15,7 @@
       this.partyState = this.partyLogic.setActiveParty(
         this.partyState, ["kaelen", "test-ally-01", "test-ally-02"]).state;
       this.state = this.logic.createBattleState(this.partyState);
-      this.keys = this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,J,K,L,SPACE");
+      this.keys = this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,J,K,L,U,SPACE");
       // Keep keyboard input routed to Phaser after the launch button loses focus.
       const canvas = this.game.canvas;
       if (canvas) {
@@ -142,6 +142,15 @@
     }
     setGuard(active) { this.guardTouch = Boolean(active); }
     performDodge() { this.dodgeQueued = true; }
+    performSkill() {
+      if (this.state.result) return false;
+      const previous = this.state;
+      this.state = this.logic.stepBattle(previous, { skill: true }, 0);
+      const used = this.state.player.skillCooldownMs > previous.player.skillCooldownMs;
+      if (used) this.playCombatFeedback(previous, this.state, { skill: true });
+      this.syncHud();
+      return used;
+    }
 
     update(_, delta) {
       const k = this.keys;
@@ -157,11 +166,12 @@
       const guard = this.guardTouch || k.K.isDown ||
         this.partyState.commands.kaelen?.type === "DEFEND";
       const dodge = this.dodgeQueued || Phaser.Input.Keyboard.JustDown(k.L);
+      const skill = Phaser.Input.Keyboard.JustDown(k.U);
       this.attackQueued = false;
       this.dodgeQueued = false;
       const previous = this.state;
-      this.state = this.logic.stepBattle(previous, { move, moveY, attack, guard, dodge }, delta);
-      this.playCombatFeedback(previous, this.state, { attack, guard, dodge });
+      this.state = this.logic.stepBattle(previous, { move, moveY, attack, guard, dodge, skill }, delta);
+      this.playCombatFeedback(previous, this.state, { attack, guard, dodge, skill });
 
       this.playerVisual.root.setPosition(this.state.player.x, this.state.player.y);
       this.playerVisual.root.setScale(this.state.player.facing, 1);
@@ -244,6 +254,21 @@
 
     syncHud() {
       this.playerHp.value = this.state.player.hp;
+      const energyBar = document.getElementById("battle-energy");
+      const energyLabel = document.getElementById("battle-energy-label");
+      const skillButton = document.getElementById("battle-skill");
+      const playerEnergy = this.state.player.energy ?? this.state.player.maxEnergy ?? 100;
+      const maxEnergy = this.state.player.maxEnergy ?? 100;
+      if (energyBar) { energyBar.max = maxEnergy; energyBar.value = playerEnergy; }
+      if (energyLabel) energyLabel.textContent = Math.floor(playerEnergy) + " / " + maxEnergy;
+      if (skillButton) {
+        const cooldown = this.state.player.skillCooldownMs || 0;
+        skillButton.disabled = Boolean(this.state.result) || playerEnergy < this.logic.COMBAT_RULES.skillCost || cooldown > 0;
+        skillButton.textContent = cooldown > 0
+          ? "ARC PULSE · " + (cooldown / 1000).toFixed(1) + "s"
+          : playerEnergy < this.logic.COMBAT_RULES.skillCost
+            ? "ARC PULSE · ENERGI KURANG" : "ARC PULSE · 35 EN";
+      }
       this.enemyHp.value = this.state.enemy.hp;
       if (this.targetSelect && this.targetSelect.value !== this.state.selectedTargetId) {
         this.targetSelect.value = this.state.selectedTargetId;
