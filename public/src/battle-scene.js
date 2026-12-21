@@ -147,7 +147,14 @@
       const previous = this.state;
       this.state = this.logic.stepBattle(previous, { skill: true }, 0);
       const used = this.state.player.skillCooldownMs > previous.player.skillCooldownMs;
-      if (used) this.playCombatFeedback(previous, this.state, { skill: true });
+      if (used) {
+        this.playCombatFeedback(previous, this.state, { skill: true });
+        const target = this.state.enemy;
+        this.skillEffect = this.add.circle(target.x, target.y - 46, 18, 0x8dd9d0, 0.18)
+          .setStrokeStyle(4, 0xd8fff8, 1).setDepth(40 + target.y);
+        this.tweens.add({ targets: this.skillEffect, scale: 2.8, alpha: 0,
+          duration: 260, onComplete: () => this.skillEffect?.destroy() });
+      }
       this.syncHud();
       return used;
     }
@@ -215,6 +222,10 @@
 
     playCombatFeedback(previous, current, input) {
       if (!this.audio) return;
+      if (input.skill && current.player.skillCooldownMs > previous.player.skillCooldownMs) {
+        this.audio.playTone({ frequency: 760, duration: 0.2, wave: "sine", bus: "sfx" });
+        this.audio.playTone({ frequency: 380, duration: 0.13, wave: "triangle", bus: "sfx" });
+      }
       if (current.player.attackMs > 0 && previous.player.attackMs <= 0 &&
           previous.player.attackCooldown <= 0) {
         this.audio.playTone({ frequency: 185, duration: 0.11, wave: "sawtooth", bus: "sfx" });
