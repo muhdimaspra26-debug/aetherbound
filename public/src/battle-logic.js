@@ -107,14 +107,15 @@
       state.enemies[selectedIndex] = { ...previous.enemy };
     }
     state.enemy = state.enemies[selectedIndex];
-    for (const actor of [state.player, ...state.allies, state.enemy]) {
+    for (const actor of [state.player, ...state.allies, ...state.enemies]) {
       actor.attackCooldown = Math.max(0, actor.attackCooldown - dt);
       actor.attackMs = Math.max(0, actor.attackMs - dt);
       actor.hitFlash = Math.max(0, actor.hitFlash - dt);
       actor.guarding = false;
       actor.dodgeCooldown = Math.max(0, actor.dodgeCooldown - dt);
-      actor.dodgeMs = Math.max(0, actor.dodgeMs - dt);
     }
+    state.player.dodgeMs = Math.max(0, state.player.dodgeMs - dt);
+    for (const enemy of state.enemies) enemy.telegraphMs = Math.max(0, enemy.telegraphMs - dt);
 
     const direction = input.moveX < 0 || input.move < 0 ? -1 : input.moveX > 0 || input.move > 0 ? 1 : 0;
     const laneDirection = input.moveY < 0 ? -1 : input.moveY > 0 ? 1 : 0;
@@ -205,40 +206,56 @@
       ally.y = Math.max(BATTLE_BOUNDS.minY, Math.min(BATTLE_BOUNDS.maxY, ally.y));
     }
 
-    const gap = state.player.x - state.enemy.x;
-    const laneGap = state.player.y - state.enemy.y;
-    if (state.enemy.hp > 0 && Math.abs(gap) > COMBAT_RULES.enemyRange - 6) {
-      state.enemy.facing = gap < 0 ? -1 : 1;
-      state.enemy.x += state.enemy.facing * state.enemy.speed * dt / 1000;
-      state.enemy.x = Math.max(BATTLE_BOUNDS.minX,
-        Math.min(BATTLE_BOUNDS.maxX, state.enemy.x));
-    } else if (state.enemy.hp > 0 && Math.abs(laneGap) > COMBAT_RULES.verticalTolerance) {
-      state.enemy.y += Math.sign(laneGap) * state.enemy.speed * dt / 1000;
-      state.enemy.y = Math.max(BATTLE_BOUNDS.minY,
-        Math.min(BATTLE_BOUNDS.maxY, state.enemy.y));
-    } else if (state.enemy.hp > 0 && state.enemy.attackCooldown <= 0) {
-      if (state.enemy.telegraphMs <= 0) {
-        state.enemy.telegraphMs = COMBAT_RULES.enemyTelegraphMs;
-      } else if (state.enemy.telegraphMs <= dt) {
-        state.enemy.telegraphMs = 0;
-        state.enemy.attackCooldown = COMBAT_RULES.enemyCooldownMs;
-        state.enemy.attackMs = 240;
-        if (state.player.dodgeMs <= 0) {
-          const guardingAlly = state.allies.find(ally =>
-            ally.hp > 0 && state.partyCommands[ally.id]?.type === "DEFEND");
-          const guardShare = guardingAlly ? COMBAT_RULES.allyGuardShare : 0;
-          const playerDamage = Math.max(1, Math.round(COMBAT_RULES.enemyDamage *
-            (state.player.guarding ? COMBAT_RULES.guardMultiplier : 1) * (1 - guardShare)));
-          state.player.hp = Math.max(0, state.player.hp - playerDamage);
-          state.player.hitFlash = 150;
-          if (guardingAlly) {
-            const allyDamage = Math.max(1, Math.round(COMBAT_RULES.enemyDamage * guardShare));
-            guardingAlly.hp = Math.max(0, guardingAlly.hp - allyDamage);
-            guardingAlly.hitFlash = 150;
-          }
-        }
-      } else {
-        state.enemy.telegraphMs -= dt;
+    // Every living enemy runs its own movement, telegraph and attack clock.
+    // The target selector affects player/party offense only, never enemy AI.
+    for (const enemy of state.enemies) {
+      if (enemy.hp <= 0) { enemy.telegraphMs = 0; continue; }
+      const gap = state.player.x - enemy.x;
+      const laneGap = state.player.y - enemy.y;
+      if (Math.abs(gap) > COMBAT_RULES.enemyRange - 6) {
+        enemy.facing = gap < 0 ? -1 : 1;
+        enemy.x = Math.max(BATTLE_BOUNDS.minX, Math.min(BATTLE_BOUNDS.maxX,
+          enemy.x + enemy.facing * enemy.speed * dt / 1000));
+        enemy.telegraphMs = 0;
+        continue;
+      }
+      if (Math.abs(laneGap) > COMBAT_RULES.verticalTolerance) {
+        enemy.y = Math.max(BATTLE_BOUNDS.minY, Math.min(BATTLE_BOUNDS.maxY,
+          enemy.y + Math.sign(laneGap) * enemy.speed * dt / 1000));
+        enemy.telegraphMs = 0;
+        continue;
+      }
+      enemy.facing = gap < 0 ? -1 : 1;
+      if (enemy.attackCooldown > 0) {
+        enemy.telegraphMs = 0;
+        continue;
+      }
+      if (enemy.telegraphMs <= 0) {
+        enemy.telegraphMs = COMBAT_RULES.enemyTelegraphMs;
+        continue;
+      }
+      if (enemy.telegraphMs > dt) {
+        enemy.telegraphMs -= dt;
+        continue;
+      }
+
+      // Resolve exactly once: clear the telegraph and start this enemy's
+      // independent cooldown before applying damage.
+      enemy.telegraphMs = 0;
+      enemy.attackCooldown = COMBAT_RULES.enemyCooldownMs;
+      enemy.attackMs = 240;
+      if (state.player.dodgeMs > 0) continue;
+      const guardingAlly = state.allies.find(ally =>
+        ally.hp > 0 && state.partyCommands[ally.id]?.type === "DEFEND");
+      const guardShare = guardingAlly ? COMBAT_RULES.allyGuardShare : 0;
+      const playerDamage = Math.max(1, Math.round(COMBAT_RULES.enemyDamage *
+        (state.player.guarding ? COMBAT_RULES.guardMultiplier : 1) * (1 - guardShare)));
+      state.player.hp = Math.max(0, state.player.hp - playerDamage);
+      state.player.hitFlash = 150;
+      if (guardingAlly) {
+        const allyDamage = Math.max(1, Math.round(COMBAT_RULES.enemyDamage * guardShare));
+        guardingAlly.hp = Math.max(0, guardingAlly.hp - allyDamage);
+        guardingAlly.hitFlash = 150;
       }
     }
 
