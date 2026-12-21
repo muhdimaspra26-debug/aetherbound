@@ -87,7 +87,11 @@ Status: inventaris dan peta keputusan berbasis arsip sumber proyek. Dokumen ini 
 
 Pemetaan episode-to-chapter terperinci tersedia di `SEASON1_EPISODE_CHAPTER_MAP.md`. Pemetaan mencatat kecocokan langsung, parsial, absensi, dan divergensi finale tanpa mengubah outline atau naskah.
 
-## 7. Aturan tindak lanjut
+## 7. Kontinuitas lintas Season
+
+Peta transisi Season 1–4 dan konflik tambahan C-11 sampai C-19 tersedia di `CROSS_SEASON_CONTINUITY_MAP.md`. Dokumen itu membedakan outline naratif dari baseline implementasi `GAME_DESIGN.md`.
+
+## 8. Aturan tindak lanjut
 
 1. Jangan mengubah dialog, nama, identitas, timeline, atau canon dari matriks ini tanpa persetujuan pemilik.
 2. Gunakan sumber bertanda FINAL/REVISI dan README sebagai prioritas; simpan versi lama untuk sejarah, bukan untuk menggantikan revisi.

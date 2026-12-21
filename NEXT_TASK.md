@@ -155,3 +155,8 @@ The latest recursive tree has 40 tracked file blobs. All **40/40** were scanned 
 - Lore: archive 28 file, `LORE_SOURCE_MATRIX.md`, dan `SEASON1_EPISODE_CHAPTER_MAP.md` tersedia. Episode 8 tidak punya padanan jelas; Episode 12 divergen besar. Tidak ada canon edit.
 - Cloudflare Workers Builds gagal pada commit terbaru (build ID `19c03d69-65c6-4846-816f-1fdbb6c0d5ca`); private build logs tidak tersedia dari GitHub check. Jangan ubah konfigurasi berdasarkan dugaan.
 - Fase 4 estimasi 51%. Prioritas berikutnya: semantic PII/ref review, keputusan konflik yang memerlukan pemilik, audit aset produksi, dan penyelesaian Cloudflare build blocker.
+
+
+## Cross-season continuity map
+
+`CROSS_SEASON_CONTINUITY_MAP.md` now maps the four-season spine and adds flags C-11–C-19: Elara's sacrifice, Celestial Relic/Omni-Anchor, The Purge/Void protocol, raids/NFT vs game baseline, Season 1 Shard union, Jenderal Valen vs ancient General, Sovereign continuity, Hard Reset/Hard Reboot, and Void/Fracture chronology. No canon decisions were made.
