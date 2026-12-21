@@ -4,6 +4,7 @@
 
     create() {
       this.logic = root.AetherboundBattleLogic;
+      this.abilities = root.AetherboundAbilities;
       this.audio = root.AetherboundAudioManager || null;
       this.partyLogic = root.AetherboundPartyLogic;
       this.partyState = this.partyLogic.createPartyState();
@@ -151,10 +152,11 @@
       if (used) {
         this.playCombatFeedback(previous, this.state, { skill: true });
         const target = this.state.enemy;
+        const ability = this.abilities.getAbility("arc-pulse");
         this.skillEffect = this.add.circle(target.x, target.y - 46, 18, 0x8dd9d0, 0.18)
           .setStrokeStyle(4, 0xd8fff8, 1).setDepth(40 + target.y);
         this.tweens.add({ targets: this.skillEffect, scale: 2.8, alpha: 0,
-          duration: 260, onComplete: () => this.skillEffect?.destroy() });
+          duration: ability.effectDurationMs, onComplete: () => this.skillEffect?.destroy() });
       }
       this.syncHud();
       return used;
@@ -228,9 +230,11 @@
 
     playCombatFeedback(previous, current, input) {
       if (!this.audio) return;
-      if (input.skill && current.player.skillCooldownMs > previous.player.skillCooldownMs) {
-        this.audio.playTone({ frequency: 760, duration: 0.2, wave: "sine", bus: "sfx" });
-        this.audio.playTone({ frequency: 380, duration: 0.13, wave: "triangle", bus: "sfx" });
+      const abilityId = input.abilityId || (input.skill ? "arc-pulse" : null);
+      const ability = abilityId ? this.abilities?.getAbility(abilityId) : null;
+      if (ability && (current.player.abilityCooldowns?.[ability.id] || 0) >
+          (previous.player.abilityCooldowns?.[ability.id] || 0)) {
+        for (const cue of ability.audio || []) this.audio.playTone({ ...cue, bus: "sfx" });
       }
       if (current.player.attackMs > 0 && previous.player.attackMs <= 0 &&
           previous.player.attackCooldown <= 0) {
@@ -276,17 +280,18 @@
       const energyBar = document.getElementById("battle-energy");
       const energyLabel = document.getElementById("battle-energy-label");
       const skillButton = document.getElementById("battle-skill");
+      const skill = this.abilities.getAbility("arc-pulse");
       const playerEnergy = this.state.player.energy ?? this.state.player.maxEnergy ?? 100;
       const maxEnergy = this.state.player.maxEnergy ?? 100;
       if (energyBar) { energyBar.max = maxEnergy; energyBar.value = playerEnergy; }
       if (energyLabel) energyLabel.textContent = Math.floor(playerEnergy) + " / " + maxEnergy;
       if (skillButton) {
         const cooldown = this.state.player.skillCooldownMs || 0;
-        skillButton.disabled = Boolean(this.state.result) || playerEnergy < this.logic.COMBAT_RULES.skillCost || cooldown > 0;
+        skillButton.disabled = Boolean(this.state.result) || playerEnergy < skill.cost || cooldown > 0;
         skillButton.textContent = cooldown > 0
-          ? "ARC PULSE · " + (cooldown / 1000).toFixed(1) + "s"
+          ? skill.name + " · " + (cooldown / 1000).toFixed(1) + "s"
           : playerEnergy < this.logic.COMBAT_RULES.skillCost
-            ? "ARC PULSE · ENERGI KURANG" : "ARC PULSE · 35 EN";
+            ? skill.name + " · ENERGI KURANG" : skill.name + " · " + skill.cost + " EN";
       }
       this.enemyHp.value = this.state.enemy.hp;
       if (this.targetSelect && this.targetSelect.value !== this.state.selectedTargetId) {
