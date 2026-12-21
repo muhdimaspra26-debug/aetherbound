@@ -6,7 +6,7 @@ const logic = require("../public/src/game-logic.js");
 const battleLogic = require("../public/src/battle-logic.js");
 const battleLogicSource = fs.readFileSync("public/src/battle-logic.js", "utf8");
 const abilityConfig = require("../public/src/ability-config.js");
-const combatEvents = require("../public/src/combat-events.js");
+const combatEvents = require("../public/src/combat-events.js");\nconst combatFeedback = require("../public/src/combat-feedback.js");
 const combatActions = require("../public/src/combat-actions.js");
 const partyLogic = require("../public/src/party-logic.js");
 const battleSceneSource = fs.readFileSync("public/src/battle-scene.js", "utf8");
@@ -128,6 +128,42 @@ test("combat event module loads before the scene and presentation consumes deriv
     html.indexOf('src="src/battle-scene.js"'));
   assert.match(battleSceneSource, /this\.combatEvents\.deriveCombatEvents/);
   assert.doesNotMatch(battleSceneSource, /const startedTelegraph = current\.enemies/);
+});
+
+test("combat feedback maps pure events to deterministic audio and visual descriptions", () => {
+  const events = [
+    { type: "player-attack" },
+    { type: "enemy-hit", targetId: "enemy-a", damage: 12 },
+    { type: "ability-cast", abilityId: "arc-pulse", targetId: "enemy-b",
+      cues: [{ frequency: 320, duration: 0.2, wave: "sine" }] },
+    { type: "battle-end", result: "victory" }
+  ];
+  const feedback = combatFeedback.deriveCombatFeedback(events);
+  assert.deepEqual(feedback.visualEffects, [
+    { type: "ability-pulse", abilityId: "arc-pulse", targetId: "enemy-b" }
+  ]);
+  assert.deepEqual(feedback.audioCues, [
+    { frequency: 185, duration: 0.11, wave: "sawtooth", bus: "sfx" },
+    { frequency: 420, duration: 0.07, wave: "triangle", bus: "sfx" },
+    { frequency: 105, duration: 0.16, wave: "square", bus: "sfx" },
+    { frequency: 320, duration: 0.2, wave: "sine", bus: "sfx" },
+    { frequency: 880, duration: 0.24, wave: "sine", bus: "sfx" }
+  ]);
+  assert.deepEqual(combatFeedback.deriveCombatFeedback([
+    { type: "battle-end", result: "defeat" }
+  ]).audioCues, [
+    { frequency: 120, duration: 0.28, wave: "sawtooth", bus: "sfx" }
+  ]);
+  assert.deepEqual(events[2].cues, [{ frequency: 320, duration: 0.2, wave: "sine" }],
+    "feedback derivation must not mutate source events");
+});
+
+test("battle scene delegates feedback mapping to the pure presentation module", () => {
+  assert.match(html, /src="src\\/combat-feedback\\.js"/);
+  assert.ok(html.indexOf('src="src/combat-feedback.js"') <
+    html.indexOf('src="src/battle-scene.js"'));
+  assert.match(battleSceneSource, /this\\.combatFeedback\\.deriveCombatFeedback/);
+  assert.doesNotMatch(battleSceneSource, /const cues = \\{/);
 });
 
 test("combat event derivation stays pure and reports independent gameplay outcomes", () => {
