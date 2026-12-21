@@ -166,3 +166,13 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 
 - Added `SEASON1_EPISODE_CHAPTER_MAP.md` mapping 12 outline episodes to Web Novel Bab 1–10, including absent Episode 8 and the major Episode 12 gold-vs-violet divergence. No canon edits.
 - Cloudflare Workers Builds has failed on multiple feature-branch commits; GitHub Actions remains green. The build check summary does not expose the failure cause. Cloudflare build settings/logs are managed in the Cloudflare dashboard/API, separately from `wrangler.jsonc`; deployment is not verified.
+
+
+## Integrated Phase 4 checkpoint — 2026-12-21
+
+- Run #344: 63/63 smoke + 26/26 Chromium E2E passed. Git-history scan with fail-on-findings: 492 text blobs, 0 skipped, 0 findings.
+- Current-tree heuristic scan at `4ebff5b`: 42/42 tracked file blobs, zero matches.
+- Lockfile, `npm ci`, Phaser SHA-384 SRI, and third-party notices are committed.
+- Original 28-file lore archive verified; source matrix and Season 1 episode-to-chapter map added without canon changes.
+- Cloudflare Workers Builds failed on commit `4ebff5b` (build ID `19c03d69-65c6-4846-816f-1fdbb6c0d5ca`). GitHub exposes no private build log; deployment remains unverified and no speculative config changes were made.
+- Phase 4 estimate: 51%. Remaining: semantic PII/ref review, owner decisions on lore conflicts, production asset provenance, and Cloudflare build diagnosis.

@@ -142,3 +142,14 @@ The initial 32-file heuristic scan omitted four CommonJS files due to its extens
 - Current-tree scan 41/41 file blobs pada snapshot commit `5dea43a`; setelah file peta baru ditambahkan, scan terbaru perlu diperbarui.
 - Cloudflare Workers Builds check gagal pada commit `5dea43a`, `a676b79`, dan `7a1b9a0`; alasan spesifik tidak tersedia pada ringkasan GitHub check. Ini terpisah dari GitHub Actions dan menjadi blocker deployment. Build settings tersimpan di Cloudflare Workers Builds, bukan `wrangler.jsonc`.
 - Fase 4 estimasi **49%**. Sisa: full episode/timeline alignment, glossary Core, semantic PII/ref review, asset provenance, dan diagnosis Cloudflare build. PR #1 tetap Draft; `main` tidak berubah.
+
+
+## Status otoritatif terbaru — 2026-12-21, setelah run #344
+
+- Fase 3 selesai pada branch fitur. PR #1 tetap Draft dan belum merge; `main` tidak berubah.
+- Run #344 / ID `50761965750`: 63/63 smoke + 26/26 Chromium E2E lulus. Git-history scanner enforced memeriksa 492 text blobs, 0 skipped, 0 heuristic findings.
+- Current-tree heuristic scan pada commit `4ebff5b`: 42/42 file blobs, tanpa temuan pada pola yang diuji.
+- Dependency lockfile + `npm ci`, Phaser SHA-384 SRI, dan third-party notices tersedia.
+- Arsip lore 28 file terverifikasi; source matrix 28 file + 10 konflik; episode-to-chapter map Season 1 tersedia. Tidak ada canon yang diubah.
+- Cloudflare Workers Builds check gagal pada commit terbaru `4ebff5b` (build `19c03d69-65c6-4846-816f-1fdbb6c0d5ca`), terpisah dari GitHub Actions yang lulus. Log privat belum tersedia, jadi deployment belum terverifikasi.
+- Fase 4 estimasi **51%**. Sisa: semantic PII/ref review, keputusan pemilik atas konflik, asset provenance, dan diagnosis Cloudflare. Fase 5 belum dimulai.

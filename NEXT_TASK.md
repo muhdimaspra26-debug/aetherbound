@@ -145,3 +145,13 @@ The latest recursive tree has 40 tracked file blobs. All **40/40** were scanned 
 ## Season 1 adaptation mapping — 2026-12-21
 
 `SEASON1_EPISODE_CHAPTER_MAP.md` compares all 12 outline episodes against Web Novel Bab 1–10. It flags Episode 8 as absent from the novel and Episode 12 as a major divergence (gold Core finale vs violet Hybrid/Valerius/Sovereign arc). No narrative text was changed.
+
+
+## Status otoritatif terbaru — 2026-12-21, setelah run #344
+
+- Branch `feature/combat-effects` melalui PR #1; 38 commit ahead, 0 behind `main`; PR Draft, tidak merged.
+- Run #344 lulus 89/89 (63 smoke + 26 Chromium E2E); history scan 492 text blobs, 0 skipped, 0 findings dengan `--fail-on-findings`.
+- Current-tree scan snapshot commit `4ebff5b`: 42/42 tracked file blobs, tanpa match pada pola yang diuji.
+- Lore: archive 28 file, `LORE_SOURCE_MATRIX.md`, dan `SEASON1_EPISODE_CHAPTER_MAP.md` tersedia. Episode 8 tidak punya padanan jelas; Episode 12 divergen besar. Tidak ada canon edit.
+- Cloudflare Workers Builds gagal pada commit terbaru (build ID `19c03d69-65c6-4846-816f-1fdbb6c0d5ca`); private build logs tidak tersedia dari GitHub check. Jangan ubah konfigurasi berdasarkan dugaan.
+- Fase 4 estimasi 51%. Prioritas berikutnya: semantic PII/ref review, keputusan konflik yang memerlukan pemilik, audit aset produksi, dan penyelesaian Cloudflare build blocker.

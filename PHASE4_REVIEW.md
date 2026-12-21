@@ -203,3 +203,14 @@ No lore, character identity, timeline, world canon, game balance, monetization, 
 - Added `SEASON1_EPISODE_CHAPTER_MAP.md`, comparing all 12 outline episodes against Web Novel Bab 1–10.
 - Direct alignment is strongest for Episode 1 (Bab 1) and Episode 7 (Bab 3). Partial matches exist for Episodes 2–6 and 9–11. Episode 8 (Ghost Market/NFT trading) has no clear Web Novel chapter match. Episode 12 has a major divergence: outline gold Core finale vs novel's second Master Core, DCR, Hybrid/Violet fusion, Valerius/Sovereign battle, and early Shard convergence.
 - This is an editorial traceability map only. No source manuscript, outline, or canon was modified. Owner decision is still required before any reconciliation.
+
+
+## Phase 4 integrated checkpoint — 2026-12-21, run #344
+
+- Run #344 / ID `50761965750` on commit `4ebff5b`: **63/63 smoke**, **26/26 Chromium E2E**, **0 failures**. The reachable Git-history scanner ran with `--fail-on-findings`: **492 text blobs scanned, 0 binary/oversized skipped, 0 heuristic findings**.
+- Current-tree scan at commit `4ebff5b`: **42/42 tracked file blobs** scanned for the current heuristic pattern set, no matches.
+- Lore source archive: 28 files (26 Markdown + 2 DOCX), duplicate Library copies byte-identical with SHA-256 recorded in `LORE_DATABASE.md`. `LORE_SOURCE_MATRIX.md` maps all 28 sources and 10 conflicts. `SEASON1_EPISODE_CHAPTER_MAP.md` maps 12 outline episodes to 10 Web Novel chapters; Episode 8 is absent and Episode 12 diverges substantially.
+- Third-party inventory covers Phaser 3.80.1 MIT, Playwright 1.56.1 Apache-2.0, and optional fsevents 2.3.2 MIT. Phaser CDN SHA-384 SRI passed Chromium E2E.
+- **Separate deployment blocker:** Cloudflare's external `Workers Builds: aetherbound` check failed on commit `4ebff5b`, build ID `19c03d69-65c6-4846-816f-1fdbb6c0d5ca`. GitHub's check summary exposes only the build ID/dashboard link, not the private log. Previous feature commits also failed this check. No root cause is assumed; no deployment is claimed.
+- Remaining: semantic PII review, confirm full ref coverage, owner decisions on lore conflicts, complete production asset provenance, and Cloudflare build-log diagnosis.
+- Phase 4 estimate: **51%**. This is a gate-based estimate; Phase 5 remains blocked. No canon or legacy-file deletion.
