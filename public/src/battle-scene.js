@@ -55,6 +55,12 @@
         id: ally.id,
         visual: this.createDummy(...allyPalettes[index % allyPalettes.length])
       }));
+      this.aggroLabels = ["player-dummy", ...this.state.allies.map(ally => ally.id)].map(id => ({
+        id, label: this.add.text(0, 0, "TARGET", {
+          fontFamily: "monospace", fontSize: "12px", color: "#ffb58a",
+          stroke: "#17232d", strokeThickness: 4
+        }).setOrigin(0.5).setVisible(false)
+      }));
       this.partySlots = [...document.querySelectorAll("[data-party-member]")];
       this.playerHp = document.getElementById("battle-player-hp");
       this.enemyHp = document.getElementById("battle-enemy-hp");
@@ -216,6 +222,17 @@
           (entry.id === "test-ally-01" ? 0x7eabd0 : 0xc1a16c));
         visual.root.setAlpha(actor.hp > 0 ? 1 : 0.35);
         this.syncCombatPose(visual, actor);
+      }
+      for (const entry of this.aggroLabels) {
+        const actor = entry.id === "player-dummy" ? this.state.player :
+          this.state.allies.find(ally => ally.id === entry.id);
+        const threatCount = this.state.enemies.filter(enemy =>
+          enemy.hp > 0 && enemy.targetId === entry.id).length;
+        if (!actor) { entry.label.setVisible(false); continue; }
+        entry.label.setPosition(actor.x, actor.y - 112);
+        entry.label.setText(threatCount > 1 ? "TARGET ×" + threatCount : "TARGET");
+        entry.label.setVisible(actor.hp > 0 && threatCount > 0);
+        entry.label.setDepth(1100 + actor.y);
       }
       for (const entry of this.telegraphLabels) {
         const enemy = this.state.enemies.find(item => item.id === entry.id);
