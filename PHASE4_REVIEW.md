@@ -110,3 +110,14 @@ No lore, character identity, timeline, world canon, game balance, monetization, 
 - The run also confirms the pinned action SHAs and the current exploration/combat browser suite. The diagnostics upload found no files, expected when all tests pass and traces are retained only on failure.
 - This CI result is not evidence of a Cloudflare production deployment, physical Android behavior, or audible speaker output.
 
+
+
+## CI verification — run #324 — 2026-12-21
+
+- Run #324 / ID `50756334798` validated documentation/runtime-scope commit `e6f1071c8774111b761501a44b155c39ba9cd9ca`.
+- Smoke tests: **63 passed, 0 failed**. Chromium Playwright E2E: **26 passed, 0 failed** in 2.8 minutes. Total: **89/89**.
+- The smoke test suite and browser suite completed successfully. The artifact upload step completed; no diagnostic bundle is expected for a passing run.
+- A fresh content-pattern scan was performed against all **32 tracked text/config/source files** in the non-truncated 43-entry tree at this branch head. No matches were found for the checked patterns: common private-key headers, GitHub token formats, AWS access-key IDs, long credential assignments, credential-bearing URLs, and generic long secret/token assignments.
+- This is a heuristic current-tree scan only. The repository's default-branch commit listing contains 362 commits across four pages, and the feature branch contains 18 commits beyond `main`. The full contents of historical commits, deleted blobs, and every historical ref have **not** been scanned. Do not describe the repository as comprehensively secret/PII-clean.
+- The run confirms CI only; it is not a Cloudflare production deployment, physical Android test, or proof of audible speaker output.
+
