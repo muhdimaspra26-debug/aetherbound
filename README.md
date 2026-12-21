@@ -38,9 +38,7 @@ Latest completed GitHub Actions run #320 (PR #1, commit `b6c11de`):
 - Node.js smoke tests: **63 passed, 0 failed**
 - Playwright Chromium browser E2E: **26 passed, 0 failed**
 
-Chromium viewport/touch emulation is not a substitute for testing on a physical Android device.
-
-Run #320 completed successfully on the current feature-branch head `b6c11de`: Audio dispatch tests do not verify audible output on every device. Cloudflare deployment must be verified separately; a GitHub commit does not automatically prove that the latest build is live.
+Chromium viewport/touch emulation is not a substitute for testing on a physical Android device. Audio dispatch tests do not verify audible output on every device. Cloudflare deployment must be verified separately; a GitHub commit does not automatically prove that the latest build is live.
 
 ## Technology direction
 - Phaser 3, JavaScript, HTML5
