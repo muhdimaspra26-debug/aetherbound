@@ -34,12 +34,12 @@ The repository currently contains:
 All battle arenas, dummy characters, companion fixtures, test dialogue/quests, and combat numbers are technical placeholders, not approved canon or production assets.
 
 ## Automated validation
-Latest completed GitHub Actions run #348 (PR #1, branch head `89797a5`):
+Latest completed GitHub Actions run #349 (PR #1, branch head `8476bace`):
 - Node.js smoke tests: **63 passed, 0 failed**
 - Playwright Chromium browser E2E: **26 passed, 0 failed**
 - Dependency install: `npm ci` from the committed `package-lock.json` passed.
 - Phaser 3.80.1 CDN script uses a verified SHA-384 SRI hash and `crossorigin="anonymous"`.
-- Git-history audit: **512 reachable text blobs scanned, 0 binary/oversized blobs skipped, 0 heuristic findings** across nine credential pattern families.
+- Git-history audit: **514 reachable text blobs scanned, 0 binary/oversized blobs skipped, 0 heuristic findings** across nine credential pattern families.
 
 Chromium viewport/touch emulation is not a substitute for testing on a physical Android device. Audio dispatch tests do not verify audible output on every device. Cloudflare deployment must be verified separately; a GitHub commit does not automatically prove that the latest build is live.
 
@@ -81,4 +81,4 @@ The current-tree heuristic scan at `a74c84f` covered 43/43 tracked file blobs. C
 `CROSS_SEASON_CONTINUITY_MAP.md` records transitions and unresolved continuity flags across all four Seasons. Run #347 passed 89/89 with 507 reachable text blobs scanned and zero heuristic findings. Cloudflare Workers Builds failed separately on this commit; deployment remains unverified.
 
 
-Latest branch-head verification: GitHub Actions run #348 / ID `50763866177` passed all 89 automated checks and scanned 512 reachable text blobs with zero heuristic secret-pattern findings. The separate Cloudflare Workers Builds check failed on this same head (build ID `7ad1d061-7461-496e-8a3a-2731a02ed684`); its private build log is not exposed in GitHub, so no deployment is claimed. See `PHASE4_REVIEW.md`.
+Latest branch-head verification: GitHub Actions run #349 / ID `50764612487` passed all 89 automated checks and scanned 514 reachable text blobs with zero heuristic secret-pattern findings. The separate Cloudflare Workers Builds check failed on this same head (build ID `9108ef94-bba8-4746-876a-421acf66cbda`); its private build log is not exposed in GitHub, so no deployment is claimed. See `PHASE4_REVIEW.md`.
