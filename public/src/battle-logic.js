@@ -18,7 +18,13 @@
     allyDamage: 12,
     allyRange: 72,
     allyCooldownMs: 760,
-    allyGuardShare: 0.65
+    allyGuardShare: 0.65,
+    maxEnergy: 100,
+    energyRegenPerSecond: 8,
+    skillCost: 35,
+    skillDamage: 38,
+    skillRange: 170,
+    skillCooldownMs: 3200
   });
 
   function makeCombatant(id, side, x, hp, speed) {
@@ -43,6 +49,9 @@
       ],
       enemy: null
     };
+    state.player.energy = COMBAT_RULES.maxEnergy;
+    state.player.maxEnergy = COMBAT_RULES.maxEnergy;
+    state.player.skillCooldownMs = 0;
     state.enemy = state.enemies[0];
     return state;
   }
@@ -80,7 +89,12 @@
     const state = {
       elapsedMs: previous.elapsedMs + dt,
       result: null,
-      player: { ...previous.player },
+      player: { ...previous.player,
+        energy: Math.min(COMBAT_RULES.maxEnergy,
+          (previous.player.energy ?? COMBAT_RULES.maxEnergy) +
+          COMBAT_RULES.energyRegenPerSecond * dt / 1000),
+        skillCooldownMs: Math.max(0, (previous.player.skillCooldownMs || 0) - dt)
+      },
       allies: (previous.allies || []).map(ally => ({ ...ally })),
       partyLeaderId: previous.partyLeaderId || "kaelen",
       partyCommands: { ...(previous.partyCommands || {}) },
@@ -119,6 +133,17 @@
     if (input.dodge && state.player.dodgeCooldown <= 0) {
       state.player.dodgeMs = COMBAT_RULES.playerDodgeDurationMs;
       state.player.dodgeCooldown = COMBAT_RULES.playerDodgeCooldownMs;
+    }
+
+    if (input.skill && state.player.skillCooldownMs <= 0 &&
+        state.player.energy >= COMBAT_RULES.skillCost &&
+        state.enemy.hp > 0 &&
+        inFrontAndRange(state.player, state.enemy, COMBAT_RULES.skillRange)) {
+      state.player.energy -= COMBAT_RULES.skillCost;
+      state.player.skillCooldownMs = COMBAT_RULES.skillCooldownMs;
+      state.player.attackMs = 280;
+      state.enemy.hp = Math.max(0, state.enemy.hp - COMBAT_RULES.skillDamage);
+      state.enemy.hitFlash = 240;
     }
 
     if ((input.attack || (leaderFocusValid && ["ATTACK", "FOCUS"].includes(leaderCommand.type))) && state.player.attackCooldown <= 0) {
