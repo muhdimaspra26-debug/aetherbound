@@ -679,7 +679,7 @@ test("both enemies telegraph and attack independently during browser battle", as
     scene.state.player = { ...scene.state.player, x: 500, y: 390 };
     scene.state.allies = scene.state.allies.map(ally => ({ ...ally, hp: 0 }));
     scene.state.enemies = scene.state.enemies.map((enemy, index) => ({
-      ...enemy, x: index === 0 ? 550 : 540, y: 390,
+      ...enemy, x: index === 0 ? 545 : 540, y: 390,
       facing: -1, attackCooldown: 0, telegraphMs: 0
     }));
     scene.state.enemy = scene.state.enemies[0];
