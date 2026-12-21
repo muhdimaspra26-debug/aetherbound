@@ -6,6 +6,22 @@ async function pressGameKey(page, key) {
   await page.keyboard.up(key);
 }
 
+async function tapWithTouch(page, selector) {
+  const button = page.locator(selector);
+  await button.scrollIntoViewIfNeeded();
+  const box = await button.boundingBox();
+  if (!box) throw new Error(`Touch target is not visible: ${selector}`);
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true });
+  await cdp.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2, id: 1 }]
+  });
+  await page.waitForTimeout(70);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await cdp.detach();
+}
+
 async function waitForBattleScene(page) {
   await expect.poll(() => page.evaluate(() => Boolean(
     window.aetherboundBattleScene?.playerVisual &&
@@ -412,6 +428,72 @@ test("side-view battle supports mobile D-pad movement and held guard input", asy
   expect(hp).toBe(97);
   await page.locator("#battle-exit").click();
   await expect(page.locator("#battle-ui")).toBeHidden();
+});
+
+
+test("mobile battle attack, skill, and dodge controls respond to touchscreen taps", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
+
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.setPartyCommand("test-ally-01", "DEFEND");
+    scene.setPartyCommand("test-ally-02", "DEFEND");
+    const targetId = scene.state.selectedTargetId;
+    scene.state.player = {
+      ...scene.state.player, x: 300, y: 390, facing: 1,
+      hp: 100, energy: 100, attackCooldown: 0, skillCooldownMs: 0
+    };
+    scene.state.enemies = scene.state.enemies.map(enemy => ({
+      ...enemy, x: 420, y: 390, facing: -1, hp: 100,
+      attackCooldown: 10000, telegraphMs: 0
+    }));
+    scene.state.enemy = scene.state.enemies.find(enemy => enemy.id === targetId);
+    scene.syncHud();
+  });
+
+  await tapWithTouch(page, "#battle-attack");
+  await expect.poll(() => page.evaluate(
+    () => window.aetherboundBattleScene.state.enemy.hp
+  )).toBe(76);
+
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.state.player = { ...scene.state.player, energy: 100, skillCooldownMs: 0 };
+    scene.state.enemies = scene.state.enemies.map(enemy => ({ ...enemy, hp: 100 }));
+    scene.state.enemy = scene.state.enemies.find(enemy => enemy.id === scene.state.selectedTargetId);
+    scene.syncHud();
+  });
+  await tapWithTouch(page, "#battle-skill");
+  await expect.poll(() => page.evaluate(
+    () => window.aetherboundBattleScene.state.enemy.hp
+  )).toBe(62);
+  await expect(page.locator("#battle-energy-label")).toHaveText("65 / 100");
+
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.state.player = { ...scene.state.player, hp: 100, dodgeMs: 0 };
+    scene.state.enemies = scene.state.enemies.map((enemy, index) => index === 0
+      ? { ...enemy, x: scene.state.player.x + 40, y: scene.state.player.y,
+          attackCooldown: 0, telegraphMs: 0 }
+      : { ...enemy, hp: 0, telegraphMs: 0 });
+    scene.state.enemy = scene.state.enemies.find(enemy => enemy.id === scene.state.selectedTargetId);
+    scene.state = scene.logic.stepBattle(scene.state, {}, 16);
+  });
+  await expect.poll(() => page.evaluate(
+    () => window.aetherboundBattleScene.state.enemy.telegraphMs
+  )).toBeGreaterThan(0);
+  const hpBeforeDodge = await page.evaluate(
+    () => window.aetherboundBattleScene.state.player.hp
+  );
+  await tapWithTouch(page, "#battle-dodge");
+  await page.waitForTimeout(450);
+  const hpAfterDodge = await page.evaluate(
+    () => window.aetherboundBattleScene.state.player.hp
+  );
+  expect(hpAfterDodge).toBe(hpBeforeDodge);
+  await page.locator("#battle-exit").click();
 });
 
 
