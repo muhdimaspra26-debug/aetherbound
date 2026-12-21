@@ -5,6 +5,7 @@
     create() {
       this.logic = root.AetherboundBattleLogic;
       this.abilities = root.AetherboundAbilities;
+      this.combatEvents = root.AetherboundCombatEvents;
       this.audio = root.AetherboundAudioManager || null;
       this.partyLogic = root.AetherboundPartyLogic;
       this.partyState = this.partyLogic.createPartyState();
@@ -246,42 +247,32 @@
     }
 
     playCombatFeedback(previous, current, input) {
-      if (!this.audio) return;
-      const abilityId = input.abilityId || (input.skill ? "arc-pulse" : null);
-      const ability = abilityId ? this.abilities?.getAbility(abilityId) : null;
-      if (ability && (current.player.abilityCooldowns?.[ability.id] || 0) >
-          (previous.player.abilityCooldowns?.[ability.id] || 0)) {
-        for (const cue of ability.audio || []) this.audio.playTone({ ...cue, bus: "sfx" });
+      const events = this.combatEvents.deriveCombatEvents(
+        previous, current, input, this.abilities);
+      if (!this.audio) return events;
+      const cues = {
+        "player-attack": [
+          { frequency: 185, duration: 0.11, wave: "sawtooth" },
+          { frequency: 420, duration: 0.07, wave: "triangle" }
+        ],
+        "player-dodge": [{ frequency: 680, duration: 0.12, wave: "sine" }],
+        "player-guard": [{ frequency: 260, duration: 0.08, wave: "triangle" }],
+        "enemy-hit": [{ frequency: 105, duration: 0.16, wave: "square" }],
+        "player-hit": [{ frequency: 82, duration: 0.19, wave: "sawtooth" }],
+        "enemy-telegraph": [{ frequency: 540, duration: 0.09, wave: "triangle" }]
+      };
+      for (const event of events) {
+        if (event.type === "ability-cast") {
+          for (const cue of event.cues) this.audio.playTone({ ...cue, bus: "sfx" });
+        } else if (event.type === "battle-end") {
+          this.audio.playTone(event.result === "victory"
+            ? { frequency: 880, duration: 0.24, wave: "sine", bus: "sfx" }
+            : { frequency: 120, duration: 0.28, wave: "sawtooth", bus: "sfx" });
+        } else {
+          for (const cue of cues[event.type] || []) this.audio.playTone({ ...cue, bus: "sfx" });
+        }
       }
-      if (current.player.attackMs > 0 && previous.player.attackMs <= 0 &&
-          previous.player.attackCooldown <= 0) {
-        this.audio.playTone({ frequency: 185, duration: 0.11, wave: "sawtooth", bus: "sfx" });
-        this.audio.playTone({ frequency: 420, duration: 0.07, wave: "triangle", bus: "sfx" });
-      }
-      if (input.dodge && current.player.dodgeMs > 0 && previous.player.dodgeCooldown <= 0) {
-        this.audio.playTone({ frequency: 680, duration: 0.12, wave: "sine", bus: "sfx" });
-      }
-      if (input.guard && !previous.player.guarding && current.player.guarding) {
-        this.audio.playTone({ frequency: 260, duration: 0.08, wave: "triangle", bus: "sfx" });
-      }
-      if (current.enemy.hp < previous.enemy.hp) {
-        this.audio.playTone({ frequency: 105, duration: 0.16, wave: "square", bus: "sfx" });
-      }
-      if (current.player.hp < previous.player.hp) {
-        this.audio.playTone({ frequency: 82, duration: 0.19, wave: "sawtooth", bus: "sfx" });
-      }
-      // A short warning cue makes the enemy telegraph readable without relying
-      // only on the visual marker, including on small mobile screens.
-      const startedTelegraph = current.enemies.some(enemy => enemy.telegraphMs > 0 &&
-        (previous.enemies.find(oldEnemy => oldEnemy.id === enemy.id)?.telegraphMs || 0) <= 0);
-      if (startedTelegraph) {
-        this.audio.playTone({ frequency: 540, duration: 0.09, wave: "triangle", bus: "sfx" });
-      }
-      if (current.result && !previous.result) {
-        this.audio.playTone(current.result === "victory"
-          ? { frequency: 880, duration: 0.24, wave: "sine", bus: "sfx" }
-          : { frequency: 120, duration: 0.28, wave: "sawtooth", bus: "sfx" });
-      }
+      return events;
     }
 
     syncCombatPose(visual, actor) {
