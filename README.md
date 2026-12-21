@@ -21,7 +21,7 @@ Aetherbound is an original adventure story RPG featuring a 2.5D HD pixel-art wor
 - Dungeons, bosses, headquarters, and progression systems
 
 ## Current prototype status
-The battle test runtime includes a three-member test party (two companions are non-canon fixtures), two selectable dummy enemies, target-specific attacks/FOCUS commands, Arc Pulse, independent multi-enemy AI, and dynamic aggro toward living party members. Combat action resolution, event derivation, and presentation feedback are separated into testable modules. Latest PR validation: 63/63 smoke tests and 26/26 Chromium browser E2E tests passed (run #314, commit f9dc296). Browser automation is not a physical Android device test, and the current test units/enemies are not story canon.
+The battle test runtime includes a three-member test party (two companions are non-canon fixtures), two selectable dummy enemies, target-specific attacks/FOCUS commands, Arc Pulse, independent multi-enemy AI, and dynamic aggro toward living party members. Combat action resolution, event derivation, and presentation feedback are separated into testable modules. Latest verified PR validation: 63/63 smoke tests and 26/26 Chromium browser E2E tests passed (run #316, commit 4927d82). A later documentation-only update is being revalidated by run #317. Browser automation is not a physical Android device test, and the current test units/enemies are not story canon.
 
 ## Repository prototype
 The repository currently contains:
