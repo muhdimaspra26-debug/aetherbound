@@ -21,12 +21,12 @@ Aetherbound is an original adventure story RPG featuring a 2.5D HD pixel-art wor
 - Dungeons, bosses, headquarters, and progression systems
 
 ## Current prototype status
-The battle test runtime now includes a three-member test party (two companions are non-canon fixtures), two selectable dummy enemies, target-specific attacks/FOCUS commands, and a victory condition that requires all targets to be defeated. Only the selected dummy currently runs enemy AI. Latest GitHub Actions validation: 38/38 smoke tests and 22/22 Chromium browser E2E tests passed (run 50721182322). Browser automation is not a physical Android device test, and the current test units/enemies are not story canon.
+The battle test runtime now includes a three-member test party (two companions are non-canon fixtures), two selectable dummy enemies, target-specific attacks/FOCUS commands, and Arc Pulse (energy, range validation, damage, cooldown, HUD, visual/audio feedback). Victory requires all targets to be defeated; only the selected dummy currently runs enemy AI. Latest GitHub Actions validation: 40/40 smoke tests and 23/23 Chromium browser E2E tests passed (run 50723225163). Browser automation is not a physical Android device test, and the current test units/enemies are not story canon.
 
 ## Repository prototype
 The repository currently contains:
 - Top-down exploration movement, obstacle collision, interaction prompts, multi-page test dialogue, and a test quest tracker.
-- A side-view battle prototype with horizontal/lane movement, attack, guard, dodge, hitbox/hurtbox checks, enemy telegraph, HP, and result states.
+- A side-view battle prototype with horizontal/lane movement, attack, guard, dodge, Arc Pulse ability/resource/cooldown, hitbox/hurtbox checks, enemy telegraph, HP, and result states.
 - A three-slot battle party test runtime with AUTO, ATTACK, DEFEND, and FOCUS commands. Two companions are explicitly non-canon test units, not story recruits.
 - A Web Audio prototype with volume/mute, combat and exploration cues, and managed synthetic ambience.
 - Responsive DOM HUD and mobile controls.
@@ -34,7 +34,7 @@ The repository currently contains:
 All battle arenas, dummy characters, companion fixtures, test dialogue/quests, and combat numbers are technical placeholders, not approved canon or production assets.
 
 ## Automated validation
-Latest GitHub Actions run `50687485575` (commit `53c00974`):
+Latest GitHub Actions run `50723225163` (commit `fad1ad8`):
 - Node.js smoke tests: **36 passed, 0 failed**
 - Playwright Chromium browser E2E: **21 passed, 0 failed**
 
