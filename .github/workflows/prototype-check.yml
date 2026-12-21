@@ -20,6 +20,18 @@ jobs:
         uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
+      - name: Calculate pinned Phaser CDN integrity
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --retry-delay 2 "https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js" --output /tmp/phaser.min.js
+          printf 'sha384-%s\\n' "$(openssl dgst -sha384 -binary /tmp/phaser.min.js | openssl base64 -A)" > phaser-sri.txt
+      - name: Upload calculated Phaser integrity
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: aetherbound-phaser-sri
+          path: phaser-sri.txt
+          if-no-files-found: error
+          retention-days: 1
       - name: Install test dependencies from committed lockfile
         run: npm ci --no-audit --no-fund
       - name: Run prototype smoke tests
