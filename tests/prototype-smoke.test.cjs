@@ -159,11 +159,11 @@ test("combat feedback maps pure events to deterministic audio and visual descrip
 });
 
 test("battle scene delegates feedback mapping to the pure presentation module", () => {
-  assert.match(html, /src="src\\/combat-feedback\\.js"/);
+  assert.ok(html.includes('src="src/combat-feedback.js"'));
   assert.ok(html.indexOf('src="src/combat-feedback.js"') <
     html.indexOf('src="src/battle-scene.js"'));
-  assert.match(battleSceneSource, /this\\.combatFeedback\\.deriveCombatFeedback/);
-  assert.doesNotMatch(battleSceneSource, /const cues = \\{/);
+  assert.ok(battleSceneSource.includes("this.combatFeedback.deriveCombatFeedback"));
+  assert.equal(battleSceneSource.includes("const cues = {"), false);
 });
 
 test("combat event derivation stays pure and reports independent gameplay outcomes", () => {
