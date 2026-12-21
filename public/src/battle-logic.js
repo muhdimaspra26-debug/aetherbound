@@ -20,6 +20,9 @@
     allyRange: 72,
     allyCooldownMs: 760,
     allyGuardShare: 0.65,
+    enemyTargetSwitchMargin: 28,
+    defenderAggroRange: 115,
+    defenderAggroBonus: 40,
     maxEnergy: 100,
     energyRegenPerSecond: 8,
     skillCost: 35,
@@ -83,6 +86,26 @@
     if (dx < 0 || dx > range ||
         Math.abs(target.y - attacker.y) > COMBAT_RULES.verticalTolerance) return false;
     return intersectsAabb(getAttackHitbox(attacker, range), getHurtbox(target));
+  }
+
+
+  function selectEnemyTarget(enemy, player, allies, commands = {}) {
+    const candidates = [player, ...(allies || [])].filter(actor => actor && actor.hp > 0);
+    if (!candidates.length) return null;
+    const score = actor => {
+      const dx = Math.abs(actor.x - enemy.x);
+      const dy = Math.abs(actor.y - enemy.y);
+      let value = dx + dy * 1.4;
+      if (actor.id === player.id) value -= 20;
+      if (actor.id !== player.id && commands[actor.id]?.type === "DEFEND" &&
+          dx <= COMBAT_RULES.defenderAggroRange &&
+          dy <= COMBAT_RULES.verticalTolerance + 20) value -= COMBAT_RULES.defenderAggroBonus;
+      return value;
+    };
+    const current = candidates.find(actor => actor.id === enemy.targetId);
+    const best = candidates.reduce((chosen, actor) => score(actor) < score(chosen) ? actor : chosen, candidates[0]);
+    if (!current) return best;
+    return score(best) + COMBAT_RULES.enemyTargetSwitchMargin < score(current) ? best : current;
   }
 
   function stepBattle(previous, input = {}, deltaMs = 16) {
@@ -215,56 +238,51 @@
       ally.y = Math.max(BATTLE_BOUNDS.minY, Math.min(BATTLE_BOUNDS.maxY, ally.y));
     }
 
-    // Every living enemy runs its own movement, telegraph and attack clock.
-    // The target selector affects player/party offense only, never enemy AI.
+    // Each enemy independently acquires a living party target. Hysteresis
+    // prevents rapid target flicker when party members move close together.
     for (const enemy of state.enemies) {
-      if (enemy.hp <= 0) { enemy.telegraphMs = 0; continue; }
-      const gap = state.player.x - enemy.x;
-      const laneGap = state.player.y - enemy.y;
+      if (enemy.hp <= 0) { enemy.telegraphMs = 0; enemy.targetId = null; continue; }
+      const target = selectEnemyTarget(enemy, state.player, state.allies, state.partyCommands);
+      if (!target) { enemy.telegraphMs = 0; enemy.targetId = null; continue; }
+      enemy.targetId = target.id;
+      const gap = target.x - enemy.x;
+      const laneGap = target.y - enemy.y;
       if (Math.abs(gap) > COMBAT_RULES.enemyRange - 6) {
         enemy.facing = gap < 0 ? -1 : 1;
-        enemy.x = Math.max(BATTLE_BOUNDS.minX, Math.min(BATTLE_BOUNDS.maxX,
-          enemy.x + enemy.facing * enemy.speed * dt / 1000));
-        enemy.telegraphMs = 0;
-        continue;
+        enemy.x = Math.max(BATTLE_BOUNDS.minX, Math.min(BATTLE_BOUNDS.maxX, enemy.x + enemy.facing * enemy.speed * dt / 1000));
+        enemy.telegraphMs = 0; continue;
       }
       if (Math.abs(laneGap) > COMBAT_RULES.verticalTolerance) {
-        enemy.y = Math.max(BATTLE_BOUNDS.minY, Math.min(BATTLE_BOUNDS.maxY,
-          enemy.y + Math.sign(laneGap) * enemy.speed * dt / 1000));
-        enemy.telegraphMs = 0;
-        continue;
+        enemy.y = Math.max(BATTLE_BOUNDS.minY, Math.min(BATTLE_BOUNDS.maxY, enemy.y + Math.sign(laneGap) * enemy.speed * dt / 1000));
+        enemy.telegraphMs = 0; continue;
       }
       enemy.facing = gap < 0 ? -1 : 1;
-      if (enemy.attackCooldown > 0) {
-        enemy.telegraphMs = 0;
-        continue;
-      }
-      if (enemy.telegraphMs <= 0) {
-        enemy.telegraphMs = COMBAT_RULES.enemyTelegraphMs;
-        continue;
-      }
-      if (enemy.telegraphMs > dt) {
-        enemy.telegraphMs -= dt;
-        continue;
-      }
+      if (enemy.attackCooldown > 0) { enemy.telegraphMs = 0; continue; }
+      if (enemy.telegraphMs <= 0) { enemy.telegraphMs = COMBAT_RULES.enemyTelegraphMs; continue; }
+      if (enemy.telegraphMs > dt) { enemy.telegraphMs -= dt; continue; }
 
-      // Resolve exactly once: clear the telegraph and start this enemy's
-      // independent cooldown before applying damage.
       enemy.telegraphMs = 0;
       enemy.attackCooldown = COMBAT_RULES.enemyCooldownMs;
       enemy.attackMs = 240;
-      if (state.player.dodgeMs > 0) continue;
-      const guardingAlly = state.allies.find(ally =>
-        ally.hp > 0 && state.partyCommands[ally.id]?.type === "DEFEND");
-      const guardShare = guardingAlly ? COMBAT_RULES.allyGuardShare : 0;
-      const playerDamage = Math.max(1, Math.round(COMBAT_RULES.enemyDamage *
-        (state.player.guarding ? COMBAT_RULES.guardMultiplier : 1) * (1 - guardShare)));
-      state.player.hp = Math.max(0, state.player.hp - playerDamage);
-      state.player.hitFlash = 150;
-      if (guardingAlly) {
-        const allyDamage = Math.max(1, Math.round(COMBAT_RULES.enemyDamage * guardShare));
-        guardingAlly.hp = Math.max(0, guardingAlly.hp - allyDamage);
-        guardingAlly.hitFlash = 150;
+      if (target.id === state.player.id && state.player.dodgeMs > 0) continue;
+      if (target.id === state.player.id) {
+        const guardingAlly = state.allies.find(ally =>
+          ally.hp > 0 && state.partyCommands[ally.id]?.type === "DEFEND" &&
+          Math.abs(ally.x - state.player.x) <= COMBAT_RULES.defenderAggroRange &&
+          Math.abs(ally.y - state.player.y) <= COMBAT_RULES.verticalTolerance + 20);
+        const guardShare = guardingAlly ? COMBAT_RULES.allyGuardShare : 0;
+        const playerDamage = Math.max(1, Math.round(COMBAT_RULES.enemyDamage *
+          (state.player.guarding ? COMBAT_RULES.guardMultiplier : 1) * (1 - guardShare)));
+        state.player.hp = Math.max(0, state.player.hp - playerDamage);
+        state.player.hitFlash = 150;
+        if (guardingAlly) {
+          const allyDamage = Math.max(1, Math.round(COMBAT_RULES.enemyDamage * guardShare));
+          guardingAlly.hp = Math.max(0, guardingAlly.hp - allyDamage);
+          guardingAlly.hitFlash = 150;
+        }
+      } else {
+        target.hp = Math.max(0, target.hp - COMBAT_RULES.enemyDamage);
+        target.hitFlash = 150;
       }
     }
 
@@ -275,7 +293,7 @@
     return state;
   }
 
-  const api = Object.freeze({ BATTLE_BOUNDS, COMBAT_RULES, createBattleState, stepBattle, inFrontAndRange, getHurtbox, getAttackHitbox, intersectsAabb });
+  const api = Object.freeze({ BATTLE_BOUNDS, COMBAT_RULES, createBattleState, stepBattle, selectEnemyTarget, inFrontAndRange, getHurtbox, getAttackHitbox, intersectsAabb });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.AetherboundBattleLogic = api;
 })(typeof window !== "undefined" ? window : globalThis);
