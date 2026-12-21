@@ -558,3 +558,40 @@ test("party updates are immutable and reject malformed IDs or focus targets", ()
   assert.equal(focus.state.commands["ally-immutable"].targetId, "enemy-dummy");
   assert.equal(active.state.commands["ally-immutable"].type, "AUTO");
 });
+
+
+test("multi-enemy registry preserves selected-target aliases and waits for all enemies", () => {
+  let state = battleLogic.createBattleState();
+  assert.equal(state.enemies.length, 2);
+  assert.equal(state.selectedTargetId, "enemy-dummy");
+  assert.equal(state.enemy, state.enemies[0]);
+
+  // Legacy integrations replacing state.enemy remain supported.
+  state = { ...state, enemy: { ...state.enemy, hp: 0 } };
+  state = battleLogic.stepBattle(state, {}, 16);
+  assert.equal(state.enemy.hp, 0);
+  assert.equal(state.enemies[0].hp, 0);
+  assert.equal(state.result, null);
+
+  // Selecting the second registry entry changes which enemy receives damage.
+  state.selectedTargetId = "enemy-dummy-02";
+  state.enemy = state.enemies[1];
+  state.player = { ...state.player, x: state.enemy.x - 55, y: state.enemy.y, facing: 1, attackCooldown: 0 };
+  state.enemy = { ...state.enemy, facing: -1, attackCooldown: 10000 };
+  state = battleLogic.stepBattle(state, { attack: true }, 0);
+  assert.equal(state.enemies[0].hp, 0);
+  assert.equal(state.enemies[1].hp, 76);
+  assert.equal(state.result, null);
+
+  state.enemies[1] = { ...state.enemies[1], hp: 0 };
+  state.enemy = state.enemies[1];
+  state = battleLogic.stepBattle(state, {}, 16);
+  assert.equal(state.result, "victory");
+});
+
+test("battle target selector is present and connected to scene target API", () => {
+  assert.match(html, /id="battle-target"/);
+  assert.match(html, /value="enemy-dummy-02"/);
+  assert.match(battleSceneSource, /setTarget\(targetId\)/);
+  assert.match(battleSceneSource, /selectedTargetId/);
+});
