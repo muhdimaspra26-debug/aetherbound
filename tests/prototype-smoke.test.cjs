@@ -741,6 +741,37 @@ test("defend command increases aggro and target selection has hysteresis", () =>
   assert.equal(battleLogic.selectEnemyTarget(enemy, player, [deadDefender], party.commands).id, "player");
 });
 
+test("each enemy can acquire a different party target during the same combat step", () => {
+  let party = partyLogic.createPartyState();
+  party = partyLogic.recruitMember(party, "test-ally-01").state;
+  party = partyLogic.setActiveParty(party, ["kaelen", "test-ally-01"]).state;
+  party = partyLogic.setMemberCommand(party, "test-ally-01", "DEFEND").state;
+  let state = battleLogic.createBattleState(party);
+  state.player = { ...state.player, x: 300, y: 390, hp: 100 };
+  state.allies = state.allies.map(ally => ({ ...ally, x: 700, y: 390, hp: 100 }));
+  state.enemies = state.enemies.map((enemy, index) => ({
+    ...enemy,
+    x: index === 0 ? 310 : 690,
+    y: 390,
+    facing: index === 0 ? -1 : 1,
+    attackCooldown: 0,
+    telegraphMs: 50
+  }));
+  state.enemy = state.enemies[0];
+  state = battleLogic.stepBattle(state, {}, 100);
+  assert.equal(state.enemies[0].targetId, "player-dummy");
+  assert.equal(state.enemies[1].targetId, "test-ally-01");
+  assert.equal(state.player.hp, 91, "first enemy attacks Kaelen");
+  assert.equal(state.allies[0].hp, 91, "second enemy attacks its companion target");
+});
+
+test("enemy reacquires a living party member when its current target dies", () => {
+  const player = { id: "player", x: 300, y: 390, hp: 100 };
+  const ally = { id: "ally", x: 340, y: 390, hp: 0 };
+  const enemy = { id: "enemy", x: 330, y: 390, targetId: "ally" };
+  assert.equal(battleLogic.selectEnemyTarget(enemy, player, [ally], {}).id, "player");
+});
+
 test("battle scene renders aggro markers for threatened party members", () => {
   assert.match(battleSceneSource, /this\.aggroLabels =/);
   assert.match(battleSceneSource, /enemy\.targetId === entry\.id/);
