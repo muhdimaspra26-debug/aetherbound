@@ -53,3 +53,9 @@ Arsip 28 file telah diaudit dan diringkas di `LORE_DATABASE.md`. Season 3 revisi
 - Run `50731268192` sukses penuh; seluruh 25 E2E dan 47 smoke tests lulus.
 - Tidak ada lore/canon yang diubah. Semua unit uji dan angka ability tetap non-canon.
 - Batas: ini Chromium CI, bukan Android fisik; belum membuktikan audio speaker atau deployment Cloudflare.
+
+## Update regression tests 2026-12-21 — pending CI
+- Ditambahkan smoke tests untuk dua musuh memilih target berbeda dan menyerang Kaelen/companion secara bersamaan, serta reacquisition saat target mati.
+- Ditambahkan browser E2E untuk dua musuh menyerang dua anggota party berbeda dalam satu combat step.
+- Commit terbaru: `4fb8725ee4e756ffa2312c1d1020c991772760da`.
+- Pemeriksaan workflow/status untuk commit tersebut belum mengembalikan run. Jangan mengklaim test baru lulus sebelum ada hasil CI.
