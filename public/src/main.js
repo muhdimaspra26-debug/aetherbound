@@ -275,6 +275,9 @@ document.getElementById("battle-dodge").addEventListener("click", () => {
 document.getElementById("battle-attack").addEventListener("click", () => {
   window.aetherboundBattleScene?.performAttack();
 });
+document.getElementById("battle-skill").addEventListener("click", () => {
+  window.aetherboundBattleScene?.performSkill();
+});
 const battleGuard = document.getElementById("battle-guard");
 const setBattleGuard = active => { window.aetherboundBattleScene?.setGuard(active); };
 battleGuard.addEventListener("pointerdown", event => { event.preventDefault(); setBattleGuard(true); });
