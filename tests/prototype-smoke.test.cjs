@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const logic = require("../public/src/game-logic.js");
 const battleLogic = require("../public/src/battle-logic.js");
+const battleLogicSource = fs.readFileSync("public/src/battle-logic.js", "utf8");
 const abilityConfig = require("../public/src/ability-config.js");
 const combatEvents = require("../public/src/combat-events.js");
 const combatActions = require("../public/src/combat-actions.js");
@@ -62,10 +63,10 @@ test("combat action module resolves melee hit and miss with deterministic cooldo
 });
 
 test("battle logic delegates ability and melee resolution to combat action module", () => {
-  assert.match(battleLogic.toString(), /resolveAbilityCast/);
-  assert.match(battleLogic.toString(), /resolveMeleeStrike/);
-  assert.match(battleLogic.toString(), /COMBAT_ACTIONS\.resolveAbilityCast/);
-  assert.match(battleLogic.toString(), /COMBAT_ACTIONS\.resolveMeleeStrike/);
+  assert.match(battleLogicSource, /resolveAbilityCast/);
+  assert.match(battleLogicSource, /resolveMeleeStrike/);
+  assert.match(battleLogicSource, /COMBAT_ACTIONS\.resolveAbilityCast/);
+  assert.match(battleLogicSource, /COMBAT_ACTIONS\.resolveMeleeStrike/);
 });
 
 test("combat action damage resolution is pure, clamped, and reports defeat", () => {
