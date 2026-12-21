@@ -782,3 +782,37 @@ test("enemy aggro visibly marks and attacks a nearby companion", async ({ page }
   expect(outcome.targetId).toBe("test-ally-01");
   expect(outcome.markerVisible).toBe(true);
 });
+
+
+test("multiple enemies independently attack different party members in one browser combat step", async ({ page }) => {
+  await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
+  const result = await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.setPartyCommand("test-ally-01", "DEFEND");
+    const state = scene.state;
+    state.player = { ...state.player, x: 300, y: 390, hp: 100 };
+    state.allies = state.allies.map(ally => ({
+      ...ally, x: 700, y: 390, hp: 100, attackCooldown: 10000
+    }));
+    state.enemies = state.enemies.map((enemy, index) => ({
+      ...enemy,
+      x: index === 0 ? 310 : 690,
+      y: 390,
+      facing: index === 0 ? -1 : 1,
+      attackCooldown: 0,
+      telegraphMs: 50
+    }));
+    state.enemy = state.enemies[0];
+    scene.state = scene.logic.stepBattle(state, {}, 100);
+    return {
+      playerHp: scene.state.player.hp,
+      allyHp: scene.state.allies[0].hp,
+      targets: scene.state.enemies.map(enemy => enemy.targetId)
+    };
+  });
+  expect(result.targets).toEqual(["player-dummy", "test-ally-01"]);
+  expect(result.playerHp).toBe(91);
+  expect(result.allyHp).toBe(91);
+  await page.locator("#battle-exit").click();
+});
