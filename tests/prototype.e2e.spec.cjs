@@ -744,3 +744,41 @@ test("Arc Pulse skill consumes energy, damages selected target, and enters coold
   expect(cooldown).toBeGreaterThan(0);
   await page.locator("#battle-exit").click();
 });
+
+test("enemy aggro visibly marks and attacks a nearby companion", async ({ page }) => {
+  await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    const allies = scene.state.allies.map(ally => ({
+      ...ally, x: 320, y: 390, hp: 100, attackCooldown: 10000
+    }));
+    const enemies = scene.state.enemies.map((enemy, index) => index === 0
+      ? { ...enemy, x: 300, y: 390, facing: 1, hp: 100,
+          attackCooldown: 0, telegraphMs: 0, targetId: null }
+      : { ...enemy, hp: 0, telegraphMs: 0, targetId: null });
+    scene.state = {
+      ...scene.state,
+      player: { ...scene.state.player, x: 600, y: 390, hp: 100 },
+      allies, enemies, enemy: enemies[0]
+    };
+  });
+  await expect.poll(() => page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    return scene.state.allies[0].hp;
+  })).toBeLessThan(100);
+  const outcome = await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    return {
+      playerHp: scene.state.player.hp,
+      allyHp: scene.state.allies[0].hp,
+      targetId: scene.state.enemies[0].targetId,
+      markerVisible: scene.aggroLabels.find(entry => entry.id === scene.state.allies[0].id)
+        ?.label.visible
+    };
+  });
+  expect(outcome.playerHp).toBe(100);
+  expect(outcome.allyHp).toBeLessThan(100);
+  expect(outcome.targetId).toBe("test-ally-01");
+  expect(outcome.markerVisible).toBe(true);
+});
