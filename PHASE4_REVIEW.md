@@ -262,3 +262,17 @@ No lore, character identity, timeline, world canon, game balance, monetization, 
 - History heuristic scan: **517 reachable text blobs**, 0 binary skipped, 0 oversized skipped, 0 heuristic findings across nine credential-pattern families. Cakupan tetap dibatasi pada refs yang tersedia di checkout dan pola heuristik; ini bukan semantic PII review.
 - PR #1 tetap Draft, open, mergeable, dan belum merged. `main` tidak diubah. Preview berhasil dibangun; production deployment dan uji fisik Android/audio speaker belum diverifikasi.
 - Fase 4 tetap **53%**; penutupan blocker Preview tidak menutup gate semantic PII, ref coverage, owner decisions untuk konflik lore, dan provenance aset produksi. Fase 5 tetap ditahan.
+
+
+## Runtime asset inventory — 2026-12-21
+
+- Recursive Git tree pada branch fitur memuat 50 tree entries, 23 file changes vs `main`; runtime `public/` hanya memiliki `index.html`, `style.css`, dan 12 modul JavaScript di `public/src/`. Tidak ada file image, sprite, spritesheet, font, musik, atau SFX terpisah di runtime tree saat audit.
+- Dependency runtime eksternal yang tampak pada `public/index.html` adalah Phaser 3.80.1 dari jsDelivr, dipatok SHA-384 SRI dan `crossorigin="anonymous"`; pemberitahuan lisensi MIT ada di `THIRD_PARTY_NOTICES.md`.
+- `public/src/audio-manager.js` menghasilkan ambience dan tone melalui Web Audio API (oscillator/gain node), bukan file rekaman. Karena itu, lisensi aset audio pihak ketiga belum menjadi isu untuk audio sintetis saat ini; tetapi belum ada musik/SFX final dan belum ada bukti output speaker Android.
+- `ASSET_PIPELINE_SPEC.md` menetapkan manifest/provenance per aset sebelum produksi. Tidak ada aset produksi yang boleh dianggap siap rilis; setiap image/font/audio yang kelak ditambahkan harus memiliki creator, source, license, acquisition/proof, dan status approval.
+- Kesimpulan: provenance runtime saat ini relatif sederhana dan terdokumentasi; provenance aset produksi belum dapat ditutup karena aset produksi belum ada. Fase 5 tetap ditahan.
+
+## Batas pemeriksaan privasi
+
+- Repository bersifat Public. History scanner CI memeriksa blob teks yang reachable dari refs yang tersedia pada checkout dengan sembilan pola kredensial; ini bukan semantic PII scan.
+- Belum ada kesimpulan menyeluruh bahwa seluruh lore/dokumen aman dipublikasikan. Audit semantik atas setiap dokumen dan konfirmasi pemilik atas materi yang boleh publik masih merupakan gate terbuka. Jangan mencatat atau menyalin nilai pribadi yang ditemukan ke laporan; laporkan hanya path/kategori dan lakukan remediasi privat jika kelak ada temuan.

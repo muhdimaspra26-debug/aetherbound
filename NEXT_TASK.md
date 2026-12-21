@@ -188,3 +188,12 @@ Cloudflare Workers Builds failed on this same commit (build ID `697f8c95-d9ea-4f
 2. Lengkapi traceability Season 2/3, glossary Core, dan daftar keputusan lore yang membutuhkan persetujuan pemilik; jangan mengubah canon.
 3. Selesaikan provenance/lisensi aset produksi dan dokumentasikan pipeline aset sebelum Fase 5.
 4. Pertahankan PR #1 sebagai Draft sampai review pemilik. Preview branch sudah ter-deploy; jangan menganggap production berubah.
+
+
+## Pembaruan audit aset dan publikasi — 2026-12-21
+
+- Inventory runtime branch: `public/` hanya HTML, CSS, dan JavaScript; tidak ada image/sprite/font/audio produksi terpisah. Phaser 3.80.1 CDN dipin SHA-384 SRI; MIT dicatat di `THIRD_PARTY_NOTICES.md`. Audio manager menghasilkan ambience/tone secara sintetis melalui Web Audio API.
+- Tidak ada aset produksi yang bisa disetujui provenance-nya karena belum ada. Sebelum Fase 5, pertahankan aturan manifest dan bukti lisensi dari `ASSET_PIPELINE_SPEC.md`.
+- Repo Public berarti seluruh file dan riwayat reachable adalah materi publik. Heuristic scanner bukan semantic PII review; audit semantik dokumen dan persetujuan pemilik atas publikasi konten masih terbuka.
+- Preview Cloudflare untuk commit dokumentasi `3ee90ae` terkonfirmasi Deployed di https://ed492a5f-aetherbound.danpra1991.workers.dev . Gunakan URL ini sebagai Preview branch; jangan samakan dengan production.
+- Run #351 dan #352 sedang berjalan saat pembaruan ini dibuat. Jangan tandai hasil final sampai checks completed.

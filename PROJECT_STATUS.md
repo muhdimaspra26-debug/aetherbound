@@ -202,3 +202,13 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - History scan pada run yang sama: **517 text blobs**, 0 binary/oversized skipped, 0 heuristic findings dari sembilan keluarga pola kredensial. Batas heuristik dan refs checkout tetap berlaku; semantic PII review belum selesai.
 - PR #1 masih Draft, open, dan belum merged. `main` tidak berubah. Uji Android fisik dan output speaker belum dilakukan ulang.
 - Fase 4 tetap **53%**. Gate yang masih terbuka: semantic PII/ref review, keputusan pemilik atas konflik lore, dan provenance/lisensi aset produksi. Fase 5 belum dimulai.
+
+
+## Runtime asset and publication audit — 2026-12-21
+
+- Recursive tree inventory: runtime `public/` hanya berisi HTML, CSS, dan JavaScript; tidak ada image/spritesheet/font/music/SFX file produksi yang terpisah.
+- Phaser 3.80.1 dari jsDelivr merupakan runtime dependency eksternal yang terlihat, dipin dengan SHA-384 SRI dan anonymous CORS; lisensi MIT dicatat di `THIRD_PARTY_NOTICES.md`.
+- Audio manager memakai Web Audio API oscillator/gain untuk ambience dan tone sintetis. Belum ada musik/SFX final dan output speaker Android belum diverifikasi.
+- Provenance aset produksi belum dapat ditutup karena aset produksi belum ditambahkan. Terapkan manifest dan proof/license sesuai `ASSET_PIPELINE_SPEC.md` sebelum integrasi.
+- Repository Public. CI secret scan adalah heuristic scan pada reachable Git blobs, bukan semantic PII review; persetujuan pemilik untuk publikasi seluruh materi dan audit semantik dokumen tetap terbuka.
+- Cloudflare Preview commit `3ee90ae` terkonfirmasi Deployed: https://ed492a5f-aetherbound.danpra1991.workers.dev . Ini bukan production deployment.
