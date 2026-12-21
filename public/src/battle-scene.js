@@ -256,8 +256,13 @@
         const ability = this.abilities.getAbility(effect.abilityId);
         const pulse = this.add.circle(target.x, target.y - 46, 18, 0x8dd9d0, 0.18)
           .setStrokeStyle(4, 0xd8fff8, 1).setDepth(40 + target.y);
+        // Keep the active effect observable for scene diagnostics and browser regression tests.
+        this.skillEffect = pulse;
         this.tweens.add({ targets: pulse, scale: 2.8, alpha: 0,
-          duration: ability.effectDurationMs, onComplete: () => pulse.destroy() });
+          duration: ability.effectDurationMs, onComplete: () => {
+            pulse.destroy();
+            if (this.skillEffect === pulse) this.skillEffect = null;
+          } });
       }
       return events;
     }
