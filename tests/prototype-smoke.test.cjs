@@ -604,7 +604,7 @@ test("both enemies run independent AI and the unselected enemy can strike once",
   let state = battleLogic.createBattleState();
   state.player = { ...state.player, x: 500, y: 390 };
   state.enemies = state.enemies.map((enemy, index) => ({
-    ...enemy, x: index === 0 ? 550 : 540, y: 390,
+    ...enemy, x: index === 0 ? 545 : 540, y: 390,
     facing: -1, attackCooldown: 0, telegraphMs: 0
   }));
   state.enemy = state.enemies[0];
@@ -623,7 +623,7 @@ test("enemy telegraphs remain independent and reset when target leaves range", (
   let state = battleLogic.createBattleState();
   state.player = { ...state.player, x: 600, y: 390 };
   state.enemies = state.enemies.map((enemy, index) => ({
-    ...enemy, x: index === 0 ? 650 : 660, y: 390, facing: -1,
+    ...enemy, x: index === 0 ? 640 : 638, y: 390, facing: -1,
     attackCooldown: 0, telegraphMs: 0
   }));
   state.enemy = state.enemies[0];
