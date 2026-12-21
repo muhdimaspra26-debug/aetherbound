@@ -34,9 +34,10 @@ The repository currently contains:
 All battle arenas, dummy characters, companion fixtures, test dialogue/quests, and combat numbers are technical placeholders, not approved canon or production assets.
 
 ## Automated validation
-Latest completed GitHub Actions run #324 (PR #1, branch head `e6f1071`):
+Latest completed GitHub Actions run #328 (PR #1, branch head `aa71ae5`):
 - Node.js smoke tests: **63 passed, 0 failed**
 - Playwright Chromium browser E2E: **26 passed, 0 failed**
+- Dependency install: `npm ci` from the generated lockfile passed; `package-lock.json` is now committed and the workflow uses the committed lockfile.
 
 Chromium viewport/touch emulation is not a substitute for testing on a physical Android device. Audio dispatch tests do not verify audible output on every device. Cloudflare deployment must be verified separately; a GitHub commit does not automatically prove that the latest build is live.
 
@@ -57,3 +58,6 @@ See `PROJECT_STATUS.md`, `NEXT_TASK.md`, and `AI_HANDOVER.md` for current progre
 
 ## Development status
 Work continues on feature branch `feature/combat-effects` through PR #1; `main` remains the stable integration branch. Phase 3 architecture stabilization is complete on the feature branch. Phase 4 data/security/design review is underway before production asset work. The repository is Public; review `PHASE4_REVIEW.md` for open audit items.
+
+
+The current-tree heuristic secret-pattern scan covers all 36 tracked files with no matches for the tested patterns. This does not constitute a complete historical Git or semantic PII audit. Run #329 is validating the committed lockfile workflow.

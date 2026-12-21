@@ -71,10 +71,10 @@ GitHub Actions run #296 (50744874653), commit 2d9156d6511db983e38cc5e4d14fba8dc4
 Repository sudah diverifikasi Public pada 2026-12-21. Semua konten dan riwayat Git yang dapat diakses harus diperlakukan sebagai publik. Full history secret/PII audit belum selesai; jangan menyatakan repository bersih sebelum audit tersebut dituntaskan.
 
 ## Prioritas berikutnya
-1. Lanjutkan Fase 3: pisahkan combat action resolution dan effect/presentation dari Phaser scene; tambah unit test deterministik.
-2. Pertahankan CI hijau untuk setiap perubahan dan sinkronkan status dokumentasi.
-3. Setelah Fase 3 stabil, mulai Fase 4 review seluruh data sebelum produksi aset.
-4. Selesaikan security/publication audit karena repository sudah Public; prioritaskan full Git-history scan dan review PII.
+1. Selesaikan Fase 4: full Git-history content scan, semantic PII review, provenance/SRI CDN, dan lore-source traceability.
+2. Verifikasi run #329 untuk memastikan workflow `npm ci` dari lockfile committed lulus seluruh Chromium E2E.
+3. Audit lisensi/provenance seluruh aset dan verifikasi deployment Cloudflare secara independen.
+4. Pertahankan PR #1 sebagai Draft sampai review dan persetujuan pemilik; jangan merge ke `main`.
 
 
 ## Status fase — 2026-12-21
@@ -97,3 +97,13 @@ Repository sudah diverifikasi Public pada 2026-12-21. Semua konten dan riwayat G
 ## Current-tree security scan correction — 2026-12-21
 
 A follow-up reconciled the recursive tree inventory. The first pass covered 32 tracked files but omitted four CommonJS test/config files; those four have now also been scanned. Combined coverage is **36/36 tracked file blobs** at branch head `58cc434`, with no matches for the heuristic patterns tested. Full historical versions/deleted blobs, semantic PII, and unrecognized token formats remain outside this scan.
+
+
+## Status otoritatif terbaru — 2026-12-21, setelah run #328
+
+- Branch `feature/combat-effects`; PR #1 Draft, belum merged; 23 commit ahead dan 0 behind `main`.
+- Run #328: **89/89** tests lulus; lockfile berhasil dibuat pada runner dan `npm ci` berhasil.
+- `package-lock.json` sudah committed; workflow final menggunakan `npm ci`. Run #329 sedang memvalidasi perubahan final; smoke tests lulus, Chromium E2E masih berjalan pada pemeriksaan terakhir.
+- Pemeriksaan heuristic current tree mencakup 36/36 file. Exact-path history checks untuk sepuluh nama file berisiko tidak menemukan riwayat perubahan.
+- Full historical content/PII scan, asset provenance/SRI, lore-source matrix, dan Cloudflare deployment verification masih terbuka.
+- Tidak ada canon yang diubah atau file legacy yang dihapus.

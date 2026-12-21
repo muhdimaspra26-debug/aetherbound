@@ -88,3 +88,14 @@ Catatan: bagian checklist/temuan historis di atas dipertahankan sebagai jejak au
 ## Current-tree scan inventory correction — 2026-12-21
 
 The initial 32-file heuristic scan omitted four CommonJS files due to its extension filter. A follow-up scanned `playwright.config.cjs`, `tests/prototype-smoke.test.cjs`, `tests/prototype.e2e.spec.cjs`, and `tests/serve.cjs`. The recursive tree contains 43 entries: 7 directories and 36 file blobs. Combined pattern-scan coverage is therefore **36/36 current tracked files**, with no matches for the checked patterns. This is not a full historical, semantic PII, or all-token-format audit.
+
+
+## Status otoritatif terbaru — 2026-12-21, setelah run #328
+
+- Fase 3 selesai pada branch `feature/combat-effects`; PR #1 masih Draft dan belum di-merge. `main` tetap tidak berubah.
+- Run #328 / ID `50757709523` pada commit `aa71ae5`: lockfile generation + `npm ci` lulus, 63/63 smoke dan 26/26 Chromium E2E lulus.
+- `package-lock.json` kini committed pada branch. Workflow memakai `npm ci --no-audit --no-fund` dari lockfile committed.
+- Run #329 / ID `50757842588` sedang memvalidasi commit lockfile final; `npm ci` dan 63 smoke tests lulus, Chromium E2E masih berjalan pada pemeriksaan terakhir.
+- Current-tree heuristic scan: 36/36 tracked file blobs, tanpa temuan pada pola yang diuji. Pemeriksaan riwayat nama-path tepat untuk sepuluh jalur berisiko tambahan tidak menemukan commit; ini bukan full history content scan.
+- Full historical blob/deleted-file audit, semantic PII, asset provenance/SRI, lore-source traceability, dan verifikasi deployment Cloudflare masih terbuka.
+- Fase 5 belum dimulai. Tidak ada keputusan canon atau penghapusan file legacy.
