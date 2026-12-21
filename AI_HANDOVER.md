@@ -4,8 +4,8 @@
 - Original Adventure Story RPG; bukan PvP-first.
 - Repository: muhdimaspra26-debug/aetherbound, branch `main`.
 - Prototype eksplorasi 0.1–0.4 telah digunakan dan dikonfirmasi berhasil oleh pengguna pada Android.
-- Battle prototype 0.5 dan party runtime 0.6 tersedia; arena/dummy/companion uji tetap non-canon.
-- CI terbaru: run `50687485575`, commit `53c00974` — smoke tests 36/36 dan Playwright Chromium E2E 21/21 lulus.
+- Battle prototype 0.5, party runtime 0.6, dan multi-enemy target registry 0.7 tersedia; arena/dummy/companion uji tetap non-canon.
+- CI terbaru: run `50721182322`, commit `b2ef90f` — smoke tests 38/38 dan Playwright Chromium E2E 22/22 lulus.
 
 ## Dokumen wajib
 README.md, PROJECT_STATUS.md, NEXT_TASK.md, GAME_DESIGN.md, LORE_DATABASE.md, TECHNICAL_GUIDE.md.
@@ -29,13 +29,14 @@ README.md, PROJECT_STATUS.md, NEXT_TASK.md, GAME_DESIGN.md, LORE_DATABASE.md, TE
 ## Status teknis
 - Eksplorasi: gerak/collision, interaksi, dialog multi-halaman, quest tracker, environment kit, depth sorting.
 - Battle: movement/lane, hitbox/hurtbox, attack, guard, dodge, enemy telegraph/AI, HP/result, SFX.
-- Party runtime: Kaelen + dua companion uji non-canon; AUTO follows/regroups then engages, ATTACK pursues, DEFEND escorts/intercepts damage, FOCUS attacks a valid target; three-slot HUD and HP bars.
+- Party runtime: Kaelen + dua companion uji non-canon; AUTO follows/regroups then engages, ATTACK pursues, DEFEND escorts/intercepts damage, FOCUS attacks selected target; three-slot HUD and HP bars.
+- Multi-enemy: registry dua dummy non-canon, selectedTargetId, target selector, target-specific HP/visual, all-enemies victory condition. state.enemy remains backward-compatible alias. Only selected enemy currently runs AI.
 - Audio: master/music/ambience/SFX, mute/volume, browser user-gesture unlock, battle/exploration cues, managed synthetic ambience. Browser tests verify state/dispatch, not physical speaker output.
 - `test-ally-01` dan `test-ally-02` adalah fixture non-canon, bukan karakter cerita atau rekrutan canon.
-- Save/load, backend, skill/resource system, multi-enemy target registry, final art/animation/audio assets belum dibuat.
+- Save/load, backend, skill/resource system, extended multi-enemy AI, final art/animation/audio assets belum dibuat.
 
 ## Pengujian dan batas
-- Run `50687485575` pada commit `53c00974`: smoke 36/36, Chromium E2E 21/21.
+- Run `50721182322` pada commit `b2ef90f`: smoke 38/38, Chromium E2E 22/22.
 - E2E mencakup simulasi viewport mobile dan input touchscreen; bukan uji Android fisik.
 - Audio dispatch/ambience state teruji otomatis; output speaker fisik belum diverifikasi.
 - Jangan menyatakan deployment Cloudflare terbaru berhasil tanpa memeriksa deployment terpisah.
