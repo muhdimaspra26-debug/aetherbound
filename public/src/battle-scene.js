@@ -307,7 +307,7 @@
         skillButton.disabled = Boolean(this.state.result) || playerEnergy < skill.cost || cooldown > 0;
         skillButton.textContent = cooldown > 0
           ? skill.name + " · " + (cooldown / 1000).toFixed(1) + "s"
-          : playerEnergy < this.logic.COMBAT_RULES.skillCost
+          : playerEnergy < skill.cost
             ? skill.name + " · ENERGI KURANG" : skill.name + " · " + skill.cost + " EN";
       }
       this.enemyHp.value = this.state.enemy.hp;
