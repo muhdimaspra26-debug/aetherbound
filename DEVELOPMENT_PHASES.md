@@ -58,7 +58,7 @@ Review Fase 4 meliputi:
 - [ ] Audit lisensi aset, font, audio, library, dan kontribusi.
 - [ ] Periksa workflow permissions, third-party actions, dependency, dan artifact.
 - [ ] Pastikan pemilik memahami bahwa public repo dapat di-clone/fork dan perubahan visibility tidak menarik kembali salinan yang sudah dibuat orang lain.
-- [ ] Ubah visibility ke Public melalui GitHub Settings oleh pemilik repo, lalu verifikasi badge Public dan jalankan workflow ulang.
+- [x] Verifikasi repository berstatus Public melalui GitHub API pada 2026-12-21. Ini status saat ini, bukan tindakan yang perlu diulang; semua konten dan riwayat tetap diperlakukan sebagai publik.
 
 ## Kebijakan laporan
 Laporan signifikan mencantumkan: fase/milestone, perubahan konkret, test pass/fail, GitHub Actions run number, batas pengujian, dan progress meter fase. Jangan menampilkan persentase proyek keseluruhan tanpa denominator deliverable yang disepakati.
@@ -66,7 +66,20 @@ Laporan signifikan mencantumkan: fase/milestone, perubahan konkret, test pass/fa
 ## Catatan audit awal Fase 4 — 2026-12-21
 - Repository API mengonfirmasi `private=false` dan `visibility=public`; status Private pada dokumen lama tidak akurat.
 - Tree HEAD memuat dokumen legacy `AI_HANDOVER.md.` yang bertentangan dengan handover aktif, serta file root `src/` dan `style.css` di samping runtime `public/`. Kepemilikan/fungsi file lama perlu dipastikan sebelum pemindahan/penghapusan.
-- Workflow memakai `npm install` dan belum ditemukan `package-lock.json`; reproduktibilitas dependency perlu diperbaiki setelah audit dampak.
-- Workflow belum menyatakan blok `permissions` minimum eksplisit dan menggunakan action bertag mayor (`@v4`); perlu review permission/supply-chain.
+- Workflow masih memakai `npm install` tanpa `package-lock.json`; reproduktibilitas dependency masih terbuka.
+- Workflow kini menyatakan `permissions: contents: read`, timeout 25 menit, dan action dipin ke SHA immutable. Action checkout v5, setup-node v5, dan upload-artifact v6 memakai Node 24; telah diverifikasi melalui run #320–#324.
 - Pemeriksaan daftar file HEAD tidak menemukan nama file `.env`, secret, atau private-key yang jelas. Ini **bukan** secret scan isi file/riwayat Git. Riwayat setidaknya melewati 200 commit; audit seluruh halaman riwayat belum selesai.
 - Temuan lore terbuka tetap mengikuti `LORE_DATABASE.md`: sebab The Fracture, taksonomi Core, pemetaan Season 1, kesinambungan The Sovereign, ending Kaelen, dan status Void Cult.
+
+
+## Status otoritatif terbaru — 2026-12-21, setelah run #324
+
+- Branch aktif: `feature/combat-effects`; PR #1 menuju `main`, Draft, belum di-merge. Branch 19 commit di depan dan 0 di belakang `main`; `main` tidak diubah.
+- Fase 3: selesai pada branch fitur; modul action/event/feedback terpisah dan browser regression suite lulus.
+- Fase 4: audit berjalan. Run #324 / ID `50756334798` pada commit `e6f1071` lulus **63/63 smoke** dan **26/26 Chromium E2E**.
+- Scan pola secret pada current tree telah mencakup 32 file teks/config/source tanpa temuan untuk pola yang diuji. Full-history scan, seluruh PII review, dan audit seluruh refs/binary/deleted blobs belum selesai.
+- Run #325 sedang memvalidasi commit dokumentasi terbaru; jangan anggap lulus sebelum status Actions completed/success.
+- Lockfile dan migrasi ke `npm ci`, lore-source traceability, provenance/SRI CDN, dan verifikasi deployment Cloudflare tetap terbuka.
+- Fase 5 belum dimulai. Tidak ada keputusan canon atau penghapusan file legacy.
+
+Catatan: bagian checklist/temuan historis di atas dipertahankan sebagai jejak audit. Status otoritatif terbaru dalam bagian ini mengoreksi pernyataan lama yang sudah tidak berlaku.

@@ -60,7 +60,7 @@ Dokumen fase dan review gate: [DEVELOPMENT_PHASES.md](DEVELOPMENT_PHASES.md).
 - Fase 0 (fondasi proyek): selesai.
 - Fase 1 (eksplorasi): fondasi prototype selesai; uji Android awal pernah dikonfirmasi pengguna.
 - Fase 2 (combat & party): fondasi battle, party, skill, multi-enemy AI, dan dynamic aggro tersedia; angka/unit uji tetap non-canon.
-- Fase 3 (stabilitas arsitektur): sedang berjalan. Combat event derivation sudah dipisah ke modul pure; lanjutkan pemisahan action resolution dan effect/presentation.
+- Fase 3 (stabilitas arsitektur): selesai pada branch `feature/combat-effects`; action resolution, event derivation, dan feedback/presentation sudah dipisah. Run #324 lulus 63 smoke + 26 Chromium E2E.
 - Fase 4 (review data menyeluruh): wajib dilakukan di akhir Fase 3 dan sebelum produksi visual/audio skala penuh. Audit lore, desain, dokumen, kode, schema/data, aset/lisensi, dependency, dan keamanan repository.
 - Fase 5 (produksi visual/audio), Fase 6 (konten & persistensi), Fase 7 (release readiness): belum dimulai.
 
@@ -68,13 +68,13 @@ Dokumen fase dan review gate: [DEVELOPMENT_PHASES.md](DEVELOPMENT_PHASES.md).
 GitHub Actions run #296 (50744874653), commit 2d9156d6511db983e38cc5e4d14fba8dc4e431c5: 54/54 smoke tests dan 26/26 Chromium E2E lulus, 0 gagal. Browser E2E bukan uji Android fisik; output speaker dan deployment Worker belum diverifikasi.
 
 ## Public repository
-Repository saat ini masih Private. Standard GitHub-hosted runner seperti ubuntu-24.04 gratis untuk repository publik, tetapi public visibility membuka kode dan riwayat Git. Selesaikan public/security checklist di DEVELOPMENT_PHASES.md sebelum mengubah visibility. Pengubahan visibility harus dilakukan pemilik repo melalui GitHub Settings karena koneksi GitHub yang tersedia di sesi ini hanya menyediakan pembacaan dan perubahan file, bukan endpoint administrasi visibility.
+Repository sudah diverifikasi Public pada 2026-12-21. Semua konten dan riwayat Git yang dapat diakses harus diperlakukan sebagai publik. Full history secret/PII audit belum selesai; jangan menyatakan repository bersih sebelum audit tersebut dituntaskan.
 
 ## Prioritas berikutnya
 1. Lanjutkan Fase 3: pisahkan combat action resolution dan effect/presentation dari Phaser scene; tambah unit test deterministik.
 2. Pertahankan CI hijau untuk setiap perubahan dan sinkronkan status dokumentasi.
 3. Setelah Fase 3 stabil, mulai Fase 4 review seluruh data sebelum produksi aset.
-4. Jalankan security/publication audit sebelum repository dijadikan Public.
+4. Selesaikan security/publication audit karena repository sudah Public; prioritaskan full Git-history scan dan review PII.
 
 
 ## Status fase — 2026-12-21
@@ -82,3 +82,13 @@ Repository saat ini masih Private. Standard GitHub-hosted runner seperti ubuntu-
 - PR #1 masih menunggu review/merge pemilik: https://github.com/muhdimaspra26-debug/aetherbound/pull/1.
 - Fase 4 dimulai; review matrix dan temuan awal ada di `PHASE4_REVIEW.md`.
 - Repository telah diverifikasi Public, bukan Private seperti catatan lama. Full history/security/license audit belum selesai.
+
+
+## Status otoritatif terbaru — 2026-12-21
+
+- Fase 3 selesai pada branch `feature/combat-effects`; PR #1 masih Draft, belum di-merge. `main` tidak diubah.
+- Run #324 / ID `50756334798` pada commit `e6f1071`: 63/63 smoke dan 26/26 Chromium E2E lulus.
+- Run #325 / ID `50756968216` sedang memvalidasi commit dokumentasi terbaru. Smoke suite sudah selesai; Chromium E2E masih berjalan pada pemeriksaan terakhir.
+- Repository berstatus Public. Catatan lama pada bagian historis yang menyebut Private sudah kedaluwarsa.
+- Full history secret/PII scan, lockfile + `npm ci`, asset provenance/SRI, lore-source matrix, dan verifikasi deployment tetap menjadi pekerjaan Fase 4.
+- Tidak ada lore/canon yang diubah; tidak ada file legacy yang dihapus.
