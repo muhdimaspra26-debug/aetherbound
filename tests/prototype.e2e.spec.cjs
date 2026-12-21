@@ -683,6 +683,7 @@ test("Arc Pulse skill consumes energy, damages selected target, and enters coold
       ? { ...enemy, facing: -1, attackCooldown: 10000 } : { ...enemy, attackCooldown: 10000 });
     scene.state.enemy = scene.state.enemies.find(enemy => enemy.id === target.id);
     scene.syncHud();
+    scene.scene.pause(); // Freeze regeneration so the cast cost can be asserted exactly.
   });
 
   await expect(page.locator("#battle-energy-label")).toHaveText("100 / 100");
