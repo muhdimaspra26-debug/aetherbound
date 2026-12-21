@@ -43,7 +43,7 @@ README.md, PROJECT_STATUS.md, NEXT_TASK.md, GAME_DESIGN.md, LORE_DATABASE.md, TE
 - Jangan menyatakan deployment Cloudflare terbaru berhasil tanpa memeriksa deployment terpisah.
 
 ## Cara bekerja
-Pemilik pemula, menggunakan Android dan memiliki kuota lampiran terbatas. Kerjakan mandiri melalui GitHub, jalankan tes, perbaiki regresi sendiri, dan berikan laporan perkembangan signifikan saja. Minimalkan permintaan screenshot/pengujian manual. Bedakan pemeriksaan kode, CI browser runtime, uji perangkat fisik, dan deployment. Jangan mengubah lore tanpa persetujuan.
+Kerjakan mandiri melalui GitHub bila akses memungkinkan; jalankan tes, perbaiki regresi sendiri, minimalkan permintaan screenshot/pengujian manual, dan berikan laporan perkembangan signifikan saja. Minimalkan permintaan screenshot/pengujian manual. Bedakan pemeriksaan kode, CI browser runtime, uji perangkat fisik, dan deployment. Jangan mengubah lore tanpa persetujuan.
 
 ## Lore
 Arsip 28 file telah diaudit dan diringkas di `LORE_DATABASE.md`. Season 3 revisi dan Season 4 final diprioritaskan atas draft lama. The Weaver terbaru adalah Bio-Digital Maintenance Unit / Unit 00 - Nexus Custodian. Konflik lore yang belum diputuskan harus tetap terbuka. NFT/marketplace bukan keputusan implementasi game.
