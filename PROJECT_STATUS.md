@@ -176,3 +176,12 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - Original 28-file lore archive verified; source matrix and Season 1 episode-to-chapter map added without canon changes.
 - Cloudflare Workers Builds failed on commit `4ebff5b` (build ID `19c03d69-65c6-4846-816f-1fdbb6c0d5ca`). GitHub exposes no private build log; deployment remains unverified and no speculative config changes were made.
 - Phase 4 estimate: 51%. Remaining: semantic PII/ref review, owner decisions on lore conflicts, production asset provenance, and Cloudflare build diagnosis.
+
+
+## Cross-season continuity and CI checkpoint — 2026-12-21
+
+- Added `CROSS_SEASON_CONTINUITY_MAP.md`, covering four-season transitions and continuity flags C-11–C-20.
+- Run #346: 63/63 smoke + 26/26 Chromium E2E passed; Git-history scan 501 text blobs, 0 skipped, 0 findings.
+- Current-tree heuristic scan at `a74c84f`: 43/43 tracked file blobs, no matches.
+- Cloudflare Workers Builds failed on the same commit, build ID `697f8c95-d9ea-4f58-ac83-481573f2ce43`; private logs are not exposed in GitHub status. No deployment is claimed.
+- Phase 4 estimated at 52%; remaining semantic PII/ref review, owner decisions on conflicts, production asset provenance, and Cloudflare diagnosis.

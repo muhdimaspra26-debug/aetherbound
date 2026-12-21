@@ -160,3 +160,10 @@ The latest recursive tree has 40 tracked file blobs. All **40/40** were scanned 
 ## Cross-season continuity map
 
 `CROSS_SEASON_CONTINUITY_MAP.md` now maps the four-season spine and adds flags C-11–C-19: Elara's sacrifice, Celestial Relic/Omni-Anchor, The Purge/Void protocol, raids/NFT vs game baseline, Season 1 Shard union, Jenderal Valen vs ancient General, Sovereign continuity, Hard Reset/Hard Reboot, and Void/Fracture chronology. No canon decisions were made.
+
+
+## Cross-season continuity checkpoint — 2026-12-21
+
+`CROSS_SEASON_CONTINUITY_MAP.md` now records transitions between all four Seasons and continuity flags C-11–C-20, including The Great Vault vs revised Season 3 outline. No canon decisions were made.
+Run #346 passed 89/89 and scanned 501 reachable text blobs with zero heuristic findings. Current-tree scan at `a74c84f` covers 43/43 files.
+Cloudflare Workers Builds failed on this same commit (build ID `697f8c95-d9ea-4f58-ac83-481573f2ce43`); its private log is the unresolved deployment blocker.

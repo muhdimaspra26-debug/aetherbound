@@ -214,3 +214,12 @@ No lore, character identity, timeline, world canon, game balance, monetization, 
 - **Separate deployment blocker:** Cloudflare's external `Workers Builds: aetherbound` check failed on commit `4ebff5b`, build ID `19c03d69-65c6-4846-816f-1fdbb6c0d5ca`. GitHub's check summary exposes only the build ID/dashboard link, not the private log. Previous feature commits also failed this check. No root cause is assumed; no deployment is claimed.
 - Remaining: semantic PII review, confirm full ref coverage, owner decisions on lore conflicts, complete production asset provenance, and Cloudflare build-log diagnosis.
 - Phase 4 estimate: **51%**. This is a gate-based estimate; Phase 5 remains blocked. No canon or legacy-file deletion.
+
+
+## Cross-season continuity review and latest validation — 2026-12-21
+
+- Added `CROSS_SEASON_CONTINUITY_MAP.md` comparing the Grand Plot and Season 1–4 outlines with the game-design baseline. It records transitions and flags C-11–C-20, including Elara's tactical sacrifice, Celestial Relic/Omni-Anchor, The Purge/Void protocol, raid/NFT vs game baseline, the first Shard union, Jenderal Valen vs the ancient General, Project Sovereign, Hard Reset/Hard Reboot, Fracture/Void chronology, and the Great Vault.
+- Run #346 / ID `50762773046` on commit `a74c84f`: **63/63 smoke**, **26/26 Chromium E2E**, and Git-history scanner **501 text blobs / 0 skipped / 0 findings** with `--fail-on-findings`.
+- Current-tree heuristic scan at commit `a74c84f`: **43/43 tracked file blobs**, no matches on the tested pattern set.
+- Cloudflare Workers Builds also failed on commit `a74c84f`, build ID `697f8c95-d9ea-4f58-ac83-481573f2ce43`. This remains separate from passing GitHub Actions; private build logs are not included in the GitHub check summary.
+- Phase 4 estimate: **52%**. Remaining gates: semantic PII review, confirm refs included in checkout, owner decisions on source conflicts, complete asset provenance, and Cloudflare build diagnosis. No canon edits or deployment claim.

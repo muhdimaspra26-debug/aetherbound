@@ -32,6 +32,8 @@ Status: source comparison only. This document maps the current four-Season outli
 | C-18 | Hard Reset vs Hard Reboot | Season 4 Eps 10 title is *The Hard Reset*; the episode description calls the action a *Hard Reboot*. | Choose a canonical event name only after owner/editorial approval. |
 | C-19 | Season 3's Void origin vs Season 4's Fracture origin | Season 3 describes Void as an ancestral cleansing system that failed. Season 4 says The Fracture began with an ancient reactor failure caused by human error. | The relationship between the original Fracture, Void's creation, and the failed cleansing system needs a causal chronology. |
 
+| C-20 | The Great Vault | Grand Plot Season 3 says Kaelen discovers thousands of Core trapped in the Great Vault. The revised Season 3 episode outline ends with the Celestial Relic and closure of Void rifts but does not mention the Vault; Season 4 final also does not locate or resolve it. | Is the Vault deferred, removed, or folded into the Spire/Nexus infrastructure? Its location and narrative role need a decision. |
+
 ## 4. Game-design boundary
 
 The narrative outlines include faction warfare, Ghost Market/NFT language, multiplayer raids, high-end endgame systems, and planet-scale infrastructure control. The current `GAME_DESIGN.md` baseline is narrower:

@@ -34,12 +34,12 @@ The repository currently contains:
 All battle arenas, dummy characters, companion fixtures, test dialogue/quests, and combat numbers are technical placeholders, not approved canon or production assets.
 
 ## Automated validation
-Latest completed GitHub Actions run #344 (PR #1, branch head `4ebff5b`):
+Latest completed GitHub Actions run #346 (PR #1, branch head `a74c84f`):
 - Node.js smoke tests: **63 passed, 0 failed**
 - Playwright Chromium browser E2E: **26 passed, 0 failed**
 - Dependency install: `npm ci` from the committed `package-lock.json` passed.
 - Phaser 3.80.1 CDN script uses a verified SHA-384 SRI hash and `crossorigin="anonymous"`.
-- Git-history audit: **492 text blobs scanned, 0 skipped, 0 heuristic findings** across nine credential pattern families.
+- Git-history audit: **501 text blobs scanned, 0 skipped, 0 heuristic findings** across nine credential pattern families.
 
 Chromium viewport/touch emulation is not a substitute for testing on a physical Android device. Audio dispatch tests do not verify audible output on every device. Cloudflare deployment must be verified separately; a GitHub commit does not automatically prove that the latest build is live.
 
@@ -62,7 +62,7 @@ See `PROJECT_STATUS.md`, `NEXT_TASK.md`, `AI_HANDOVER.md`, and `THIRD_PARTY_NOTI
 Work continues on feature branch `feature/combat-effects` through PR #1; `main` remains the stable integration branch. Phase 3 architecture stabilization is complete on the feature branch. Phase 4 data/security/design review is underway before production asset work. The repository is Public; review `PHASE4_REVIEW.md` for open audit items.
 
 
-The original lore archive has been reopened and its SHA-256 verified. It contains 28 entries (26 Markdown sources and 2 DOCX compilations); see `LORE_SOURCE_MATRIX.md`. `SEASON1_EPISODE_CHAPTER_MAP.md` maps the 12-episode outline against the 10 Web Novel chapters without changing canon.
+The original lore archive has been reopened and its SHA-256 verified. It contains 28 entries (26 Markdown sources and 2 DOCX compilations); see `LORE_SOURCE_MATRIX.md`. `SEASON1_EPISODE_CHAPTER_MAP.md` maps the 12-episode outline against the 10 Web Novel chapters, while `CROSS_SEASON_CONTINUITY_MAP.md` records transitions and 10 additional continuity flags without changing canon.
 
 The Git-history heuristic scan in run #339 covered 480 reachable text blobs, skipped no binary or oversized blobs, and returned zero findings across nine credential-pattern families. This does not replace semantic PII review or confirmation that every intended ref was fetched. A current recursive tree at commit `a676b79` contains 41 tracked blobs; historical 40/40 current-tree scan counts refer to an earlier snapshot and are not presented as current coverage.
 
@@ -73,3 +73,6 @@ Season 1's 12-episode outline has been mapped against the 10 Web Novel chapters 
 
 
 Current-tree heuristic scan at commit `4ebff5b` covered 42/42 tracked file blobs with no matches for tested patterns. Cloudflare Workers Builds failed separately on this commit; the private build log is not exposed in the GitHub check summary, so deployment remains unverified.
+
+
+The current-tree heuristic scan at `a74c84f` covered 43/43 tracked file blobs. Cloudflare Workers Builds failed separately on this commit (build ID `697f8c95-d9ea-4f58-ac83-481573f2ce43`); deployment remains unverified.
