@@ -72,8 +72,8 @@ Repository sudah diverifikasi Public pada 2026-12-21. Semua konten dan riwayat G
 
 ## Prioritas berikutnya
 1. Selesaikan Fase 4: full Git-history content scan, semantic PII review, provenance/SRI CDN, dan lore-source traceability.
-2. Verifikasi run #329 untuk memastikan workflow `npm ci` dari lockfile committed lulus seluruh Chromium E2E.
-3. Audit lisensi/provenance seluruh aset dan verifikasi deployment Cloudflare secara independen.
+2. Lanjutkan full historical content/PII audit dan lore-source traceability matrix; exact-path history checks tidak menggantikan pemeriksaan blob historis.
+3. Audit lisensi/provenance seluruh aset dan verifikasi deployment Cloudflare secara independen. Phaser 3.80.1 sudah memakai SRI SHA-384; audit asset lainnya tetap terbuka.
 4. Pertahankan PR #1 sebagai Draft sampai review dan persetujuan pemilik; jangan merge ke `main`.
 
 
@@ -107,3 +107,12 @@ A follow-up reconciled the recursive tree inventory. The first pass covered 32 t
 - Pemeriksaan heuristic current tree mencakup 36/36 file. Exact-path history checks untuk sepuluh nama file berisiko tidak menemukan riwayat perubahan.
 - Full historical content/PII scan, asset provenance/SRI, lore-source matrix, dan Cloudflare deployment verification masih terbuka.
 - Tidak ada canon yang diubah atau file legacy yang dihapus.
+
+
+## Status otoritatif terbaru — 2026-12-21, setelah run #332
+
+- Run #329: 89/89 lulus dengan `npm ci` dari lockfile committed.
+- Run #332: 89/89 lulus setelah Phaser 3.80.1 CDN diberi SHA-384 SRI dan `crossorigin="anonymous"`.
+- Smoke assertion baru menjaga URL, hash integrity, dan CORS attribute tetap hadir; run #333 sedang menunggu validasi.
+- 22 exact high-risk filename paths telah diperiksa pada riwayat `main` dan branch fitur tanpa matching commits. Ini bukan full history content/PII scan.
+- Prioritas tersisa: historical blobs/PII, lore-source matrix, asset/license audit lainnya, dan deployment verification.

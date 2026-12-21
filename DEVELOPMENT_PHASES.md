@@ -99,3 +99,14 @@ The initial 32-file heuristic scan omitted four CommonJS files due to its extens
 - Current-tree heuristic scan: 36/36 tracked file blobs, tanpa temuan pada pola yang diuji. Pemeriksaan riwayat nama-path tepat untuk sepuluh jalur berisiko tambahan tidak menemukan commit; ini bukan full history content scan.
 - Full historical blob/deleted-file audit, semantic PII, asset provenance/SRI, lore-source traceability, dan verifikasi deployment Cloudflare masih terbuka.
 - Fase 5 belum dimulai. Tidak ada keputusan canon atau penghapusan file legacy.
+
+
+## Status otoritatif terbaru — 2026-12-21, setelah run #332
+
+- Fase 3 selesai pada branch fitur. PR #1 masih Draft, belum di-merge; `main` tidak berubah.
+- Dependency lockfile telah dibuat dari npm registry, committed, dan workflow memakai `npm ci`. Run #329 lulus 89/89.
+- Phaser 3.80.1 CDN sekarang dipin dengan SHA-384 SRI dan `crossorigin="anonymous"`. Run #332 lulus **63/63 smoke** dan **26/26 Chromium E2E** setelah perubahan SRI.
+- Smoke test kini juga mengunci keberadaan URL Phaser, atribut integrity, dan CORS mode. Run #333 menunggu validasi assertion tambahan.
+- Current-tree pattern scan: 36/36 tracked blobs, tanpa temuan pada pola yang diuji. Exact-path history check untuk 22 nama berisiko pada `main` dan branch fitur tidak menemukan commit; ini bukan full history content scan.
+- Fase 4 masih terbuka untuk full historical content/PII review, lore-source traceability, seluruh asset provenance/license review, dan verifikasi deployment Cloudflare.
+- Fase 5 belum dimulai. Tidak ada perubahan canon atau penghapusan file legacy.

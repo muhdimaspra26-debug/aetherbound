@@ -34,10 +34,11 @@ The repository currently contains:
 All battle arenas, dummy characters, companion fixtures, test dialogue/quests, and combat numbers are technical placeholders, not approved canon or production assets.
 
 ## Automated validation
-Latest completed GitHub Actions run #328 (PR #1, branch head `aa71ae5`):
+Latest completed GitHub Actions run #332 (PR #1, branch head `b4ddbbd`):
 - Node.js smoke tests: **63 passed, 0 failed**
 - Playwright Chromium browser E2E: **26 passed, 0 failed**
-- Dependency install: `npm ci` from the generated lockfile passed; `package-lock.json` is now committed and the workflow uses the committed lockfile.
+- Dependency install: `npm ci` from the committed `package-lock.json` passed.
+- Phaser 3.80.1 CDN script now uses a verified SHA-384 SRI hash and `crossorigin="anonymous"`; Chromium E2E passed after this change.
 
 Chromium viewport/touch emulation is not a substitute for testing on a physical Android device. Audio dispatch tests do not verify audible output on every device. Cloudflare deployment must be verified separately; a GitHub commit does not automatically prove that the latest build is live.
 
@@ -61,3 +62,6 @@ Work continues on feature branch `feature/combat-effects` through PR #1; `main` 
 
 
 The current-tree heuristic secret-pattern scan covers all 36 tracked files with no matches for the tested patterns. This does not constitute a complete historical Git or semantic PII audit. Run #329 is validating the committed lockfile workflow.
+
+
+A smoke-test assertion now checks that the Phaser CDN URL, integrity hash, and CORS mode remain present. The current-tree heuristic scan covers 36/36 tracked files; the separate exact-path history checks are limited and do not replace a full historical content/PII review.
