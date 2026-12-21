@@ -1,6 +1,6 @@
 # PROJECT STATUS — AETHERBOUND
 
-**Status umum:** Eksplorasi 0.4, battle prototype 0.5, audio prototype, party runtime 0.6, multi-enemy AI runtime 0.9, target registry 0.7, dan skill runtime 0.8 tersedia. Dua companion dan dua musuh adalah fixture uji non-canon. CI terbaru run `50726327817`, commit `5de2fe9`: smoke tests **42/42** dan browser E2E Chromium **24/24** lulus.
+**Status umum:** Eksplorasi 0.4, battle prototype 0.5, audio prototype, party runtime 0.6, multi-enemy target registry 0.7, skill runtime 0.8, multi-enemy AI 0.9, data-driven ability framework, dan dynamic enemy aggro telah diimplementasikan. Dua companion dan dua musuh adalah fixture uji non-canon. CI run `50731268192`, commit `68bdcef`: smoke tests **47/47** dan browser E2E Chromium **25/25** lulus.
 **Branch:** main
 **Target:** Browser Android dan PC
 
@@ -71,7 +71,7 @@
 Workflow `.github/workflows/prototype-check.yml` menjalankan:
 1. `npm run test:smoke` — tes struktur, sintaks, dan logika helper dengan Node.js.
 2. `npm run test:e2e` — uji browser Chromium menggunakan Playwright.
-**Validasi terbaru:** Run `50726327817` (commit `5de2fe9`) sukses: smoke tests **42 lulus, 0 gagal**; Playwright Chromium **24 lulus, 0 gagal**. E2E mencakup eksplorasi, collision, dialog/quest, audio dispatch, mobile viewport/touch, battle movement/attack/guard/dodge/lane, party HUD/AI/commands, dan reset command. Chromium/touch emulation bukan pengujian Android fisik atau verifikasi output speaker.
+**Validasi terbaru:** Run `50731268192` (commit `68bdcef`) sukses: smoke tests **47 lulus, 0 gagal**; Playwright Chromium **25 lulus, 0 gagal**. E2E mencakup eksplorasi, collision, dialog/quest, audio dispatch, mobile viewport/touch, battle movement/attack/guard/dodge/lane, party HUD/AI/commands, dan reset command. Chromium/touch emulation bukan pengujian Android fisik atau verifikasi output speaker.
 
 ## Belum dibuat
 - [x] Verifikasi workflow Playwright run #79: smoke tests, instalasi Chromium, dan browser E2E berhasil.
@@ -96,7 +96,9 @@ Workflow `.github/workflows/prototype-check.yml` menjalankan:
 - [x] Menambahkan sinkronisasi E2E agar skenario battle menunggu visual dan state scene siap sebelum simulasi input.
 - [x] Geometri hitbox/hurtbox terpisah, dodge, dan telegraph tersedia pada battle logic; validasi browser terbaru masih menunggu hasil workflow.
 - [x] Integrasi party runtime non-canon ke battle prototype, termasuk AI AUTO/ATTACK/DEFEND/FOCUS dan HUD mobile.
-- [ ] Animasi tempur produksi, skill/resource, target multi-musuh, save/load, backend, serta aset visual/audio produksi.
+- [x] Skill/resource runtime uji dan registry kemampuan data-driven; Arc Pulse tetap fixture non-canon.
+- [x] Multi-enemy AI independen dan dynamic aggro: musuh dapat memilih Kaelen atau companion hidup, DEFEND memberi prioritas aggro dalam jarak, dan target marker divisualisasikan.
+- [ ] Animasi tempur produksi, save/load, backend, serta aset visual/audio produksi.
 
 ## Deployment
 Worker: aetherbound — https://aetherbound.danprap1991.workers.dev
@@ -107,3 +109,13 @@ Objek, dialog, tugas, arena, dummy karakter, dua companion uji, dan angka tempur
 
 ## Lore
 LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jangan mengubah canon tanpa persetujuan.
+
+
+## Update milestone 0.9–1.0 — 2026-12-21
+- [x] Registry kemampuan data-driven `public/src/ability-config.js`; definisi Arc Pulse terpusat dan divalidasi (target hidup, energi, cooldown, jangkauan).
+- [x] Dynamic enemy target acquisition terhadap Kaelen/companion, termasuk DEFEND aggro bonus, target-switch hysteresis, dan damage menuju target yang benar.
+- [x] Visual `TARGET` marker pada anggota party yang sedang diincar musuh.
+- [x] Regression smoke tests untuk registry ability, target acquisition, prioritas DEFEND, dan marker.
+- [x] Browser E2E membuktikan companion yang diincar kehilangan HP, HP Kaelen tidak berubah, targetId benar, dan marker terlihat.
+- [x] GitHub Actions run `50731268192` pada commit `68bdcef11bc246e1e4322b638830e09b9db14970`: smoke **47/47**, Chromium E2E **25/25**.
+- Batas validasi: Chromium CI bukan perangkat Android fisik; output speaker dan deployment Cloudflare tidak diverifikasi oleh run ini.
