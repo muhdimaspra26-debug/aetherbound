@@ -92,3 +92,8 @@ Repository sudah diverifikasi Public pada 2026-12-21. Semua konten dan riwayat G
 - Repository berstatus Public. Catatan lama pada bagian historis yang menyebut Private sudah kedaluwarsa.
 - Full history secret/PII scan, lockfile + `npm ci`, asset provenance/SRI, lore-source matrix, dan verifikasi deployment tetap menjadi pekerjaan Fase 4.
 - Tidak ada lore/canon yang diubah; tidak ada file legacy yang dihapus.
+
+
+## Current-tree security scan correction — 2026-12-21
+
+A follow-up reconciled the recursive tree inventory. The first pass covered 32 tracked files but omitted four CommonJS test/config files; those four have now also been scanned. Combined coverage is **36/36 tracked file blobs** at branch head `58cc434`, with no matches for the heuristic patterns tested. Full historical versions/deleted blobs, semantic PII, and unrecognized token formats remain outside this scan.

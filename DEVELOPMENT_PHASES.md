@@ -83,3 +83,8 @@ Laporan signifikan mencantumkan: fase/milestone, perubahan konkret, test pass/fa
 - Fase 5 belum dimulai. Tidak ada keputusan canon atau penghapusan file legacy.
 
 Catatan: bagian checklist/temuan historis di atas dipertahankan sebagai jejak audit. Status otoritatif terbaru dalam bagian ini mengoreksi pernyataan lama yang sudah tidak berlaku.
+
+
+## Current-tree scan inventory correction — 2026-12-21
+
+The initial 32-file heuristic scan omitted four CommonJS files due to its extension filter. A follow-up scanned `playwright.config.cjs`, `tests/prototype-smoke.test.cjs`, `tests/prototype.e2e.spec.cjs`, and `tests/serve.cjs`. The recursive tree contains 43 entries: 7 directories and 36 file blobs. Combined pattern-scan coverage is therefore **36/36 current tracked files**, with no matches for the checked patterns. This is not a full historical, semantic PII, or all-token-format audit.

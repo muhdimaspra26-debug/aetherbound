@@ -117,7 +117,15 @@ No lore, character identity, timeline, world canon, game balance, monetization, 
 - Run #324 / ID `50756334798` validated documentation/runtime-scope commit `e6f1071c8774111b761501a44b155c39ba9cd9ca`.
 - Smoke tests: **63 passed, 0 failed**. Chromium Playwright E2E: **26 passed, 0 failed** in 2.8 minutes. Total: **89/89**.
 - The smoke test suite and browser suite completed successfully. The artifact upload step completed; no diagnostic bundle is expected for a passing run.
-- A fresh content-pattern scan was performed against all **32 tracked text/config/source files** in the non-truncated 43-entry tree at this branch head. No matches were found for the checked patterns: common private-key headers, GitHub token formats, AWS access-key IDs, long credential assignments, credential-bearing URLs, and generic long secret/token assignments.
+- An initial content-pattern scan covered 32 tracked files; a follow-up identified and scanned the four omitted CommonJS config/test files (`playwright.config.cjs`, `tests/prototype-smoke.test.cjs`, `tests/prototype.e2e.spec.cjs`, and `tests/serve.cjs`). Together, the scan covers all **36 tracked file blobs** in the non-truncated 43-entry tree at branch head `58cc434`. No matches were found for the checked patterns: common private-key headers, GitHub token formats, AWS access-key IDs, long credential assignments, credential-bearing URLs, and generic long secret/token assignments.
 - This is a heuristic current-tree scan only. The repository's default-branch commit listing contains 362 commits across four pages, and the feature branch contains 18 commits beyond `main`. The full contents of historical commits, deleted blobs, and every historical ref have **not** been scanned. Do not describe the repository as comprehensively secret/PII-clean.
 - The run confirms CI only; it is not a Cloudflare production deployment, physical Android test, or proof of audible speaker output.
 
+
+
+## Follow-up current-tree content scan — 2026-12-21
+
+- Reconciled the initial scan inventory against the complete recursive tree: 43 tree entries comprise 7 directories and **36 tracked file blobs**.
+- The first pass had scanned 32 files but its extension filter omitted four CommonJS files. Those four files have now been fetched and scanned separately: `playwright.config.cjs`, `tests/prototype-smoke.test.cjs`, `tests/prototype.e2e.spec.cjs`, and `tests/serve.cjs`.
+- Combined coverage is now **36/36 tracked blobs** on branch head `58cc434`. The same six heuristic pattern families found no matches in the four additional files; no matches were found in the prior 32-file pass either.
+- This closes the current-tree pattern scan for the present 36-file snapshot, but does not scan historical versions/deleted blobs, semantic PII, every possible token format, or future commits. The repository is Public, so historical audit and owner review remain required.
