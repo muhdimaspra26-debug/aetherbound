@@ -5,7 +5,8 @@
     create() {
       this.logic = root.AetherboundBattleLogic;
       this.abilities = root.AetherboundAbilities;
-      this.combatEvents = root.AetherboundCombatEvents;\n      this.combatFeedback = root.AetherboundCombatFeedback;
+      this.combatEvents = root.AetherboundCombatEvents;
+      this.combatFeedback = root.AetherboundCombatFeedback;
       this.audio = root.AetherboundAudioManager || null;
       this.partyLogic = root.AetherboundPartyLogic;
       this.partyState = this.partyLogic.createPartyState();
