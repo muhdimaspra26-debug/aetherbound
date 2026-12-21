@@ -667,3 +667,36 @@ test("battle can switch targets and victory requires every enemy to be defeated"
     .toBe("victory");
   await page.locator("#battle-exit").click();
 });
+
+
+test("Arc Pulse skill consumes energy, damages selected target, and enters cooldown", async ({ page }) => {
+  await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.setPartyCommand("test-ally-01", "DEFEND");
+    scene.setPartyCommand("test-ally-02", "DEFEND");
+    const target = scene.state.enemies.find(enemy => enemy.id === scene.state.selectedTargetId);
+    scene.state.player = { ...scene.state.player, x: target.x - 120, y: target.y,
+      facing: 1, energy: 100, skillCooldownMs: 0 };
+    scene.state.enemies = scene.state.enemies.map(enemy => enemy.id === target.id
+      ? { ...enemy, facing: -1, attackCooldown: 10000 } : { ...enemy, attackCooldown: 10000 });
+    scene.state.enemy = scene.state.enemies.find(enemy => enemy.id === target.id);
+    scene.syncHud();
+  });
+
+  await expect(page.locator("#battle-energy-label")).toHaveText("100 / 100");
+  await page.locator("#battle-skill").click();
+  await expect.poll(() => page.evaluate(() => window.aetherboundBattleScene.state.enemy.hp))
+    .toBe(62);
+  await expect(page.locator("#battle-energy-label")).toHaveText("65 / 100");
+  await expect(page.locator("#battle-skill")).toBeDisabled();
+  await expect(page.locator("#battle-skill")).toContainText("ARC PULSE");
+  await expect.poll(() => page.evaluate(() =>
+    Boolean(window.aetherboundBattleScene.skillEffect)
+  )).toBe(true);
+
+  const cooldown = await page.evaluate(() => window.aetherboundBattleScene.state.player.skillCooldownMs);
+  expect(cooldown).toBeGreaterThan(0);
+  await page.locator("#battle-exit").click();
+});
