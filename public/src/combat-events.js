@@ -1,0 +1,43 @@
+(function (root) {
+  function deriveCombatEvents(previous, current, input = {}, abilities = null) {
+    if (!previous || !current) return [];
+    const events = [];
+    const abilityId = input.abilityId || (input.skill ? "arc-pulse" : null);
+    const ability = abilityId ? abilities?.getAbility(abilityId) : null;
+    if (ability && (current.player.abilityCooldowns?.[ability.id] || 0) >
+        (previous.player.abilityCooldowns?.[ability.id] || 0)) {
+      events.push({ type: "ability-cast", abilityId: ability.id, cues: ability.audio || [] });
+    }
+    if (current.player.attackMs > 0 && previous.player.attackMs <= 0 &&
+        previous.player.attackCooldown <= 0) events.push({ type: "player-attack" });
+    if (input.dodge && current.player.dodgeMs > 0 && previous.player.dodgeCooldown <= 0) {
+      events.push({ type: "player-dodge" });
+    }
+    if (input.guard && !previous.player.guarding && current.player.guarding) {
+      events.push({ type: "player-guard" });
+    }
+
+    const oldEnemies = previous.enemies || [previous.enemy].filter(Boolean);
+    const newEnemies = current.enemies || [current.enemy].filter(Boolean);
+    for (const enemy of newEnemies) {
+      const oldEnemy = oldEnemies.find(item => item.id === enemy.id);
+      if (oldEnemy && enemy.hp < oldEnemy.hp) {
+        events.push({ type: "enemy-hit", targetId: enemy.id, damage: oldEnemy.hp - enemy.hp });
+      }
+    }
+    if (current.player.hp < previous.player.hp) {
+      events.push({ type: "player-hit", damage: previous.player.hp - current.player.hp });
+    }
+    const startedTelegraph = newEnemies.some(enemy => enemy.telegraphMs > 0 &&
+      (oldEnemies.find(oldEnemy => oldEnemy.id === enemy.id)?.telegraphMs || 0) <= 0);
+    if (startedTelegraph) events.push({ type: "enemy-telegraph" });
+    if (current.result && !previous.result) {
+      events.push({ type: "battle-end", result: current.result });
+    }
+    return events;
+  }
+
+  const api = Object.freeze({ deriveCombatEvents });
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.AetherboundCombatEvents = api;
+})(typeof window !== "undefined" ? window : globalThis);
