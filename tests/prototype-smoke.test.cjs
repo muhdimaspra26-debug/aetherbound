@@ -219,11 +219,11 @@ test("game JavaScript parses without syntax errors", () => {
 });
 
 test("HTML loads the pinned Phaser CDN build with verified SRI before the game entry point", () => {
-  assert.match(html, /phaser@3\\.80\\.1/);
-  assert.match(html, /src="src\\/game-logic\\.js"/);
-  assert.match(html, /src="src\\/main\\.js"/);
+  assert.match(html, /phaser@3\.80\.1/);
+  assert.match(html, /src="src\/game-logic\.js"/);
+  assert.match(html, /src="src\/main\.js"/);
   assert.ok(html.indexOf("phaser@3.80.1") < html.indexOf('src="src/main.js"'));
-  const phaserScript = html.match(/<script[^>]*src="https:\\/\\/cdn\\.jsdelivr\\.net\\/npm\\/phaser@3\\.80\\.1\\/dist\\/phaser\\.min\\.js"[^>]*>/)?.[0];
+  const phaserScript = html.match(/<script[^>]*src="https:\/\/cdn\.jsdelivr\.net\/npm\/phaser@3\.80\.1\/dist\/phaser\.min\.js"[^>]*>/)?.[0];
   assert.ok(phaserScript, "expected pinned Phaser CDN script");
   assert.match(phaserScript, /integrity="sha384-[A-Za-z0-9+/]{64}"/);
   assert.match(phaserScript, /crossorigin="anonymous"/);
