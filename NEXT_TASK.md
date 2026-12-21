@@ -1,36 +1,44 @@
 # NEXT TASK — AETHERBOUND
 
-## Milestone terakhir — Multi-Enemy AI Runtime 0.9
-Dua musuh kini masing-masing menjalankan gerakan, penyelarasan lane, telegraph, dan cooldown serangan secara independen. Keduanya dapat mengancam pada waktu yang sama; pemilih target tidak menghentikan AI musuh lain. CI run `50726327817` pada commit `5de2fe9`: 42/42 smoke dan 24/24 Chromium E2E lulus. Target acquisition/aggro dinamis terhadap companion belum termasuk fase ini.
+## Milestone terakhir — Ability Framework & Dynamic Enemy Aggro 1.0
+- Ability registry data-driven tersedia di `public/src/ability-config.js`; Arc Pulse mengambil biaya, damage, range, cooldown, durasi efek, dan audio cues dari satu konfigurasi.
+- Status ability memvalidasi ID kemampuan, target hidup, energi cukup, cooldown, dan jarak sebelum cast.
+- Semua musuh hidup menjalankan AI secara independen dan memilih target party hidup (Kaelen atau companion). DEFEND memberi bonus aggro saat companion berada dalam radius; hysteresis mengurangi target switching yang bergetar.
+- Serangan musuh diarahkan ke target aktual. Guard interception tetap berlaku saat Kaelen menjadi target; dodge hanya menghindari serangan yang memang menargetkan Kaelen.
+- Visual TARGET muncul pada anggota party yang sedang diincar.
+- CI run `50731268192`, commit `68bdcef11bc246e1e4322b638830e09b9db14970`: **47/47 smoke** dan **25/25 Chromium E2E** lulus.
+
+## Fondasi sebelumnya — Multi-Enemy AI Runtime 0.9
+Dua musuh bergerak, menyelaraskan lane, melakukan telegraph, dan menyerang secara independen. Target acquisition kini sudah diperluas ke anggota party, bukan hanya Kaelen.
 
 ## Fondasi sebelumnya — Skill & Ability Runtime 0.8
-Arc Pulse kini tersedia sebagai kemampuan aktif pertama: 100 energi, biaya 35, regenerasi 8/detik, damage 38, cooldown 3.2 detik, validasi target/jangkauan/lane, HUD resource, efek visual/audio. Tetap mekanik uji non-canon.
+Arc Pulse adalah kemampuan aktif uji pertama: energi maksimum 100, biaya 35, regenerasi 8/detik, damage 38, cooldown 3.2 detik, range 170, validasi target/jangkauan/lane, HUD, efek visual dan audio sintetis. Bukan canon atau balancing final.
 
 ## Fondasi sebelumnya — Multi-Enemy Target Registry 0.7
-Battle runtime kini memiliki dua target dummy terdaftar. Target dapat dipilih dari HUD; serangan dan FOCUS diarahkan ke target aktif. Kemenangan baru terjadi setelah semua target dikalahkan. Hanya target terpilih yang menjalankan AI untuk saat ini.
-Party logic terhubung ke battle prototype. Runtime memakai Kaelen dan dua companion uji non-canon untuk menguji party aktif tiga anggota tanpa menetapkan karakter cerita baru.
+Dua target dummy terdaftar; target dapat dipilih dari HUD; serangan pemain dan FOCUS diarahkan ke target aktif; kemenangan baru terjadi setelah semua target dikalahkan. `state.enemy` tetap alias kompatibilitas untuk target terpilih.
 
 ## Implementasi tersedia
-- Eksplorasi top-down 3/4: gerak, collision, interaksi, dialog, quest tracker uji.
-- Battle side-view: gerak horizontal/lane, attack, guard, dodge, Arc Pulse skill, resource/cooldown, hitbox/hurtbox, telegraph, HP, victory/defeat.
+- Eksplorasi top-down 3/4: gerak, collision, interaksi, dialog, quest tracker uji, environment kit, depth sorting.
+- Battle side-view: gerak horizontal/lane, attack, guard, dodge, hitbox/hurtbox, telegraph, HP, victory/defeat.
 - Party aktif maksimal 3; roster logika maksimal 15 termasuk Kaelen.
-- AUTO mengikuti Kaelen lalu engage saat lawan dekat; ATTACK mengejar; DEFEND mengawal dan menyerap sebagian damage; FOCUS menyerang target valid.
-- HUD tiga slot party, HP companion, pemilih perintah, target sentuh mobile.
-- Registry multi-musuh dua target dummy, pemilih target, visual/HP target aktif, dan syarat victory seluruh musuh kalah.
-- Arc Pulse: biaya 35 energi, regenerasi 8/s, damage 38, cooldown 3.2s, range/lane validation, energy HUD, visual pulse, audio cue.
-- Audio manager: master/music/ambience/SFX, mute/volume, user-gesture unlock, cue battle/eksplorasi, ambience sintetis terkelola.
+- AUTO mengikuti Kaelen lalu engage; ATTACK mengejar; DEFEND mengawal/intercept; FOCUS menyerang target terpilih.
+- HUD tiga slot party, HP companion, pemilih perintah dan target sentuh mobile.
+- Dua musuh uji dengan AI independen dan target acquisition dinamis.
+- Ability registry terpusat; Arc Pulse mengonsumsi energi, memberikan damage, cooldown, visual pulse, dan audio cue.
+- Audio manager: master/music/ambience/SFX, mute/volume, user-gesture unlock, cue battle/eksplorasi, ambience sintetis.
 - Arena, dummy, dua companion, quest/dialog uji, dan angka tempur tetap placeholder non-canon.
 
 ## Validasi terakhir
-- GitHub Actions run `50726327817`, commit `5de2fe9`: **42/42 smoke tests** dan **24/24 Chromium E2E** lulus.
-- E2E mencakup mobile viewport/touch emulation, D-pad, keyboard lane, attack, guard, dodge, party AI/commands, HP interception, HUD, dan reset command.
+- GitHub Actions run `50731268192`, commit `68bdcef11bc246e1e4322b638830e09b9db14970`: **47/47 smoke tests** dan **25/25 Chromium E2E** lulus.
+- E2E terbaru secara khusus membuktikan enemy aggro memilih companion terdekat, companion kehilangan HP, HP Kaelen tidak berubah, targetId benar, dan marker TARGET terlihat.
+- E2E juga mencakup mobile viewport/touch emulation, D-pad, keyboard lane, attack, guard, dodge, party commands, multi-enemy AI, Arc Pulse, dan victory condition.
 - Chromium bukan pengganti uji Android fisik. Audio dispatch bukan bukti speaker fisik terdengar pada semua perangkat.
 - Deployment Cloudflare terbaru belum diverifikasi; jangan klaim perubahan sudah live tanpa pemeriksaan deployment.
 
 ## Prioritas berikutnya
-1. Bangun kerangka skill data-driven untuk beberapa kemampuan mendatang, dengan definisi biaya, cooldown, jangkauan, dan efek yang dapat diuji tanpa Phaser; Arc Pulse saat ini baru satu skill uji.
-2. Rancang target acquisition/aggro dinamis antara Kaelen dan companion, termasuk aturan DEFEND/interception tanpa double damage.
-3. Rancang pemilihan formasi/anggota aktif setelah data karakter cerita disetujui; jangan menganggap unit uji sebagai rekrutan canon.
+1. Tambahkan regression coverage untuk pergantian target ketika target saat ini mati, pergantian aggro antar companion, dan interaksi beberapa musuh yang menyerang target berbeda secara bersamaan.
+2. Perluas ability framework dengan beberapa ability teknis uji (tanpa mengunci lore/balancing) dan validasi input/efek agar tiap ability punya perilaku yang teruji.
+3. Pisahkan sistem combat action/effect dari Phaser scene agar lebih mudah diuji dan kelak diganti aset produksi.
 4. Rancang save/load dan skema data sebelum backend; progres quest saat ini hanya hidup dalam sesi browser.
 5. Lanjutkan animasi, visual, dan audio produksi mengikuti art direction serta pipeline aset yang disetujui.
 
