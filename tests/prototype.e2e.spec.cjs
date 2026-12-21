@@ -604,19 +604,25 @@ test("battle actions dispatch distinct sound effects through shared audio manage
   )).toBe(true);
   await page.evaluate(() => {
     const scene = window.aetherboundBattleScene;
-    const previous = { ...scene.state,
-      enemy: { ...scene.state.enemy, telegraphMs: 0 },
+    const baselineEnemies = scene.state.enemies.map(enemy => ({
+      ...enemy, telegraphMs: 0
+    }));
+    const previous = { ...scene.state, enemies: baselineEnemies,
+      enemy: baselineEnemies.find(enemy => enemy.id === scene.state.selectedTargetId) || baselineEnemies[0],
       result: null
     };
-    const warning = { ...previous,
-      enemy: { ...previous.enemy, telegraphMs: 300 }
+    const warningEnemies = baselineEnemies.map((enemy, index) => index === 0
+      ? { ...enemy, telegraphMs: 300 } : enemy);
+    const warning = { ...previous, enemies: warningEnemies,
+      enemy: warningEnemies.find(enemy => enemy.id === previous.selectedTargetId) || warningEnemies[0]
     };
     scene.playCombatFeedback(previous, warning, {});
-    scene.playCombatFeedback({ ...previous, result: null },
-      { ...warning, result: "victory" }, {});
+    scene.playCombatFeedback(previous, { ...warning, result: "victory" }, {});
   });
   await expect.poll(() => page.evaluate(() =>
-    window.__battleSounds.some(sound => sound.frequency === 540) &&
+    window.__battleSounds.some(sound => sound.frequency === 540)
+  )).toBe(true);
+  await expect.poll(() => page.evaluate(() =>
     window.__battleSounds.some(sound => sound.frequency === 880)
   )).toBe(true);
   await page.locator("#battle-exit").click();
