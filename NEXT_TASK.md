@@ -36,7 +36,7 @@ Dua target dummy terdaftar; target dapat dipilih dari HUD; serangan pemain dan F
 - Deployment Cloudflare terbaru belum diverifikasi; jangan klaim perubahan sudah live tanpa pemeriksaan deployment.
 
 ## Prioritas berikutnya
-1. Tambahkan regression coverage untuk pergantian target ketika target saat ini mati, pergantian aggro antar companion, dan interaksi beberapa musuh yang menyerang target berbeda secara bersamaan.
+1. Jalankan/verifikasi CI untuk regression coverage terbaru: target mati, dua musuh memilih target party berbeda dalam satu combat step (smoke + browser E2E); lanjutkan test pergantian aggro antar companion.
 2. Perluas ability framework dengan beberapa ability teknis uji (tanpa mengunci lore/balancing) dan validasi input/efek agar tiap ability punya perilaku yang teruji.
 3. Pisahkan sistem combat action/effect dari Phaser scene agar lebih mudah diuji dan kelak diganti aset produksi.
 4. Rancang save/load dan skema data sebelum backend; progres quest saat ini hanya hidup dalam sesi browser.
