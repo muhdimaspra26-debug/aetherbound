@@ -177,3 +177,22 @@ No lore, character identity, timeline, world canon, game balance, monetization, 
 - This supersedes the earlier 36/36 current-tree count for the previous commit; the historical 36-file result remains accurate for its original snapshot.
 - Run #336 / ID `50759608021` completed successfully: history scan **467 text blobs, 0 skipped, 0 findings**, 63/63 smoke tests, and 26/26 Chromium E2E (89/89).
 - Run #337 is validating the new `--fail-on-findings` enforcement. The #336 scan itself was report-only; it is evidence of a clean scan, while #337 will verify the enforcement wiring.
+
+
+## Primary lore archive validation — 2026-12-21
+
+- Reopened the original Library ZIP and verified its actual SHA-256 against the repository's recorded value: `91fd496492d41c1358c3dc4e14a9efb432a33a0ed1c1a5d20ec69bfc5e64f701`. The archive contains 28 entries: 26 Markdown source files and 2 DOCX compilations.
+- Cross-checked the source README, Grand Plot, Season 1 and Season 4 outlines, character profile, asset list, Anti-TVA/Weaver re-concept, DCR and Omni-Anchor specifications, and Web Novel chapters 9–10 against `LORE_SOURCE_MATRIX.md`.
+- Confirmed that Bab 9's old Weaver depiction is explicitly marked for editorial adjustment in the source itself; the profile and Anti-TVA document define the later Unit 00 / Bio-Digital Maintenance Unit concept. No manuscript or canon text was changed.
+- Confirmed the source archive README contains a filename typo for one archived draft: it names `Profil_dan_Daftar_Aset_Versi_Awal.md`, while the actual ZIP entry is `99_Arsip_Draft_Lama/Profil_dan_The_Weaver_Versi_Awal.md`. The traceability matrix now records the actual path.
+- Confirmed the Season 4 final outline labels Episode 10 `The Hard Reset` while its event description uses `Hard Reboot`; this terminology remains unresolved rather than being silently normalized.
+- Game-design baseline remains explicit: three active party members, roster up to 15, no character gacha, equipment gacha plus non-gacha acquisition methods. The baseline explicitly leaves combat formulas, jobs, economy, progression, and monetization details undecided; prototype values must not be promoted to approved design.
+- This is a targeted primary-source validation, not yet a complete editorial read and episode/chapter alignment of all 28 entries. Remaining source work includes Season 1 episode-to-chapter mapping, cross-season chronology, complete Season 2/3 continuity review, and glossary decisions.
+
+## Updated Phase 4 gate estimate — 2026-12-21
+
+- Repository/engineering baseline: substantially reviewed; CI and supply-chain checks are in place, but Cloudflare build/deployment remains independently unresolved.
+- Security: reachable Git-history heuristic scan and current-tree pattern scan have evidence; semantic PII and confirmation of the full ref set remain open.
+- Lore: archive identity and selected primary-source conflicts verified; full chronology and all-source editorial alignment remain open.
+- Design/assets: baseline and pipeline specification reviewed; production asset provenance is not applicable to current runtime because no production asset bundle exists, but approval/pipeline gates remain open.
+- **Phase 4 estimated completion: 49%.** This is a gate-based estimate, not a percentage of game implementation. Phase 5 remains blocked until the Phase 4 review is accepted.
