@@ -49,7 +49,36 @@
     };
   }
 
-  const api = Object.freeze({ resolveDamage, resolveAbilityCast, resolveMeleeStrike });
+
+  function resolveIncomingAttack(player, allies, targetId, options = {}) {
+    const party = (allies || []).slice();
+    if (targetId === player?.id && options.playerDodging) {
+      return { player, allies: party, dodged: true, damage: 0, interceptedDamage: 0 };
+    }
+    const baseDamage = Math.max(0, Number.isFinite(options.damage) ? options.damage : 0);
+    if (targetId === player?.id) {
+      const share = options.guardingAllyId
+        ? Math.max(0, Math.min(1, options.allyGuardShare || 0)) : 0;
+      const guardFactor = options.playerGuarding
+        ? Math.max(0, options.guardMultiplier ?? 1) : 1;
+      const playerDamage = Math.max(1, Math.round(baseDamage * guardFactor * (1 - share)));
+      const nextPlayer = resolveDamage(player, playerDamage, options.hitFlashMs ?? 150).actor;
+      let interceptedDamage = 0;
+      const allyIndex = party.findIndex(ally => ally?.id === options.guardingAllyId && ally.hp > 0);
+      if (allyIndex >= 0 && share > 0) {
+        interceptedDamage = Math.max(1, Math.round(baseDamage * share));
+        party[allyIndex] = resolveDamage(party[allyIndex], interceptedDamage, options.hitFlashMs ?? 150).actor;
+      }
+      return { player: nextPlayer, allies: party, dodged: false, damage: playerDamage, interceptedDamage };
+    }
+    const allyIndex = party.findIndex(ally => ally?.id === targetId);
+    if (allyIndex < 0) return { player, allies: party, dodged: false, damage: 0, interceptedDamage: 0 };
+    const damage = resolveDamage(party[allyIndex], baseDamage, options.hitFlashMs ?? 150);
+    party[allyIndex] = damage.actor;
+    return { player, allies: party, dodged: false, damage: damage.damage, interceptedDamage: 0 };
+  }
+
+  const api = Object.freeze({ resolveDamage, resolveAbilityCast, resolveMeleeStrike, resolveIncomingAttack });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.AetherboundCombatActions = api;
 })(typeof window !== "undefined" ? window : globalThis);

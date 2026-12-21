@@ -24,6 +24,33 @@ const audio = require("../public/src/audio-manager.js");
 
 
 
+test("incoming combat action resolves dodge, guard interception, and direct companion damage immutably", () => {
+  const player = { id: "player", hp: 100, hitFlash: 0 };
+  const ally = { id: "ally", hp: 100, hitFlash: 0 };
+  const dodged = combatActions.resolveIncomingAttack(player, [ally], "player", {
+    damage: 9, playerDodging: true
+  });
+  assert.equal(dodged.dodged, true);
+  assert.equal(dodged.player, player);
+  const guarded = combatActions.resolveIncomingAttack(player, [ally], "player", {
+    damage: 9, playerGuarding: true, guardMultiplier: 0.35,
+    allyGuardShare: 0.65, guardingAllyId: "ally"
+  });
+  assert.equal(guarded.player.hp, 99);
+  assert.equal(guarded.allies[0].hp, 94);
+  assert.equal(guarded.damage, 1);
+  assert.equal(guarded.interceptedDamage, 6);
+  const direct = combatActions.resolveIncomingAttack(player, [ally], "ally", { damage: 9 });
+  assert.equal(direct.player, player);
+  assert.equal(direct.allies[0].hp, 91);
+  assert.equal(player.hp, 100);
+  assert.equal(ally.hp, 100);
+});
+
+test("battle logic delegates enemy incoming hit resolution to pure combat actions", () => {
+  assert.match(battleLogicSource, /COMBAT_ACTIONS\\.resolveIncomingAttack/);
+});
+
 test("combat action module resolves ability costs, cooldowns and damage without mutating inputs", () => {
   const actor = { id: "player", energy: 100, maxEnergy: 100, abilityCooldowns: {}, skillCooldownMs: 0 };
   const target = { id: "enemy", hp: 50, hitFlash: 0 };
