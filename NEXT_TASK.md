@@ -206,3 +206,11 @@ Cloudflare Workers Builds failed on this same commit (build ID `697f8c95-d9ea-4f
 - Cloudflare Workers Builds pada commit `ef4aca7` berhasil dan PR Preview tersedia di https://c5dbc069-aetherbound.danpra1991.workers.dev . Ini preview branch, bukan bukti production deployment.
 - PR #1 tetap Draft, open, dan belum merged; `main` tidak berubah. Fase 4 tetap **53%**; gate semantic PII/ref review, keputusan pemilik atas konflik lore, dan persetujuan publikasi tetap terbuka. Fase 5 tetap ditahan.
 - Validasi ini berjalan di Chromium CI; bukan uji Android fisik atau konfirmasi output speaker.
+
+
+## Pekerjaan Fase 4 setelah audit sumber primer — 2026-12-21
+
+1. Tinjau `PHASE4_OWNER_DECISION_DOCKET.md`; keputusan canon tidak akan diterapkan sebelum persetujuan pemilik.
+2. Tinjau penanganan blob historis yang memuat keterangan profil pemilik yang sudah dihapus dari HEAD. Rewrite history bersifat destruktif dan belum dilakukan tanpa persetujuan eksplisit.
+3. Putuskan disposisi prototype root `index.html`, `src/`, dan `style.css`. Tidak ada file legacy yang diubah.
+4. Setelah keputusan disetujui, terapkan hanya delta yang disetujui, jalankan CI ulang, dan tutup checklist Fase 4. Fase 5 tetap ditahan.

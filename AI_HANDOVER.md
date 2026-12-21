@@ -91,3 +91,11 @@ Arsip 28 file telah diaudit dan diringkas di `LORE_DATABASE.md`. Season 3 revisi
 - Cloudflare Workers Builds pada commit `ef4aca7` berhasil dan PR Preview tersedia di https://c5dbc069-aetherbound.danpra1991.workers.dev . Ini preview branch, bukan bukti production deployment.
 - PR #1 tetap Draft, open, dan belum merged; `main` tidak berubah. Fase 4 tetap **53%**; gate semantic PII/ref review, keputusan pemilik atas konflik lore, dan persetujuan publikasi tetap terbuka. Fase 5 tetap ditahan.
 - Validasi ini berjalan di Chromium CI; bukan uji Android fisik atau konfirmasi output speaker.
+
+
+## Checkpoint audit sumber primer — 2026-12-21
+- Branch head: `6fd0199e2fb4ae22961276d2df6b48dc0aa24338`; PR #1 Draft/open/unmerged; `main` tidak berubah.
+- Run #354: 63/63 smoke, 26/26 Chromium E2E; history scan 528 text blobs, 0 skipped, 0 heuristic findings.
+- Cloudflare PR Preview deployed: https://baaf2a7c-aetherbound.danpra1991.workers.dev . Production deployment tidak diverifikasi.
+- Audit 43/43 tracked files tidak menemukan pola email/credential yang diuji. Satu keterangan profil pemilik non-gameplay di handover dihapus dari HEAD; riwayat publik mungkin masih menyimpan blob lama. Jangan rewrite history tanpa persetujuan pemilik.
+- Pemetaan 24 episode Season 2–3 dan decision docket tersedia. Fase 4 58%; keputusan canon dan publikasi masih menunggu pemilik. Jangan mengubah lore secara sepihak.

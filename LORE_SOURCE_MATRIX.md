@@ -99,3 +99,18 @@ Peta transisi Season 1–4 dan konflik tambahan C-11 sampai C-19 tersedia di `CR
 4. Revisi istilah The Weaver di Web Novel Bab 9 hanya melalui tahap editorial yang disetujui.
 5. Pisahkan canon naratif, spesifikasi fiksi, dan balancing game. Semua angka DCR/Omni-Anchor tetap non-gameplay sampai diuji dan disetujui.
 6. NFT/blockchain tidak menjadi fitur game hanya karena disebut dalam materi promosi/outline.
+
+
+## 9. Pemeriksaan sumber primer lanjutan — 2026-12-21
+
+- **C-21 — Input Hybrid Core:** Katalog mendefinisikan Hybrid sebagai fusion dua Master Core. Web Novel Bab 7 menyebut Core merah sebagai Master Core kedua; Core biru sebelumnya diidentifikasi sebagai Legacy; Bab 8 menyebut keduanya dua Master Core. Belum jelas apakah Legacy juga kelas Master atau ada Master Core lain yang tidak tercatat.
+- **C-22 — Celestial Relic / Celestial Core / Omni-Anchor:** Outline Season 3 menyebut Celestial Relic sebagai tingkatan zirah di atas Hybrid; katalog menyebut Celestial Core; spec Omni-Anchor menyebut Frame-Relic G01 dengan Dual-Core Housing. Relasi Core, Frame, dan Relic belum dinyatakan dalam satu terminologi.
+- **C-23 — Kelengkapan registri lokasi/entitas:** Season 2–3 memakai The Bastion, Ghost Market, Rift-Site 07, Nova Hope, Void Essence, The Hollow King, Celestial Shards, dan Heart of the Void. Tidak semua istilah masuk ke inventaris aset. Tetapkan kelasnya (lokasi/resource/entitas/adegan) tanpa mengarang detail.
+- **C-24 — DCR stability vs Neural Bridge integrity:** Bab 8 menyebut kerusakan Neural Bridge permanen 15%; Bab 9 menyebut DCR Harmonic Convergence stabil pada 100%. Ini mungkin dua metrik berbeda, tetapi glossary teknis belum mendefinisikannya.
+- **C-25 — Omni-Anchor stability vs host strain:** Spec menyebut Stability Index 100%/tanpa risiko Core Meltdown, tetapi tetap menyebut konsumsi glukosa/oksigen dan risiko Aetherization. Perlu membedakan kestabilan Frame dari risiko biologis pengguna.
+
+### Cakupan pemeriksaan langsung
+
+- Kedua ZIP Library: 179.427 byte per file, SHA-256 identik `91fd496492d41c1358c3dc4e14a9efb432a33a0ed1c1a5d20ec69bfc5e64f701`; 28 entri diverifikasi.
+- Pemetaan 24 episode Season 2–3 ada di `SEASON2_3_EPISODE_TRACEABILITY.md`; rekomendasi non-canon untuk C-01–C-25 ada di `PHASE4_OWNER_DECISION_DOCKET.md`.
+- Tidak ada teks sumber/canon yang diubah oleh audit ini.

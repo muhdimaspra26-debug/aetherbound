@@ -1,0 +1,34 @@
+# AETHERBOUND — PHASE 4 OWNER DECISION DOCKET
+
+Status: prepared for owner review. This is a decision aid, not a canon change. Recommendations are editorial proposals only; no proposal is active until explicitly approved.
+
+| ID | Decision required | Evidence / impact | Suggested default for review (not canon) |
+|---|---|---|---|
+| D-01 / C-01, C-19 | Define causal chronology of The Fracture, ancient reactor failure, Aether-Corp experiments/sabotage, and Void cleansing system. | Grand Plot, S1 E10–11, revised S3 E7, final S4 E3. | Separate ancient reactor catastrophe from later Aether-Corp attempts to reproduce/exploit the system; explicitly define sabotage's role. |
+| D-02 / C-02, C-15 | Decide how the 12-episode S1 outline relates to Web Novel Bab 1–10 and where first Shard union occurs. | S1 gold Core finale vs novel Hybrid/Violet, Valerius/Sovereign battle and early convergence; S2 opens after union. | Treat Web Novel as expanded narrative requiring approved adaptation map; do not silently replace the outline. Place first union explicitly in approved finale/transition. |
+| D-03 / C-04, C-21 | Define Core taxonomy and Hybrid fusion inputs. | Blue Core is Legacy; red Core is second Master Core; Bab 8 calls both Master Cores; catalog says Hybrid is two Master Cores. | Separate activation state (Dormant), provenance/type (Legacy), power class (Master), and composite state (Hybrid) only if owner approves; explicitly classify blue Core and fusion inputs. |
+| D-04 / C-12, C-22 | Define Celestial Relic, Celestial Core, and Omni-Anchor relationship. | S3 calls Celestial Relic armor tier; asset list calls Celestial Core; Omni-Anchor is Frame-Relic G01 with Dual-Core Housing. | Consider layered model: Core = energy source, Frame = chassis, Relic = integrated end-state system; document exact Aegis-Zero Hybrid → Omni-Anchor transition. |
+| D-05 / C-03 | Approve editorial alignment of Web Novel Bab 9 Weaver depiction. | Bab 9 contains old depiction and internal note permits adjustment; latest profile/Anti-TVA/S4 final define Bio-Digital Maintenance Unit / Unit 00. | Retain latest Bio-Digital Maintenance Unit direction; revise Bab 9 only in separate approved editorial pass. |
+| D-06 / C-05, C-17 | Decide whether S1 Sovereign flagship and S4 Project Sovereign are same platform/project and set scale. | Bab 10, S4 E7–9, asset catalog moon-scale Mega-Frame. | Treat as one evolving platform/project only if approved; distinguish vessel, project, and server subsystem. |
+| D-07 / C-11 | Clarify Elara's outcome after S3 tactical sacrifice. | S3 E10 says sacrifice; S4 E8 has Elara leading ground defense. | Make sacrifice costly but survivable unless owner intends another continuity mechanism; source does not explicitly state death. |
+| D-08 / C-13 | Define relation between Core of Wrath's “The Purge” and ancestral Void cleansing system. | Web Novel Bab 8 vs revised S3 E7. | Keep distinct protocols with a documented historical relationship unless source review confirms identity. |
+| D-09 / C-06, C-18 | Standardize S4 finale naming and Kaelen's post-reboot consciousness. | S4 E10 title says The Hard Reset; body says Hard Reboot; E12/profile describe Kaelen as Spire maintenance OS/guardian. | Use “The Hard Reset” as event label and “Hard Reboot” as operation if approved; define continuity of Kaelen's consciousness. |
+| D-10 / C-07 | Decide current status of Void Cult. | Asset list includes it; current S4 final omits it; old S4 draft is superseded. | Keep unconfirmed/archival; do not insert into revised S4 without approval. |
+| D-11 / C-20 | Decide Great Vault status after absence from revised S3 and S4. | Grand Plot S3 vs revised S3 outline. | Mark deferred/undetermined rather than deleted until owner decides. |
+| D-12 / C-08, C-14 | Decide whether NFT/blockchain, persistent marketplace, and mass multiplayer raids are game requirements. | Narrative/investor notes vs current `GAME_DESIGN.md` baseline. | Keep blockchain/NFT and MMO raid architecture out of implementation until separately approved. |
+| D-13 / C-23 | Approve complete location/entity/resource registry for S2–3. | The Bastion, Ghost Market, Rift-Site 07, Nova Hope, Void Essence, Hollow King, Celestial Shards, Heart of the Void. | Classify each as location, faction, entity, resource, or encounter label without inventing geography/backstory. |
+| D-14 / C-24, C-25 | Define DCR and Omni-Anchor metric boundaries. | Neural Bridge permanent damage vs 100% DCR stability; Frame stability vs host biological strain. | Separate system stability, neural integrity, thermal load, and biological risk; identify narrative-only values. |
+| D-15 | Decide whether to rewrite public Git history to remove an unnecessary owner-profile note from historical `AI_HANDOVER.md` blobs. | Current HEAD sanitized; repository is Public and historical commits may retain earlier text. | Do not rewrite without explicit authorization; if approved, coordinate history rewrite and PR ref update, and consider existing clones/forks. |
+| D-16 | Decide disposition of root legacy prototype `index.html`, `src/`, and `style.css`. | Wrangler/test runtime uses `public/`; root files are not active runtime but remain public. | Keep untouched until owner chooses archive/delete. |
+| D-17 | Confirm owner approval for repository-publication scope. | Repository already Public; current content and reachable history are accessible. | Review public source/document inventory and approve intended public material; visibility change cannot retract existing copies. |
+
+## Approval procedure
+
+Approve all suggested defaults only if every item is acceptable; otherwise identify D-IDs and provide alternatives. No canon, source manuscript, legacy deletion, or Git history rewrite will occur until explicit approval.
+
+## Work already completed
+
+- Source archive reverified; source matrix and Season 1 / Season 2–3 episode maps created.
+- Current tracked-file pattern and semantic review performed; one non-gameplay owner-profile note removed from current handover. Historical copy may remain until D-15 is resolved.
+- Lockfile, third-party notices, immutable CI pins, reachable-history heuristic scanner, and Phaser SRI are in place.
+- Latest validated branch head before this docket: `6fd0199`; 63 smoke + 26 Chromium E2E passed; 528 reachable text blobs scanned with zero heuristic findings; Cloudflare PR Preview deployed.

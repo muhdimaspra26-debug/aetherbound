@@ -60,3 +60,14 @@ Therefore, NFT/blockchain, MMO raids, large-scale faction PvP, and persistent on
 7. Keep MMO/NFT/marketplace architecture out of implementation until separately approved.
 
 No source text or canon is changed by this map.
+
+
+## 6. Additional source-level flags — C-21 to C-25
+
+- **C-21 — Hybrid input taxonomy:** Blue Legacy Core + red second Master Core is described as two Master Cores in Bab 8, while the asset catalog says Hybrid is formed from two Master Cores. Classification of the blue Legacy Core is not explicit.
+- **C-22 — Celestial naming layers:** Season 3 calls Celestial Relic an armor tier; the asset catalog calls Celestial Core a Core; Omni-Anchor is Frame-Relic G01. Define the Core/Frame/Relic relationship.
+- **C-23 — Registry coverage:** Season 2–3 names The Bastion, Ghost Market, Rift-Site 07, Nova Hope, Void Essence, The Hollow King, Celestial Shards, and Heart of the Void. Their entity/location/resource classes are not consistently represented in the asset catalog.
+- **C-24 — DCR metrics:** Bab 8 states permanent 15% Neural Bridge damage; Bab 9 reports 100% stable Harmonic Convergence. Define biological integrity separately from resonance stability.
+- **C-25 — Omni-Anchor metrics:** 100% Frame stability/no Core Meltdown is stated alongside biological glucose/oxygen load and Aetherization risk. Hardware stability does not necessarily mean zero host risk; clarify in glossary.
+
+Detailed episode-level evidence for all 24 Season 2–3 episodes is in `SEASON2_3_EPISODE_TRACEABILITY.md`. No canon has been reconciled by this map.

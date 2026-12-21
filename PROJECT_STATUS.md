@@ -221,3 +221,11 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - Cloudflare Workers Builds pada commit `ef4aca7` berhasil dan PR Preview tersedia di https://c5dbc069-aetherbound.danpra1991.workers.dev . Ini preview branch, bukan bukti production deployment.
 - PR #1 tetap Draft, open, dan belum merged; `main` tidak berubah. Fase 4 tetap **53%**; gate semantic PII/ref review, keputusan pemilik atas konflik lore, dan persetujuan publikasi tetap terbuka. Fase 5 tetap ditahan.
 - Validasi ini berjalan di Chromium CI; bukan uji Android fisik atau konfirmasi output speaker.
+
+
+## Checkpoint audit sumber primer — 2026-12-21
+
+- Fase 4: **58%**. Arsip 28 entri diverifikasi ulang; pemetaan Season 2–3 dan decision docket pemilik ditambahkan. Konflik C-01–C-25 tercatat tanpa perubahan canon.
+- Pemeriksaan pola 43/43 file tracked tidak menemukan email/credential yang cocok. Satu keterangan profil pemilik non-gameplay di handover dihapus dari HEAD; blob historis mungkin masih menyimpan versi sebelumnya.
+- Run #354 pada `6fd0199`: 63/63 smoke + 26/26 Chromium E2E; history scan 528 text blobs, 0 skipped, 0 temuan heuristik. Cloudflare Preview deployed: https://baaf2a7c-aetherbound.danpra1991.workers.dev .
+- PR #1 tetap Draft, belum merged; `main` tidak berubah. Fase 5 tetap ditahan sampai owner decision docket dan risiko publikasi diselesaikan.

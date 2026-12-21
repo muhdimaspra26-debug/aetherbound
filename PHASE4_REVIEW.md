@@ -285,3 +285,14 @@ No lore, character identity, timeline, world canon, game balance, monetization, 
 - Cloudflare Workers Builds pada commit `ef4aca7` berhasil dan PR Preview tersedia di https://c5dbc069-aetherbound.danpra1991.workers.dev . Ini preview branch, bukan bukti production deployment.
 - PR #1 tetap Draft, open, dan belum merged; `main` tidak berubah. Fase 4 tetap **53%**; gate semantic PII/ref review, keputusan pemilik atas konflik lore, dan persetujuan publikasi tetap terbuka. Fase 5 tetap ditahan.
 - Validasi ini berjalan di Chromium CI; bukan uji Android fisik atau konfirmasi output speaker.
+
+
+## Audit sumber primer lanjutan — 2026-12-21
+
+- Dua ZIP sumber dibuka ulang dari Library dan dibandingkan byte-per-byte: masing-masing 179.427 byte, SHA-256 identik `91fd496492d41c1358c3dc4e14a9efb432a33a0ed1c1a5d20ec69bfc5e64f701`, 28 entri (26 Markdown, 2 DOCX). README arsip menyebut satu nama draft lama yang berbeda dari nama aktual ZIP; matrix mempertahankan nama aktual.
+- Audit episode kini mencakup 12 episode Season 1 vs 10 bab Web Novel dan 24 episode Season 2–3. Temuan baru: input Hybrid Core belum konsisten; relasi Celestial Relic/Core/Omni-Anchor belum terdefinisi; beberapa lokasi/entitas episode belum masuk inventaris; metrik DCR stability vs Neural Bridge integrity perlu dipisah; stabilitas Frame Omni-Anchor tidak menghapus risiko biologis pengguna.
+- Pemeriksaan pola pada 43/43 file teks tracked branch tidak menemukan email, private-key header, token umum, bearer credential, atau credential assignment yang cocok dengan pola diuji. Audit semantik menemukan satu keterangan profil pemilik non-gameplay yang tidak perlu di dokumen publik; sudah dihapus dari HEAD. Karena repo Public, blob historis mungkin masih menyimpan versi lama. Tidak ada nilai pribadi yang disalin ke laporan.
+- GitHub API menampilkan empat refs: `main`, `feature/combat-effects`, `refs/pull/1/head`, `refs/pull/1/merge`. Workflow memakai `fetch-depth: 0`; scanner memeriksa blob unik reachable dari refs yang tersedia di checkout. Run #354 memeriksa 528 text blobs, 0 binary/oversized skipped, 0 temuan heuristik. Ini bukan semantic PII scan seluruh riwayat.
+- Cloudflare Workers Builds pada `6fd0199` success; bot mengonfirmasi Preview Deployed: https://baaf2a7c-aetherbound.danpra1991.workers.dev . Ini Preview branch, bukan production.
+- GitHub Actions run #354 pada `6fd0199`: 63/63 smoke dan 26/26 Chromium E2E lulus (89/89). Bukan uji Android fisik atau output speaker.
+- Fase 4 diperbarui menjadi **58%** karena audit sumber primer, pemetaan Season 2–3, pemeriksaan 43 file HEAD, CI, dan Preview telah ditutup. Gerbang pemilik tetap terbuka: keputusan canon, persetujuan publikasi, keputusan rewrite riwayat untuk temuan historis, dan disposisi prototype root legacy. Fase 5 tetap ditahan.
