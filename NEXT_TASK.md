@@ -1,6 +1,7 @@
 # NEXT TASK — AETHERBOUND
 
-## Milestone terakhir — Battle Party Runtime 0.6
+## Milestone terakhir — Multi-Enemy Target Registry 0.7
+Battle runtime kini memiliki dua target dummy terdaftar. Target dapat dipilih dari HUD; serangan dan FOCUS diarahkan ke target aktif. Kemenangan baru terjadi setelah semua target dikalahkan. Hanya target terpilih yang menjalankan AI untuk saat ini.
 Party logic terhubung ke battle prototype. Runtime memakai Kaelen dan dua companion uji non-canon untuk menguji party aktif tiga anggota tanpa menetapkan karakter cerita baru.
 
 ## Implementasi tersedia
@@ -9,18 +10,19 @@ Party logic terhubung ke battle prototype. Runtime memakai Kaelen dan dua compan
 - Party aktif maksimal 3; roster logika maksimal 15 termasuk Kaelen.
 - AUTO mengikuti Kaelen lalu engage saat lawan dekat; ATTACK mengejar; DEFEND mengawal dan menyerap sebagian damage; FOCUS menyerang target valid.
 - HUD tiga slot party, HP companion, pemilih perintah, target sentuh mobile.
+- Registry multi-musuh dua target dummy, pemilih target, visual/HP target aktif, dan syarat victory seluruh musuh kalah.
 - Audio manager: master/music/ambience/SFX, mute/volume, user-gesture unlock, cue battle/eksplorasi, ambience sintetis terkelola.
 - Arena, dummy, dua companion, quest/dialog uji, dan angka tempur tetap placeholder non-canon.
 
 ## Validasi terakhir
-- GitHub Actions run `50687485575`, commit `53c00974`: **36/36 smoke tests** dan **21/21 Chromium E2E** lulus.
+- GitHub Actions run `50721182322`, commit `b2ef90f`: **38/38 smoke tests** dan **22/22 Chromium E2E** lulus.
 - E2E mencakup mobile viewport/touch emulation, D-pad, keyboard lane, attack, guard, dodge, party AI/commands, HP interception, HUD, dan reset command.
 - Chromium bukan pengganti uji Android fisik. Audio dispatch bukan bukti speaker fisik terdengar pada semua perangkat.
 - Deployment Cloudflare terbaru belum diverifikasi; jangan klaim perubahan sudah live tanpa pemeriksaan deployment.
 
 ## Prioritas berikutnya
-1. Bangun target registry multi-musuh agar FOCUS dan AI party dapat memilih target secara bermakna, tetap memakai dummy non-canon.
-2. Tambahkan sistem skill/ability dengan resource, cooldown, dan umpan balik HUD; pisahkan logika dari visual Phaser dan sertakan tes.
+1. Tambahkan sistem skill/ability dengan resource, cooldown, target rules, dan umpan balik HUD; pisahkan logika dari visual Phaser dan sertakan tes.
+2. Perluas AI multi-musuh agar target non-terpilih juga dapat bertindak dengan aturan aggro/telegraph yang jelas.
 3. Rancang pemilihan formasi/anggota aktif setelah data karakter cerita disetujui; jangan menganggap unit uji sebagai rekrutan canon.
 4. Rancang save/load dan skema data sebelum backend; progres quest saat ini hanya hidup dalam sesi browser.
 5. Lanjutkan animasi, visual, dan audio produksi mengikuti art direction serta pipeline aset yang disetujui.
