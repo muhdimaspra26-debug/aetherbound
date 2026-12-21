@@ -32,15 +32,19 @@
       ? partyState.active.filter(id => id !== "kaelen").slice(0, 2) : [];
     const allies = activeIds.map((id, index) =>
       makeCombatant(id, "ally", 220 - index * 64, 100, COMBAT_RULES.allySpeed));
-    return {
-      elapsedMs: 0,
-      result: null,
-      partyLeaderId: "kaelen",
+    const state = {
+      elapsedMs: 0, result: null, partyLeaderId: "kaelen",
       partyCommands: { ...(partyState?.commands || {}) },
       player: makeCombatant("player-dummy", "player", 300, 100, COMBAT_RULES.playerSpeed),
-      allies,
-      enemy: makeCombatant("enemy-dummy", "enemy", 660, 100, COMBAT_RULES.enemySpeed)
+      allies, selectedTargetId: "enemy-dummy",
+      enemies: [
+        makeCombatant("enemy-dummy", "enemy", 660, 100, COMBAT_RULES.enemySpeed),
+        makeCombatant("enemy-dummy-02", "enemy", 790, 100, COMBAT_RULES.enemySpeed)
+      ],
+      enemy: null
     };
+    state.enemy = state.enemies[0];
+    return state;
   }
 
   // Geometry is independent from Phaser display objects: gameplay tests use
@@ -80,8 +84,15 @@
       allies: (previous.allies || []).map(ally => ({ ...ally })),
       partyLeaderId: previous.partyLeaderId || "kaelen",
       partyCommands: { ...(previous.partyCommands || {}) },
-      enemy: { ...previous.enemy }
+      selectedTargetId: previous.selectedTargetId || previous.enemy.id,
+      enemies: (previous.enemies || [previous.enemy]).map(enemy => ({ ...enemy })),
+      enemy: null
     };
+    const selectedIndex = Math.max(0, state.enemies.findIndex(enemy => enemy.id === state.selectedTargetId));
+    if (previous.enemies && previous.enemy !== previous.enemies[selectedIndex]) {
+      state.enemies[selectedIndex] = { ...previous.enemy };
+    }
+    state.enemy = state.enemies[selectedIndex];
     for (const actor of [state.player, ...state.allies, state.enemy]) {
       actor.attackCooldown = Math.max(0, actor.attackCooldown - dt);
       actor.attackMs = Math.max(0, actor.attackMs - dt);
@@ -206,7 +217,9 @@
       }
     }
 
-    if (state.enemy.hp <= 0) state.result = "victory";
+    state.enemies[selectedIndex] = state.enemy;
+    state.enemy = state.enemies[selectedIndex];
+    if (state.enemies.every(enemy => enemy.hp <= 0)) state.result = "victory";
     else if (state.player.hp <= 0 && state.allies.every(ally => ally.hp <= 0)) state.result = "defeat";
     return state;
   }
