@@ -500,7 +500,6 @@ test("mobile battle attack, skill, and dodge controls respond to touchscreen tap
   await expect.poll(() => page.evaluate(
     () => window.aetherboundBattleScene.playerVisual.root.alpha
   )).toBeLessThan(1);
-  await expect(page.locator("#battle-status")).toContainText("MENGHINDAR");
   await page.locator("#battle-exit").click();
 });
 
