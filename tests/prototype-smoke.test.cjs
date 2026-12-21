@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const logic = require("../public/src/game-logic.js");
 const battleLogic = require("../public/src/battle-logic.js");
+const abilityConfig = require("../public/src/ability-config.js");
 const partyLogic = require("../public/src/party-logic.js");
 const battleSceneSource = fs.readFileSync("public/src/battle-scene.js", "utf8");
 
@@ -672,4 +673,37 @@ test("Arc Pulse controls and feedback are wired into the battle scene", () => {
   assert.match(battleSceneSource, /this\.skillEffect = this\.add\.circle/);
   assert.match(battleSceneSource, /frequency: 760/);
   assert.match(game, /battle-skill/);
+});
+
+test("ability registry is immutable and validates energy, cooldown, target and range", () => {
+  const ability = abilityConfig.getAbility("arc-pulse");
+  assert.equal(ability.id, "arc-pulse");
+  assert.equal(Object.isFrozen(ability), true);
+  assert.equal(abilityConfig.getAbility("missing"), null);
+  const player = { energy: 100, skillCooldownMs: 0 };
+  const target = { hp: 100 };
+  const inRange = () => true;
+  assert.equal(abilityConfig.getAbilityStatus(player, target, ability, inRange).ok, true);
+  assert.equal(abilityConfig.getAbilityStatus({ ...player, energy: 34 }, target, ability, inRange).reason, "insufficient-energy");
+  assert.equal(abilityConfig.getAbilityStatus({ ...player, skillCooldownMs: 1 }, target, ability, inRange).reason, "cooldown");
+  assert.equal(abilityConfig.getAbilityStatus(player, { hp: 0 }, ability, inRange).reason, "invalid-target");
+  assert.equal(abilityConfig.getAbilityStatus(player, target, ability, () => false).reason, "out-of-range");
+  assert.equal(abilityConfig.getAbilityStatus(player, target, null, inRange).reason, "unknown-ability");
+});
+
+test("battle logic casts registered abilities and preserves legacy Arc Pulse fields", () => {
+  let state = battleLogic.createBattleState();
+  const target = state.enemy;
+  state.player = { ...state.player, x: target.x - 120, y: target.y, facing: 1 };
+  state.enemies = state.enemies.map(enemy => enemy.id === target.id
+    ? { ...enemy, facing: -1, attackCooldown: 10000 } : enemy);
+  state.enemy = state.enemies.find(enemy => enemy.id === target.id);
+  state = battleLogic.stepBattle(state, { abilityId: "arc-pulse" }, 0);
+  assert.equal(state.enemy.hp, 62);
+  assert.equal(state.player.energy, 65);
+  assert.equal(state.player.skillCooldownMs, 3200);
+  assert.equal(state.player.abilityCooldowns["arc-pulse"], 3200);
+  const blocked = battleLogic.stepBattle(state, { abilityId: "arc-pulse" }, 0);
+  assert.equal(blocked.enemy.hp, 62);
+  assert.equal(blocked.player.energy, 65);
 });
