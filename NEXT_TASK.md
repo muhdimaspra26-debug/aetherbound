@@ -167,3 +167,10 @@ The latest recursive tree has 40 tracked file blobs. All **40/40** were scanned 
 `CROSS_SEASON_CONTINUITY_MAP.md` now records transitions between all four Seasons and continuity flags C-11–C-20, including The Great Vault vs revised Season 3 outline. No canon decisions were made.
 Run #346 passed 89/89 and scanned 501 reachable text blobs with zero heuristic findings. Current-tree scan at `a74c84f` covers 43/43 files.
 Cloudflare Workers Builds failed on this same commit (build ID `697f8c95-d9ea-4f58-ac83-481573f2ce43`); its private log is the unresolved deployment blocker.
+
+
+## Latest validation — 2026-12-21, run #347
+
+- GitHub Actions #347 passed **89/89** (63 smoke + 26 Chromium E2E).
+- Full-history heuristic scan: **507 text blobs**, 0 binary/oversized skipped, 0 findings, with `--fail-on-findings` active.
+- Cloudflare Workers Builds still failed on the latest commit (build ID `d203f79d-b8fb-4c6f-9f07-207e2757c221`). The actual private build log is required to diagnose; do not change settings based on guesswork.

@@ -162,3 +162,12 @@ The initial 32-file heuristic scan omitted four CommonJS files due to its extens
 - Lore source: 28-file archive, source matrix, Season 1 episode map, dan cross-season continuity map C-11–C-20 tersedia. Semua konflik tetap terbuka tanpa perubahan canon.
 - Cloudflare Workers Builds gagal pada commit terbaru `a74c84f`, build ID `697f8c95-d9ea-4f58-ac83-481573f2ce43`; log privat tidak tersedia dari GitHub check summary. Deployment belum terverifikasi.
 - Fase 4 estimasi **52%**. Sisa: semantic PII/ref review, owner decisions, asset provenance, Cloudflare diagnosis. PR #1 Draft, belum merge; `main` tidak berubah.
+
+
+## Status otoritatif terbaru — 2026-12-21, setelah run #347
+
+- Run #347 / ID `50763344192`: 63/63 smoke + 26/26 Chromium E2E lulus; history scan enforced memeriksa 507 text blobs, 0 skipped, 0 temuan.
+- Current-tree scan snapshot `a74c84f`: 43/43 file blobs, tanpa temuan pada pola yang diuji; history scan #347 juga mencakup perubahan dokumentasi setelah snapshot tersebut.
+- Lore: 28-file archive, source matrix, Season 1 episode map, dan cross-season continuity map C-11–C-20 tersedia; tidak ada canon yang diubah.
+- Cloudflare Workers Builds gagal pada commit terbaru `1d677ad`, build ID `d203f79d-b8fb-4c6f-9f07-207e2757c221`; log privat tidak tersedia dari GitHub. Deployment belum terverifikasi.
+- Fase 4 estimasi **52%**. Sisa: semantic PII/ref review, owner decisions, asset provenance, Cloudflare diagnosis. PR #1 Draft, belum merge; `main` tidak berubah.

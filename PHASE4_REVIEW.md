@@ -223,3 +223,11 @@ No lore, character identity, timeline, world canon, game balance, monetization, 
 - Current-tree heuristic scan at commit `a74c84f`: **43/43 tracked file blobs**, no matches on the tested pattern set.
 - Cloudflare Workers Builds also failed on commit `a74c84f`, build ID `697f8c95-d9ea-4f58-ac83-481573f2ce43`. This remains separate from passing GitHub Actions; private build logs are not included in the GitHub check summary.
 - Phase 4 estimate: **52%**. Remaining gates: semantic PII review, confirm refs included in checkout, owner decisions on source conflicts, complete asset provenance, and Cloudflare build diagnosis. No canon edits or deployment claim.
+
+
+## Latest CI and continuity checkpoint — 2026-12-21, run #347
+
+- Run #347 / ID `50763344192` on commit `1d677ad`: **63/63 smoke**, **26/26 Chromium E2E**, **0 failures**. Git-history scanner with `--fail-on-findings`: **507 text blobs scanned, 0 binary/oversized skipped, 0 findings**.
+- Current-tree heuristic scan snapshot at commit `a74c84f` covered **43/43 tracked file blobs** with no matches. Run #347's history scan includes subsequent documentation updates and the cross-season map.
+- `CROSS_SEASON_CONTINUITY_MAP.md` includes flags C-11–C-20, including The Great Vault's absence from the revised Season 3 outline.
+- Cloudflare Workers Builds failed again on commit `1d677ad`, build ID `d203f79d-b8fb-4c6f-9f07-207e2757c221`. GitHub exposes no private log content; the build blocker remains unresolved. No deployment is claimed.

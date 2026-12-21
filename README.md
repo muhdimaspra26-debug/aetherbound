@@ -34,12 +34,12 @@ The repository currently contains:
 All battle arenas, dummy characters, companion fixtures, test dialogue/quests, and combat numbers are technical placeholders, not approved canon or production assets.
 
 ## Automated validation
-Latest completed GitHub Actions run #346 (PR #1, branch head `a74c84f`):
+Latest completed GitHub Actions run #347 (PR #1, branch head `1d677ad`):
 - Node.js smoke tests: **63 passed, 0 failed**
 - Playwright Chromium browser E2E: **26 passed, 0 failed**
 - Dependency install: `npm ci` from the committed `package-lock.json` passed.
 - Phaser 3.80.1 CDN script uses a verified SHA-384 SRI hash and `crossorigin="anonymous"`.
-- Git-history audit: **501 text blobs scanned, 0 skipped, 0 heuristic findings** across nine credential pattern families.
+- Git-history audit: **507 text blobs scanned, 0 skipped, 0 heuristic findings** across nine credential pattern families.
 
 Chromium viewport/touch emulation is not a substitute for testing on a physical Android device. Audio dispatch tests do not verify audible output on every device. Cloudflare deployment must be verified separately; a GitHub commit does not automatically prove that the latest build is live.
 
@@ -76,3 +76,6 @@ Current-tree heuristic scan at commit `4ebff5b` covered 42/42 tracked file blobs
 
 
 The current-tree heuristic scan at `a74c84f` covered 43/43 tracked file blobs. Cloudflare Workers Builds failed separately on this commit (build ID `697f8c95-d9ea-4f58-ac83-481573f2ce43`); deployment remains unverified.
+
+
+`CROSS_SEASON_CONTINUITY_MAP.md` records transitions and unresolved continuity flags across all four Seasons. Run #347 passed 89/89 with 507 reachable text blobs scanned and zero heuristic findings. Cloudflare Workers Builds failed separately on this commit; deployment remains unverified.

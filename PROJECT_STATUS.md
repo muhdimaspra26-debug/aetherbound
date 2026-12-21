@@ -185,3 +185,10 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - Current-tree heuristic scan at `a74c84f`: 43/43 tracked file blobs, no matches.
 - Cloudflare Workers Builds failed on the same commit, build ID `697f8c95-d9ea-4f58-ac83-481573f2ce43`; private logs are not exposed in GitHub status. No deployment is claimed.
 - Phase 4 estimated at 52%; remaining semantic PII/ref review, owner decisions on conflicts, production asset provenance, and Cloudflare diagnosis.
+
+
+## Latest cross-season and security verification — 2026-12-21
+
+- Run #347: 63/63 smoke + 26/26 Chromium E2E passed; full-history heuristic scan 507 text blobs, 0 skipped, 0 findings.
+- Cross-season continuity map C-11–C-20 and Season 1 episode-to-chapter map are committed; no canon changes.
+- Cloudflare Workers Builds failed on commit `1d677ad` (build ID `d203f79d-b8fb-4c6f-9f07-207e2757c221`). Private logs are not visible in GitHub's check summary; deployment is not verified.
