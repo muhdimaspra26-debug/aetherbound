@@ -600,6 +600,42 @@ test("battle target selector is present and connected to scene target API", () =
 });
 
 
+test("both enemies run independent AI and the unselected enemy can strike once", () => {
+  let state = battleLogic.createBattleState();
+  state.player = { ...state.player, x: 500, y: 390 };
+  state.enemies = state.enemies.map((enemy, index) => ({
+    ...enemy, x: index === 0 ? 550 : 540, y: 390,
+    facing: -1, attackCooldown: 0, telegraphMs: 0
+  }));
+  state.enemy = state.enemies[0];
+  const initialHp = state.player.hp;
+  for (let i = 0; i < 6; i++) state = battleLogic.stepBattle(state, {}, 100);
+  assert.ok(state.enemies[0].attackCooldown > 0, "selected enemy must attack");
+  assert.ok(state.enemies[1].attackCooldown > 0, "unselected enemy must attack independently");
+  assert.equal(state.player.hp, initialHp - 2 * battleLogic.COMBAT_RULES.enemyDamage,
+    "each enemy resolves exactly one strike");
+  const hpAfterStrikes = state.player.hp;
+  for (let i = 0; i < 8; i++) state = battleLogic.stepBattle(state, {}, 100);
+  assert.equal(state.player.hp, hpAfterStrikes, "attack cooldown prevents duplicate damage");
+});
+
+test("enemy telegraphs remain independent and reset when target leaves range", () => {
+  let state = battleLogic.createBattleState();
+  state.player = { ...state.player, x: 600, y: 390 };
+  state.enemies = state.enemies.map((enemy, index) => ({
+    ...enemy, x: index === 0 ? 650 : 660, y: 390, facing: -1,
+    attackCooldown: 0, telegraphMs: 0
+  }));
+  state.enemy = state.enemies[0];
+  state = battleLogic.stepBattle(state, {}, 16);
+  assert.ok(state.enemies.every(enemy => enemy.telegraphMs > 0),
+    "both enemies should independently enter telegraph");
+  state.player = { ...state.player, x: 300 };
+  state = battleLogic.stepBattle(state, {}, 16);
+  assert.ok(state.enemies.every(enemy => enemy.telegraphMs === 0),
+    "telegraphs cancel when the player exits attack range");
+});
+
 test("Arc Pulse consumes energy, damages selected target, and enforces cooldown", () => {
   let state = battleLogic.createBattleState();
   state.player = { ...state.player, x: 540, y: state.enemy.y, facing: 1 };
