@@ -122,3 +122,13 @@ The initial 32-file heuristic scan omitted four CommonJS files due to its extens
 - Current-tree pattern scan: 36/36 tracked file blobs. Exact-path history checks: 22 nama risiko, tanpa matching commits.
 - Sisa Fase 4: semantic PII review, konfirmasi ref coverage, lore-source traceability, audit lisensi/provenance aset produksi mendatang, dan verifikasi deployment Cloudflare.
 - Estimasi progres Fase 4: **45%**. Fase 5 belum dimulai; canon dan file legacy tidak diubah.
+
+
+## Status otoritatif terbaru — 2026-12-21, setelah run #336
+
+- Fase 3 selesai pada branch fitur; PR #1 masih Draft, belum merge; `main` tidak berubah.
+- Run #336 / ID `50759608021`: **467/467 text blobs** pada refs checkout diperiksa, 0 binary/oversized skipped, 0 heuristic findings; smoke 63/63 dan Chromium E2E 26/26 lulus.
+- Current-tree scan terbaru mencakup **40/40 tracked file blobs** tanpa temuan pada pola yang diuji.
+- Lockfile committed dan workflow memakai `npm ci`; Phaser 3.80.1 memakai SHA-384 SRI; third-party notices sudah ditambahkan.
+- Run #337 memvalidasi mode `--fail-on-findings`. Semantic PII review, konfirmasi cakupan refs, lore-source traceability, lisensi/provenance aset produksi, dan Cloudflare deployment masih terbuka.
+- Estimasi Fase 4: **47%**. Fase 5 belum dimulai; canon dan file legacy tidak diubah.

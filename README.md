@@ -34,11 +34,12 @@ The repository currently contains:
 All battle arenas, dummy characters, companion fixtures, test dialogue/quests, and combat numbers are technical placeholders, not approved canon or production assets.
 
 ## Automated validation
-Latest completed GitHub Actions run #332 (PR #1, branch head `b4ddbbd`):
+Latest completed GitHub Actions run #336 (PR #1, branch head `a600d6a`):
 - Node.js smoke tests: **63 passed, 0 failed**
 - Playwright Chromium browser E2E: **26 passed, 0 failed**
 - Dependency install: `npm ci` from the committed `package-lock.json` passed.
-- Phaser 3.80.1 CDN script now uses a verified SHA-384 SRI hash and `crossorigin="anonymous"`; Chromium E2E passed after this change.
+- Phaser 3.80.1 CDN script uses a verified SHA-384 SRI hash and `crossorigin="anonymous"`.
+- Git-history audit: **467 text blobs scanned, 0 skipped, 0 heuristic findings** across nine credential pattern families.
 
 Chromium viewport/touch emulation is not a substitute for testing on a physical Android device. Audio dispatch tests do not verify audible output on every device. Cloudflare deployment must be verified separately; a GitHub commit does not automatically prove that the latest build is live.
 

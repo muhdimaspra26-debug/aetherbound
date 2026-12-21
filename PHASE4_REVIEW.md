@@ -168,3 +168,12 @@ No lore, character identity, timeline, world canon, game balance, monetization, 
 - The CI command now uses `--fail-on-findings`, so future matching credentials fail the audit step while the report artifact remains available for review.
 - This closes the first heuristic secret-pattern pass over the 467 blobs reachable in this workflow checkout. It is **not** semantic PII review, cannot recognize every token format, skips binary/oversized blobs, and only covers refs fetched into the checkout. Confirm the exact ref set in the completed workflow logs before treating every repository ref as included.
 - Separate exact-path history checks across `main` and `feature/combat-effects` covered 22 high-risk filenames and found no matching commits. These path checks do not replace content scanning.
+
+
+## Current-tree scan inventory update — 2026-12-21
+
+- The recursive tree at commit `ed38d9c` contains 47 entries: 7 directories and **40 tracked file blobs**.
+- Re-ran the current-tree heuristic scan against all **40/40** file blobs, including the newly added lockfile, third-party notices, and history-scanner script. No matches were found for the tested private-key, GitHub/AWS/Google/Slack/Stripe token, credential-assignment, and credential-URL patterns.
+- This supersedes the earlier 36/36 current-tree count for the previous commit; the historical 36-file result remains accurate for its original snapshot.
+- Run #336 / ID `50759608021` completed successfully: history scan **467 text blobs, 0 skipped, 0 findings**, 63/63 smoke tests, and 26/26 Chromium E2E (89/89).
+- Run #337 is validating the new `--fail-on-findings` enforcement. The #336 scan itself was report-only; it is evidence of a clean scan, while #337 will verify the enforcement wiring.

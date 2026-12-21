@@ -120,7 +120,12 @@ A follow-up reconciled the recursive tree inventory. The first pass covered 32 t
 
 ## Status otoritatif terbaru — 2026-12-21
 
-- Run #336 history audit: 467 unique text blobs scanned, 0 binary/oversized skipped, 0 findings across 9 credential pattern families.
+- Run #336 history audit: 467 unique text blobs scanned, 0 binary/oversized skipped, 0 findings across 9 credential pattern families; run #336 also passed 63 smoke + 26 Chromium E2E.
 - The scanner is part of CI, checks reachable Git blobs from fetched refs, and fails on future pattern matches. Semantic PII review and exhaustive ref confirmation remain open.
 - Dependency lockfile, `npm ci`, Phaser SRI, and current third-party notices are implemented.
 - Remaining Phase 4 priorities: semantic PII review, lore-source matrix, production asset provenance/license review, and independent Cloudflare deployment verification.
+
+
+## Current-tree scan refresh — 2026-12-21
+
+The latest recursive tree has 40 tracked file blobs. All **40/40** were scanned for the current heuristic secret patterns with no matches. Earlier 36/36 coverage applied to an older snapshot and is superseded by this count.

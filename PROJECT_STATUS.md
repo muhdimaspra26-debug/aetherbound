@@ -152,3 +152,11 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - Git-history scan run #336 examined 467/467 reachable text blobs, skipped no binary or oversized blobs, and found zero matches across nine common credential pattern families. The scanner is now part of CI with fail-on-findings enabled.
 - Current-tree scan covers 36/36 tracked file blobs. Exact-path history checks cover 22 selected high-risk filenames.
 - Remaining: semantic PII review, confirm all refs included, lore-source traceability, production asset provenance, and independent Cloudflare deployment verification. No canon changes or legacy-file deletions.
+
+
+## Current-tree and Git-history security verification — 2026-12-21
+
+- Run #336: history scan 467 text blobs, no binary/oversized skips, zero heuristic findings; 63/63 smoke and 26/26 Chromium E2E passed.
+- Current-tree scan refreshed at commit `ed38d9c`: **40/40 tracked file blobs** scanned, zero matches for tested patterns.
+- Workflow now fetches full history and stores a security audit artifact; the next run validates fail-on-findings enforcement.
+- Remaining Phase 4 risks: semantic PII review, confirming every intended ref is included, lore-source traceability, production asset license/provenance, and Cloudflare deployment verification.
