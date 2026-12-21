@@ -1,4 +1,5 @@
 (function (root) {
+  const ABILITIES = root.AetherboundAbilities || (typeof require === "function" ? require("./ability-config.js") : null);
   const BATTLE_BOUNDS = Object.freeze({ minX: 64, maxX: 896, minY: 350, maxY: 430, groundY: 390 });
   const COMBAT_RULES = Object.freeze({
     playerSpeed: 220,
@@ -52,6 +53,7 @@
     state.player.energy = COMBAT_RULES.maxEnergy;
     state.player.maxEnergy = COMBAT_RULES.maxEnergy;
     state.player.skillCooldownMs = 0;
+    state.player.abilityCooldowns = { "arc-pulse": 0 };
     state.enemy = state.enemies[0];
     return state;
   }
@@ -93,7 +95,9 @@
         energy: Math.min(COMBAT_RULES.maxEnergy,
           (previous.player.energy ?? COMBAT_RULES.maxEnergy) +
           COMBAT_RULES.energyRegenPerSecond * dt / 1000),
-        skillCooldownMs: Math.max(0, (previous.player.skillCooldownMs || 0) - dt)
+        skillCooldownMs: Math.max(0, (previous.player.skillCooldownMs || 0) - dt),
+        abilityCooldowns: Object.fromEntries(Object.entries(previous.player.abilityCooldowns || {})
+          .map(([id, value]) => [id, Math.max(0, value - dt)]))
       },
       allies: (previous.allies || []).map(ally => ({ ...ally })),
       partyLeaderId: previous.partyLeaderId || "kaelen",
@@ -115,6 +119,7 @@
       actor.dodgeCooldown = Math.max(0, actor.dodgeCooldown - dt);
     }
     state.player.dodgeMs = Math.max(0, state.player.dodgeMs - dt);
+    state.player.skillCooldownMs = state.player.abilityCooldowns?.["arc-pulse"] ?? state.player.skillCooldownMs;
 
     const direction = input.moveX < 0 || input.move < 0 ? -1 : input.moveX > 0 || input.move > 0 ? 1 : 0;
     const laneDirection = input.moveY < 0 ? -1 : input.moveY > 0 ? 1 : 0;
@@ -135,15 +140,20 @@
       state.player.dodgeCooldown = COMBAT_RULES.playerDodgeCooldownMs;
     }
 
-    if (input.skill && state.player.skillCooldownMs <= 0 &&
-        state.player.energy >= COMBAT_RULES.skillCost &&
-        state.enemy.hp > 0 &&
-        inFrontAndRange(state.player, state.enemy, COMBAT_RULES.skillRange)) {
-      state.player.energy -= COMBAT_RULES.skillCost;
-      state.player.skillCooldownMs = COMBAT_RULES.skillCooldownMs;
-      state.player.attackMs = 280;
-      state.enemy.hp = Math.max(0, state.enemy.hp - COMBAT_RULES.skillDamage);
-      state.enemy.hitFlash = 240;
+    const abilityId = input.abilityId || (input.skill ? "arc-pulse" : null);
+    const ability = abilityId ? ABILITIES?.getAbility(abilityId) : null;
+    if (ability) {
+      const abilityStatus = ABILITIES.getAbilityStatus(state.player, state.enemy, ability,
+        () => inFrontAndRange(state.player, state.enemy, ability.range));
+      if (abilityStatus.ok) {
+        state.player.energy -= ability.cost;
+        state.player.abilityCooldowns = { ...(state.player.abilityCooldowns || {}),
+          [ability.id]: ability.cooldownMs };
+        if (ability.id === "arc-pulse") state.player.skillCooldownMs = ability.cooldownMs;
+        state.player.attackMs = ability.effectDurationMs;
+        state.enemy.hp = Math.max(0, state.enemy.hp - ability.damage);
+        state.enemy.hitFlash = 240;
+      }
     }
 
     if ((input.attack || (leaderFocusValid && ["ATTACK", "FOCUS"].includes(leaderCommand.type))) && state.player.attackCooldown <= 0) {
