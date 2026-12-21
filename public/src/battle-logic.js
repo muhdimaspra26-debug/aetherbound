@@ -135,6 +135,10 @@
       state.enemies[selectedIndex] = { ...previous.enemy };
     }
     state.enemy = state.enemies[selectedIndex];
+    const setSelectedEnemy = actor => {
+      state.enemy = actor;
+      state.enemies[selectedIndex] = actor;
+    };
     for (const actor of [state.player, ...state.allies, ...state.enemies]) {
       actor.attackCooldown = Math.max(0, actor.attackCooldown - dt);
       actor.attackMs = Math.max(0, actor.attackMs - dt);
@@ -175,7 +179,7 @@
           [ability.id]: ability.cooldownMs };
         if (ability.id === "arc-pulse") state.player.skillCooldownMs = ability.cooldownMs;
         state.player.attackMs = ability.effectDurationMs;
-        state.enemy = COMBAT_ACTIONS.resolveDamage(state.enemy, ability.damage, 240).actor;
+        setSelectedEnemy(COMBAT_ACTIONS.resolveDamage(state.enemy, ability.damage, 240).actor);
       }
     }
 
@@ -183,7 +187,7 @@
       state.player.attackCooldown = COMBAT_RULES.playerCooldownMs;
       state.player.attackMs = 190;
       if (inFrontAndRange(state.player, state.enemy, COMBAT_RULES.playerRange)) {
-        state.enemy = COMBAT_ACTIONS.resolveDamage(state.enemy, COMBAT_RULES.playerDamage, 150).actor;
+        setSelectedEnemy(COMBAT_ACTIONS.resolveDamage(state.enemy, COMBAT_RULES.playerDamage, 150).actor);
       }
     }
 
@@ -229,7 +233,7 @@
         ally.attackCooldown = COMBAT_RULES.allyCooldownMs;
         ally.attackMs = 180;
         if (inFrontAndRange(ally, state.enemy, COMBAT_RULES.allyRange)) {
-          state.enemy = COMBAT_ACTIONS.resolveDamage(state.enemy, COMBAT_RULES.allyDamage, 150).actor;
+          setSelectedEnemy(COMBAT_ACTIONS.resolveDamage(state.enemy, COMBAT_RULES.allyDamage, 150).actor);
         }
       }
       ally.x = Math.max(BATTLE_BOUNDS.minX, Math.min(BATTLE_BOUNDS.maxX, ally.x));
