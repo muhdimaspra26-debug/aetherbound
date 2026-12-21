@@ -52,3 +52,12 @@
 ## Approval boundary
 
 No lore, character identity, timeline, world canon, game balance, monetization, public/private visibility, or legacy-file deletion decision is made by this review. Any such decision requires owner approval.
+
+
+## CI hardening verification — 2026-12-21
+
+- Run #316 / ID `50752400761`, commit `4927d8203149a561e73f5bfb83c86676d8a654b3`: **63/63 smoke tests** and **26/26 Chromium E2E tests** passed; 0 test failures.
+- The E2E suite exercised exploration movement/collision/dialogue, responsive and touch controls, audio-manager state and failure handling, battle launch/return, guard, dodge, visible attack/guard poses, target switching, enemy telegraphs/aggro, multi-member party behavior, and Arc Pulse.
+- Workflow hardening (read-only `contents`, pinned action SHAs, 25-minute timeout) is now CI-verified.
+- Non-blocking CI observations: Playwright's configured `test-results/` directory contained no files after the successful run, so no diagnostic artifact was uploaded; Node emitted a `punycode` deprecation notice; GitHub runner warned the pinned actions target Node.js 20 and are being forced to Node.js 24. Review reporter configuration and update action runtime versions in a later maintenance pass.
+- These results establish Chromium CI behavior only; they do not establish physical Android behavior, speaker output, or Cloudflare deployment.
