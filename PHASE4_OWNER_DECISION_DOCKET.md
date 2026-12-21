@@ -20,11 +20,11 @@ Status: prepared for owner review. This is a decision aid, not a canon change. R
 | D-14 / C-24, C-25 | Define DCR and Omni-Anchor metric boundaries. | Neural Bridge permanent damage vs 100% DCR stability; Frame stability vs host biological strain. | Separate system stability, neural integrity, thermal load, and biological risk; identify narrative-only values. |
 | D-15 | Decide whether to rewrite public Git history to remove an unnecessary owner-profile note from historical `AI_HANDOVER.md` blobs. | Current HEAD sanitized; repository is Public and historical commits may retain earlier text. | Do not rewrite without explicit authorization; if approved, coordinate history rewrite and PR ref update, and consider existing clones/forks. |
 | D-16 | Decide disposition of root legacy prototype `index.html`, `src/`, and `style.css`. | Wrangler/test runtime uses `public/`; root files are not active runtime but remain public. | Keep untouched until owner chooses archive/delete. |
-| D-17 | Confirm owner approval for repository-publication scope. | Repository already Public; current content and reachable history are accessible. | Review public source/document inventory and approve intended public material; visibility change cannot retract existing copies. |
+| D-17 | Confirm publication scope and document the repository visibility decision. | Repository is already Public; current content and reachable history are accessible. | **Visibility decision approved by owner: keep the repository Public.** Separate semantic review of which source/documents are appropriate for public distribution remains an audit task; this is not a request to change visibility. |
 
 ## Approval procedure
 
-Approve all suggested defaults only if every item is acceptable; otherwise identify D-IDs and provide alternatives. No canon, source manuscript, legacy deletion, or Git history rewrite will occur until explicit approval.
+Approve suggested defaults only where explicitly acceptable; otherwise identify D-IDs and provide alternatives. D-17 is partially resolved: the owner explicitly confirmed the repository must remain Public. This does not approve canon changes, historical Git rewrites, or deletion of legacy files. No such changes will occur without separate explicit approval.
 
 ## Work already completed
 
@@ -37,3 +37,13 @@ Approve all suggested defaults only if every item is acceptable; otherwise ident
 ## Validation refresh — 2026-12-21
 
 Latest branch head `845c6b4`, GitHub Actions run #356: 63/63 smoke + 26/26 Chromium E2E passed; history heuristic scan 537 reachable text blobs, 0 skipped, 0 findings. Cloudflare PR Preview deployed: https://8927ad2d-aetherbound.danpra1991.workers.dev . PR #1 remains Draft/open/unmerged. These checks do not resolve owner decisions D-01–D-17.
+
+
+## Validation refresh — 2026-12-21, head `db12973`
+
+- GitHub Actions run #363 / ID `50849954712`: **success**; smoke **63/63**, Chromium Playwright E2E **27/27**, total **90/90**.
+- E2E now includes a dedicated touchscreen battle test for Attack, Skill, and Dodge, in addition to mobile D-pad and held Guard coverage. This is Chromium touchscreen emulation, not a physical Android device test.
+- Reachable Git-history heuristic scan: **549 text blobs**, 0 binary skipped, 0 oversized skipped, 0 findings across nine credential-pattern families. This is not semantic PII review.
+- Cloudflare Preview for `db12973` is Deployed: https://74d36649-aetherbound.danpra1991.workers.dev . Preview is not production deployment.
+- PR #1 remains Draft/open/unmerged; `main` remains unchanged.
+- D-17 visibility decision is approved as Public; content-scope semantic review remains open. D-01–D-14 canon/design decisions, D-15 history rewrite, and D-16 legacy prototype disposition remain unapproved.
