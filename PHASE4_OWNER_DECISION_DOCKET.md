@@ -32,3 +32,8 @@ Approve all suggested defaults only if every item is acceptable; otherwise ident
 - Current tracked-file pattern and semantic review performed; one non-gameplay owner-profile note removed from current handover. Historical copy may remain until D-15 is resolved.
 - Lockfile, third-party notices, immutable CI pins, reachable-history heuristic scanner, and Phaser SRI are in place.
 - Latest validated branch head before this docket: `6fd0199`; 63 smoke + 26 Chromium E2E passed; 528 reachable text blobs scanned with zero heuristic findings; Cloudflare PR Preview deployed.
+
+
+## Validation refresh — 2026-12-21
+
+Latest branch head `845c6b4`, GitHub Actions run #356: 63/63 smoke + 26/26 Chromium E2E passed; history heuristic scan 537 reachable text blobs, 0 skipped, 0 findings. Cloudflare PR Preview deployed: https://8927ad2d-aetherbound.danpra1991.workers.dev . PR #1 remains Draft/open/unmerged. These checks do not resolve owner decisions D-01–D-17.
