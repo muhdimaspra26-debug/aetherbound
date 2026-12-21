@@ -129,3 +129,14 @@ A follow-up reconciled the recursive tree inventory. The first pass covered 32 t
 ## Current-tree scan refresh — 2026-12-21
 
 The latest recursive tree has 40 tracked file blobs. All **40/40** were scanned for the current heuristic secret patterns with no matches. Earlier 36/36 coverage applied to an older snapshot and is superseded by this count.
+
+
+## Status otoritatif — 2026-12-21, setelah validasi arsip lore
+
+- PR #1 tetap Draft, belum merged; branch `feature/combat-effects` menuju `main`. Tidak ada perubahan ke `main`.
+- Run #339 / ID `50760647137` pada commit `5dea43a` selesai **success**: history audit, `npm ci`, 63/63 smoke tests, dan 26/26 Chromium E2E tests lulus (89/89).
+- Run #340 / ID `50761125689` dan #341 / ID `50761172731` memvalidasi dua pembaruan dokumentasi Fase 4; keduanya masih berjalan pada pemeriksaan terakhir. Jangan tandai hasilnya selesai sebelum status Actions menjadi completed/success.
+- Arsip sumber asli telah dibuka ulang dan hash SHA-256 cocok; 28 entri (26 Markdown, 2 DOCX) terverifikasi. `LORE_SOURCE_MATRIX.md` kini mencatat koreksi nama satu file arsip dan perbedaan istilah The Hard Reset / Hard Reboot sebagaimana tertulis pada sumber.
+- Fase 4 diperkirakan **49%**. Masih terbuka: episode-to-chapter map Season 1, kronologi lintas Season, review lengkap Season 2/3, glossary Core, semantic PII review, konfirmasi cakupan ref Git, dan verifikasi build/deployment Cloudflare.
+- Check `Workers Builds: aetherbound` masih tercatat gagal pada commit `5dea43a`, terpisah dari GitHub Actions yang lulus. Pengaturan build CI Cloudflare disimpan di Workers Builds, bukan di `wrangler.jsonc`; log penyebab spesifik belum tersedia melalui akses GitHub. Jangan mengubah konfigurasi atau mengklaim deployment berhasil berdasarkan dugaan.
+- Fase 5 tetap ditahan sampai review Fase 4 diterima. Tidak ada perubahan lore/canon, tidak ada penghapusan file legacy, dan tidak ada merge.
