@@ -442,7 +442,7 @@ test("mobile battle attack, skill, and dodge controls respond to touchscreen tap
     scene.setPartyCommand("test-ally-02", "DEFEND");
     const targetId = scene.state.selectedTargetId;
     scene.state.player = {
-      ...scene.state.player, x: 300, y: 390, facing: 1,
+      ...scene.state.player, x: 360, y: 390, facing: 1,
       hp: 100, energy: 100, attackCooldown: 0, skillCooldownMs: 0
     };
     scene.state.enemies = scene.state.enemies.map(enemy => ({
