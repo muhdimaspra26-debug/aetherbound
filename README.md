@@ -54,7 +54,7 @@ Chromium viewport/touch emulation is not a substitute for testing on a physical 
 4. Maintain milestone backups.
 5. Do not change canon without approval.
 
-See `PROJECT_STATUS.md`, `NEXT_TASK.md`, and `AI_HANDOVER.md` for current progress and continuation instructions.
+See `PROJECT_STATUS.md`, `NEXT_TASK.md`, `AI_HANDOVER.md`, and `THIRD_PARTY_NOTICES.md` for current progress, continuation instructions, and dependency notices.
 
 
 ## Development status

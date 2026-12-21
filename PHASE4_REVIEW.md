@@ -149,3 +149,11 @@ No lore, character identity, timeline, world canon, game balance, monetization, 
 - Phaser's official v3.80.1 release page documents the version and both supported CDN URLs; MDN describes SRI as browser-side verification of externally loaded resources. Sources: Phaser release page and MDN Subresource Integrity.
 - Supplementary exact-path history queries were expanded to 22 names across both `main` and `feature/combat-effects`: `.env`, `.env.local`, `.env.production`, `.npmrc`, `id_rsa`, `id_ed25519`, `credentials.json`, `secrets.json`, `service-account.json`, `wrangler.toml`, `.dev.vars`, `authorized_keys`, `known_hosts`, `serviceAccountKey.json`, `firebase-adminsdk.json`, `oauth.json`, `token.txt`, `secret.txt`, `private.pem`, `server.pem`, `backup.sql`, and `dump.sql`. No matching commits were returned for these paths. `wrangler.jsonc` has one expected configuration commit. This remains a filename/path-history check, not a full scan of all historical file contents or renamed blobs.
 - The current-tree heuristic pattern scan still covers 36/36 tracked files. Full historical content/PII review, original lore-source traceability, complete asset provenance, and Cloudflare deployment verification remain open.
+
+
+## Third-party dependency license inventory — 2026-12-21
+
+- Added `THIRD_PARTY_NOTICES.md` covering the runtime Phaser 3.80.1 MIT license and all packages in the committed npm lockfile: Playwright packages 1.56.1 (Apache-2.0) and optional Darwin-only fsevents 2.3.2 (MIT).
+- Verified the upstream Phaser `LICENSE.md` at tag `v3.80.1`, the Playwright `LICENSE` at tag `v1.56.1`, and fsevents `LICENSE` at tag `v2.3.2`. The Phaser MIT notice is included in the repository notice file. Playwright tooling is development-only and not served from Wrangler's `public/` asset directory.
+- Phaser CDN source is pinned with SHA-384 SRI; run #332 passed 63 smoke and 26 Chromium E2E tests after the change.
+- This closes the current framework/test-tool license inventory only. Future production images, fonts, music, sound effects, and plugins still require provenance/license approval before addition.
