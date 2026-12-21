@@ -669,6 +669,39 @@ test("battle can switch targets and victory requires every enemy to be defeated"
 });
 
 
+test("both enemies telegraph and attack independently during browser battle", async ({ page }) => {
+  await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
+  const result = await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.setPartyCommand("test-ally-01", "DEFEND");
+    scene.setPartyCommand("test-ally-02", "DEFEND");
+    scene.state.player = { ...scene.state.player, x: 500, y: 390 };
+    scene.state.allies = scene.state.allies.map(ally => ({ ...ally, hp: 0 }));
+    scene.state.enemies = scene.state.enemies.map((enemy, index) => ({
+      ...enemy, x: index === 0 ? 550 : 540, y: 390,
+      facing: -1, attackCooldown: 0, telegraphMs: 0
+    }));
+    scene.state.enemy = scene.state.enemies[0];
+    scene.scene.pause();
+    let state = scene.state;
+    for (let i = 0; i < 6; i++) state = scene.logic.stepBattle(state, {}, 100);
+    scene.state = state;
+    return {
+      cooldowns: state.enemies.map(enemy => enemy.attackCooldown),
+      telegraphs: scene.telegraphLabels.length,
+      hp: state.player.hp,
+      enemies: state.enemies.length
+    };
+  });
+  expect(result.enemies).toBe(2);
+  expect(result.telegraphs).toBe(2);
+  expect(result.cooldowns.every(value => value > 0)).toBe(true);
+  expect(result.hp).toBe(82);
+  await page.locator("#battle-exit").click();
+});
+
+
 test("Arc Pulse skill consumes energy, damages selected target, and enters cooldown", async ({ page }) => {
   await page.locator("#battle-launch").click();
   await waitForBattleScene(page);
