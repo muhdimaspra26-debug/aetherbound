@@ -12,7 +12,7 @@
 | Lore source precedence | `LORE_DATABASE.md` and its source inventory | Existing summary indexes a 28-file archive and records precedence; conflicts remain open | Reconcile against original source files and verify exact versions before any canon decision |
 | Lore continuity | Season outlines, web novel summary, character/system summaries | Open conflicts: The Fracture cause, Core taxonomy, Season 1 outline vs novel coverage, The Sovereign naming/scale, Kaelen ending terminology, Void Cult status | Keep unresolved; create source-by-source evidence map |
 | Game design | `GAME_DESIGN.md`, `README.md`, `VISUAL_AUDIO_PRODUCTION_PLAN.md` | Baseline says 3 active party, 15 roster, no character gacha, equipment gacha plus other acquisition; detailed formulas/economy/jobs remain undecided | Compare every implemented system against approved baseline; label prototype-only mechanics |
-| Engineering | `public/src/`, `tests/`, `package.json`, workflow | Combat actions/events/feedback separated; run #320 passed 63 smoke + 26 Chromium E2E on commit b6c11de | Review scene boundaries, error paths, input/state transitions, dependency reproducibility |
+| Engineering | `public/src/`, `tests/`, `package.json`, workflow | Combat actions/events/feedback separated; runs #320–#322 passed 63 smoke + 26 Chromium E2E each; #322 validates current PR head 09c0f07 | Review scene boundaries, error paths, input/state transitions, dependency reproducibility |
 | Runtime/data | `ability-config.js`, party/enemy state, world config | Many runtime IDs and numeric values are test fixtures; no production save schema | Inventory IDs, ownership, placeholder/canon state, persistence needs |
 | Asset pipeline | `ASSET_PIPELINE_SPEC.md`, `VISUAL_AUDIO_PRODUCTION_PLAN.md`, runtime tree | Production asset manifest/source/license evidence not yet present in runtime tree | Inventory all external fonts/audio/images and provenance before shipping |
 | Repository/publication | GitHub repo metadata, recursive tree, workflow, commit listing | Repo is Public. Root-level legacy `src/`, `style.css`, and `index.html` coexist with active `public/` runtime. Stale `AI_HANDOVER.md.` contents have been retired into an archive notice | Keep legacy prototype untouched until references/build usage are confirmed; scan current contents and full Git history for secrets/PII |
@@ -24,9 +24,9 @@
 - GitHub repository API returned `private=false` and `visibility=public`; old documents claiming Private are stale.
 - Recursive tree inspection of the PR head was not truncated. It includes `public/` runtime, root-level legacy `src/` and `style.css`, `AI_HANDOVER.md`, and an archive notice at `AI_HANDOVER.md.`.
 - A sample of the first 200 commit records spans at least two pages of history. Full historical secret/PII scan has **not** been completed.
-- Workflow hardening was verified by runs #316, #317, and #320: read-only `contents`, SHA-pinned actions, and a 25-minute timeout. Run #320 successfully executed checkout v5, setup-node v5, and upload-artifact v6, whose metadata declares Node.js 24 runtimes.
+- Workflow hardening was verified by runs #316, #317, #320, #321, and #322: read-only `contents`, SHA-pinned actions, and a 25-minute timeout. Run #320 successfully executed checkout v5, setup-node v5, and upload-artifact v6, whose metadata declares Node.js 24 runtimes.
 - `package.json` declares Playwright 1.56.1 as a development dependency. No lockfile was found at inspected HEAD.
-- PR #1 run #316 (commit `4927d82`), run #317 (commit `4a6299a`), run #319 (commit `c64046b`), and run #320 (commit `b6c11de`) each passed **63/63 smoke tests** and **26/26 Chromium E2E tests**.
+- PR #1 run #316 (commit `4927d82`), run #317 (commit `4a6299a`), run #319 (commit `c64046b`), run #320 (commit `b6c11de`), run #321 (merge-test commit `2817654` for branch commit `078ad13`), and run #322 (merge-test commit for branch head `09c0f07`) each passed **63/63 smoke tests** and **26/26 Chromium E2E tests**.
 - Attempted lockfile generation in the available shell, but package registry access timed out. No incomplete or fabricated lockfile was committed.
 
 ## Open risks / gates
@@ -38,7 +38,7 @@
 - [ ] Decide whether root-level `src/`, `style.css`, and `index.html` are obsolete; do not delete until references/build usage are confirmed.
 - [ ] Generate and commit a dependency lockfile; verify CI using `npm ci`.
 - [x] Add explicit least-privilege workflow permissions and pin third-party actions to exact SHAs; verified in runs #316 and #317.
-- [x] Upgrade action runtimes to Node.js 24 using immutable action SHAs; verified in run #320.
+- [x] Upgrade action runtimes to Node.js 24 using immutable action SHAs; verified in runs #320–#322.
 - [ ] Audit licenses/provenance for Phaser CDN, fonts, audio, images, plugins, and any future assets.
 - [ ] Verify Cloudflare deployment state independently from CI.
 - [ ] Complete lore and game-design traceability matrix and preserve unresolved conflicts for owner decisions.
@@ -91,3 +91,12 @@ No lore, character identity, timeline, world canon, game balance, monetization, 
 - The diagnostics upload step completed successfully but found no files in `test-results/`; with the list reporter and traces retained on failure, this is expected after a fully passing run.
 - This verifies GitHub Actions on Chromium only. It does not establish physical Android behavior, audible speaker output, or Cloudflare deployment.
 - No lore/canon changes were made. Full Git-history security scan, reproducible dependency lockfile, asset provenance/integrity, source-lore reconciliation, and deployment verification remain open.
+
+
+## CI verification — runs #321 and #322 — 2026-12-21
+
+- Run #321 / ID `50755087481`: completed successfully. The merge-test checkout was commit `28176547`, representing PR head `078ad13` merged with the unchanged `main` base. Logs confirm **63/63 smoke tests** and **26/26 Chromium E2E tests** passed.
+- Run #322 / ID `50755154428`: completed successfully for current PR head `09c0f07de35bdea0a02d2b74c65a8615d037617f`. Logs confirm **63/63 smoke tests** and **26/26 Chromium E2E tests** passed.
+- Both runs exercised the Node.js 24 action-runtime pins and the complete exploration/combat browser suite. No test failures were reported.
+- These are PR merge-queue simulation checks on GitHub-hosted Chromium, not a deployment and not a physical Android or speaker-output test.
+- PR head is 16 commits ahead of `main`, with no commits behind; the PR remains Draft and `main` remains unchanged.
