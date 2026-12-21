@@ -229,3 +229,13 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - Pemeriksaan pola 43/43 file tracked tidak menemukan email/credential yang cocok. Satu keterangan profil pemilik non-gameplay di handover dihapus dari HEAD; blob historis mungkin masih menyimpan versi sebelumnya.
 - Run #354 pada `6fd0199`: 63/63 smoke + 26/26 Chromium E2E; history scan 528 text blobs, 0 skipped, 0 temuan heuristik. Cloudflare Preview deployed: https://baaf2a7c-aetherbound.danpra1991.workers.dev .
 - PR #1 tetap Draft, belum merged; `main` tidak berubah. Fase 5 tetap ditahan sampai owner decision docket dan risiko publikasi diselesaikan.
+
+
+## Checkpoint otoritatif terbaru — 2026-12-21, commit 845c6b4
+
+- GitHub Actions run #356 / ID `50778339510`: **success**. Smoke tests **63/63**, Chromium Playwright E2E **26/26**, total **89/89** lulus; 0 smoke test gagal dan 0 dilewati.
+- History heuristic scan: **537 text blobs**, 0 binary/oversized skipped, 0 temuan pada sembilan keluarga pola credential. Ini bukan semantic PII review dan hanya mencakup blob yang reachable dari refs checkout.
+- Cloudflare Workers Builds untuk head ini sukses; PR Preview terkonfirmasi Deployed: https://8927ad2d-aetherbound.danpra1991.workers.dev . Preview bukan production deployment.
+- PR #1 tetap Draft, open, belum merged; branch `feature/combat-effects` berjarak 51 commit di depan dan 0 di belakang `main`. `main` tidak berubah.
+- Fase 4 tetap **58%**. Owner decisions D-01–D-17 belum disetujui; tidak ada canon, legacy file, atau Git history yang diubah tanpa persetujuan. Fase 5 tetap ditahan.
+- Batas validasi: Chromium CI bukan uji Android fisik; dispatch/state audio bukan bukti keluaran speaker; Preview bukan production deployment.
