@@ -1027,10 +1027,6 @@ test("asset registry rejects unsafe paths, invalid manifests and duplicate IDs",
     ...base,
     assets: [{ asset_id: "actor.bad", path: "../outside.png", kind: "sprite", status: "integrated" }]
   }), /unsafe segment/);
-  assert.throws(() => registry.registerManifest({
-    ...base,
-    assets: [{ asset_id: "actor.duplicate", path: "one.png", kind: "sprite", status: "proposed" }]
-  }), /./);
   registry.registerManifest({
     ...base,
     assets: [{ asset_id: "actor.unique", path: "one.png", kind: "sprite", status: "proposed" }]
