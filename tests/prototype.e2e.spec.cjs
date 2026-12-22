@@ -1071,8 +1071,13 @@ test("enemy damage to a companion displays a floating damage number over that al
     const addText = scene.add.text.bind(scene.add);
     scene.__allyDamageLabels = [];
     scene.add.text = (x, y, value, style) => {
-      if (String(value).startsWith("-")) scene.__allyDamageLabels.push(String(value));
-      return addText(x, y, value, style);
+      const label = addText(x, y, value, style);
+      if (String(value).startsWith("-")) {
+        scene.__allyDamageLabels.push({
+          text: String(value), color: style.color, x, y
+        });
+      }
+      return label;
     };
     scene.scene.pause();
     const previous = scene.state;
@@ -1092,6 +1097,6 @@ test("enemy damage to a companion displays a floating damage number over that al
   });
   await expect.poll(() => page.evaluate(() =>
     window.aetherboundBattleScene.__allyDamageLabels
-  )).toContain("-9");
+  )).toContainEqual({ text: "-9", color: "#ffd58a", x: 320, y: 298 });
   await page.locator("#battle-exit").click();
 });
