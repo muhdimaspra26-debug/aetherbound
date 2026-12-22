@@ -93,7 +93,7 @@
       const comboIndex = (previous.player.comboTimer || 0) > 0
         ? ((previous.player.comboIndex || 0) + 1) % 3 : 0;
       const comboDamage = [14, 17, 25][comboIndex];
-      enemy = { ...enemy, hp: Math.max(0, oldEnemy.hp - comboDamage), hitFlash: 150 };
+      enemy = { ...enemy, hp: Math.max(0, oldEnemy.hp - Math.max(0, oldEnemy.hp - enemy.hp - 24) - comboDamage), hitFlash: 150 };
       player = { ...player, comboIndex, comboTimer: 680 };
       energy = Math.min(player.maxEnergy || 100, energy + RULES.meleeEnergy);
       if (enemy.hp > 0) next.result = null;
