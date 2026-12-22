@@ -175,3 +175,34 @@ test("registry lookup and URL resolution failures stay non-fatal", async () => {
   assert.equal(await brokenResolve.playAudio("audio.broken"), false);
   assert.deepEqual(errors.slice(2).map(event => event.kind), ["image", "audio"]);
 });
+
+test("real registry lifecycle gate prevents non-integrated assets reaching media adapters", async () => {
+  const { createAssetRegistry } = require("../public/src/asset-registry.js");
+  const realRegistry = createAssetRegistry({ fetch: async () => ({ ok: true, json: async () => ({}) }) });
+  realRegistry.registerManifest({
+    schema_version: 1,
+    package_id: "aetherbound.adaptergate",
+    package_version: "1.0.0",
+    runtime_root: "public/assets/adaptergate",
+    assets: [
+      { asset_id: "sprite.proposed", path: "proposed.png", kind: "sprite", status: "proposed" },
+      { asset_id: "sprite.integrated", path: "integrated.png", kind: "sprite", status: "integrated" }
+    ]
+  });
+  let imageLoads = 0;
+  const adapters = createAssetAdapters({
+    registry: realRegistry,
+    createImage: () => {
+      imageLoads++;
+      const image = {};
+      queueMicrotask(() => image.onload());
+      return image;
+    }
+  });
+  assert.equal(realRegistry.get("sprite.proposed"), null);
+  assert.equal(await adapters.loadImage("sprite.proposed"), null);
+  assert.equal(imageLoads, 0);
+  assert.equal(realRegistry.get("sprite.integrated").status, "integrated");
+  assert.ok(await adapters.loadImage("sprite.integrated"));
+  assert.equal(imageLoads, 1);
+});
