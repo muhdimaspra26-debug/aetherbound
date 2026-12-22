@@ -28,7 +28,7 @@
         const frame = record.frame;
         if (!frame || !Number.isInteger(frame.width) || frame.width < 1 ||
             !Number.isInteger(frame.height) || frame.height < 1 ||
-            (frame.count !== undefined && (!Number.isInteger(frame.count) || frame.count < 1))) {
+            !Number.isInteger(frame.count) || frame.count < 1) {
           throw new TypeError("Spritesheet frame metadata is invalid.");
         }
         return { record, url, frame };
@@ -73,7 +73,7 @@
           !Number.isInteger(definition.repeat) || definition.repeat < -1) {
         return new TypeError("Invalid animation definition: " + animationId);
       }
-      if (frame.count !== undefined && definition.frames.some(index => index >= frame.count)) {
+      if (definition.frames.some(index => index >= frame.count)) {
         return new RangeError("Animation frame is outside the declared sheet: " + animationId);
       }
       return null;
