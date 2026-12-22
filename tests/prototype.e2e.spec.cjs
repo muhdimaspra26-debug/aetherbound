@@ -925,6 +925,7 @@ test("manifest network failure does not block exploration startup or movement", 
 
 test("manifest-backed Phaser adapter loads a real synthetic spritesheet and plays its animation", async ({ page }) => {
   await page.evaluate(() => {
+    const scene = window.aetherboundScene;
     const canvas = document.createElement("canvas");
     canvas.width = 4;
     canvas.height = 2;
@@ -946,36 +947,22 @@ test("manifest-backed Phaser adapter loads a real synthetic spritesheet and play
       resolve: id => id === assetId ? dataUrl : null
     };
     const adapters = window.AetherboundPhaserAssetAdapters.createPhaserAssetAdapters({ registry });
-    const host = document.createElement("div");
-    host.id = "phaser-adapter-probe";
-    document.body.append(host);
-    class AdapterProbeScene extends Phaser.Scene {
-      constructor() { super("AdapterProbeScene"); }
-      preload() {
-        window.__phaserAdapterProbeQueued = adapters.queueSpritesheet(this, assetId);
-      }
-      create() {
-        const animationsCreated = adapters.createAnimations(this, assetId);
-        const sprite = this.add.sprite(16, 16, assetId);
-        const playAccepted = adapters.play(sprite, assetId, "walk");
-        window.__phaserAdapterProbe = {
-          queued: window.__phaserAdapterProbeQueued,
-          textureExists: this.textures.exists(assetId),
-          animationsCreated,
-          animationExists: this.anims.exists(assetId + ".walk"),
-          playAccepted,
-          currentAnimation: sprite.anims.currentAnim?.key || null
-        };
-      }
-    }
-    window.__phaserAdapterProbeGame = new Phaser.Game({
-      type: Phaser.CANVAS,
-      width: 32,
-      height: 32,
-      parent: host,
-      audio: { noAudio: true },
-      scene: [AdapterProbeScene]
+    window.__phaserAdapterProbeQueued = adapters.queueSpritesheet(scene, assetId);
+    scene.load.once("complete", () => {
+      const animationsCreated = adapters.createAnimations(scene, assetId);
+      const sprite = scene.add.sprite(32, 32, assetId);
+      const playAccepted = adapters.play(sprite, assetId, "walk");
+      window.__phaserAdapterProbeSprite = sprite;
+      window.__phaserAdapterProbe = {
+        queued: window.__phaserAdapterProbeQueued,
+        textureExists: scene.textures.exists(assetId),
+        animationsCreated,
+        animationExists: scene.anims.exists(assetId + ".walk"),
+        playAccepted,
+        currentAnimation: sprite.anims.currentAnim?.key || null
+      };
     });
+    scene.load.start();
   });
 
   await expect.poll(() => page.evaluate(() => window.__phaserAdapterProbe || null))
@@ -989,10 +976,9 @@ test("manifest-backed Phaser adapter loads a real synthetic spritesheet and play
     });
 
   await page.evaluate(() => {
-    window.__phaserAdapterProbeGame?.destroy(true);
-    document.getElementById("phaser-adapter-probe")?.remove();
+    window.__phaserAdapterProbeSprite?.destroy();
     delete window.__phaserAdapterProbe;
-    delete window.__phaserAdapterProbeGame;
+    delete window.__phaserAdapterProbeSprite;
     delete window.__phaserAdapterProbeQueued;
   });
 });
