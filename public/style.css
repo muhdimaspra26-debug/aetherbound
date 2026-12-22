@@ -166,8 +166,8 @@ button:active { transform: translateY(1px); }
 }
 
 
-.prototype-actions { display:flex;justify-content:flex-end;margin:8px 0; }
-#battle-launch { min-height:44px;padding:9px 14px;border:1px solid #6f9c9c;border-radius:7px;background:#263e49;color:#d8fff8;font-weight:800;letter-spacing:.06em; }
+.prototype-actions { display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:8px 0; }
+#battle-launch, #sektor9-launch { min-height:44px;padding:9px 14px;border:1px solid #6f9c9c;border-radius:7px;background:#263e49;color:#d8fff8;font-weight:800;letter-spacing:.06em; }\n#sektor9-launch { border-color:#d39a3b;background:linear-gradient(120deg,#4a3821,#263e49);color:#ffe3a3; }\n#sektor9-ai-toggle { border-color:#d39a3b;background:#3a3022;color:#ffe3a3; }
 #battle-ui { display:grid;gap:10px;margin:8px 0 12px;padding:12px;border:1px solid #526d78;border-radius:9px;background:linear-gradient(145deg,#1a2934,#111b24); }
 #battle-ui[hidden] { display:none; }
 .battle-status { display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:#dce8ed;font-size:12px; }
@@ -193,7 +193,7 @@ button:active { transform: translateY(1px); }
 .battle-actions button { flex:1;min-height:46px;padding:8px 6px;border:1px solid #526d78;border-radius:7px;background:#263e49;color:#e8edf2;font-weight:800;font-size:12px; }
 #battle-attack { background:#65413c;border-color:#a66e60; }
 #battle-guard { background:#31544e;border-color:#659b8c; }
-body.battle-active #battle-launch, body.battle-active #interact { display:none; }
+body.battle-active #battle-launch, body.battle-active #sektor9-launch, body.battle-active #interact { display:none; }
 body.battle-active #game-ui { visibility:hidden; }
 @media (max-width:480px) {
   .battle-bars { gap:8px; }
