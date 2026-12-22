@@ -33,7 +33,8 @@
           if (!image) throw new Error("Image factory returned no image.");
           image.onload = () => resolve(image);
           image.onerror = error => {
-            imageCache.delete(assetId);
+            // The tracked promise performs an identity-checked eviction. An
+            // older request must not evict a newer request after cache clearing.
             report("image", assetId, error);
             resolve(null);
           };
