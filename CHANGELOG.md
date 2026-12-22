@@ -35,3 +35,10 @@
 - Closed legacy PR #5 as superseded by the merged PR #12 asset runtime adapters; no old divergent history was merged.
 - Started PR #15 to restore reachable Git-history heuristic scanning to CI with full available refs, machine-readable artifact reporting, and fail-on-findings behavior.
 - Ported Phase 4 source traceability maps and owner decision docket into a dedicated documentation branch; no canon or source manuscripts changed.
+
+
+## 2026-12-22 — Reachable history security gate
+
+- Merged PR #17: main CI now fetches full available Git history, scans reachable blobs for nine common credential-pattern families, fails on findings, and uploads a JSON audit artifact.
+- Current PR-head audit scanned 744 text blobs with 0 binary/oversized skips and 0 heuristic findings; run #500 passed 94 smoke and 28 Chromium E2E tests.
+- Post-merge main validation is recorded separately; this scanner remains heuristic and does not replace semantic PII review.
