@@ -52,24 +52,38 @@ Arena, NPC, terminal, beacon, dialog, quest, dummy, companion uji, dan angka tem
 Kerjakan langsung melalui GitHub bila memungkinkan. Minimalkan tindakan manual. Uji dan perbaiki sendiri sebelum melaporkan perkembangan signifikan. Bedakan pemeriksaan kode, CI browser runtime, uji perangkat fisik, dan deployment.
 
 
-## Sistem fase kerja baru — 2026-12-21
+## Status fase kerja — diperbarui 2026-12-22
+
 Dokumen fase dan review gate: [DEVELOPMENT_PHASES.md](DEVELOPMENT_PHASES.md).
 
 - Fase 0 (fondasi proyek): selesai.
 - Fase 1 (eksplorasi): fondasi prototype selesai; uji Android awal pernah dikonfirmasi pengguna.
-- Fase 2 (combat & party): fondasi battle, party, skill, multi-enemy AI, dan dynamic aggro tersedia; angka/unit uji tetap non-canon.
-- Fase 3 (stabilitas arsitektur): sedang berjalan. Combat event derivation sudah dipisah ke modul pure; lanjutkan pemisahan action resolution dan effect/presentation.
-- Fase 4 (review data menyeluruh): wajib dilakukan di akhir Fase 3 dan sebelum produksi visual/audio skala penuh. Audit lore, desain, dokumen, kode, schema/data, aset/lisensi, dependency, dan keamanan repository.
-- Fase 5 (produksi visual/audio), Fase 6 (konten & persistensi), Fase 7 (release readiness): belum dimulai.
+- Fase 2 (combat & party): fondasi battle, party, ability framework, multi-enemy AI, dan dynamic aggro tersedia; angka/unit uji tetap non-canon.
+- Fase 3 (stabilitas arsitektur): fondasi inti telah diimplementasikan dan diuji. PR #1 masih perlu sinkronisasi aman terhadap main sebelum integrasi final.
+- Fase 4 (review data menyeluruh): sedang berlangsung, estimasi terakhir 58%. Gate yang tersisa mencakup keputusan pemilik D-01–D-16, semantic PII/publication review, serta verifikasi deployment independen.
+- Fase 5 (produksi visual/audio): pipeline brief dan manifest sudah tersedia melalui PR #2/#3 yang telah merge; produksi/impor aset final belum dimulai.
+- Fase 6 (konten & persistensi) dan Fase 7 (release readiness): belum dimulai.
 
-## Validasi terbaru
-GitHub Actions run #296 (50744874653), commit 2d9156d6511db983e38cc5e4d14fba8dc4e431c5: 54/54 smoke tests dan 26/26 Chromium E2E lulus, 0 gagal. Browser E2E bukan uji Android fisik; output speaker dan deployment Worker belum diverifikasi.
+## Validasi dan status publikasi
 
-## Public repository
-Repository saat ini masih Private. Standard GitHub-hosted runner seperti ubuntu-24.04 gratis untuk repository publik, tetapi public visibility membuka kode dan riwayat Git. Selesaikan public/security checklist di DEVELOPMENT_PHASES.md sebelum mengubah visibility. Pengubahan visibility harus dilakukan pemilik repo melalui GitHub Settings karena koneksi GitHub yang tersedia di sesi ini hanya menyediakan pembacaan dan perubahan file, bukan endpoint administrasi visibility.
+- Repository GitHub berstatus **Public** sesuai keputusan pemilik (D-17). Jangan mengubah visibilitas.
+- GitHub Actions untuk PR #5 pada head saat ini lulus melalui run #461; Cloudflare build untuk head tersebut tetap berstatus Failed / Not deployed. CI bukan bukti deployment.
+- CI Chromium tidak menggantikan uji perangkat Android fisik; audio dispatch tidak membuktikan keluaran speaker.
+- Aset produksi belum tersedia; procedural visuals dan Web Audio synthesis masih fallback/prototype.
 
 ## Prioritas berikutnya
-1. Lanjutkan Fase 3: pisahkan combat action resolution dan effect/presentation dari Phaser scene; tambah unit test deterministik.
-2. Pertahankan CI hijau untuk setiap perubahan dan sinkronkan status dokumentasi.
-3. Setelah Fase 3 stabil, mulai Fase 4 review seluruh data sebelum produksi aset.
-4. Jalankan security/publication audit sebelum repository dijadikan Public.
+
+1. Selesaikan validasi PR #6 dan sinkronkan dokumentasi status yang masih relevan.
+2. Tangani divergence PR #5 dan PR #1 secara aman; jangan force-push atau menimpa riwayat.
+3. Telusuri penyebab Cloudflare build failure dari log yang dapat diakses; jangan menyatakan deployment berhasil tanpa bukti.
+4. Lanjutkan audit Phase 4 yang tidak membutuhkan keputusan pemilik, dan pertahankan gate D-01–D-16 sampai keputusan diberikan.
+5. Setelah Phase 4 ditutup, lanjutkan produksi visual/audio berdasarkan brief yang sudah disetujui.
+
+## Checkpoint kerja — 2026-12-22
+
+- PR #4 modular asset packages telah merge ke main.
+- PR #2 visual production pipeline dan PR #3 audio production pipeline telah merge ke main. Keduanya hanya menambahkan brief/template dan belum menyediakan aset produksi.
+- PR #5 asset runtime adapters masih tertahan: branch tertinggal 16 commit dari main, Cloudflare build terakhir Failed / Not deployed, dan tidak ada GitHub Actions run yang terkonfirmasi pada head terakhir. Sinkronisasi dan diagnosis build diperlukan.
+- PR #1 combat effects masih Draft/open dan perlu disinkronkan terhadap main setelah merge PR lain sebelum dapat dievaluasi untuk merge.
+- Fase 4 tetap terbuka pada estimasi terakhir 58%. D-01–D-16 dan audit semantic PII/publication masih membutuhkan tindak lanjut; D-17 (repository Public) telah diputuskan pemilik.
+- Jangan memulai impor aset produksi besar sebelum gate Phase 4 ditutup. Gunakan brief visual/audio yang sudah tersedia sebagai pedoman, bukan klaim bahwa aset final telah dibuat.
