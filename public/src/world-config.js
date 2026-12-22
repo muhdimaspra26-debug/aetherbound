@@ -19,7 +19,12 @@
     obstacles: [[120,120],[820,120],[140,430],[800,420],[470,90],[520,455],[350,470],[650,85]],
     lights: [[90,260],[870,280],[300,80],[700,470]]
   };
-  const frozenConfig = Object.freeze(config);
+  function deepFreeze(value) {
+    if (!value || typeof value !== "object" || Object.isFrozen(value)) return value;
+    Object.values(value).forEach(deepFreeze);
+    return Object.freeze(value);
+  }
+  const frozenConfig = deepFreeze(config);
   root.AetherboundWorld = frozenConfig;
   if (typeof module !== "undefined" && module.exports) module.exports = frozenConfig;
 })(typeof window !== "undefined" ? window : globalThis);
