@@ -188,7 +188,7 @@ test("HTML loads pinned Phaser with SRI and CORS before the game entry point", (
   assert.match(html, /src="src\/game-logic\.js"/);
   assert.match(html, /src="src\/main\.js"/);
   assert.ok(html.indexOf("phaser@3.80.1") < html.indexOf('src="src/main.js"'));
-});;;
+});
 
 test("mobile controls are present and styled", () => {
   assert.match(css, /--ab-teal:\s*#8dd9d0/);
