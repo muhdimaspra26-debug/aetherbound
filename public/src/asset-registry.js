@@ -42,11 +42,14 @@
     }
     const packageRoot = normalizePath(manifest.runtime_root);
     if (!packageRoot.startsWith("public/assets/")) throw new Error("Manifest runtime_root must be inside public/assets/.");
+    const localIds = new Set();
     const assets = manifest.assets.map(asset => {
       if (!asset || typeof asset !== "object" || !ASSET_ID.test(asset.asset_id || "") ||
           typeof asset.kind !== "string" || !LIFECYCLE.has(asset.status)) {
         throw new Error("Asset record is invalid in " + source);
       }
+      if (localIds.has(asset.asset_id)) throw new Error("Duplicate asset_id in manifest: " + asset.asset_id);
+      localIds.add(asset.asset_id);
       const relative = normalizePath(asset.path);
       return Object.freeze({ ...asset, path: packageRoot.slice("public/".length) + "/" + relative });
     });
