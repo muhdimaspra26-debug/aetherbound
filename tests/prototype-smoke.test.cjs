@@ -239,6 +239,27 @@ test("CI audits reachable Git history and preserves a machine-readable report", 
   assert.doesNotMatch(scanner, /print\([^\n]*(?:token|secret|password)\s*=/i);
 });
 
+test("ability registry exposes independent Arc Pulse and Vector Lance tuning", () => {
+  const arc = abilityConfig.getAbility("arc-pulse");
+  const lance = abilityConfig.getAbility("vector-lance");
+  assert.deepEqual(
+    [arc.cost, arc.damage, arc.range, arc.cooldownMs],
+    [35, 38, 170, 3200]);
+  assert.deepEqual(
+    [lance.cost, lance.damage, lance.range, lance.cooldownMs],
+    [20, 22, 250, 1800]);
+  assert.notEqual(arc.id, lance.id);
+  assert.ok(Object.isFrozen(abilityConfig.ABILITIES));
+  assert.ok(Object.isFrozen(lance.audio));
+});
+
+test("battle state initializes cooldowns from the complete ability registry", () => {
+  const state = battleLogic.createBattleState();
+  assert.deepEqual(state.player.abilityCooldowns, {
+    "arc-pulse": 0, "vector-lance": 0
+  });
+});
+
 test("Arc Pulse tuning has one source of truth in the ability registry", () => {
   const ability = abilityConfig.getAbility("arc-pulse");
   assert.deepEqual({
