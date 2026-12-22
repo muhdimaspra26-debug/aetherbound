@@ -106,6 +106,9 @@
 
     function play(sprite, assetId, animationId) {
       if (!sprite || typeof sprite.play !== "function" || !ANIMATION_ID.test(animationId || "")) return false;
+      const resolved = resolveSheet(assetId);
+      if (!resolved || !resolved.record.animations ||
+          !Object.prototype.hasOwnProperty.call(resolved.record.animations, animationId)) return false;
       const key = assetId + "." + animationId;
       try {
         if (typeof sprite.anims?.exists === "function" && !sprite.anims.exists(key)) return false;
