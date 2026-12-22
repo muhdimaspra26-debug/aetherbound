@@ -1016,3 +1016,32 @@ test("battle scene renders aggro markers for threatened party members", () => {
   assert.match(battleSceneSource, /enemy\.targetId === entry\.id/);
   assert.match(battleSceneSource, /TARGET/);
 });
+
+
+test("experimental arena mode is absent from the core runtime and browser test suite", () => {
+  const runtimeFiles = [
+    html,
+    css,
+    game,
+    fs.readFileSync("public/src/battle-scene.js", "utf8"),
+    fs.readFileSync("public/src/battle-logic.js", "utf8")
+  ];
+  for (const source of runtimeFiles) {
+    assert.doesNotMatch(source, /sektor.?9|three.?wave|ai.?assist/i);
+  }
+  assert.equal(fs.existsSync("public/src/sektor9-integration.js"), false);
+  assert.equal(fs.existsSync("tests/sektor9-integration.test.cjs"), false);
+  assert.doesNotMatch(fs.readFileSync("tests/prototype.e2e.spec.cjs", "utf8"), /sektor.?9/i);
+});
+
+test("shared battle logic API remains a frozen, side-effect-free module", () => {
+  assert.equal(Object.isFrozen(battleLogic), true);
+  assert.equal(typeof battleLogic.stepBattle, "function");
+  const before = battleLogic.createBattleState();
+  const beforePlayer = { ...before.player };
+  const after = battleLogic.stepBattle(before, { moveX: 1 }, 16);
+  assert.notEqual(after, before);
+  assert.deepEqual(before.player, beforePlayer);
+  assert.equal(Object.hasOwn(after, "sektor9"), false);
+  assert.equal(Object.hasOwn(after, "waveIndex"), false);
+});
