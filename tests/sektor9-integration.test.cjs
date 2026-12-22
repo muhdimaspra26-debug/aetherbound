@@ -19,7 +19,7 @@ test("Sektor 9 perfect guard negates a late telegraphed hit and grants energy", 
   const previous = sektor9.createState(battleLogic.createBattleState());
   previous.player.energy = 40;
   previous.player.guarding = false;
-  previous.enemy.telegraphMs = 220;
+  previous.enemy.telegraphMs = 90;
   previous.enemy.targetId = previous.player.id;
   const next = sektor9.step(previous, { guard: true }, 220, state => ({
     ...state,
@@ -36,7 +36,7 @@ test("Sektor 9 perfect guard negates a late telegraphed hit and grants energy", 
 test("Sektor 9 perfect dodge grants bonus energy after an active telegraph", () => {
   const previous = sektor9.createState(battleLogic.createBattleState());
   previous.player.energy = 50;
-  previous.enemy.telegraphMs = 120;
+  previous.enemy.telegraphMs = 90;
   previous.enemy.targetId = previous.player.id;
   previous.player.dodgeCooldown = 0;
   const next = sektor9.step(previous, { dodge: true }, 120, state => ({
