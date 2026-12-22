@@ -1,10 +1,434 @@
 {
   "schema_version": 1,
   "package_id": "aetherbound.characters",
-  "package_version": "0.1.0",
+  "package_version": "0.2.0",
   "category": "characters",
   "description": "Character sprites, portraits, animation sheets and actor metadata.",
   "runtime_root": "public/assets/characters",
-  "status": "scaffold",
-  "assets": []
+  "status": "active",
+  "assets": [
+    {
+      "asset_id": "character.kaelen.battle",
+      "path": "sprites/kaelen-battle-sheet.png",
+      "kind": "spritesheet",
+      "status": "proposed",
+      "provenance": {
+        "creator": "unknown",
+        "acquired_at": "",
+        "source_url": "",
+        "proof_reference": "Library archive Aetherbound_Phaser3_Assets_v1.zip; SHA-256 b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306; source entry sprites/kaelen_battle_sheet.png",
+        "source_sha256": "e80049ece4e80566d7f664677f45515725ba7d63fe0d738ff7c1e57c0c083bb7",
+        "source_archive": "Aetherbound_Phaser3_Assets_v1.zip",
+        "source_archive_sha256": "b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306",
+        "source_path": "sprites/kaelen_battle_sheet.png"
+      },
+      "license": {
+        "name": "unknown",
+        "url": "",
+        "attribution": ""
+      },
+      "dimensions": {
+        "width": 448,
+        "height": 672
+      },
+      "approval": {
+        "status": "proposed",
+        "reviewer": "",
+        "approved_at": ""
+      },
+      "scale": "pixelArt; source virtual resolution 640x360; runtime scale policy pending",
+      "runtime_budget_kb": 277,
+      "frame": {
+        "width": 112,
+        "height": 96,
+        "count": 28
+      },
+      "pivot": {
+        "x": 56,
+        "y": 88
+      },
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        },
+        "run": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 10,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 11,
+          "repeat": 0
+        },
+        "arc_pulse": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 10,
+          "repeat": 0
+        },
+        "dodge": {
+          "frames": [
+            16,
+            17,
+            18
+          ],
+          "frameRate": 12,
+          "repeat": 0
+        },
+        "guard": {
+          "frames": [
+            20,
+            21
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            24,
+            25
+          ],
+          "frameRate": 8,
+          "repeat": 0
+        },
+        "ko": {
+          "frames": [
+            26,
+            27
+          ],
+          "frameRate": 4,
+          "repeat": 0
+        }
+      },
+      "notes": "Candidate only. Frame 19 and 22–23 are not assigned by the source atlas; do not infer animations for them."
+    },
+    {
+      "asset_id": "character.kaelen.topdown",
+      "path": "sprites/kaelen-topdown-sheet.png",
+      "kind": "spritesheet",
+      "status": "proposed",
+      "provenance": {
+        "creator": "unknown",
+        "acquired_at": "",
+        "source_url": "",
+        "proof_reference": "Library archive Aetherbound_Phaser3_Assets_v1.zip; SHA-256 b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306; source entry sprites/kaelen_topdown_sheet.png",
+        "source_sha256": "e8068bd086658b4cff97d499d6f68084edc53428d1478d4c38e2c93d01986a0c",
+        "source_archive": "Aetherbound_Phaser3_Assets_v1.zip",
+        "source_archive_sha256": "b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306",
+        "source_path": "sprites/kaelen_topdown_sheet.png"
+      },
+      "license": {
+        "name": "unknown",
+        "url": "",
+        "attribution": ""
+      },
+      "dimensions": {
+        "width": 384,
+        "height": 480
+      },
+      "approval": {
+        "status": "proposed",
+        "reviewer": "",
+        "approved_at": ""
+      },
+      "scale": "pixelArt; source virtual resolution 640x360; runtime scale policy pending",
+      "runtime_budget_kb": 153,
+      "frame": {
+        "width": 96,
+        "height": 96,
+        "count": 20
+      },
+      "pivot": {
+        "x": 48,
+        "y": 88
+      },
+      "animations": {
+        "walk_se": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 8,
+          "repeat": -1
+        },
+        "walk_ne": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 8,
+          "repeat": -1
+        },
+        "walk_ne_clean": {
+          "frames": [
+            5,
+            6,
+            7,
+            6
+          ],
+          "frameRate": 8,
+          "repeat": -1
+        },
+        "walk_sw": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 8,
+          "repeat": -1
+        },
+        "walk_sw_clean": {
+          "frames": [
+            8,
+            9,
+            10,
+            9
+          ],
+          "frameRate": 8,
+          "repeat": -1
+        },
+        "walk_nw": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "frameRate": 8,
+          "repeat": -1
+        },
+        "walk_nw_clean": {
+          "frames": [
+            13,
+            14,
+            15,
+            14
+          ],
+          "frameRate": 8,
+          "repeat": -1
+        },
+        "interact": {
+          "frames": [
+            16,
+            17,
+            18
+          ],
+          "frameRate": 6,
+          "repeat": 0
+        }
+      },
+      "notes": "Preserve source-facing caveat: walk_ne frame 4 and walk_nw frame 12 face slightly forward; clean loops are preferred for consistent back-facing movement."
+    },
+    {
+      "asset_id": "character.scrap-drone",
+      "path": "enemies/scrap-drone-sheet.png",
+      "kind": "spritesheet",
+      "status": "proposed",
+      "provenance": {
+        "creator": "unknown",
+        "acquired_at": "",
+        "source_url": "",
+        "proof_reference": "Library archive Aetherbound_Phaser3_Assets_v1.zip; SHA-256 b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306; source entry enemies/scrap_drone_sheet.png",
+        "source_sha256": "5d43242799a06d52084a07396c5f02f9e0b46d80999436599638f779c93f932c",
+        "source_archive": "Aetherbound_Phaser3_Assets_v1.zip",
+        "source_archive_sha256": "b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306",
+        "source_path": "enemies/scrap_drone_sheet.png"
+      },
+      "license": {
+        "name": "unknown",
+        "url": "",
+        "attribution": ""
+      },
+      "dimensions": {
+        "width": 384,
+        "height": 384
+      },
+      "approval": {
+        "status": "proposed",
+        "reviewer": "",
+        "approved_at": ""
+      },
+      "scale": "pixelArt; source virtual resolution 640x360; runtime scale policy pending",
+      "runtime_budget_kb": 6,
+      "frame": {
+        "width": 96,
+        "height": 96,
+        "count": 16
+      },
+      "pivot": {
+        "x": 48,
+        "y": 84
+      },
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 7,
+          "repeat": -1
+        },
+        "telegraph": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "frameRate": 8,
+          "repeat": -1
+        },
+        "attack": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "frameRate": 12,
+          "repeat": 0
+        },
+        "hurt": {
+          "frames": [
+            12,
+            13
+          ],
+          "frameRate": 9,
+          "repeat": 0
+        },
+        "ko": {
+          "frames": [
+            14,
+            15
+          ],
+          "frameRate": 5,
+          "repeat": 0
+        }
+      },
+      "facing": "left",
+      "notes": "Candidate enemy sprite only; collision footprint is not supplied."
+    },
+    {
+      "asset_id": "character.kaelen.portraits",
+      "path": "portraits/kaelen-portraits-sheet.png",
+      "kind": "spritesheet",
+      "status": "proposed",
+      "provenance": {
+        "creator": "unknown",
+        "acquired_at": "",
+        "source_url": "",
+        "proof_reference": "Library archive Aetherbound_Phaser3_Assets_v1.zip; SHA-256 b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306; source entry portraits/kaelen_portraits_sheet.png",
+        "source_sha256": "defa651343583a0da554e5900d55a94b52a473d09ff59c21e921d420d70e782b",
+        "source_archive": "Aetherbound_Phaser3_Assets_v1.zip",
+        "source_archive_sha256": "b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306",
+        "source_path": "portraits/kaelen_portraits_sheet.png"
+      },
+      "license": {
+        "name": "unknown",
+        "url": "",
+        "attribution": ""
+      },
+      "dimensions": {
+        "width": 384,
+        "height": 96
+      },
+      "approval": {
+        "status": "proposed",
+        "reviewer": "",
+        "approved_at": ""
+      },
+      "scale": "pixelArt; source virtual resolution 640x360; runtime scale policy pending",
+      "runtime_budget_kb": 83,
+      "frame": {
+        "width": 96,
+        "height": 96,
+        "count": 4
+      },
+      "frame_names": {
+        "neutral": 0,
+        "speaking": 1,
+        "combat": 2,
+        "hurt": 3
+      },
+      "notes": "Four individual portrait PNGs in the same archive are pixel-identical to these four sheet frames; do not duplicate them as separate runtime assets."
+    },
+    {
+      "asset_id": "character.kaelen.battle-hd",
+      "path": "sprites/kaelen-battle-hd-sheet.png",
+      "kind": "spritesheet",
+      "status": "proposed",
+      "provenance": {
+        "creator": "unknown",
+        "acquired_at": "",
+        "source_url": "",
+        "proof_reference": "Library archive Aetherbound_Phaser3_Assets_v1.zip; SHA-256 b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306; source entry bonus_hd/kaelen_battle_hd_sheet.png",
+        "source_sha256": "4b849cb23f4e070f31b3ea1464eacebc32c4d1892a1a7fe18bedd7e3c8095e70",
+        "source_archive": "Aetherbound_Phaser3_Assets_v1.zip",
+        "source_archive_sha256": "b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306",
+        "source_path": "bonus_hd/kaelen_battle_hd_sheet.png"
+      },
+      "license": {
+        "name": "unknown",
+        "url": "",
+        "attribution": ""
+      },
+      "dimensions": {
+        "width": 960,
+        "height": 192
+      },
+      "approval": {
+        "status": "proposed",
+        "reviewer": "",
+        "approved_at": ""
+      },
+      "scale": "pixelArt; source virtual resolution 640x360; runtime scale policy pending",
+      "runtime_budget_kb": 247,
+      "frame": {
+        "width": 240,
+        "height": 192,
+        "count": 4
+      },
+      "pivot": {
+        "x": 120,
+        "y": 180
+      },
+      "frame_names": {
+        "idle_hd": 0,
+        "attack_hd": 1,
+        "dcr_hd": 2,
+        "guard_hd": 3
+      },
+      "notes": "The standalone kaelen_dcr_hd.png is pixel-identical to frame 2; keep one source-of-truth sheet entry unless a separately optimized export is later justified."
+    }
+  ]
 }
