@@ -982,3 +982,40 @@ test("manifest-backed Phaser adapter loads a real synthetic spritesheet and play
     delete window.__phaserAdapterProbeQueued;
   });
 });
+
+
+test("Vector Lance spends its own energy cost, damages the selected enemy, and tracks independent cooldown", async ({ page }) => {
+  await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.setPartyCommand("test-ally-01", "DEFEND");
+    scene.setPartyCommand("test-ally-02", "DEFEND");
+    const target = scene.state.enemies.find(enemy => enemy.id === scene.state.selectedTargetId);
+    scene.state.player = { ...scene.state.player, x: target.x - 180, y: target.y,
+      facing: 1, energy: 100, skillCooldownMs: 0 };
+    scene.state.enemies = scene.state.enemies.map(enemy => ({ ...enemy, attackCooldown: 10000 }));
+    scene.state.enemy = scene.state.enemies.find(enemy => enemy.id === target.id);
+    const addLine = scene.add.line.bind(scene.add);
+    scene.__vectorLanceBeamCount = 0;
+    scene.add.line = (...args) => {
+      scene.__vectorLanceBeamCount += 1;
+      return addLine(...args);
+    };
+    scene.syncHud();
+    scene.scene.pause();
+  });
+  await expect(page.locator("#battle-vector-lance")).toBeEnabled();
+  await page.locator("#battle-vector-lance").click();
+  await expect.poll(() => page.evaluate(() =>
+    window.aetherboundBattleScene.__vectorLanceBeamCount
+  )).toBe(2);
+  await expect.poll(() => page.evaluate(() => window.aetherboundBattleScene.state.enemy.hp)).toBe(78);
+  await expect(page.locator("#battle-energy-label")).toHaveText("80 / 100");
+  await expect(page.locator("#battle-vector-lance")).toBeDisabled();
+  await expect(page.locator("#battle-vector-lance")).toContainText("VECTOR LANCE");
+  const cooldowns = await page.evaluate(() => window.aetherboundBattleScene.state.player.abilityCooldowns);
+  expect(cooldowns["vector-lance"]).toBe(1800);
+  expect(cooldowns["arc-pulse"]).toBe(0);
+  await page.locator("#battle-exit").click();
+});

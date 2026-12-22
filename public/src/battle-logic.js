@@ -53,7 +53,8 @@
     state.player.energy = COMBAT_RULES.maxEnergy;
     state.player.maxEnergy = COMBAT_RULES.maxEnergy;
     state.player.skillCooldownMs = 0;
-    state.player.abilityCooldowns = { "arc-pulse": 0 };
+    state.player.abilityCooldowns = Object.fromEntries(
+      Object.keys(ABILITIES?.ABILITIES || {}).map(id => [id, 0]));
     state.enemy = state.enemies[0];
     return state;
   }
