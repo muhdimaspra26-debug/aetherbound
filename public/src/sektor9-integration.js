@@ -132,6 +132,10 @@
       if (!root.AetherboundSektor9Mode?.active) return;
       this.state = createState(this.state);
       this.logic = root.AetherboundBattleLogic;
+      if (this.targetSelect) {
+        this.targetSelect.replaceChildren(new Option(WAVES[0].name, WAVES[0].id));
+        this.targetSelect.value = WAVES[0].id;
+      }
       this.sektor9WaveIndex = 0;
       this.sektor9PatternIndex = 0;
       this.sektor9Hazard = this.add.graphics().setDepth(850);
@@ -162,6 +166,8 @@
       this.sektor9PatternLabel.setText(wave.name + "  —  " + wave.subtitle);
       this.statusLabel.textContent = "GELOMBANG " + (this.sektor9WaveIndex + 1) + "/3 · " + wave.name;
       this.syncHud();
+      const heading = document.getElementById("battle-enemy-heading");
+      if (heading) heading.textContent = wave.name;
     };
 
     proto.sektor9AfterUpdate = function (before, current, delta) {
@@ -223,6 +229,13 @@
         this.enemyVisuals[0].visual.root.setAlpha(1);
       }
       this.syncHud();
+      const wave = WAVES[this.sektor9WaveIndex];
+      const heading = document.getElementById("battle-enemy-heading");
+      if (heading) heading.textContent = wave.name;
+      this.enemyVisuals[0].visual.torso.setFillStyle(wave.tint);
+      if (this.targetSelect && this.targetSelect.value !== this.state.enemy.id) {
+        this.targetSelect.value = this.state.enemy.id;
+      }
     };
     proto.__sektor9Wrapped = true;
     return true;
@@ -239,7 +252,7 @@
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 
   if (root.AetherboundBattleLogic && root.AetherboundBattleScene) install();
-  else {
+  else if (root.document && root.setInterval) {
     const timer = root.setInterval(() => {
       if (root.AetherboundBattleLogic && root.AetherboundBattleScene) {
         root.clearInterval(timer);
