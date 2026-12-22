@@ -1,15 +1,18 @@
 # Aetherbound
 **An Original Adventure Story RPG**
 
-## Checkpoint otoritatif terbaru — 2026-12-22, commit bf107a7
+## Checkpoint otoritatif — 2026-12-22
+
+Eksperimen mode Sektor 9 telah dilepas dari runtime dan test suite. Sistem eksplorasi, battle utama, party, multi-enemy AI, dan Arc Pulse dipertahankan. Pengembangan kembali berfokus pada fondasi Aetherbound dan art direction 2.5D HD pixel-art yang telah direncanakan.
+
+## Checkpoint sebelumnya — 2026-12-22, commit bf107a7
 
 - GitHub Actions run #385 / ID `50949426427`: **success**. Smoke tests **72/72**, Chromium Playwright E2E **28/28**, total **100/100** lulus.
-- E2E terbaru mencakup mode Sektor 9: bootstrap mode, telegraph Ram, transisi tiga gelombang, AI Assist, serta layout mobile 390×844.
 - Reachable Git-history heuristic scan: **583 text blobs**, 0 binary/oversized skipped, 0 temuan pada sembilan keluarga pola credential. Ini bukan semantic PII review.
 - Cloudflare PR Preview head `28b41c6`: **Deployed** — https://36c02094-aetherbound.danpra1991.workers.dev . Ini Preview, bukan production deployment.
 - PR #1 tetap Draft, open, belum merged; `main` tidak berubah.
 - Fase 4 tetap **58%**. Owner decisions dan audit semantik yang tersisa belum ditutup.
-- Batas validasi: Chromium mobile emulation bukan uji Android fisik; dispatch audio bukan bukti keluaran speaker. Sprite produksi Kaelen/musuh belum diimpor; Sektor 9 masih menggunakan rig prosedural sebagai placeholder.
+- Batas validasi: Chromium mobile emulation bukan uji Android fisik; dispatch audio bukan bukti keluaran speaker. Sprite produksi Kaelen/musuh belum diimpor.
 
 Aetherbound is an original adventure story RPG featuring a 2.5D HD pixel-art world, exploration, story-driven character recruitment, tactical real-time combat, equipment collection, and an evolving story.
 
@@ -31,7 +34,7 @@ Aetherbound is an original adventure story RPG featuring a 2.5D HD pixel-art wor
 - Dungeons, bosses, headquarters, and progression systems
 
 ## Current prototype status
-The battle test runtime includes a three-member test party (two companions are non-canon fixtures), selectable dummy enemies, target-specific attacks/FOCUS commands, Arc Pulse, independent multi-enemy AI, and dynamic aggro toward living party members. The optional **Sektor 9 · 3 Gelombang** mode reuses the main Phaser combat runtime and adds a three-lane industrial arena, three sequential enemy waves, Ram/Laser/Slam telegraphs, a three-hit combo, energy costs/gains, Perfect Guard/Dodge, and hybrid AI Assist with manual override. Combat action resolution, event derivation, and presentation feedback remain separated into testable modules. The mode currently uses procedural placeholder character/enemy rigs; production sprite sheets have not yet been imported. Latest completed GitHub Actions run #385 passed **72/72 smoke tests** and **28/28 Chromium E2E tests**. The workflow actions remain pinned to immutable SHAs. Browser automation is not a physical Android device test, and the current test units/enemies are not story canon.
+The battle test runtime includes a three-member test party (two companions are non-canon fixtures), selectable dummy enemies, target-specific attacks/FOCUS commands, Arc Pulse, independent multi-enemy AI, and dynamic aggro toward living party members. Combat action resolution, event derivation, and presentation feedback remain separated into testable modules. Latest completed baseline GitHub Actions run #385 passed **72/72 smoke tests** and **28/28 Chromium E2E tests** before removal of the experimental Sektor 9 mode. A fresh run is required for the cleaned runtime. The workflow actions remain pinned to immutable SHAs. Browser automation is not a physical Android device test, and the current test units/enemies are not story canon.
 
 ## Repository prototype
 The repository currently contains:
@@ -51,7 +54,6 @@ Latest completed GitHub Actions run #385 (branch head `28b41c6`):
 - Total: **100/100 automated tests passed**.
 - Dependency install: `npm ci` from the committed `package-lock.json` passed.
 - Git-history heuristic scan: **583 reachable text blobs**, 0 binary/oversized blobs skipped, 0 heuristic findings across nine credential-pattern families.
-- Sektor 9 browser coverage includes three-wave progression, telegraph rendering, AI Assist toggle, and mobile viewport overflow checks at 390×844.
 - Chromium mobile emulation is not a substitute for a physical Android device test. Audio dispatch does not verify audible output on every device. Cloudflare Preview does not prove production deployment.
 
 ## Technology direction
