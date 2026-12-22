@@ -105,3 +105,22 @@ Dokumen fase dan review gate: [DEVELOPMENT_PHASES.md](DEVELOPMENT_PHASES.md).
 - Tujuh manifest aset diperiksa langsung; seluruhnya scaffold dan kosong. Aset produksi belum ada.
 - Phaser 3.80.1 berlisensi MIT menurut sumber resmi, tetapi tag CDN di `public/index.html` belum memakai SRI/crossorigin dan repo belum memiliki lockfile. Jangan klaim supply-chain gate selesai.
 - Fase 4: **59%**. Kenaikan satu poin berasal dari rekonsiliasi CI current-main dan inventaris manifest, bukan penutupan gate owner-dependent atau publication review.
+
+
+## Checkpoint terbaru — PR #9 dependency integrity (2026-12-22)
+
+- PR #9 telah merge ke main pada `920a4518a294dc03221f82a8e38caa623cd8f70c`.
+- Lockfile npm dan `npm ci` sekarang aktif; workflow memakai least-privilege permission, pinned action SHAs, timeout, serta concurrency; Phaser CDN sudah memakai SRI SHA-384 dan CORS.
+- PR-head run #474 sukses penuh, termasuk Chromium E2E. Main push run #475 masih menjalankan browser E2E setelah smoke dan asset validation sukses.
+- Cloudflare build merge commit masih berjalan; jangan klaim deployment berhasil sampai check Cloudflare menyatakan success.
+- Prioritas teknis berikutnya: (1) selesaikan verifikasi main run #475 dan Cloudflare build; (2) buat rekonsiliasi dokumentasi/hasil audit; (3) integrasikan PR #5 adapter dan PR #1 combat secara tiga-arah dari main terbaru, tanpa force-push; (4) lanjutkan audit non-owner-dependent sambil menahan gate D-01–D-16 dan semantic publication review.
+- Persentase Fase 4 belum dinaikkan dari 59% sampai CI pasca-merge terkonfirmasi.
+
+
+
+## Hasil verifikasi PR #9 — 2026-12-22
+
+- PR #9 merged ke main pada `920a4518a294dc03221f82a8e38caa623cd8f70c`.
+- Main push CI run #475 / ID `51027307743` **success** penuh, termasuk npm ci, asset validation, smoke tests, Chromium, browser E2E, dan diagnostics upload. PR-head run #474 juga success.
+- Cloudflare Workers Builds check `157542352096` / build `5174028a-c717-4b03-b203-c00de7b06de3` **success**. Tetap lakukan verifikasi endpoint/runtime terpisah sebelum mengklaim seluruh production release gate selesai.
+- Dependency integrity sub-gate ditutup; Fase 4 kini **60%**. Prioritas berikutnya adalah port aman adapter PR #5 ke branch baru (PR #11), lalu rekonsiliasi PR #1; lanjutkan audit semantic/publication dan owner-dependent tanpa mengubah canon/sejarah.
