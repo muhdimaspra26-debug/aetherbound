@@ -6,7 +6,7 @@ Status di bagian ini menggantikan status fase/PR bertanggal sebelumnya di dokume
 
 - Fase 0–3: fondasi proyek, eksplorasi, combat/party, dan stabilitas arsitektur inti telah tersedia; detail milestone historis tetap tercatat di dokumen status.
 - **Fase 4: 60%, masih berlangsung.** PR #13/#14/#16/#17/#18 sudah merged. Post-merge main run #512 sukses: 95 smoke tests, 28 Chromium E2E, dan history heuristic scan 766 text blobs tanpa temuan.
-- PR #20 Decision Consolidation masih Draft/open; CI run #513 masih menjalankan Chromium E2E pada pemeriksaan terakhir. Jangan anggap selesai atau merge sebelum seluruh current-head checks sukses.
+- PR #20 Decision Consolidation masih Draft/open; CI run #515 masih menjalankan Chromium E2E pada pemeriksaan terakhir. Jangan anggap selesai atau merge sebelum seluruh current-head checks sukses.
 - D-01–D-14 memerlukan keputusan canon/produk; D-15 rewrite sejarah Git dan D-16 disposisi root legacy memerlukan persetujuan eksplisit; D-17 repository Public selesai.
 - Semantic publication review seluruh sejarah publik, provenance tujuh manifest aset (saat ini kosong), dan verifikasi independen endpoint produksi tetap terbuka.
 - Fase 5 tetap diblokir sampai seluruh exit criteria Fase 4 dipenuhi.
