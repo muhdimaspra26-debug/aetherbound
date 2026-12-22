@@ -224,3 +224,11 @@ Cloudflare Workers Builds failed on this same commit (build ID `697f8c95-d9ea-4f
 - PR #1 tetap Draft, open, belum merged; branch `feature/combat-effects` berjarak 51 commit di depan dan 0 di belakang `main`. `main` tidak berubah.
 - Fase 4 tetap **58%**. Owner decisions D-01–D-17 belum disetujui; tidak ada canon, legacy file, atau Git history yang diubah tanpa persetujuan. Fase 5 tetap ditahan.
 - Batas validasi: Chromium CI bukan uji Android fisik; dispatch/state audio bukan bukti keluaran speaker; Preview bukan production deployment.
+
+
+## Current execution checkpoint — 2026-12-22
+
+1. Complete run #393 validation for core-only runtime regression guards.
+2. Continue Phase 4 independent review: trace source-to-runtime IDs and placeholder/canon boundaries without changing lore.
+3. Keep D-01–D-14 canon decisions, D-15 history rewrite, and D-16 root legacy disposition owner-controlled; do not infer approval.
+4. Keep production art/audio work gated until Phase 4 is accepted. Preserve the planned 2.5D HD pixel-art direction; do not reintroduce geometric arena experiments as production visuals.
