@@ -11,8 +11,12 @@
     if (!registryApi || typeof registryApi.createAssetRegistry !== "function") {
       return Object.freeze({ ready: false, registry: null, media: null, error: new Error("Asset registry API is unavailable.") });
     }
-    const registry = options.registry || registryApi.createAssetRegistry(options.registryOptions || {});
+    let registry = options.registry || null;
     try {
+      if (!registry) registry = registryApi.createAssetRegistry(options.registryOptions || {});
+      if (!registry || typeof registry.load !== "function") {
+        throw new TypeError("Asset registry factory returned an invalid registry.");
+      }
       await registry.load();
       const media = adaptersApi && typeof adaptersApi.createAssetAdapters === "function"
         ? adaptersApi.createAssetAdapters({ registry, ...(options.adapterOptions || {}) }) : null;
