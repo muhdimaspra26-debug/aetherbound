@@ -44,6 +44,19 @@ Technical inventory:
 
 This changes the production-planning picture: a technically coherent visual candidate already exists and should be evaluated before commissioning a replacement art batch. It does **not** change the repository inventory result: seven public manifests still contain zero registered assets.
 
+
+### Runtime compatibility gaps discovered
+
+The candidate is structurally valid, but it is **not a drop-in replacement** for the current prototype:
+
+1. **Logical resolution:** the pack declares 640×360; the current game world is 960×540. The exact 1.5× ratio also maps its 32×32 tiles to the current 48-unit grid, but a fractional pixel scale needs an explicit pixel-art rendering/export strategy and visual QA.
+2. **Battle layout:** the pack's three lane foot anchors (248, 290, 332) map to (372, 435, 498) in current world coordinates. The current combat model instead uses a continuous vertical band with `BATTLE_BOUNDS` y=350–430 and `groundY=390`. Two lower pack lanes fall outside that model. Integrating the pack therefore requires a deliberate lane/coordinate adaptation and matching combat/hitbox tests; merely drawing the background would misrepresent the combat layout.
+3. **Asset runtime boundary:** the current registry/adapters expose semantic IDs and load individual `Image`/audio resources. The candidate's helper calls Phaser `scene.load.spritesheet` directly with hard-coded paths. A production integration needs a Phaser-aware adapter that consumes approved registry records and animation metadata rather than bypassing the semantic registry.
+4. **Actor geometry:** candidate pivots are documented (Kaelen battle 56×88, top-down 48×88, drone 48×84), but collision footprints are not. Existing combat hitboxes/hurtboxes must remain gameplay-owned and be visually verified against the new art; they must not be inferred from sprite bounds.
+5. **Domain coverage:** the pack is visual-only. It does not supply music, ambience, or SFX.
+
+The safest integration path after provenance/design clearance is a small isolated scene proof: load the Sektor 9 background and one actor through the registry-aware Phaser adapter, verify pixel scaling and foot sorting, then add one battle lane and one attack effect with unchanged combat rules. Expand to all three lanes only after the combat model and tests intentionally support them. Do not replace the current runtime wholesale with the archive's preview/helper.
+
 ### Provenance and publication block
 
 The candidate archive's included documentation does not identify a creator, license, acquisition date, attribution requirement, source-master reference, or permission for public redistribution. The four text/code files contain no license grant. Therefore:
