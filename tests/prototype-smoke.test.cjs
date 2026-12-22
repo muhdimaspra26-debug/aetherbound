@@ -1274,3 +1274,29 @@ test("battle scene renders floating damage labels from resolved combat events", 
   assert.match(battleSceneSource, /"-" \+ event\.damage/);
   assert.match(battleSceneSource, /onComplete: \(\) => label\.destroy\(\)/);
 });
+
+
+test("combat events report damage received by active companions", () => {
+  const previous = {
+    player: { hp: 100, attackMs: 0, attackCooldown: 0, dodgeMs: 0, dodgeCooldown: 0, guarding: false },
+    enemies: [{ id: "enemy-a", hp: 100, telegraphMs: 0 }],
+    allies: [{ id: "ally-a", hp: 100 }],
+    result: null
+  };
+  const current = {
+    ...previous,
+    player: { ...previous.player },
+    enemies: [{ ...previous.enemies[0] }],
+    allies: [{ id: "ally-a", hp: 73 }]
+  };
+  const events = require("../public/src/combat-events.js").deriveCombatEvents(previous, current);
+  assert.deepEqual(events.filter(event => event.type === "ally-hit"), [
+    { type: "ally-hit", targetId: "ally-a", damage: 27 }
+  ]);
+});
+
+test("battle scene renders companion damage feedback with its own target lookup and color", () => {
+  assert.match(battleSceneSource, /"ally-hit"/);
+  assert.match(battleSceneSource, /this\.state\.allies\.find\(ally => ally\.id === event\.targetId\)/);
+  assert.match(battleSceneSource, /event\.type === "ally-hit" \? "#ffd58a"/);
+});
