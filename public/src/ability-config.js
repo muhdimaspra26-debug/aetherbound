@@ -8,6 +8,14 @@
         Object.freeze({ frequency: 760, duration: 0.2, wave: "sine" }),
         Object.freeze({ frequency: 380, duration: 0.13, wave: "triangle" })
       ])
+    }),
+    "vector-lance": Object.freeze({
+      id: "vector-lance", name: "VECTOR LANCE", cost: 20, damage: 22,
+      range: 250, cooldownMs: 1800, effectDurationMs: 220,
+      audio: Object.freeze([
+        Object.freeze({ frequency: 920, duration: 0.11, wave: "triangle" }),
+        Object.freeze({ frequency: 520, duration: 0.09, wave: "sine" })
+      ])
     })
   });
   function getAbility(id) { return ABILITIES[id] || null; }
