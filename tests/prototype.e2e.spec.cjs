@@ -908,7 +908,13 @@ test("multiple enemies independently attack different party members in one brows
 test("Sektor 9 mode launches, renders three sequential waves, and supports AI assist", async ({ page }) => {
   await page.locator("#sektor9-launch").click();
   await waitForBattleScene(page);
-  await expect.poll(() => page.evaluate(() => window.aetherboundBattleScene.state.sektor9)).toBe(true);
+  const modeRuntime = await page.evaluate(() => ({
+    api: Boolean(window.AetherboundSektor9Mode),
+    active: window.AetherboundSektor9Mode?.active,
+    patched: Boolean(window.AetherboundBattleScene?.prototype?.__sektor9Wrapped),
+    stateFlag: window.aetherboundBattleScene?.state?.sektor9
+  }));
+  expect(modeRuntime).toEqual({ api: true, active: true, patched: true, stateFlag: true });
   await expect(page.locator("#battle-enemy-heading")).toHaveText("SCRAP DRONE MK-I");
   await expect(page.locator("#sektor9-ai-toggle")).toHaveText("AI ASSIST: OFF");
 
