@@ -1063,3 +1063,16 @@ test("asset registry rejects duplicate package IDs across fetched manifests atom
   assert.equal(registry.isLoaded(), false);
   assert.equal(registry.list().length, 0);
 });
+
+test("asset registry enforces package ID uniqueness for direct registration", () => {
+  const registry = assetRegistry.createAssetRegistry({ manifests: [] });
+  const base = {
+    schema_version: 1, package_id: "aetherbound.unique", package_version: "1.0.0",
+    runtime_root: "public/assets/characters", assets: []
+  };
+  assert.equal(registry.registerManifest(base), 0);
+  assert.throws(() => registry.registerManifest({
+    ...base, assets: [{ asset_id: "actor.second", path: "second.png", kind: "sprite", status: "proposed" }]
+  }), /Duplicate package_id/);
+  assert.equal(registry.list().length, 0);
+});
