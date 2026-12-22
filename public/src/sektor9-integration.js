@@ -42,6 +42,22 @@
     const dt = Math.max(0, Math.min(100, Number(deltaMs) || 0));
     const oldEnemy = previous.enemy;
     const command = { ...(input || {}) };
+    const manualOverride = Boolean(command.attack || command.skill || command.dodge ||
+      command.guard || command.move || command.moveX || command.moveY);
+    if (root.__aetherboundSektor9Ai && !manualOverride) {
+      const distance = Math.abs(previous.enemy.x - previous.player.x);
+      const laneGap = previous.enemy.y - previous.player.y;
+      if (previous.enemy.telegraphMs > 0 && previous.enemy.telegraphMs <= RULES.perfectGuardWindowMs) {
+        command.guard = true;
+      } else if (previous.player.energy >= 35 && previous.player.skillCooldownMs <= 0 && distance <= 170) {
+        command.skill = true;
+      } else if (distance <= 92 && Math.abs(laneGap) <= 34) {
+        command.attack = true;
+      } else {
+        command.move = Math.abs(laneGap) > 34 ? 0 : (previous.enemy.x >= previous.player.x ? 1 : -1);
+        command.moveY = Math.abs(laneGap) > 34 ? Math.sign(laneGap) : 0;
+      }
+    }
     const startedDodge = Boolean(command.dodge && previous.player.dodgeCooldown <= 0);
     if (startedDodge && (previous.player.energy || 0) < RULES.dodgeCost) command.dodge = false;
     const oldHp = previous.player.hp;
@@ -87,7 +103,7 @@
       next.lastDefense = perfectGuard ? "PERFECT GUARD" : "PERFECT DODGE";
     }
     next.player = { ...player, energy };
-    enemy = { ...enemy, staggerMs: Math.max(0, (oldEnemy.staggerMs || 0) - dt) || (enemy.staggerMs || 0) };
+    enemy = { ...enemy, staggerMs: (oldEnemy.staggerMs || 0) > 0 ? Math.max(0, oldEnemy.staggerMs - dt) : (enemy.staggerMs || 0) };
     next.enemy = enemy;
     next.enemies = [enemy];
     return next;
@@ -233,6 +249,12 @@
   }
 
   if (typeof document !== "undefined") {
+    const aiToggle = document.getElementById("sektor9-ai-toggle");
+    aiToggle?.addEventListener("click", () => {
+      root.__aetherboundSektor9Ai = !root.__aetherboundSektor9Ai;
+      aiToggle.textContent = root.__aetherboundSektor9Ai ? "AI ASSIST: ON" : "AI ASSIST: OFF";
+      aiToggle.setAttribute("aria-pressed", String(root.__aetherboundSektor9Ai));
+    });
     const launch = document.getElementById("sektor9-launch");
     const standard = document.getElementById("battle-launch");
     const exit = document.getElementById("battle-exit");
