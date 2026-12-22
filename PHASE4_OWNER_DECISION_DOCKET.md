@@ -44,3 +44,10 @@ Approve suggested defaults only where explicitly acceptable; otherwise identify 
 - Extracted text from all 28 entries was checked for email addresses, Indonesian/international phone patterns, credential URLs, private-key headers, and common credential formats. No matches were found in this heuristic pass. This is not a guarantee against every possible personal identifier or context-dependent disclosure.
 - Both DOCX files have no embedded comments, tracked insertions/deletions, or custom-property parts. Their core properties do include a non-empty creator field; its value is intentionally not reproduced here. Do not publish the original DOCX/ZIP files until that metadata is reviewed and explicitly approved or sanitized.
 - The source archives remain Library material and were not copied into the public Git repository. No source manuscript or metadata was modified.
+
+
+## Public handover content review — 2026-12-22
+
+- Replaced the stale active handover with a current engineering navigation guide and replaced the trailing-period legacy handover file with an archive notice.
+- Removed unnecessary personal/workflow profile details and obsolete project-foundation instructions from these current public documents.
+- No lore/canon, runtime behavior, Git history, or root legacy prototype files were changed. This does not resolve the separate D-15 historical-rewrite decision or D-16 root legacy-file disposition.
