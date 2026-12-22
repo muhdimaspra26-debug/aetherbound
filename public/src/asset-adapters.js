@@ -44,8 +44,13 @@
           resolve(null);
         }
       });
-      imageCache.set(assetId, promise);
-      return promise;
+      let trackedPromise;
+      trackedPromise = promise.then(image => {
+        if (!image && imageCache.get(assetId) === trackedPromise) imageCache.delete(assetId);
+        return image;
+      });
+      imageCache.set(assetId, trackedPromise);
+      return trackedPromise;
     }
 
     function playAudio(assetId, playback = {}) {
