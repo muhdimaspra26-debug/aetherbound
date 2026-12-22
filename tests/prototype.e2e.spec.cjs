@@ -1019,3 +1019,32 @@ test("Vector Lance spends its own energy cost, damages the selected enemy, and t
   expect(cooldowns["arc-pulse"]).toBe(0);
   await page.locator("#battle-exit").click();
 });
+
+
+test("Vector Lance displays a floating damage number over the struck enemy", async ({ page }) => {
+  await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.setPartyCommand("test-ally-01", "DEFEND");
+    scene.setPartyCommand("test-ally-02", "DEFEND");
+    const target = scene.state.enemies.find(enemy => enemy.id === scene.state.selectedTargetId);
+    scene.state.player = { ...scene.state.player, x: target.x - 180, y: target.y,
+      facing: 1, energy: 100 };
+    scene.state.enemies = scene.state.enemies.map(enemy => ({ ...enemy, attackCooldown: 10000 }));
+    scene.state.enemy = scene.state.enemies.find(enemy => enemy.id === target.id);
+    const addText = scene.add.text.bind(scene.add);
+    scene.__damageLabels = [];
+    scene.add.text = (x, y, value, style) => {
+      if (String(value).startsWith("-")) scene.__damageLabels.push(String(value));
+      return addText(x, y, value, style);
+    };
+    scene.syncHud();
+    scene.scene.pause();
+  });
+  await page.locator("#battle-vector-lance").click();
+  await expect.poll(() => page.evaluate(() =>
+    window.aetherboundBattleScene.__damageLabels
+  )).toContain("-22");
+  await page.locator("#battle-exit").click();
+});
