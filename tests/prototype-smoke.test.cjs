@@ -1270,7 +1270,7 @@ test("battle scene delegates feedback mapping to the pure presentation module", 
 
 
 test("battle scene renders floating damage labels from resolved combat events", () => {
-  assert.match(battleSceneSource, /event\.type !== "enemy-hit" && event\.type !== "player-hit"/);
+  assert.match(battleSceneSource, /\["enemy-hit", "player-hit", "ally-hit"\]\.includes\(event\.type\)/);
   assert.match(battleSceneSource, /"-" \+ event\.damage/);
   assert.match(battleSceneSource, /onComplete: \(\) => label\.destroy\(\)/);
 });
