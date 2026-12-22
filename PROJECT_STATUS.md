@@ -207,3 +207,12 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - PR #16 source traceability, owner docket, third-party notices, README/lore links, and public handover cleanup: run #502 passed; Cloudflare Preview deployed. Awaiting merge.
 - PR #18 keeps Arc Pulse tuning solely in the ability registry; current-head CI is in progress.
 - Phase 4 remains **60%** until PR #16/#18 and post-merge validation close their gates. Owner decisions, semantic publication review, production runtime verification, and production asset provenance remain open.
+
+
+## Correction — PR #18 and documentation validation, 2026-12-22
+
+- PR #18 merged at `30acff3`; Arc Pulse values now have one source of truth in the ability registry. Run #504 passed **95 smoke + 28 Chromium E2E**, and its Cloudflare Preview deployed.
+- Main post-merge run #503 for the security scanner merge passed **94 smoke + 28 Chromium E2E** and scanned 750 text blobs with 0 heuristic findings.
+- PR #16 documentation/traceability/handover branch run #507 passed **94 smoke + 28 Chromium E2E**; Cloudflare Preview deployed. It is awaiting merge.
+- PR #1 remains a divergent legacy branch. Its meaningful code/security/source-map deltas have been selectively ported; after PR #16 merges, close PR #1 as superseded rather than merging its history.
+- Phase 4 remains **60%** pending the documentation integration and legacy branch closeout. Owner decisions, semantic historical review, production runtime verification, and asset provenance remain open.
