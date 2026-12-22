@@ -138,3 +138,14 @@ Fase 5 tetap tertahan sampai review Fase 4 memenuhi exit criteria. Tidak ada can
 - PR #15 was closed as stale and superseded by PR #17; its own run #493 also passed. No branch history was rewritten.
 - PR #16 source traceability and handover cleanup PR has current-head run #502 passed; Cloudflare Preview deployed at https://b4f185c6-aetherbound.danpra1991.workers.dev .
 - PR #18 removes duplicate Arc Pulse tuning from `COMBAT_RULES`; its current-head CI is still running.
+
+
+## Correction — PR #18 merged and current documentation PR validated, 2026-12-22
+
+- PR #18 merged to main at `30acff3790831a39439854275d8860f0b017fded`. It removed duplicate Arc Pulse cost/damage/range/cooldown values from `COMBAT_RULES`; the ability registry is now the sole tuning source. Gameplay values did not change.
+- PR #18 run #504 passed **95/95 smoke tests** and **28/28 Chromium E2E**; Cloudflare Preview deployed at https://37a2c2a4-aetherbound.danpra1991.workers.dev .
+- Main post-merge run #503 for PR #17 passed **94/94 smoke** and **28/28 Chromium E2E**; active scanner inspected **750 text blobs**, skipped 0 binary/oversized blobs, and found 0 heuristic credential patterns.
+- The Cloudflare check associated with main commit `f75dbdb` reported success, but its dashboard detail resolves to a Preview path; production endpoint/runtime remains unverified.
+- PR #16 documentation head `d5a46a0` passed run #507: **94/94 smoke** and **28/28 Chromium E2E**; Cloudflare Preview deployed at https://8d8f959f-aetherbound.danpra1991.workers.dev .
+- PR #16 is the remaining selective port for source traceability, owner docket, third-party notices, README/lore links, and sanitized public handover. After merge, legacy PR #1 can be closed as superseded; its remaining historical review/closeout documents are stale and superseded by maintained audit/checkpoint docs.
+- Phase 4 remains **60%** until PR #16 is merged and the legacy branch is closed; owner decisions, semantic historical review, production runtime verification, and asset provenance remain open.
