@@ -27,7 +27,7 @@ This module is an optional presentation boundary between the manifest-backed ass
 
 ## Integration boundary
 
-The adapters are loaded as a browser module but are not wired into exploration, combat, or UI rendering yet. The current manifests are empty, so there are no production assets to resolve. Existing procedural rendering and Web Audio fallback remain unchanged. Integration into gameplay requires approved assets, manifest entries in the integrated state, and a separate visual/audio acceptance pass.
+The adapters are loaded as browser scripts but are not wired into exploration, combat, or UI rendering yet. The current manifests are empty, so there are no production assets to resolve. Existing procedural rendering and Web Audio fallback remain unchanged. Integration into gameplay requires approved assets, manifest entries in the integrated state, and a separate visual/audio acceptance pass.
 
 ## Verification
 
