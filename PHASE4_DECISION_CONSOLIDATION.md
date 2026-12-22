@@ -61,7 +61,7 @@ Pengelompokan mengurangi bolak-balik, tetapi setiap ID tetap dapat disetujui ata
 ### Paket D — Cakupan produk dan fitur online (D-12)
 
 - Putuskan apakah NFT/blockchain, persistent marketplace, dan MMO raid adalah kebutuhan produk.
-- **Default teknis sementara:** tidak membangun dependensi blockchain/NFT atau arsitektur MMO raid sebelum kebutuhan produk disetujui. Ini menjaga scope dan tidak menghalangi fondasi RPG single-player/online ringan yang sudah ditetapkan.
+- **Default teknis sementara:** tidak membangun dependensi blockchain/NFT atau arsitektur MMO raid sebelum kebutuhan produk disetujui. Ini menjaga scope tanpa mengasumsikan model single-player, online ringan, atau MMO sebelum persyaratan konektivitas dan multiplayer diputuskan.
 
 ### Paket E — Registri lokasi, faksi, entitas, resource (D-13)
 
