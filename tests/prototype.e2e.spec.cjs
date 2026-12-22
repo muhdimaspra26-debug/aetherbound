@@ -921,3 +921,64 @@ test("manifest network failure does not block exploration startup or movement", 
   expect(after.x).toBeLessThan(before.x);
   expect(pageErrors).toEqual([]);
 });
+
+
+test("manifest-backed Phaser adapter loads a real synthetic spritesheet and plays its animation", async ({ page }) => {
+  await page.evaluate(() => {
+    const scene = window.aetherboundScene;
+    const canvas = document.createElement("canvas");
+    canvas.width = 4;
+    canvas.height = 2;
+    const context = canvas.getContext("2d");
+    context.fillStyle = "#e04b4b";
+    context.fillRect(0, 0, 2, 2);
+    context.fillStyle = "#4b7de0";
+    context.fillRect(2, 0, 2, 2);
+    const dataUrl = canvas.toDataURL("image/png");
+    const assetId = "test.synthetic.actor";
+    const registry = {
+      get: id => id === assetId ? {
+        asset_id: assetId,
+        kind: "spritesheet",
+        status: "integrated",
+        frame: { width: 2, height: 2, count: 2 },
+        animations: { walk: { frames: [0, 1], frameRate: 4, repeat: -1 } }
+      } : null,
+      resolve: id => id === assetId ? dataUrl : null
+    };
+    const adapters = window.AetherboundPhaserAssetAdapters.createPhaserAssetAdapters({ registry });
+    window.__phaserAdapterProbeQueued = adapters.queueSpritesheet(scene, assetId);
+    scene.load.once("complete", () => {
+      const animationsCreated = adapters.createAnimations(scene, assetId);
+      const sprite = scene.add.sprite(32, 32, assetId);
+      const playAccepted = adapters.play(sprite, assetId, "walk");
+      window.__phaserAdapterProbeSprite = sprite;
+      window.__phaserAdapterProbe = {
+        queued: window.__phaserAdapterProbeQueued,
+        textureExists: scene.textures.exists(assetId),
+        animationsCreated,
+        animationExists: scene.anims.exists(assetId + ".walk"),
+        playAccepted,
+        currentAnimation: sprite.anims.currentAnim?.key || null
+      };
+    });
+    scene.load.start();
+  });
+
+  await expect.poll(() => page.evaluate(() => window.__phaserAdapterProbe || null))
+    .toMatchObject({
+      queued: true,
+      textureExists: true,
+      animationsCreated: ["test.synthetic.actor.walk"],
+      animationExists: true,
+      playAccepted: true,
+      currentAnimation: "test.synthetic.actor.walk"
+    });
+
+  await page.evaluate(() => {
+    window.__phaserAdapterProbeSprite?.destroy();
+    delete window.__phaserAdapterProbe;
+    delete window.__phaserAdapterProbeSprite;
+    delete window.__phaserAdapterProbeQueued;
+  });
+});

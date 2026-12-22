@@ -5,7 +5,7 @@
     {
       "asset_id": "EXAMPLE_REMOVE_ME",
       "path": "public/assets/visual/example.png",
-      "kind": "sprite|tileset|background|ui|effect|font",
+      "kind": "sprite|spritesheet|tileset|background|ui|effect|font",
       "source_creator": "",
       "source_url": "",
       "acquired_at": "",
@@ -24,6 +24,13 @@
         "height": 0,
         "count": 1,
         "duration_ms": 0
+      },
+      "animations": {
+        "idle": {
+          "frames": [0],
+          "frameRate": 6,
+          "repeat": -1
+        }
       },
       "pivot": {
         "x": 0,

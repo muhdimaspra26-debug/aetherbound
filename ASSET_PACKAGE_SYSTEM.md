@@ -46,7 +46,7 @@ Gameplay modules consume semantic IDs through dedicated visual/audio adapters. T
 
 ## Runtime registry
 
-The browser-safe registry is exposed as `window.AetherboundAssetRegistry`. Create an instance with `createAssetRegistry()` and call `load()` to fetch the seven package manifests. `get(assetId)` and `resolve(assetId)` expose only entries with lifecycle status `integrated`; proposed, review and approved records remain catalog-only. `list()` is intended for diagnostics and tooling. The registry does not preload or decode binary assets, and gameplay does not depend on it yet; visual/audio adapters will be integrated when approved production assets exist.
+The browser-safe registry is exposed as `window.AetherboundAssetRegistry`. Create an instance with `createAssetRegistry()` and call `load()` to fetch the seven package manifests. `get(assetId)` and `resolve(assetId)` expose only entries with lifecycle status `integrated`; proposed, review and approved records remain catalog-only. `list()` is intended for diagnostics and tooling. The registry does not preload or decode binary assets. The optional Phaser spritesheet adapter accepts integrated `spritesheet` records and manifest animation metadata; it is loaded by the browser shell but is not yet wired into exploration or combat. Gameplay integration still waits for approved production assets and scene-specific QA.
 
 ## Distribution
 

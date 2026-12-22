@@ -1136,14 +1136,26 @@ test("npm lockfile pins every dependency to HTTPS npm registry with SHA-512 inte
 test("optional asset runtime scripts load after the registry and before gameplay", () => {
   const registryScript = html.indexOf('src="src/asset-registry.js"');
   const adaptersScript = html.indexOf('src="src/asset-adapters.js"');
+  const phaserAdaptersScript = html.indexOf('src="src/phaser-asset-adapters.js"');
   const runtimeScript = html.indexOf('src="src/asset-runtime.js"');
   const gameScript = html.indexOf('src="src/main.js"');
   assert.ok(registryScript >= 0 && adaptersScript > registryScript);
-  assert.ok(runtimeScript > adaptersScript && gameScript > runtimeScript);
+  assert.ok(phaserAdaptersScript > adaptersScript);
+  assert.ok(runtimeScript > phaserAdaptersScript && gameScript > runtimeScript);
   assert.match(game, /AetherboundAssetRuntimeReady\s*=\s*typeof assetRuntimeApi\?\.initialize/);
   assert.match(game, /Promise\.resolve\(\)\s*\.then\(\(\) => assetRuntimeApi\.initialize\(\)\)/);
   assert.match(game, /Asset runtime API is unavailable/);
   assert.match(game, /procedural fallback remains active/);
+});
+
+test("visual manifest template documents Phaser spritesheet animation metadata", () => {
+  const template = JSON.parse(fs.readFileSync("VISUAL_ASSET_MANIFEST_TEMPLATE.json", "utf8"));
+  const asset = template.assets[0];
+  assert.match(asset.kind, /spritesheet/);
+  assert.ok(Number.isInteger(asset.frame.count) && asset.frame.count > 0);
+  assert.ok(Array.isArray(asset.animations.idle.frames));
+  assert.ok(Number.isFinite(asset.animations.idle.frameRate));
+  assert.ok(Number.isInteger(asset.animations.idle.repeat));
 });
 
 test("Cloudflare Workers preview configuration is explicit", () => {

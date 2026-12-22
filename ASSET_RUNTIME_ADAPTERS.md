@@ -25,9 +25,13 @@ This module is an optional presentation boundary between the manifest-backed ass
       // Pass the image to the relevant renderer.
     }
 
+## Phaser spritesheet support
+
+For frame-based Phaser textures, use the separate [Phaser Spritesheet Runtime Adapter](ASSET_PHASER_SPRITESHEET_ADAPTER.md). It consumes integrated `spritesheet` records, queues assets through a scene loader, and registers animation definitions from manifest metadata. It does not change combat geometry or automatically load every asset.
+
 ## Integration boundary
 
-The adapters are loaded as browser scripts but are not wired into exploration, combat, or UI rendering yet. The current manifests are empty, so there are no production assets to resolve. Existing procedural rendering and Web Audio fallback remain unchanged. Integration into gameplay requires approved assets, manifest entries in the integrated state, and a separate visual/audio acceptance pass.
+The adapters are loaded as browser scripts but are not wired into exploration, combat, or UI rendering yet. The visual manifests now contain 10 `proposed` candidate records, but the registry deliberately exposes only `integrated` records; therefore no candidate is currently resolvable by runtime adapters. Existing procedural rendering and Web Audio fallback remain unchanged. Gameplay integration requires provenance/license clearance, design approval, optimized binary exports, integrated manifest entries, and a separate visual/audio acceptance pass.
 
 ## Verification
 
