@@ -74,6 +74,12 @@
       ? (previous.player.guarding ? (previous.player.guardAgeMs || 0) + dt : dt) : 0;
     const dodgeWasActive = startedDodge || (previous.player.dodgeMs || 0) > 0;
     const next = originalStep(previous, command, dt);
+    next.sektor9 = true;
+    next.waveIndex = previous.waveIndex || 0;
+    next.patternIndex = previous.patternIndex || 0;
+    next.perfectGuardCount = previous.perfectGuardCount || 0;
+    next.perfectDodgeCount = previous.perfectDodgeCount || 0;
+    next.lastDefense = previous.lastDefense || null;
     let player = { ...next.player,
       y: laneTarget === null ? next.player.y : laneTarget,
       laneChangeCooldownMs: laneTarget === null
