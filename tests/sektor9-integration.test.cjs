@@ -52,6 +52,10 @@ test("Sektor 9 perfect dodge grants bonus energy after an active telegraph", () 
 
 test("Sektor 9 melee hits restore twelve energy without mutating previous state", () => {
   const previous = sektor9.createState(battleLogic.createBattleState());
+  previous.player.x = 620;
+  previous.player.y = 360;
+  previous.enemy.y = 360;
+  previous.enemies = [previous.enemy];
   previous.player.energy = 30;
   const next = sektor9.step(previous, { attack: true }, 16, state => ({
     ...state,
