@@ -86,11 +86,11 @@ test("animation definitions register with stable semantic keys and can be replay
   assert.deepEqual(created[0].frames.frames, [0, 1, 2, 3]);
   assert.deepEqual(adapters.createAnimations(scene, "character.test.battle"), []);
   const played = [];
-  const sprite = { play: key => played.push(key), anims: { exists: key => existing.has(key) } };
+  const sprite = { play: key => played.push(key), scene: { anims: manager } };
   assert.equal(adapters.play(sprite, "character.test.battle", "idle"), true);
   assert.deepEqual(played, ["character.test.battle.idle"]);
   assert.equal(adapters.play(sprite, "character.test.battle", "missing"), false);
-  const looseSprite = { play: key => played.push(key) };
+  const looseSprite = { play: key => played.push(key), scene: { anims: manager } };
   assert.equal(adapters.play(looseSprite, "character.test.battle", "missing"), false);
   assert.equal(played.length, 1, "unregistered animations must never be played");
 });
