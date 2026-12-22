@@ -36,3 +36,11 @@ Approve suggested defaults only where explicitly acceptable; otherwise identify 
 - PR #5 is closed as superseded by PR #12. PR #1 is still a divergent legacy branch and is being selectively superseded; its history will not be merged or rewritten.
 - The reachable-history heuristic scanner is being restored through PR #15. Its initial scan on the PR checkout inspected 729 text blobs, skipped 0 binary/oversized blobs, and found 0 heuristic credential patterns. This does not replace semantic PII review.
 - The decision docket is an aid for owner review only. It does not authorize canon edits, public-history rewrites, or legacy-file deletion.
+
+
+## Source-archive privacy metadata check — 2026-12-22
+
+- The two Library source ZIPs were re-materialized and rechecked byte-for-byte: both are 179,427 bytes with identical SHA-256 `91fd496492d41c1358c3dc4e14a9efb432a33a0ed1c1a5d20ec69bfc5e64f701`; each contains 28 entries (26 Markdown and 2 DOCX).
+- Extracted text from all 28 entries was checked for email addresses, Indonesian/international phone patterns, credential URLs, private-key headers, and common credential formats. No matches were found in this heuristic pass. This is not a guarantee against every possible personal identifier or context-dependent disclosure.
+- Both DOCX files have no embedded comments, tracked insertions/deletions, or custom-property parts. Their core properties do include a non-empty creator field; its value is intentionally not reproduced here. Do not publish the original DOCX/ZIP files until that metadata is reviewed and explicitly approved or sanitized.
+- The source archives remain Library material and were not copied into the public Git repository. No source manuscript or metadata was modified.
