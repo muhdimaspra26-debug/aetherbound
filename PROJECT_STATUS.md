@@ -7,7 +7,7 @@ Bagian ini adalah status terbaru yang berlaku. Entri milestone bertanggal lebih 
 - **Main:** `3602201ccc16ed83089491bdefaf1f608cc944a6` (PR #16 source traceability + public handover cleanup telah merged).
 - **Post-merge main CI:** run #512 / ID `51125051670` selesai **success**; 95/95 Node smoke tests dan 28/28 Chromium E2E lulus. Reachable-history audit memeriksa 766 text blobs, 0 binary/oversized skipped, 0 heuristic findings.
 - **Integrasi yang sudah merged:** PR #13, #14, #16, #17, dan #18. PR #1 dan #5 ditutup sebagai superseded; PR #15 ditutup stale setelah scanner dipindahkan selektif ke PR #17; PR #19 ditutup karena guard test yang diusulkan redundan.
-- **PR #20:** Decision Consolidation, dokumentasi saja, masih Draft/open. Run #513 / ID `51130043034` pada pemeriksaan terakhir masih menjalankan Chromium E2E; belum di-merge.
+- **PR #20:** Decision Consolidation, dokumentasi saja, masih Draft/open. Run #515 / ID `51130043034` pada pemeriksaan terakhir masih menjalankan Chromium E2E; belum di-merge.
 - **Phase 4: 60%.** Tidak ada kenaikan otomatis dari PR dokumentasi. Phase 5 tetap diblokir sampai exit criteria Phase 4 ditutup.
 - **Keputusan:** D-01–D-14 masih memerlukan pilihan pemilik karena menyentuh canon/arah produk; D-15 (rewrite sejarah Git) dan D-16 (disposisi file legacy root) memerlukan persetujuan eksplisit karena destruktif; D-17 selesai — repository tetap Public.
 - **Aset produksi:** tujuh manifest runtime masih kosong; belum ada aset final terdaftar. Placeholder/procedural visuals dan Web Audio synthesis bukan aset produksi.
