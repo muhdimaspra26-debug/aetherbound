@@ -1,0 +1,243 @@
+(function (root) {
+  "use strict";
+
+  const WAVES = Object.freeze([
+    Object.freeze({ id: "scrap-drone-mk1", name: "SCRAP DRONE MK-I", subtitle: "UNIT PATROLI SEKTOR 9", hp: 140, lane: 360, tint: 0x94a3b8 }),
+    Object.freeze({ id: "striker-drone-mk2", name: "STRIKER DRONE MK-II", subtitle: "PENYERANG CEPAT SEKTOR 9", hp: 185, lane: 390, tint: 0xf59e0b }),
+    Object.freeze({ id: "sentinel-core-mk3", name: "SENTINEL CORE MK-III", subtitle: "PROTOTIPE BERAT SEKTOR 9", hp: 230, lane: 420, tint: 0xef4444 })
+  ]);
+  const PATTERNS = Object.freeze(["RAM", "LASER", "SLAM"]);
+  const RULES = Object.freeze({
+    meleeEnergy: 12, dodgeCost: 18, perfectGuardWindowMs: 240,
+    dodgeWindowMs: 360, perfectGuardEnergy: 24, perfectDodgeEnergy: 20,
+    guardDamageMultiplier: 0.22
+  });
+
+  function makeWaveEnemy(wave, index) {
+    return {
+      id: wave.id, side: "enemy", x: 690, y: wave.lane, hp: wave.hp, maxHp: wave.hp,
+      speed: 82 + index * 10, facing: -1, attackCooldown: 450, attackMs: 0,
+      hitFlash: 0, guarding: false, dodgeCooldown: 0, dodgeMs: 0, telegraphMs: 0,
+      telegraphType: PATTERNS[index % PATTERNS.length], targetId: "player-dummy",
+      staggerMs: 0
+    };
+  }
+
+  function createState(baseState) {
+    const enemy = makeWaveEnemy(WAVES[0], 0);
+    return {
+      ...baseState, result: null, waveIndex: 0, enemies: [enemy], enemy,
+      selectedTargetId: enemy.id, sektor9: true, patternIndex: 0,
+      perfectGuardCount: 0, perfectDodgeCount: 0
+    };
+  }
+
+  function withEnemy(state, enemy) {
+    return { ...state, enemy, enemies: [enemy], selectedTargetId: enemy.id };
+  }
+
+  function step(previous, input, deltaMs, originalStep) {
+    const active = Boolean(previous?.sektor9);
+    if (!active) return originalStep(previous, input, deltaMs);
+    const dt = Math.max(0, Math.min(100, Number(deltaMs) || 0));
+    const oldEnemy = previous.enemy;
+    const command = { ...(input || {}) };
+    const startedDodge = Boolean(command.dodge && previous.player.dodgeCooldown <= 0);
+    if (startedDodge && (previous.player.energy || 0) < RULES.dodgeCost) command.dodge = false;
+    const oldHp = previous.player.hp;
+    const wasGuarding = previous.player.guarding;
+    const next = originalStep(previous, command, dt);
+    let player = next.player;
+    let enemy = next.enemy;
+    let energy = player.energy || 0;
+
+    if (startedDodge && command.dodge && player.dodgeMs > 0) energy = Math.max(0, energy - RULES.dodgeCost);
+
+    const hitEnemy = enemy.hp < oldEnemy.hp;
+    if (hitEnemy && player.attackMs > 0) energy = Math.min(player.maxEnergy || 100, energy + RULES.meleeEnergy);
+
+    const enemyAttackResolved = oldEnemy.telegraphMs > 0 && oldEnemy.telegraphMs <= dt;
+    const aimedAtPlayer = oldEnemy.targetId === player.id;
+    const incomingDamage = Math.max(0, oldHp - player.hp);
+    let perfectGuard = false;
+    let perfectDodge = false;
+
+    if (enemyAttackResolved && aimedAtPlayer && incomingDamage > 0 && command.guard &&
+        !wasGuarding && oldEnemy.telegraphMs <= RULES.perfectGuardWindowMs) {
+      perfectGuard = true;
+      player = { ...player, hp: oldHp, energy: Math.min(player.maxEnergy || 100, energy + RULES.perfectGuardEnergy) };
+      enemy = { ...enemy, staggerMs: 720, attackCooldown: Math.max(enemy.attackCooldown, 1250) };
+    } else if (enemyAttackResolved && aimedAtPlayer && command.guard && incomingDamage > 0) {
+      // The source prototype's 78% mitigation is stricter than the shared
+      // prototype guard. Restore the difference without changing combat actions.
+      const desiredDamage = Math.max(1, Math.round(incomingDamage * RULES.guardDamageMultiplier / 0.35));
+      player = { ...player, hp: Math.min(player.maxHp, player.hp + incomingDamage - desiredDamage) };
+    }
+
+    if (enemyAttackResolved && aimedAtPlayer && startedDodge && command.dodge &&
+        player.dodgeMs > 0 && incomingDamage === 0) {
+      perfectDodge = true;
+      player = { ...player, energy: Math.min(player.maxEnergy || 100, energy + RULES.perfectDodgeEnergy) };
+    }
+
+    if (perfectGuard || perfectDodge) {
+      next.perfectGuardCount = (previous.perfectGuardCount || 0) + (perfectGuard ? 1 : 0);
+      next.perfectDodgeCount = (previous.perfectDodgeCount || 0) + (perfectDodge ? 1 : 0);
+      next.lastDefense = perfectGuard ? "PERFECT GUARD" : "PERFECT DODGE";
+    }
+    next.player = { ...player, energy };
+    next.enemy = enemy;
+    next.enemies = [enemy];
+    return next;
+  }
+
+  function install() {
+    const logic = root.AetherboundBattleLogic;
+    if (!logic || logic.__sektor9Wrapped) return false;
+    const originalStep = logic.stepBattle;
+    root.AetherboundBattleLogic = Object.freeze({
+      ...logic,
+      stepBattle(previous, input = {}, deltaMs = 16) {
+        return step(previous, input, deltaMs, originalStep);
+      },
+      __sektor9Wrapped: true
+    });
+
+    const Scene = root.AetherboundBattleScene;
+    if (!Scene?.prototype || Scene.prototype.__sektor9Wrapped) return false;
+    const proto = Scene.prototype;
+    const originalCreate = proto.create;
+    const originalUpdate = proto.update;
+
+    proto.create = function () {
+      originalCreate.call(this);
+      if (!root.AetherboundSektor9Mode?.active) return;
+      this.state = createState(this.state);
+      this.logic = root.AetherboundBattleLogic;
+      this.sektor9WaveIndex = 0;
+      this.sektor9PatternIndex = 0;
+      this.sektor9Hazard = this.add.graphics().setDepth(850);
+      this.sektor9Banner = this.add.text(480, 24, "", {
+        fontFamily: "monospace", fontSize: "16px", color: "#fbbf24",
+        stroke: "#101820", strokeThickness: 4, align: "center"
+      }).setOrigin(0.5).setDepth(1200);
+      this.sektor9PatternLabel = this.add.text(480, 76, "", {
+        fontFamily: "monospace", fontSize: "13px", color: "#fcd34d",
+        stroke: "#101820", strokeThickness: 3
+      }).setOrigin(0.5).setDepth(1200);
+      this.enemyVisuals.slice(1).forEach(entry => entry.visual.root.setVisible(false));
+      this.enemyVisual = this.enemyVisuals[0].visual;
+      this.sektor9UpdateBanner();
+    };
+
+    proto.update = function (time, delta) {
+      const before = this.state;
+      originalUpdate.call(this, time, delta);
+      if (!this.state?.sektor9) return;
+      this.sektor9AfterUpdate(before, this.state, delta);
+    };
+
+    proto.sektor9UpdateBanner = function () {
+      const wave = WAVES[this.sektor9WaveIndex];
+      if (!wave) return;
+      this.sektor9Banner.setText("SEKTOR 9  •  GELOMBANG " + (this.sektor9WaveIndex + 1) + "/3");
+      this.sektor9PatternLabel.setText(wave.name + "  —  " + wave.subtitle);
+      this.statusLabel.textContent = "GELOMBANG " + (this.sektor9WaveIndex + 1) + "/3 · " + wave.name;
+      this.syncHud();
+    };
+
+    proto.sektor9AfterUpdate = function (before, current, delta) {
+      if (!this.sektor9Hazard || !current.enemy) return;
+      if (current.result === "victory" && this.sektor9WaveIndex < WAVES.length - 1) {
+        this.sektor9WaveIndex += 1;
+        const nextWave = WAVES[this.sektor9WaveIndex];
+        const enemy = makeWaveEnemy(nextWave, this.sektor9WaveIndex);
+        this.state = withEnemy({ ...current, result: null }, enemy);
+        this.enemyVisuals[0].visual.root.setVisible(true);
+        this.enemyVisuals[0].visual.root.setAlpha(1);
+        this.enemyVisuals[0].visual.torso.setFillStyle(nextWave.tint);
+        this.enemyVisuals[0].visual.root.setPosition(enemy.x, enemy.y);
+        this.sektor9UpdateBanner();
+      } else if (current.result === "victory") {
+        this.sektor9Banner.setText("SEKTOR 9  •  SEMUA GELOMBANG SELESAI");
+        this.sektor9PatternLabel.setText("AREA AMAN");
+      }
+
+      const enemy = this.state.enemy;
+      if (before?.enemy?.telegraphMs <= 0 && enemy.telegraphMs > 0) {
+        const type = PATTERNS[this.sektor9PatternIndex++ % PATTERNS.length];
+        const tagged = { ...enemy, telegraphType: type };
+        this.state = withEnemy(this.state, tagged);
+      }
+      const target = this.state.player;
+      const activeEnemy = this.state.enemy;
+      const type = activeEnemy.telegraphType || "RAM";
+      this.sektor9Hazard.clear();
+      this.sektor9PatternLabel.setText(activeEnemy.telegraphMs > 0
+        ? activeEnemy.name || (WAVES[this.sektor9WaveIndex].name + "  •  " + type + " INCOMING")
+        : WAVES[this.sektor9WaveIndex].name + "  •  " + (this.state.lastDefense || "SIAPKAN SERANGAN"));
+      if (activeEnemy.telegraphMs > 0) {
+        const y = activeEnemy.y;
+        const x = target.x;
+        this.sektor9Hazard.lineStyle(3, 0xf59e0b, 0.9);
+        if (type === "RAM") {
+          this.sektor9Hazard.fillStyle(0xf59e0b, 0.18).fillRect(
+            Math.min(activeEnemy.x, target.x) - 12, y - 32,
+            Math.max(24, Math.abs(target.x - activeEnemy.x) + 24), 64);
+          this.sektor9Hazard.strokeRect(Math.min(activeEnemy.x, target.x) - 12, y - 32,
+            Math.max(24, Math.abs(target.x - activeEnemy.x) + 24), 64);
+        } else if (type === "LASER") {
+          this.sektor9Hazard.lineStyle(2, 0xfbbf24, 0.95).lineBetween(activeEnemy.x, y - 48, x, target.y - 48);
+          this.sektor9Hazard.lineStyle(1, 0xfde68a, 0.7).lineBetween(activeEnemy.x, y - 38, x, target.y - 38);
+        } else {
+          this.sektor9Hazard.fillStyle(0xf59e0b, 0.18).fillCircle(x, target.y - 18, 44);
+          this.sektor9Hazard.strokeCircle(x, target.y - 18, 44);
+          this.sektor9Hazard.strokeCircle(x, target.y - 18, 30);
+        }
+        this.sektor9PatternLabel.setText(type + "  •  BERSIAP");
+      }
+      if (this.state.lastDefense) {
+        this.statusLabel.textContent = this.state.lastDefense + "  •  " + this.statusLabel.textContent;
+      }
+      if (this.state.enemy.staggerMs > 0) {
+        this.enemyVisuals[0].visual.root.setAlpha(0.58);
+      } else if (this.state.enemy.hp > 0) {
+        this.enemyVisuals[0].visual.root.setAlpha(1);
+      }
+      this.syncHud();
+    };
+    proto.__sektor9Wrapped = true;
+    return true;
+  }
+
+  const api = Object.freeze({
+    waves: WAVES, patterns: PATTERNS, rules: RULES,
+    createState, makeWaveEnemy, step,
+    get active() { return Boolean(root.__aetherboundSektor9Active); },
+    activate() { root.__aetherboundSektor9Active = true; },
+    deactivate() { root.__aetherboundSektor9Active = false; }
+  });
+  root.AetherboundSektor9Mode = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+
+  if (root.AetherboundBattleLogic && root.AetherboundBattleScene) install();
+  else {
+    const timer = root.setInterval(() => {
+      if (root.AetherboundBattleLogic && root.AetherboundBattleScene) {
+        root.clearInterval(timer);
+        install();
+      }
+    }, 0);
+  }
+
+  if (typeof document !== "undefined") {
+    const launch = document.getElementById("sektor9-launch");
+    const standard = document.getElementById("battle-launch");
+    const exit = document.getElementById("battle-exit");
+    launch?.addEventListener("click", () => {
+      api.activate();
+      standard?.click();
+    });
+    exit?.addEventListener("click", () => api.deactivate());
+  }
+})(typeof window !== "undefined" ? window : globalThis);
