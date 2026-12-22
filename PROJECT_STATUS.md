@@ -187,3 +187,14 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - PR #15 restores the reachable Git-history scanner in CI. Initial scanner artifact reports 729 text blobs scanned, 0 binary/oversized skipped, and 0 heuristic findings; smoke tests passed, while Chromium E2E and Cloudflare build were still running.
 - Phase 4 remains **60%** until the security scanner is merged and the next independent audit gates are closed. See `PHASE4_AUDIT_CHECKPOINT.md`, `PHASE4_OWNER_DECISION_DOCKET.md`, `LORE_SOURCE_MATRIX.md`, and the continuity/episode traceability maps.
 - Owner decisions D-01–D-16, semantic PII/publication review, production runtime verification, and production asset provenance remain open. D-17 Public remains resolved. Phase 5 remains blocked.
+
+
+
+## Correction — latest integration and branch status, 2026-12-22
+
+- PR #14 merge commit `3bec9e4bad578fbed7dc3ca6651f5de7defb1fc3` post-merge GitHub Actions run #494 / ID `51036094010` completed **success**, including smoke tests and Chromium E2E.
+- Cloudflare Workers Builds check for the same main merge commit (build ID `347e0a03-d86a-4ea8-a2fc-aa572b05bf0c`) completed **success**. This confirms the build pipeline for that commit, not independent production endpoint/runtime behavior.
+- PR #15 was closed as stale after main advanced; its run #493 passed, including the first live history scan: **729 text blobs**, 0 binary/oversized skipped, 0 heuristic findings, smoke tests and Chromium E2E success, plus a deployed Preview. Its scanner changes were cleanly ported to current main in PR #17.
+- PR #17 (`security/phase4-history-audit-mainline`) is the current security integration PR; current-head CI and Cloudflare checks are pending.
+- PR #16 is the source traceability/owner docket and public handover cleanup PR. Its latest run #499 has smoke tests passed; Chromium install/E2E are still pending.
+- Phase 4 remains **60%** until PR #17 and PR #16 are merged and the remaining owner-dependent, semantic publication, production runtime, and asset provenance gates are separately assessed. Phase 5 remains blocked.
