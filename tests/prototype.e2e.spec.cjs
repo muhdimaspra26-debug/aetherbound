@@ -915,6 +915,10 @@ test("Sektor 9 mode launches, renders three sequential waves, and supports AI as
     stateFlag: window.aetherboundBattleScene?.state?.sektor9
   }));
   expect(modeRuntime).toEqual({ api: true, active: true, patched: true, stateFlag: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() =>
+    document.documentElement.scrollWidth <= document.documentElement.clientWidth
+  )).toBe(true);
   await expect(page.locator("#battle-enemy-heading")).toHaveText("SCRAP DRONE MK-I");
   await expect(page.locator("#sektor9-ai-toggle")).toHaveText("AI ASSIST: OFF");
 
