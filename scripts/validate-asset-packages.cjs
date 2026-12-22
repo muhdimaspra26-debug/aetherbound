@@ -73,10 +73,13 @@ for (const file of walk(assetRoot)) {
     fail(file, 'status must be "scaffold", "active" or "deprecated"');
   }
 
-  const packageDir = path.dirname(file);
-  const runtimeRoot = typeof doc.runtime_root === "string" ? path.resolve(root, doc.runtime_root) : "";
-  if (!runtimeRoot || !runtimeRoot.startsWith(assetRoot + path.sep)) {
-    fail(file, "runtime_root must resolve inside public/assets");
+  const safeRuntimeRoot = isSafeRelativeUrlPath(doc.runtime_root) &&
+    doc.runtime_root.startsWith("public/assets/");
+  const runtimeRoot = safeRuntimeRoot ? path.resolve(root, doc.runtime_root) : "";
+  const runtimeRootRelative = runtimeRoot ? path.relative(assetRoot, runtimeRoot) : "..";
+  if (!safeRuntimeRoot || runtimeRootRelative === ".." ||
+      runtimeRootRelative.startsWith(".." + path.sep) || path.isAbsolute(runtimeRootRelative)) {
+    fail(file, "runtime_root must be a safe relative URL path inside public/assets");
   }
 
   for (const asset of doc.assets) {
@@ -93,12 +96,15 @@ for (const file of walk(assetRoot)) {
       assetIds.add(asset.asset_id);
     }
     if (typeof asset.path !== "string") continue;
-    if (path.isAbsolute(asset.path) || asset.path.split(/[\\/]/).includes("..")) {
+    if (!isSafeRelativeUrlPath(asset.path)) {
       fail(file, `unsafe asset path "${asset.path}"`);
       continue;
     }
-    const resolved = path.resolve(runtimeRoot, asset.path);
-    if (!resolved.startsWith(runtimeRoot + path.sep)) {
+    if (!runtimeRoot) continue;
+    const resolved = path.resolve(runtimeRoot, ...asset.path.split("/"));
+    const relativeToRuntimeRoot = path.relative(runtimeRoot, resolved);
+    if (relativeToRuntimeRoot === ".." || relativeToRuntimeRoot.startsWith(".." + path.sep) ||
+        path.isAbsolute(relativeToRuntimeRoot)) {
       fail(file, `asset path escapes runtime_root: "${asset.path}"`);
       continue;
     }
