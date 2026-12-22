@@ -60,10 +60,12 @@ test("Arc Pulse tuning has one source of truth in the ability registry", () => {
     range: ability.range,
     cooldownMs: ability.cooldownMs
   }, { cost: 35, damage: 38, range: 170, cooldownMs: 3200 });
-  for (const duplicate of ["skillCost:", "skillDamage:", "skillRange:", "skillCooldownMs:"]) {
+  for (const duplicate of ["skillCost:", "skillDamage:", "skillRange:"]) {
     assert.equal(battleLogicSource.includes(duplicate), false,
       `battle logic must not duplicate registry field ${duplicate}`);
   }
+  assert.equal(battleLogicSource.includes("cooldownMs: 3200"), false,
+    "Arc Pulse cooldown value must remain owned by the ability registry");
   assert.match(battleLogicSource, /ABILITIES\?\.getAbility/);
 });
 
@@ -862,7 +864,7 @@ test("Arc Pulse consumes energy, damages selected target, and enforces cooldown"
   state = battleLogic.stepBattle(state, { skill: true }, 0);
   assert.equal(state.enemy.hp, 62);
   assert.equal(state.player.energy, 65);
-  assert.equal(state.player.skillCooldownMs, battleLogic.COMBAT_RULES.skillCooldownMs);
+  assert.equal(state.player.skillCooldownMs, abilityConfig.getAbility("arc-pulse").cooldownMs);
 
   state = battleLogic.stepBattle(state, { skill: true }, 0);
   assert.equal(state.enemy.hp, 62, "cooldown prevents repeated casts");
