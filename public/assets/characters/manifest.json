@@ -37,7 +37,6 @@
         "approved_at": ""
       },
       "scale": "pixelArt; source virtual resolution 640x360; runtime scale policy pending",
-      "runtime_budget_kb": 277,
       "frame": {
         "width": 112,
         "height": 96,
@@ -154,7 +153,6 @@
         "approved_at": ""
       },
       "scale": "pixelArt; source virtual resolution 640x360; runtime scale policy pending",
-      "runtime_budget_kb": 153,
       "frame": {
         "width": 96,
         "height": 96,
@@ -277,7 +275,6 @@
         "approved_at": ""
       },
       "scale": "pixelArt; source virtual resolution 640x360; runtime scale policy pending",
-      "runtime_budget_kb": 6,
       "frame": {
         "width": 96,
         "height": 96,
@@ -368,7 +365,6 @@
         "approved_at": ""
       },
       "scale": "pixelArt; source virtual resolution 640x360; runtime scale policy pending",
-      "runtime_budget_kb": 83,
       "frame": {
         "width": 96,
         "height": 96,
@@ -412,7 +408,6 @@
         "approved_at": ""
       },
       "scale": "pixelArt; source virtual resolution 640x360; runtime scale policy pending",
-      "runtime_budget_kb": 247,
       "frame": {
         "width": 240,
         "height": 192,
