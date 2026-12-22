@@ -25,7 +25,7 @@
     defenderAggroRange: 115,
     defenderAggroBonus: 40,
     maxEnergy: 100,
-    energyRegenPerSecond: 8,
+    energyRegenPerSecond: 8
   });
 
   function makeCombatant(id, side, x, hp, speed) {
