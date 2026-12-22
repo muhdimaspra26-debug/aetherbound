@@ -10,3 +10,8 @@ Owns interface-only visual resources: icons, panels, buttons, typography, prompt
 - Use stable IDs for UI references and document font licensing/embedding rights.
 
 The package catalog is `manifest.json`.
+
+
+## Candidate inventory — proposed only
+
+One two-frame telegraph alert sheet is catalogued as `proposed`. It remains outside runtime until creator/license clearance, gameplay mapping and visual QA are complete.
