@@ -1,5 +1,19 @@
 # NEXT TASK — AETHERBOUND
 
+## Prioritas otoritatif — 2026-12-23
+
+Status ini menggantikan prioritas dan estimasi lama yang tercatat di bagian riwayat bawah.
+
+1. Selesaikan integrasi PR #21: current head `de9371726e43a5fd9a2d02f0f29da620c5227c0a` lulus run #534 (95 Node smoke, 28 Chromium E2E, history audit, modular asset validation); lakukan pemeriksaan diff terhadap main terbaru sebelum squash merge.
+2. Lanjutkan semantic publication review secara bertahap untuk current HEAD dan reachable history; jangan menganggap heuristic scan sebagai semantik clearance.
+3. Siapkan ringkasan keputusan D-13 berdasarkan proposal registri S2–S3 PR #23 yang sudah merged; klasifikasi tetap menunggu persetujuan pemilik.
+4. Jika D-05 disetujui kelak, lakukan editorial pass terpisah pada naskah sumber; proposal Bab 09 The Weaver tersedia di main dan belum disetujui sebagai canon.
+5. Audit provenance/lisensi untuk setiap aset yang akan masuk; tujuh manifest saat ini kosong.
+6. Verifikasi endpoint/runtime produksi melalui bukti Cloudflare yang otoritatif dan pemeriksaan endpoint independen bila tersedia.
+7. Minta keputusan pemilik hanya untuk konflik canon/produk D-01–D-14 yang sudah disajikan dalam paket, serta D-15/D-16 secara terpisah.
+
+Phase 4 tetap 60%; Phase 5 belum dimulai. Repository tetap Public. Tidak ada perubahan canon, rewrite Git history, atau penghapusan file legacy.
+
 ## Milestone terakhir — Ability Framework & Dynamic Enemy Aggro 1.0
 - Ability registry data-driven tersedia di `public/src/ability-config.js`; Arc Pulse mengambil biaya, damage, range, cooldown, durasi efek, dan audio cues dari satu konfigurasi.
 - Status ability memvalidasi ID kemampuan, target hidup, energi cukup, cooldown, dan jarak sebelum cast.

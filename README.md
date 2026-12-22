@@ -1,13 +1,16 @@
 # Aetherbound
 **An Original Adventure Story RPG**
 
-## Verified checkpoint — 2026-12-22
+## Verified checkpoint — 2026-12-23
 
-- PR #13 combat feedback modularization and PR #14 world-config/mobile QA are merged to `main`.
-- Main post-merge run #494: **93/93 Node smoke tests** and **28/28 Chromium E2E tests** passed. Seven asset manifests validated; all remain empty (0 registered production assets).
-- Cloudflare Workers Builds for merge commit `3bec9e4` completed successfully. This is build-pipeline evidence, not independent production endpoint/runtime verification.
-- Phase 4 remains **60%**. PR #17 restores reachable Git-history scanning on the current main base; PR #16 carries source traceability and documentation/privacy cleanup. Both require current-head checks before merge.
-- No final production character/environment art, recorded music/SFX, physical Android validation, or physical speaker-output validation is claimed.
+- PR #13, #14, #16, #17, #18, #20, #22, and #23 are merged to `main`.
+- Main post-merge runs #519 (PR #20), #522 (PR #22), and #532 (PR #23) all passed: **95/95 Node smoke tests**, **28/28 Chromium E2E tests**, reachable-history audit, and modular asset validation.
+- PR #21 status refresh current head `de9371726e43a5fd9a2d02f0f29da620c5227c0a` passed run #534 with 95/95 smoke, 28/28 Chromium E2E, history audit, and asset validation; final diff review against latest main remains before merge.
+- Seven modular asset manifests validate but remain empty; no final production art/audio assets are registered.
+- Phase 4 remains **60%**. PR #20 Decision Consolidation, PR #22 Weaver editorial proposal, and PR #23 S2–S3 registry proposal are merged as non-canon documentation.
+- D-17 repository Public is resolved. D-01–D-14 canon/product choices, D-15 history rewrite, and D-16 root legacy disposition remain gated appropriately.
+- Semantic publication review, asset provenance, and independent production endpoint/runtime verification remain open. Phase 5 is blocked.
+- Chromium E2E is not physical Android QA; successful CI/Preview is not production endpoint verification.
 
 Aetherbound is an original adventure story RPG featuring a 2.5D HD pixel-art world, exploration, story-driven character recruitment, tactical real-time combat, equipment collection, and an evolving story.
 
@@ -29,7 +32,7 @@ Aetherbound is an original adventure story RPG featuring a 2.5D HD pixel-art wor
 - Dungeons, bosses, headquarters, and progression systems
 
 ## Current prototype status
-The battle test runtime includes a three-member test party (two companions are non-canon fixtures), selectable dummy enemies, target-specific attacks/FOCUS commands, Arc Pulse, independent multi-enemy AI, and dynamic aggro toward living party members. Combat actions, event derivation, and feedback presentation are separated into testable modules. World configuration is deeply immutable, and the browser suite covers mobile touch attack, skill, and dodge input. Latest main validation: **93/93 smoke tests** and **28/28 Chromium E2E tests** passed (run #494, merge commit 3bec9e4). Browser automation is not a physical Android device test; test units/enemies remain non-canon.
+The battle test runtime includes a three-member test party (two companions are non-canon fixtures), selectable dummy enemies, target-specific attacks/FOCUS commands, Arc Pulse, independent multi-enemy AI, and dynamic aggro toward living party members. Combat actions, event derivation, and feedback presentation are separated into testable modules. World configuration is deeply immutable, and the browser suite covers mobile touch attack, skill, and dodge input. Latest main validation: **95/95 smoke tests** and **28/28 Chromium E2E tests** passed (post-merge run #532 after PR #23). Browser automation is not a physical Android device test; test units/enemies remain non-canon.
 
 ## Repository prototype
 The repository currently contains:
@@ -42,11 +45,11 @@ The repository currently contains:
 All battle arenas, dummy characters, companion fixtures, test dialogue/quests, and combat numbers are technical placeholders, not approved canon or production assets.
 
 ## Automated validation
-Latest completed main validation is GitHub Actions run #494 on merge commit `3bec9e4`:
-- Node.js smoke tests: **93 passed, 0 failed**.
+Latest completed main validation is GitHub Actions run #532 after PR #23:
+- Node.js smoke tests: **95 passed, 0 failed**.
 - Playwright Chromium browser E2E: **28 passed, 0 failed**.
-- Modular asset validation: 7 manifests checked, 0 production assets registered.
-- Cloudflare Workers Builds: **success** for the same merge commit.
+- Reachable-history audit and modular asset validation passed; 7 manifests checked, 0 production assets registered.
+- Run #532 confirms GitHub Actions validation only; it does not establish Cloudflare production deployment or endpoint/runtime availability.
 
 Chromium viewport/touch emulation is not a physical Android device test. Audio dispatch does not verify audible speaker output. A successful Workers build does not independently verify the production endpoint/runtime.
 
@@ -70,6 +73,6 @@ See `PROJECT_STATUS.md`, `NEXT_TASK.md`, `AI_HANDOVER.md`, `DEVELOPMENT_PHASES.m
 The reachable Git-history heuristic scanner is now merged into the main CI workflow (PR #17, commit `f75dbdb`). Its PR-head audit scanned 744 text blobs with 0 skipped binary/oversized blobs and 0 heuristic findings; run #500 passed 94 smoke and 28 Chromium E2E tests. Post-merge main validation remains a separate check. This scan does not replace semantic PII review.
 
 
-## Arc Pulse configuration checkpoint — 2026-12-22
+## Current integration checkpoint — 2026-12-23
 
-PR #18 merged the final selective runtime delta from legacy PR #1: Arc Pulse cost, damage, range, and cooldown now come only from the ability registry. No gameplay values changed. Run #504 passed **95/95 smoke tests** and **28/28 Chromium E2E tests**; the Preview deployed. PR #16's source-traceability documentation and public handover cleanup have passed current-head validation and are awaiting merge.
+PR #16 source traceability and public handover cleanup and PR #20 decision consolidation are merged. PR #20 current-head run #515 passed. Neither changed canon. The repository remains Public. See `PROJECT_STATUS.md` and `PHASE4_AUDIT_CHECKPOINT.md` for current gates.
