@@ -36,7 +36,7 @@
     }
     if (manifest.schema_version !== 1 || !PACKAGE_ID.test(manifest.package_id || "") ||
         typeof manifest.package_version !== "string" ||
-        !/^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$/.test(manifest.package_version) ||
+        !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(manifest.package_version) ||
         !Array.isArray(manifest.assets)) {
       throw new Error("Manifest header is invalid: " + source);
     }
