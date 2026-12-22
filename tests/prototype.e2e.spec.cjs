@@ -996,11 +996,20 @@ test("Vector Lance spends its own energy cost, damages the selected enemy, and t
       facing: 1, energy: 100, skillCooldownMs: 0 };
     scene.state.enemies = scene.state.enemies.map(enemy => ({ ...enemy, attackCooldown: 10000 }));
     scene.state.enemy = scene.state.enemies.find(enemy => enemy.id === target.id);
+    const addLine = scene.add.line.bind(scene.add);
+    scene.__vectorLanceBeamCount = 0;
+    scene.add.line = (...args) => {
+      scene.__vectorLanceBeamCount += 1;
+      return addLine(...args);
+    };
     scene.syncHud();
     scene.scene.pause();
   });
   await expect(page.locator("#battle-vector-lance")).toBeEnabled();
   await page.locator("#battle-vector-lance").click();
+  await expect.poll(() => page.evaluate(() =>
+    window.aetherboundBattleScene.__vectorLanceBeamCount
+  )).toBe(2);
   await expect.poll(() => page.evaluate(() => window.aetherboundBattleScene.state.enemy.hp)).toBe(78);
   await expect(page.locator("#battle-energy-label")).toHaveText("80 / 100");
   await expect(page.locator("#battle-vector-lance")).toBeDisabled();
