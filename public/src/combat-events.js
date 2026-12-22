@@ -6,7 +6,7 @@
     const ability = abilityId ? abilities?.getAbility(abilityId) : null;
     if (ability && (current.player.abilityCooldowns?.[ability.id] || 0) >
         (previous.player.abilityCooldowns?.[ability.id] || 0)) {
-      events.push({ type: "ability-cast", abilityId: ability.id, cues: ability.audio || [] });
+      events.push({ type: "ability-cast", abilityId: ability.id, targetId: current.selectedTargetId || current.enemy?.id || null, cues: ability.audio || [] });
     }
     if (current.player.attackMs > 0 && previous.player.attackMs <= 0 &&
         previous.player.attackCooldown <= 0) events.push({ type: "player-attack" });
