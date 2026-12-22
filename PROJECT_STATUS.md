@@ -127,3 +127,16 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - [x] Browser E2E: skenario multi-musuh menyerang dua anggota party berbeda pada satu combat step.
 - Commit test terbaru: `4fb8725ee4e756ffa2312c1d1020c991772760da`.
 - Status verifikasi: perubahan test sudah tersimpan di `main`; pemeriksaan Actions untuk commit ini belum mengembalikan workflow run/status. Jangan menghitung tambahan test ini sebagai lulus sampai ada hasil CI.
+
+
+## Status otoritatif — 2026-12-22, setelah PR #2 dan #3
+
+- PR #4 (modular asset packages) telah di-merge ke main pada commit 8176db7388b8c4c42f4798fce69d4fb48676a6c1.
+- PR #2 (visual production pipeline) telah di-merge melalui squash pada commit c1e2ec9872146093d8079f964319e2da56dd6104. Brief produksi visual dan template manifest tersedia; belum ada aset visual produksi yang diimpor.
+- PR #3 (audio production pipeline) telah di-merge melalui squash pada commit b3b9b855237503928c6364742499c0381e437046. Brief audio dan template manifest tersedia; belum ada aset audio produksi yang diimpor.
+- PR #5 (asset runtime adapters) masih Draft/open dan belum merge. Head 5a4c6fa tertinggal 14 commit dari main; Cloudflare Workers Builds melaporkan Failed / Not deployed. GitHub Actions untuk head tersebut belum mengembalikan run. Jangan klaim runtime adapter teruji pada head terbaru atau deployment berhasil.
+- PR #1 (combat effects + Phase 4 audit) masih Draft/open dan belum merge; branch belum sinkron dengan main setelah PR #4 dan PR #2/#3. Rebase/merge conflict resolution dan pemeriksaan ulang diperlukan sebelum merge.
+- Repository tetap Public sesuai keputusan pemilik. Tidak ada perubahan visibilitas.
+- Fase 4 masih terbuka. Estimasi terakhir yang didokumentasikan adalah 58%; keputusan pemilik D-01–D-16, semantic PII/publication review, dan verifikasi deployment tetap menjadi gate. D-17 mengonfirmasi keputusan Public.
+- Fase 5 belum dimulai. Brief pipeline sudah ada, tetapi produksi visual/audio baru dimulai setelah Phase 4 ditutup dan keputusan canon/visual yang diperlukan tersedia.
+- Batas validasi: CI GitHub Actions tidak sama dengan Cloudflare deployment, dan Chromium bukan uji Android fisik atau bukti output speaker.
