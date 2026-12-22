@@ -1105,3 +1105,9 @@ test("optional asset runtime scripts load after the registry and before gameplay
   assert.match(game, /Asset runtime API is unavailable/);
   assert.match(game, /procedural fallback remains active/);
 });
+
+test("Cloudflare Workers preview configuration is explicit", () => {
+  const config = JSON.parse(fs.readFileSync("wrangler.jsonc", "utf8"));
+  assert.deepEqual(config.previews, {});
+  assert.equal(config.assets.directory, "./public");
+});
