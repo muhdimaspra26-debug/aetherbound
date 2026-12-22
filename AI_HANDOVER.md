@@ -1,61 +1,43 @@
 # AETHERBOUND — AI HANDOVER
 
-## Identitas dan status
-- Original Adventure Story RPG; bukan PvP-first.
-- Repository: muhdimaspra26-debug/aetherbound, branch `main`.
-- Prototype eksplorasi 0.1–0.4 telah digunakan dan dikonfirmasi berhasil oleh pengguna pada Android.
-- Battle prototype 0.5, party runtime 0.6, dan multi-enemy target registry 0.7 dan skill/ability runtime 0.8 tersedia; arena/dummy/companion uji tetap non-canon.
-- CI terbaru: run `50731268192`, commit `68bdcef11bc246e1e4322b638830e09b9db14970` — smoke tests 47/47 dan Playwright Chromium E2E 25/25 lulus.
+## Repository and source of truth
+- Repository: https://github.com/muhdimaspra26-debug/aetherbound
+- Visibility: Public, per owner decision D-17.
+- Runtime: Phaser 3 + JavaScript + HTML5; Wrangler publishes `public/`.
+- Stable integration branch: `main`. Work on focused feature branches and open pull requests targeting main.
+- Read `PROJECT_STATUS.md`, `NEXT_TASK.md`, `DEVELOPMENT_PHASES.md`, and `PHASE4_AUDIT_CHECKPOINT.md` for current verified status.
+- Read `PHASE4_OWNER_DECISION_DOCKET.md` and the source traceability maps for unresolved owner decisions and source conflicts.
 
-## Dokumen wajib
-README.md, PROJECT_STATUS.md, NEXT_TASK.md, GAME_DESIGN.md, LORE_DATABASE.md, TECHNICAL_GUIDE.md.
+## Project baseline
+- Original Adventure Story RPG; not PvP-first.
+- Visual target: 2.5D HD pixel art; exploration top-down 3/4; battle side-view 2.5D.
+- Combat direction: hybrid real-time with tactical party commands.
+- Active party target: three characters; alliance roster target: fifteen including Kaelen.
+- Character recruitment is gameplay/story-led; equipment acquisition may include gacha, drops, crafting, quests, and bosses.
+- Do not invent or establish canon. Test companions, dummy enemies, arena labels, and prototype combat values are non-canon unless explicitly approved.
 
-## Baseline game
-- Visual 2.5D HD pixel art; eksplorasi top-down 3/4; battle side-view 2.5D.
-- Combat hybrid real-time: AI/perilaku otomatis + perintah taktis/manual.
-- Party aktif 3 karakter; roster aliansi maksimal 15 termasuk Kaelen.
-- Rekrut sekutu lewat cerita/NPC/quest, bukan gacha karakter.
-- Gacha equipment; equipment juga dari drop, crafting, quest, boss.
-- Kaelen adaptif, bukan terbaik mutlak.
+## Runtime architecture
+- Game runtime and public assets are under `public/`; root legacy `index.html`, `src/`, and `style.css` remain under owner decision D-16.
+- Core exploration logic: `public/src/game-logic.js`; world config: `public/src/world-config.js`.
+- Combat: `public/src/battle-logic.js`, `combat-actions.js`, `combat-events.js`, `combat-feedback.js`, and `battle-scene.js`.
+- Party logic: `public/src/party-logic.js`.
+- Audio: `public/src/audio-manager.js`; current sound is synthesized/dispatch-based, not production recordings.
+- Asset runtime adapters and seven manifest scaffolds exist. Production manifests remain empty; no final production artwork, spritesheets, fonts, music, or SFX are registered.
 
-## Teknologi
-- Browser Android/PC; Phaser 3 + JavaScript + HTML5.
-- File game di `public/`; Wrangler menerbitkan folder `public/`.
-- Cloudflare Worker: `https://aetherbound.danprap1991.workers.dev`.
-- GitHub Actions: `.github/workflows/prototype-check.yml`.
-- Smoke tests: `tests/prototype-smoke.test.cjs`; browser E2E: `tests/prototype.e2e.spec.cjs`.
-- Battle logic: `public/src/battle-logic.js`; party logic: `public/src/party-logic.js`; scene: `public/src/battle-scene.js`; audio: `public/src/audio-manager.js`.
+## Development and validation rules
+1. Inspect current main and the exact feature branch before editing.
+2. Keep work modular and use focused branches/PRs; do not commit directly to main.
+3. Run relevant smoke tests, Chromium E2E, asset validation, and Cloudflare Preview checks before merging.
+4. Merge only when current-head CI and required deployment checks succeed; prefer squash merge.
+5. Distinguish code inspection, Node tests, Chromium E2E, physical Android tests, audible speaker output, Cloudflare Preview, and production runtime verification. Never claim one proves another.
+6. Do not modify lore/canon without explicit owner approval.
+7. Do not rewrite public Git history (D-15) or delete root legacy prototype files (D-16) without explicit approval.
+8. Keep reports focused on verified milestones, actual test outcomes, blockers, and evidence-based Phase 4 progress.
 
-## Status teknis
-- Eksplorasi: gerak/collision, interaksi, dialog multi-halaman, quest tracker, environment kit, depth sorting.
-- Battle: movement/lane, hitbox/hurtbox, attack, guard, dodge, enemy telegraph/AI, HP/result, SFX.
-- Party runtime: Kaelen + dua companion uji non-canon; AUTO follows/regroups then engages, ATTACK pursues, DEFEND escorts/intercepts damage, FOCUS attacks selected target; three-slot HUD and HP bars.
-- Multi-enemy: registry dua dummy non-canon, selectedTargetId, target selector, target-specific HP/visual, all-enemies victory condition. state.enemy remains backward-compatible alias. Setiap musuh hidup menjalankan movement/lane alignment/telegraph/attack cooldown independen dan memilih target party hidup secara dinamis. DEFEND memberi aggro bonus dalam radius, target switching memakai hysteresis, dan damage diarahkan ke target aktual. Visual TARGET menandai anggota party yang sedang diincar.
-- Skill runtime 0.8 + data-driven ability framework 1.0: registry kemampuan immutable di `public/src/ability-config.js`; Arc Pulse for player; energy 100 max, cost 35, regen 8/s, damage 38, cooldown 3200ms, range 170, validates selected target/lane through hitbox/hurtbox; energy HUD, disabled cooldown button, visual pulse and synthetic SFX. It is a technical test skill, not approved canon/balancing.
-- Audio: master/music/ambience/SFX, mute/volume, browser user-gesture unlock, battle/exploration cues, managed synthetic ambience. Browser tests verify state/dispatch, not physical speaker output.
-- `test-ally-01` dan `test-ally-02` adalah fixture non-canon, bukan karakter cerita atau rekrutan canon.
-- Save/load, backend, final art/animation/audio assets belum dibuat. Registry ability, resource uji, extended multi-enemy AI, dan dynamic aggro sudah tersedia; perluas coverage sebelum menambah kompleksitas.
+## Current phase snapshot
+- Phase 4 is in progress; consult `PHASE4_AUDIT_CHECKPOINT.md` for the latest percentage and gates.
+- Phase 5 remains blocked until Phase 4 exit criteria are met.
+- D-01–D-16 remain owner decisions/review gates; D-17 Public is resolved.
+- Semantic publication review, production runtime verification, and production asset provenance remain distinct from CI and Preview checks.
 
-## Pengujian dan batas
-- Run `50731268192` pada commit `68bdcef11bc246e1e4322b638830e09b9db14970`: smoke 47/47, Chromium E2E 25/25.
-- E2E mencakup simulasi viewport mobile dan input touchscreen; bukan uji Android fisik.
-- Audio dispatch/ambience state teruji otomatis; output speaker fisik belum diverifikasi.
-- Jangan menyatakan deployment Cloudflare terbaru berhasil tanpa memeriksa deployment terpisah.
-
-## Cara bekerja
-Pemilik pemula, menggunakan Android dan memiliki kuota lampiran terbatas. Kerjakan mandiri melalui GitHub, jalankan tes, perbaiki regresi sendiri, dan berikan laporan perkembangan signifikan saja. Minimalkan permintaan screenshot/pengujian manual. Bedakan pemeriksaan kode, CI browser runtime, uji perangkat fisik, dan deployment. Jangan mengubah lore tanpa persetujuan.
-
-## Lore
-Arsip 28 file telah diaudit dan diringkas di `LORE_DATABASE.md`. Season 3 revisi dan Season 4 final diprioritaskan atas draft lama. The Weaver terbaru adalah Bio-Digital Maintenance Unit / Unit 00 - Nexus Custodian. Konflik lore yang belum diputuskan harus tetap terbuka. NFT/marketplace bukan keputusan implementasi game.
-
-## Update 2026-12-21 — verifikasi ability/aggro
-- Browser E2E baru: enemy menargetkan companion yang dekat, mengurangi HP companion, membiarkan HP Kaelen tetap, menyimpan `targetId` yang benar, dan menampilkan marker TARGET.
-- Run `50731268192` sukses penuh; seluruh 25 E2E dan 47 smoke tests lulus.
-- Tidak ada lore/canon yang diubah. Semua unit uji dan angka ability tetap non-canon.
-- Batas: ini Chromium CI, bukan Android fisik; belum membuktikan audio speaker atau deployment Cloudflare.
-
-## Update regression tests 2026-12-21 — pending CI
-- Ditambahkan smoke tests untuk dua musuh memilih target berbeda dan menyerang Kaelen/companion secara bersamaan, serta reacquisition saat target mati.
-- Ditambahkan browser E2E untuk dua musuh menyerang dua anggota party berbeda dalam satu combat step.
-- Commit terbaru: `4fb8725ee4e756ffa2312c1d1020c991772760da`.
-- Pemeriksaan workflow/status untuk commit tersebut belum mengembalikan run. Jangan mengklaim test baru lulus sebelum ada hasil CI.
+This handover is a navigation and engineering guide, not a canon authority. If it conflicts with maintained project documents or source hierarchy, do not silently reconcile the conflict; record it for owner review.

@@ -86,3 +86,41 @@ Laporan signifikan mencantumkan: fase/milestone, perubahan konkret, test pass/fa
 - PR-head CI #474 dan main push CI #475 / ID `51027307743` selesai **success**, termasuk browser E2E. Cloudflare Workers Builds check `157542352096` juga **success** untuk merge commit.
 - Sub-gate dependency integrity ditutup. Fase 4 kini **60%**.
 - Verifikasi endpoint/runtime independen, owner decisions D-01–D-16, semantic PII/publication review, integrasi PR #1/#5, dan provenance aset produksi tetap terbuka. Fase 5 tetap tertahan sampai seluruh exit criteria Fase 4 terpenuhi.
+
+
+## Status refresh — 2026-12-22, after PR #13 and PR #14
+
+- PR #13 combat feedback modularization is merged to main; run #490 passed smoke and Chromium E2E, and its Cloudflare Preview deployed.
+- PR #14 nested world configuration immutability and mobile touchscreen battle regression coverage is merged to main; run #492 passed smoke and Chromium E2E, and its Cloudflare Preview deployed. Post-merge main validation and Cloudflare build were pending at checkpoint time.
+- PR #5 is closed as superseded by PR #12. PR #1 remains a legacy divergent branch and is being selectively superseded rather than merged wholesale.
+- PR #15 is restoring reachable Git-history heuristic scanning in CI. Its initial PR scan covered 729 text blobs with zero findings; full workflow and Cloudflare checks were pending.
+- Phase 4 remains **60%** pending PR #15 merge/post-merge verification, source traceability documentation integration, semantic publication review, owner decisions D-01–D-16, independent production runtime verification, and production asset provenance. Phase 5 remains held.
+
+
+
+## Correction — latest integration and branch status, 2026-12-22
+
+- PR #14 merge commit `3bec9e4bad578fbed7dc3ca6651f5de7defb1fc3` post-merge GitHub Actions run #494 / ID `51036094010` completed **success**, including smoke tests and Chromium E2E.
+- Cloudflare Workers Builds check for the same main merge commit (build ID `347e0a03-d86a-4ea8-a2fc-aa572b05bf0c`) completed **success**. This confirms the build pipeline for that commit, not independent production endpoint/runtime behavior.
+- PR #15 was closed as stale after main advanced; its run #493 passed, including the first live history scan: **729 text blobs**, 0 binary/oversized skipped, 0 heuristic findings, smoke tests and Chromium E2E success, plus a deployed Preview. Its scanner changes were cleanly ported to current main in PR #17.
+- PR #17 (`security/phase4-history-audit-mainline`) is the current security integration PR; current-head CI and Cloudflare checks are pending.
+- PR #16 is the source traceability/owner docket and public handover cleanup PR. Its latest run #499 has smoke tests passed; Chromium install/E2E are still pending.
+- Phase 4 remains **60%** until PR #17 and PR #16 are merged and the remaining owner-dependent, semantic publication, production runtime, and asset provenance gates are separately assessed. Phase 5 remains blocked.
+
+
+## Status correction — PR #17 security scanner integrated, 2026-12-22
+
+- PR #17 merged at `f75dbdb`; main CI now fetches full available Git history and runs the credential-pattern scanner on each workflow run.
+- PR-head run #500: **94/94 smoke**, **28/28 Chromium E2E**, 744 text blobs scanned, 0 binary/oversized skipped, 0 heuristic findings. Cloudflare Preview deployed.
+- Post-merge main run #503 and Cloudflare build were still running at this checkpoint; keep that verification gate open until both complete.
+- PR #16 docs/traceability/handover cleanup run #502 passed and its Preview deployed; PR #18 ability tuning source-of-truth cleanup is validating.
+- Phase 4 remains **60%**; Phase 5 remains gated.
+
+
+## Status correction — PR #18 and PR #16 validation, 2026-12-22
+
+- PR #18 merged: Arc Pulse tuning now has a single source of truth in the ability registry; run #504 passed **95/95 smoke** and **28/28 Chromium E2E**.
+- PR #17 security scanner merge post-validation run #503 passed **94/94 smoke**, **28/28 Chromium E2E**, and scanned 750 text blobs with 0 heuristic findings.
+- PR #16 source traceability/owner docket/handover docs run #507 passed **94/94 smoke** and **28/28 Chromium E2E**; its Cloudflare Preview deployed. Merge is pending.
+- PR #1 is now ready to be closed as superseded after PR #16 merges; no legacy branch history should be merged.
+- Phase 4 remains **60%** pending documentation merge/legacy closeout and the remaining owner, semantic publication, production runtime, and asset provenance gates.

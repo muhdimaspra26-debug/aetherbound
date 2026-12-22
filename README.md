@@ -1,6 +1,14 @@
 # Aetherbound
 **An Original Adventure Story RPG**
 
+## Verified checkpoint — 2026-12-22
+
+- PR #13 combat feedback modularization and PR #14 world-config/mobile QA are merged to `main`.
+- Main post-merge run #494: **93/93 Node smoke tests** and **28/28 Chromium E2E tests** passed. Seven asset manifests validated; all remain empty (0 registered production assets).
+- Cloudflare Workers Builds for merge commit `3bec9e4` completed successfully. This is build-pipeline evidence, not independent production endpoint/runtime verification.
+- Phase 4 remains **60%**. PR #17 restores reachable Git-history scanning on the current main base; PR #16 carries source traceability and documentation/privacy cleanup. Both require current-head checks before merge.
+- No final production character/environment art, recorded music/SFX, physical Android validation, or physical speaker-output validation is claimed.
+
 Aetherbound is an original adventure story RPG featuring a 2.5D HD pixel-art world, exploration, story-driven character recruitment, tactical real-time combat, equipment collection, and an evolving story.
 
 ## Game vision
@@ -21,7 +29,7 @@ Aetherbound is an original adventure story RPG featuring a 2.5D HD pixel-art wor
 - Dungeons, bosses, headquarters, and progression systems
 
 ## Current prototype status
-The battle test runtime now includes a three-member test party (two companions are non-canon fixtures), two selectable dummy enemies, target-specific attacks/FOCUS commands, and Arc Pulse (energy, range validation, damage, cooldown, HUD, visual/audio feedback). Victory requires all targets to be defeated; both dummy enemies run independent movement, lane alignment, telegraph, and attack cycles; dynamic aggro targeting of companions remains future work. Latest GitHub Actions validation: 42/42 smoke tests and 24/24 Chromium browser E2E tests passed (run 50726327817, commit 5de2fe9). Browser automation is not a physical Android device test, and the current test units/enemies are not story canon.
+The battle test runtime includes a three-member test party (two companions are non-canon fixtures), selectable dummy enemies, target-specific attacks/FOCUS commands, Arc Pulse, independent multi-enemy AI, and dynamic aggro toward living party members. Combat actions, event derivation, and feedback presentation are separated into testable modules. World configuration is deeply immutable, and the browser suite covers mobile touch attack, skill, and dodge input. Latest main validation: **93/93 smoke tests** and **28/28 Chromium E2E tests** passed (run #494, merge commit 3bec9e4). Browser automation is not a physical Android device test; test units/enemies remain non-canon.
 
 ## Repository prototype
 The repository currently contains:
@@ -34,11 +42,13 @@ The repository currently contains:
 All battle arenas, dummy characters, companion fixtures, test dialogue/quests, and combat numbers are technical placeholders, not approved canon or production assets.
 
 ## Automated validation
-Latest GitHub Actions run `50723225163` (commit `fad1ad8`):
-- Node.js smoke tests: **36 passed, 0 failed**
-- Playwright Chromium browser E2E: **21 passed, 0 failed**
+Latest completed main validation is GitHub Actions run #494 on merge commit `3bec9e4`:
+- Node.js smoke tests: **93 passed, 0 failed**.
+- Playwright Chromium browser E2E: **28 passed, 0 failed**.
+- Modular asset validation: 7 manifests checked, 0 production assets registered.
+- Cloudflare Workers Builds: **success** for the same merge commit.
 
-Chromium viewport/touch emulation is not a substitute for testing on a physical Android device. Audio dispatch tests do not verify audible output on every device. Cloudflare deployment must be verified separately; a GitHub commit does not automatically prove that the latest build is live.
+Chromium viewport/touch emulation is not a physical Android device test. Audio dispatch does not verify audible speaker output. A successful Workers build does not independently verify the production endpoint/runtime.
 
 ## Technology direction
 - Phaser 3, JavaScript, HTML5
@@ -52,4 +62,14 @@ Chromium viewport/touch emulation is not a substitute for testing on a physical 
 4. Maintain milestone backups.
 5. Do not change canon without approval.
 
-See `PROJECT_STATUS.md`, `NEXT_TASK.md`, and `AI_HANDOVER.md` for current progress and continuation instructions.
+See `PROJECT_STATUS.md`, `NEXT_TASK.md`, `AI_HANDOVER.md`, `DEVELOPMENT_PHASES.md`, `PHASE4_AUDIT_CHECKPOINT.md`, and `PHASE4_OWNER_DECISION_DOCKET.md` for current progress, gates, and continuation instructions. Source traceability is in `LORE_SOURCE_MATRIX.md`, `CROSS_SEASON_CONTINUITY_MAP.md`, `SEASON1_EPISODE_CHAPTER_MAP.md`, and `SEASON2_3_EPISODE_TRACEABILITY.md`; dependency terms are in `THIRD_PARTY_NOTICES.md`.
+
+
+## Security audit status — 2026-12-22
+
+The reachable Git-history heuristic scanner is now merged into the main CI workflow (PR #17, commit `f75dbdb`). Its PR-head audit scanned 744 text blobs with 0 skipped binary/oversized blobs and 0 heuristic findings; run #500 passed 94 smoke and 28 Chromium E2E tests. Post-merge main validation remains a separate check. This scan does not replace semantic PII review.
+
+
+## Arc Pulse configuration checkpoint — 2026-12-22
+
+PR #18 merged the final selective runtime delta from legacy PR #1: Arc Pulse cost, damage, range, and cooldown now come only from the ability registry. No gameplay values changed. Run #504 passed **95/95 smoke tests** and **28/28 Chromium E2E tests**; the Preview deployed. PR #16's source-traceability documentation and public handover cleanup have passed current-head validation and are awaiting merge.

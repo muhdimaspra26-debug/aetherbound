@@ -81,3 +81,71 @@ Fase 5 tetap tertahan sampai review Fase 4 memenuhi exit criteria. Tidak ada can
 - Dengan merge PR #9 dan CI post-merge sukses, sub-gate dependency integrity ditutup: lockfile npm reproducible, npm ci, SRI/CORS Phaser, pinned Actions, permission minimum, timeout, dan concurrency telah berada di main dan tervalidasi.
 - Fase 4 diperbarui dari **59% menjadi 60%** hanya untuk penutupan sub-gate dependency integrity. Owner decisions D-01–D-16, semantic PII/publication review, integrasi PR #1/#5, provenance aset produksi, dan verifikasi runtime/deployment independen tetap terbuka.
 - Catatan sebelumnya yang menyebut run #475 atau Cloudflare build masih berjalan adalah snapshot sebelum hasil final; bagian ini merupakan status otoritatif terbaru.
+
+
+## Update — 2026-12-22, combat modularization and security audit restoration
+
+- PR #13 merged to main via squash at `78069dd5ff88b0c024dff2126a4d92f30ab6d347`. GitHub Actions run #490 passed smoke tests and Chromium E2E; Cloudflare Workers Preview for the same head was deployed at https://7cc02f92-aetherbound.danpra1991.workers.dev .
+- PR #14 merged to main via squash at `3bec9e4bad578fbed7dc3ca6651f5de7defb1fc3`. PR-head run #492 passed smoke tests and Chromium E2E. Cloudflare Preview was deployed at https://7c38c831-aetherbound.danpra1991.workers.dev . Main push CI and Cloudflare build for the merge commit were still running at this checkpoint.
+- PR #14 adds recursive deep-freeze for nested world configuration, regression checks for nested structures, Chromium touch-emulation coverage for battle attack/Arc Pulse/dodge, and narrow-screen battle control wrapping.
+- PR #5 was closed as superseded by the merged PR #12; no divergent history was merged or rewritten.
+- A new selective security branch/PR #15 restores the reachable Git-history scanner in CI with checkout `fetch-depth: 0`, fail-on-findings behavior, and a short-retention JSON artifact. Initial scan on the PR checkout: **729 text blobs**, 0 binary skipped, 0 oversized skipped, **0 heuristic findings**. Smoke tests passed; Chromium E2E and Cloudflare build were still in progress.
+- The scanner is heuristic and only covers blobs reachable from refs available in that checkout. It does not replace semantic PII review or prove that every remote/dangling ref is present.
+- The source traceability maps and owner decision docket are being ported from the legacy branch into main as documentation-only artifacts. No source manuscripts or canon are changed.
+- PR #1 remains a divergent legacy branch (131 commits ahead, 56 behind at last comparison). Its unique runtime hardening is being selectively ported; do not merge its history wholesale.
+- Phase 4 remains **60%** pending completion of PR #15, post-merge validation, source-document integration, semantic publication review, owner decisions D-01–D-16, independent production runtime verification, and asset provenance. Phase 5 remains gated.
+
+
+## Source-archive privacy metadata check — 2026-12-22
+
+- The two Library source ZIPs were re-materialized and rechecked byte-for-byte: both are 179,427 bytes with identical SHA-256 `91fd496492d41c1358c3dc4e14a9efb432a33a0ed1c1a5d20ec69bfc5e64f701`; each contains 28 entries (26 Markdown and 2 DOCX).
+- Extracted text from all 28 entries was checked for email addresses, Indonesian/international phone patterns, credential URLs, private-key headers, and common credential formats. No matches were found in this heuristic pass. This is not a guarantee against every possible personal identifier or context-dependent disclosure.
+- Both DOCX files have no embedded comments, tracked insertions/deletions, or custom-property parts. Their core properties do include a non-empty creator field; its value is intentionally not reproduced here. Do not publish the original DOCX/ZIP files until that metadata is reviewed and explicitly approved or sanitized.
+- The source archives remain Library material and were not copied into the public Git repository. No source manuscript or metadata was modified.
+
+
+## Public handover content review — 2026-12-22
+
+- Replaced the stale active handover with a current engineering navigation guide and replaced the trailing-period legacy handover file with an archive notice.
+- Removed unnecessary personal/workflow profile details and obsolete project-foundation instructions from these current public documents.
+- No lore/canon, runtime behavior, Git history, or root legacy prototype files were changed. This does not resolve the separate D-15 historical-rewrite decision or D-16 root legacy-file disposition.
+
+
+## Targeted current-document privacy pass — 2026-12-22
+
+- Fourteen maintained project/design/technical/production documents on main were checked for email addresses, Indonesian phone patterns, credential-bearing URLs, private-key headers, the owner's full name, and the obsolete personal-profile phrases identified during handover review.
+- No matches were found in those 14 documents.
+- This is a targeted pattern/context pass, not exhaustive semantic PII clearance of every repository file or every reachable historical blob. The two handover files are being replaced in this documentation PR and must be rechecked on the merged main head.
+
+
+
+## Correction — latest integration and branch status, 2026-12-22
+
+- PR #14 merge commit `3bec9e4bad578fbed7dc3ca6651f5de7defb1fc3` post-merge GitHub Actions run #494 / ID `51036094010` completed **success**, including smoke tests and Chromium E2E.
+- Cloudflare Workers Builds check for the same main merge commit (build ID `347e0a03-d86a-4ea8-a2fc-aa572b05bf0c`) completed **success**. This confirms the build pipeline for that commit, not independent production endpoint/runtime behavior.
+- PR #15 was closed as stale after main advanced; its run #493 passed, including the first live history scan: **729 text blobs**, 0 binary/oversized skipped, 0 heuristic findings, smoke tests and Chromium E2E success, plus a deployed Preview. Its scanner changes were cleanly ported to current main in PR #17.
+- PR #17 (`security/phase4-history-audit-mainline`) is the current security integration PR; current-head CI and Cloudflare checks are pending.
+- PR #16 is the source traceability/owner docket and public handover cleanup PR. Its latest run #499 has smoke tests passed; Chromium install/E2E are still pending.
+- Phase 4 remains **60%** until PR #17 and PR #16 are merged and the remaining owner-dependent, semantic publication, production runtime, and asset provenance gates are separately assessed. Phase 5 remains blocked.
+
+
+## Security gate integration — PR #17 merged, 2026-12-22
+
+- PR #17 merged to main via squash at `f75dbdb93651101b6532027c0105486b9cf63704`. Reachable-history heuristic scanning is now active in the main CI workflow with `fetch-depth: 0`, fail-on-findings, and JSON artifact upload.
+- PR-head run #500 passed **94/94 smoke tests** and **28/28 Chromium E2E**. Audit artifact: **744 text blobs**, 0 binary/oversized skipped, **0 heuristic findings** across 9 pattern families.
+- Cloudflare Workers Preview for the PR #17 head deployed at https://4e224dd1-aetherbound.danpra1991.workers.dev .
+- Main push run #503 and Cloudflare build for merge commit `f75dbdb` were still in progress at this checkpoint. The security gate is integrated but post-merge verification remains pending.
+- PR #15 was closed as stale and superseded by PR #17; its own run #493 also passed. No branch history was rewritten.
+- PR #16 source traceability and handover cleanup PR has current-head run #502 passed; Cloudflare Preview deployed at https://b4f185c6-aetherbound.danpra1991.workers.dev .
+- PR #18 removes duplicate Arc Pulse tuning from `COMBAT_RULES`; its current-head CI is still running.
+
+
+## Correction — PR #18 merged and current documentation PR validated, 2026-12-22
+
+- PR #18 merged to main at `30acff3790831a39439854275d8860f0b017fded`. It removed duplicate Arc Pulse cost/damage/range/cooldown values from `COMBAT_RULES`; the ability registry is now the sole tuning source. Gameplay values did not change.
+- PR #18 run #504 passed **95/95 smoke tests** and **28/28 Chromium E2E**; Cloudflare Preview deployed at https://37a2c2a4-aetherbound.danpra1991.workers.dev .
+- Main post-merge run #503 for PR #17 passed **94/94 smoke** and **28/28 Chromium E2E**; active scanner inspected **750 text blobs**, skipped 0 binary/oversized blobs, and found 0 heuristic credential patterns.
+- The Cloudflare check associated with main commit `f75dbdb` reported success, but its dashboard detail resolves to a Preview path; production endpoint/runtime remains unverified.
+- PR #16 documentation head `d5a46a0` passed run #507: **94/94 smoke** and **28/28 Chromium E2E**; Cloudflare Preview deployed at https://8d8f959f-aetherbound.danpra1991.workers.dev .
+- PR #16 is the remaining selective port for source traceability, owner docket, third-party notices, README/lore links, and sanitized public handover. After merge, legacy PR #1 can be closed as superseded; its remaining historical review/closeout documents are stale and superseded by maintained audit/checkpoint docs.
+- Phase 4 remains **60%** until PR #16 is merged and the legacy branch is closed; owner decisions, semantic historical review, production runtime verification, and asset provenance remain open.
