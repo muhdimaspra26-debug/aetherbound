@@ -74,3 +74,34 @@ test("Sektor 9 Dodge enforces its energy cost", () => {
   assert.equal(received.dodge, false);
   assert.equal(next.player.energy, 10);
 });
+
+
+test("Sektor 9 melee combo cycles through three authored damage steps", () => {
+  const previous = sektor9.createState(battleLogic.createBattleState());
+  const strike = (state, hp, comboTimer = 0, comboIndex = 0) => sektor9.step({
+    ...state,
+    player: { ...state.player, comboTimer, comboIndex }
+  }, { attack: true }, 16, current => ({
+    ...current,
+    player: { ...current.player, attackMs: 190 },
+    enemy: { ...current.enemy, hp: hp - 24 },
+    enemies: [{ ...current.enemy, hp: hp - 24 }]
+  }));
+  const first = strike(previous, 140);
+  const second = strike(first, first.enemy.hp, 680, first.player.comboIndex);
+  const third = strike(second, second.enemy.hp, 680, second.player.comboIndex);
+  assert.equal(first.enemy.hp, 126);
+  assert.equal(second.enemy.hp, 109);
+  assert.equal(third.enemy.hp, 84);
+  assert.deepEqual([first.player.comboIndex, second.player.comboIndex, third.player.comboIndex], [0, 1, 2]);
+});
+
+test("Sektor 9 lane movement snaps between three depth lanes", () => {
+  const previous = sektor9.createState(battleLogic.createBattleState());
+  const next = sektor9.step(previous, { moveY: 1 }, 16, (state, input) => ({
+    ...state,
+    player: { ...state.player, y: state.player.y + (input.moveY || 0) * 4 }
+  }));
+  assert.equal(next.player.y, 420);
+  assert.equal(next.player.laneChangeCooldownMs, 220);
+});
