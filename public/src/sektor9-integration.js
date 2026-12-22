@@ -54,7 +54,7 @@
     if (startedDodge && command.dodge && player.dodgeMs > 0) energy = Math.max(0, energy - RULES.dodgeCost);
 
     const hitEnemy = enemy.hp < oldEnemy.hp;
-    if (hitEnemy && player.attackMs > 0) energy = Math.min(player.maxEnergy || 100, energy + RULES.meleeEnergy);
+    if (hitEnemy && command.attack && player.attackMs > 0) energy = Math.min(player.maxEnergy || 100, energy + RULES.meleeEnergy);
 
     const enemyAttackResolved = oldEnemy.telegraphMs > 0 && oldEnemy.telegraphMs <= dt;
     const aimedAtPlayer = oldEnemy.targetId === player.id;
@@ -65,7 +65,8 @@
     if (enemyAttackResolved && aimedAtPlayer && incomingDamage > 0 && command.guard &&
         !wasGuarding && oldEnemy.telegraphMs <= RULES.perfectGuardWindowMs) {
       perfectGuard = true;
-      player = { ...player, hp: oldHp, energy: Math.min(player.maxEnergy || 100, energy + RULES.perfectGuardEnergy) };
+      energy = Math.min(player.maxEnergy || 100, energy + RULES.perfectGuardEnergy);
+      player = { ...player, hp: oldHp };
       enemy = { ...enemy, staggerMs: 720, attackCooldown: Math.max(enemy.attackCooldown, 1250) };
     } else if (enemyAttackResolved && aimedAtPlayer && command.guard && incomingDamage > 0) {
       // The source prototype's 78% mitigation is stricter than the shared
@@ -77,7 +78,7 @@
     if (enemyAttackResolved && aimedAtPlayer && startedDodge && command.dodge &&
         player.dodgeMs > 0 && incomingDamage === 0) {
       perfectDodge = true;
-      player = { ...player, energy: Math.min(player.maxEnergy || 100, energy + RULES.perfectDodgeEnergy) };
+      energy = Math.min(player.maxEnergy || 100, energy + RULES.perfectDodgeEnergy);
     }
 
     if (perfectGuard || perfectDodge) {
@@ -86,6 +87,7 @@
       next.lastDefense = perfectGuard ? "PERFECT GUARD" : "PERFECT DODGE";
     }
     next.player = { ...player, energy };
+    enemy = { ...enemy, staggerMs: Math.max(0, (oldEnemy.staggerMs || 0) - dt) || (enemy.staggerMs || 0) };
     next.enemy = enemy;
     next.enemies = [enemy];
     return next;
