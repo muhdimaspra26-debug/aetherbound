@@ -1,5 +1,13 @@
 const WORLD = window.AetherboundWorld;
 const DEPTH = WORLD.depth;
+window.AetherboundAssetRuntimeReady = window.AetherboundAssetRuntime.initialize()
+  .then(state => {
+    window.AetherboundAssetState = state;
+    if (!state.ready && state.error) {
+      console.warn("Aetherbound optional asset runtime unavailable; procedural fallback remains active.", state.error);
+    }
+    return state;
+  });
 const movement = { up: false, down: false, left: false, right: false };
 const battleMovement = { up: false, down: false, left: false, right: false };
 window.AetherboundInputState = movement;
