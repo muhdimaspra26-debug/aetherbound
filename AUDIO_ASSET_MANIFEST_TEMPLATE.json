@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "note": "Template only. No production audio assets are approved or registered yet.",
+  "assets": [
+    {
+      "asset_id": "EXAMPLE_REMOVE_ME",
+      "path": "public/assets/audio/example.ogg",
+      "kind": "ui|interaction|footstep|ambience|combat|music",
+      "source_creator": "",
+      "source_url": "",
+      "acquired_at": "",
+      "license": "",
+      "license_url": "",
+      "attribution": "",
+      "proof_reference": "",
+      "source_sha256": "",
+      "imported_sha256": "",
+      "format": "ogg",
+      "sample_rate_hz": 48000,
+      "channels": 1,
+      "bit_depth": null,
+      "duration_ms": 0,
+      "peak_dbfs": null,
+      "loudness_lufs": null,
+      "loop": {
+        "enabled": false,
+        "start_ms": null,
+        "end_ms": null
+      },
+      "approval": {
+        "status": "proposed",
+        "reviewer": "",
+        "approved_at": ""
+      },
+      "optimization_notes": "",
+      "runtime_budget_kb": 0
+    }
+  ]
+}
