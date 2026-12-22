@@ -63,3 +63,8 @@ Chromium viewport/touch emulation is not a physical Android device test. Audio d
 5. Do not change canon without approval.
 
 See `PROJECT_STATUS.md`, `NEXT_TASK.md`, `AI_HANDOVER.md`, `DEVELOPMENT_PHASES.md`, `PHASE4_AUDIT_CHECKPOINT.md`, and `PHASE4_OWNER_DECISION_DOCKET.md` for current progress, gates, and continuation instructions. Source traceability is in `LORE_SOURCE_MATRIX.md`, `CROSS_SEASON_CONTINUITY_MAP.md`, `SEASON1_EPISODE_CHAPTER_MAP.md`, and `SEASON2_3_EPISODE_TRACEABILITY.md`; dependency terms are in `THIRD_PARTY_NOTICES.md`.
+
+
+## Security audit status — 2026-12-22
+
+The reachable Git-history heuristic scanner is now merged into the main CI workflow (PR #17, commit `f75dbdb`). Its PR-head audit scanned 744 text blobs with 0 skipped binary/oversized blobs and 0 heuristic findings; run #500 passed 94 smoke and 28 Chromium E2E tests. Post-merge main validation remains a separate check. This scan does not replace semantic PII review.
