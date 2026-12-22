@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "note": "Template only. No production assets are approved or registered yet.",
+  "assets": [
+    {
+      "asset_id": "EXAMPLE_REMOVE_ME",
+      "path": "public/assets/visual/example.png",
+      "kind": "sprite|tileset|background|ui|effect|font",
+      "source_creator": "",
+      "source_url": "",
+      "acquired_at": "",
+      "license": "",
+      "license_url": "",
+      "attribution": "",
+      "proof_reference": "",
+      "source_sha256": "",
+      "imported_sha256": "",
+      "dimensions": {
+        "width": 0,
+        "height": 0
+      },
+      "frame": {
+        "width": 0,
+        "height": 0,
+        "count": 1,
+        "duration_ms": 0
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "collision_footprint": {
+        "width": 0,
+        "height": 0
+      },
+      "scale": "integer scale",
+      "approval": {
+        "status": "proposed",
+        "reviewer": "",
+        "approved_at": ""
+      },
+      "optimization_notes": "",
+      "runtime_budget_kb": 0
+    }
+  ]
+}
