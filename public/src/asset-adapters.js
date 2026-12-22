@@ -19,12 +19,24 @@
       try { onError({ kind, assetId, error }); } catch (_) {}
     }
 
-    function loadImage(assetId) {
-      const record = registry.get(assetId);
-      const url = registry.resolve(assetId);
-      if (!record || record.kind !== "sprite" && record.kind !== "image" || !url) {
-        return Promise.resolve(null);
+    function resolveRecord(assetId, kind) {
+      try {
+        const record = registry.get(assetId);
+        if (!record || (kind === "image"
+          ? record.kind !== "sprite" && record.kind !== "image"
+          : record.kind !== "audio")) return null;
+        const url = registry.resolve(assetId);
+        return url ? { record, url } : null;
+      } catch (error) {
+        report(kind, assetId, error);
+        return null;
       }
+    }
+
+    function loadImage(assetId) {
+      const resolved = resolveRecord(assetId, "image");
+      if (!resolved) return Promise.resolve(null);
+      const { url } = resolved;
       if (imageCache.has(assetId)) return imageCache.get(assetId);
       const promise = new Promise(resolve => {
         let image;
@@ -55,9 +67,9 @@
     }
 
     function playAudio(assetId, playback = {}) {
-      const record = registry.get(assetId);
-      const url = registry.resolve(assetId);
-      if (!record || record.kind !== "audio" || !url) return Promise.resolve(false);
+      const resolved = resolveRecord(assetId, "audio");
+      if (!resolved) return Promise.resolve(false);
+      const { url } = resolved;
       let audio;
       try {
         audio = makeAudio(url);
