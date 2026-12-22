@@ -148,6 +148,7 @@
         stroke: "#101820", strokeThickness: 3
       }).setOrigin(0.5).setDepth(1200);
       this.enemyVisuals.slice(1).forEach(entry => entry.visual.root.setVisible(false));
+      this.enemyVisuals[0].id = this.state.enemy.id;
       this.enemyVisual = this.enemyVisuals[0].visual;
       this.sektor9UpdateBanner();
     };
@@ -177,10 +178,12 @@
         const nextWave = WAVES[this.sektor9WaveIndex];
         const enemy = makeWaveEnemy(nextWave, this.sektor9WaveIndex);
         this.state = withEnemy({ ...current, result: null }, enemy);
+        this.enemyVisuals[0].id = enemy.id;
         this.enemyVisuals[0].visual.root.setVisible(true);
         this.enemyVisuals[0].visual.root.setAlpha(1);
         this.enemyVisuals[0].visual.torso.setFillStyle(nextWave.tint);
         this.enemyVisuals[0].visual.root.setPosition(enemy.x, enemy.y);
+        this.enemyVisuals[0].visual.root.setDepth(10 + enemy.y);
         this.sektor9UpdateBanner();
       } else if (current.result === "victory") {
         this.sektor9Banner.setText("SEKTOR 9  •  SEMUA GELOMBANG SELESAI");
