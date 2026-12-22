@@ -32,9 +32,9 @@ Every `manifest.json` contains:
 - `description`: human-readable scope.
 - `runtime_root`: path rooted at repository root.
 - `status`: `scaffold` until assets are registered.
-- `assets`: array of asset records (empty until real files are approved).
+- `assets`: array of asset records. It may contain verified `proposed` candidates before approval; it remains empty when no verified candidate is known.
 
-Asset records use stable `asset_id`, relative `path`, `kind`, lifecycle `status`, provenance, license, hashes and category-specific metadata. The validator enforces required identity/path/status fields, globally unique IDs and paths, safe paths inside the package root, and complete licensing/provenance for approved or integrated assets. Integrated assets must exist on disk. Unknown or missing production data is never fabricated.
+Asset records use stable `asset_id`, relative `path`, `kind`, lifecycle `status`, provenance, license, hashes and category-specific metadata. The validator enforces required identity/path/status fields, globally unique IDs and paths, safe paths inside the package root, and complete licensing/provenance for approved or integrated assets. Proposed records may point to an intended runtime export path that is not present yet; they must identify their external source archive/path and keep unknown creator/license status explicit. Integrated assets must exist on disk. Unknown or missing production data is never fabricated.
 
 ## Asset lifecycle
 
@@ -42,7 +42,7 @@ Asset records use stable `asset_id`, relative `path`, `kind`, lifecycle `status`
 
 ## Runtime boundary
 
-Gameplay modules consume semantic IDs through dedicated visual/audio adapters. They must not embed category asset paths throughout combat or exploration rules. Missing asset references must fail safely and preserve gameplay.
+Gameplay modules consume semantic IDs through dedicated visual/audio adapters. They must not embed category asset paths throughout combat or exploration rules. Missing asset references must fail safely and preserve gameplay. Proposed records are catalog-only; only integrated records are runtime-loadable.
 
 ## Runtime registry
 
