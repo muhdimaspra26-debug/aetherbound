@@ -1148,6 +1148,16 @@ test("optional asset runtime scripts load after the registry and before gameplay
   assert.match(game, /procedural fallback remains active/);
 });
 
+test("visual manifest template documents Phaser spritesheet animation metadata", () => {
+  const template = JSON.parse(fs.readFileSync("VISUAL_ASSET_MANIFEST_TEMPLATE.json", "utf8"));
+  const asset = template.assets[0];
+  assert.match(asset.kind, /spritesheet/);
+  assert.ok(Number.isInteger(asset.frame.count) && asset.frame.count > 0);
+  assert.ok(Array.isArray(asset.animations.idle.frames));
+  assert.ok(Number.isFinite(asset.animations.idle.frameRate));
+  assert.ok(Number.isInteger(asset.animations.idle.repeat));
+});
+
 test("Cloudflare Workers preview configuration is explicit", () => {
   const config = JSON.parse(fs.readFileSync("wrangler.jsonc", "utf8"));
   assert.deepEqual(config.previews, {});
