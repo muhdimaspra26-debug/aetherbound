@@ -33,7 +33,7 @@ function isSafeRelativeUrlPath(value) {
     if (!segment) return false;
     let decoded;
     try { decoded = decodeURIComponent(segment); } catch (_) { return false; }
-    return decoded !== "." && decoded !== ".." && !/[\/\u0000-\u001f\u007f]/.test(decoded);
+    return decoded !== "." && decoded !== ".." && !decoded.includes("%") && !/[\\/\u0000-\u001f\u007f]/.test(decoded);
   });
 }
 
@@ -80,6 +80,13 @@ for (const file of walk(assetRoot)) {
   if (!safeRuntimeRoot || runtimeRootRelative === ".." ||
       runtimeRootRelative.startsWith(".." + path.sep) || path.isAbsolute(runtimeRootRelative)) {
     fail(file, "runtime_root must be a safe relative URL path inside public/assets");
+  }
+  if (runtimeRoot) {
+    const expectedRuntimeRoot = path.relative(root, path.dirname(file)).split(path.sep).join("/");
+    const actualRuntimeRoot = path.relative(root, runtimeRoot).split(path.sep).join("/");
+    if (actualRuntimeRoot !== expectedRuntimeRoot) {
+      fail(file, `runtime_root must match its package directory ("${expectedRuntimeRoot}")`);
+    }
   }
 
   for (const asset of doc.assets) {
