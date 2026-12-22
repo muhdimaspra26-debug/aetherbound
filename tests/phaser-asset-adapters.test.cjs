@@ -97,7 +97,7 @@ test("animation metadata rejects out-of-range and malformed frame definitions", 
       invalidFrame: { frames: [0, 8], frameRate: 8, repeat: 0 },
       invalidRate: { frames: [0], frameRate: 0, repeat: 0 },
       invalidRepeat: { frames: [0], frameRate: 8, repeat: -2 },
-      invalidName: { frames: [0], frameRate: 8, repeat: 0 }
+      "bad name": { frames: [0], frameRate: 8, repeat: 0 }
     }
   };
   const adapters = createPhaserAssetAdapters({
