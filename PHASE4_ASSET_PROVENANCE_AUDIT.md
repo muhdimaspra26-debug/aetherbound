@@ -35,6 +35,10 @@ Technical inventory:
 - The atlas references resolve to existing files.
 - All seven declared sprite-sheet grids divide evenly into their declared frame dimensions; every animation frame index is in range.
 - The Phaser helper module passes Node's ECMAScript module syntax check.
+- All 13 Phaser loader references resolve to real files and their declared sprite-sheet frame dimensions divide the corresponding image dimensions exactly; every animation frame referenced by the helper is within bounds.
+- The 32-tile top-down atlas maps indices 0–31 to 32 unique tile names.
+- The archive contains no audio files; it is a visual-only candidate and cannot close music, ambience, or SFX production.
+- Lane foot anchors are documented, but a production collision-footprint specification and real-device validation are not supplied by the pack.
 - The pack includes battle and top-down Kaelen sheets, Scrap Drone animations, Sektor 9 side-view/background art, a 32-tile top-down tileset, portraits, six VFX images, a DCR cutout/HD sheet, and a two-frame telegraph icon.
 - The source README records logical canvas dimensions, frame sizes, lane foot anchors, animation naming, and a known top-down NE/NW first-frame facing caveat. That caveat must be preserved in any runtime adapter.
 
