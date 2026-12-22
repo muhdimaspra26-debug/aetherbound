@@ -1050,6 +1050,38 @@ test("Vector Lance displays a floating damage number over the struck enemy", asy
 });
 
 
+test("Aether Break delivers a high-cost close-range strike with a distinct impact effect", async ({ page }) => {
+  await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.setPartyCommand("test-ally-01", "DEFEND");
+    scene.setPartyCommand("test-ally-02", "DEFEND");
+    const target = scene.state.enemies.find(enemy => enemy.id === scene.state.selectedTargetId);
+    scene.state.player = { ...scene.state.player, x: target.x - 80, y: target.y,
+      facing: 1, energy: 100 };
+    scene.state.enemies = scene.state.enemies.map(enemy => ({ ...enemy, attackCooldown: 10000 }));
+    scene.state.enemy = scene.state.enemies.find(enemy => enemy.id === target.id);
+    scene.syncHud();
+    scene.scene.pause();
+  });
+  await expect(page.locator("#battle-aether-break")).toBeEnabled();
+  await page.locator("#battle-aether-break").click();
+  await expect.poll(() => page.evaluate(() => window.aetherboundBattleScene.state.enemy.hp))
+    .toBe(46);
+  await expect(page.locator("#battle-energy-label")).toHaveText("55 / 100");
+  await expect(page.locator("#battle-aether-break")).toBeDisabled();
+  await expect(page.locator("#battle-aether-break")).toContainText("AETHER BREAK");
+  const result = await page.evaluate(() => ({
+    cooldown: window.aetherboundBattleScene.state.player.abilityCooldowns["aether-break"],
+    effect: Boolean(window.aetherboundBattleScene.breakEffect)
+  }));
+  expect(result.cooldown).toBe(5200);
+  expect(result.effect).toBe(true);
+  await page.locator("#battle-exit").click();
+});
+
+
 test("enemy damage to a companion displays a floating damage number over that ally", async ({ page }) => {
   await page.locator("#battle-launch").click();
   await waitForBattleScene(page);
