@@ -815,3 +815,20 @@ test("multiple enemies independently attack different party members in one brows
   expect(result.allyHp).toBe(91);
   await page.locator("#battle-exit").click();
 });
+
+test("manifest network failure does not block exploration startup or movement", async ({ page }) => {
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  await page.route("**/assets/**/manifest.json", route => route.abort("failed"));
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.aetherboundScene?.player));
+  await expect.poll(() => page.evaluate(async () => {
+    const state = await window.AetherboundAssetRuntimeReady;
+    return state.ready;
+  })).toBe(false);
+  const before = await getPlayerPosition(page);
+  await pressGameKey(page, "ArrowLeft");
+  const after = await getPlayerPosition(page);
+  expect(after.x).toBeLessThan(before.x);
+  expect(pageErrors).toEqual([]);
+});

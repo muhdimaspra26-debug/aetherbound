@@ -1,5 +1,28 @@
 const WORLD = window.AetherboundWorld;
 const DEPTH = WORLD.depth;
+const assetRuntimeApi = window.AetherboundAssetRuntime;
+window.AetherboundAssetRuntimeReady = typeof assetRuntimeApi?.initialize === "function"
+  ? Promise.resolve()
+    .then(() => assetRuntimeApi.initialize())
+    .then(state => {
+      window.AetherboundAssetState = state;
+      if (!state.ready && state.error) {
+        console.warn("Aetherbound optional asset runtime unavailable; procedural fallback remains active.", state.error);
+      }
+      return state;
+    })
+    .catch(error => {
+      const state = { ready: false, registry: null, media: null, error };
+      window.AetherboundAssetState = state;
+      console.warn("Aetherbound optional asset runtime unavailable; procedural fallback remains active.", error);
+      return state;
+    })
+  : Promise.resolve({
+    ready: false,
+    registry: null,
+    media: null,
+    error: new Error("Asset runtime API is unavailable.")
+  });
 const movement = { up: false, down: false, left: false, right: false };
 const battleMovement = { up: false, down: false, left: false, right: false };
 window.AetherboundInputState = movement;
