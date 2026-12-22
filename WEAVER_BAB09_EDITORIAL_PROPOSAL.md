@@ -30,13 +30,11 @@ Konsep terbaru menetapkan:
 
 ### Postingan 3: The Weaver (Unit 00 — Nexus Custodian)
 
-Mereka mendarat di pelataran Spire yang terasa seperti kaca namun selembut kulit. Di pusat struktur itu, sebuah unit pemeliharaan kuno menyatu langsung dengan pilar-pilar Spire of Threads. Sebagian tubuhnya tersusun dari kabel fiber optik yang menjalar ke dalam struktur, sementara bagian lainnya berupa jaringan saraf biologis yang telah membeku. Identitas unit itu tercatat sebagai **Unit 00 — Nexus Custodian**. Sistemnya masih menjalankan protokol **WEAVER (Weighted Energy Alignment & Vessel Equilibrium Resonator)**.
+Mereka mendarat di pelataran Spire yang terasa seperti kaca namun selembut kulit. Di sana, sebuah unit pemeliharaan kuno menyatu langsung dengan pilar-pilar Spire of Threads. Sebagian tubuhnya tersusun dari kabel fiber optik yang menjalar ke dalam struktur, sementara bagian lainnya berupa jaringan saraf biologis yang telah membeku. Identitas unit itu tercatat sebagai **Unit 00 — Nexus Custodian**. Sistemnya masih menjalankan protokol **WEAVER (Weighted Energy Alignment & Vessel Equilibrium Resonator)**.
 
-“Lihat itu,” Silas berbisik, menatap jalur-jalur **Aetheric Tethers** yang membentang di antara Shard. Beberapa jalur berdenyut tidak stabil; yang lain mulai kehilangan tegangan gravitasinya.
+“Kau membawa dua badai dalam satu wadah kecil, Resonator,” suara Unit 00 tidak terdengar oleh telinga, melainkan bergema langsung di dalam *Core* Kaelen.
 
-“Dua badai dalam satu wadah kecil, Resonator,” suara Unit 00 bergema langsung di dalam *Core* Kaelen. “Satu Core ingin membangun kembali, yang lain ingin menghancurkan untuk memulai dari nol. Jika kau tidak menyatukan mereka, kau akan menjadi lubang hitam yang menelan segalanya.”
-
-Unit 00 tidak sedang membaca garis takdir. Sensor dan jaringan pemeliharaannya memantau kondisi Aetheric Tethers yang menahan setiap Shard di dalam Nexus. Protokol WEAVER mengidentifikasi Core Kaelen sebagai pembawa **Admin Key** yang dibutuhkan untuk menjalankan *System Reboot* sebelum ketidakseimbangan gravitasi meruntuhkan struktur planet.
+Sensor dan jaringan pemeliharaan Unit 00 memantau **Aetheric Tethers**—jangkar gravitasi fisik yang menahan setiap Shard di dalam *Nexus*. Unit itu mengidentifikasi Core Kaelen sebagai pembawa **Admin Key** yang dibutuhkan untuk menjalankan *System Reboot* sebelum ketidakseimbangan gravitasi meruntuhkan struktur planet. “Satu Core ingin membangun kembali, yang lain ingin menghancurkan untuk memulai dari nol. Jika kau tidak menyatukan mereka, kau akan menjadi lubang hitam yang menelan segalanya.”
 
 ## 4. Catatan perubahan dan batasnya
 
@@ -46,6 +44,7 @@ Unit 00 tidak sedang membaca garis takdir. Sensor dan jaringan pemeliharaannya m
 | Alat tenun energi murni | Diganti dengan sistem pemeliharaan dan Aetheric Tethers | Re-konsep The Weaver |
 | Benang tak kasat mata | Diperjelas sebagai tether/jangkar gravitasi fisik | Re-konsep The Weaver |
 | Suara langsung ke Core | Dipertahankan sebagai dialog/efek komunikasi | Tidak bertentangan dengan profil |
+| Metafora “Sang Penenun/Benang” pada Postingan 4–5 | Tidak diubah di proposal P3; perlu ditinjau sebagai metafora, bukan mekanik literal | Cakupan D-05 dan konsistensi gaya novel |
 | Dua Core Kaelen | Dialog inti dipertahankan | Tidak mengubah konflik atau hasil adegan |
 | Admin Key dan System Reboot | Diperjelas sesuai motivasi/fungsi terbaru | Profil + Anti-TVA |
 
