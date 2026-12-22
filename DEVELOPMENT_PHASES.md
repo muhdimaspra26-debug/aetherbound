@@ -115,3 +115,12 @@ Laporan signifikan mencantumkan: fase/milestone, perubahan konkret, test pass/fa
 - Post-merge main run #503 and Cloudflare build were still running at this checkpoint; keep that verification gate open until both complete.
 - PR #16 docs/traceability/handover cleanup run #502 passed and its Preview deployed; PR #18 ability tuning source-of-truth cleanup is validating.
 - Phase 4 remains **60%**; Phase 5 remains gated.
+
+
+## Status correction — PR #18 and PR #16 validation, 2026-12-22
+
+- PR #18 merged: Arc Pulse tuning now has a single source of truth in the ability registry; run #504 passed **95/95 smoke** and **28/28 Chromium E2E**.
+- PR #17 security scanner merge post-validation run #503 passed **94/94 smoke**, **28/28 Chromium E2E**, and scanned 750 text blobs with 0 heuristic findings.
+- PR #16 source traceability/owner docket/handover docs run #507 passed **94/94 smoke** and **28/28 Chromium E2E**; its Cloudflare Preview deployed. Merge is pending.
+- PR #1 is now ready to be closed as superseded after PR #16 merges; no legacy branch history should be merged.
+- Phase 4 remains **60%** pending documentation merge/legacy closeout and the remaining owner, semantic publication, production runtime, and asset provenance gates.
