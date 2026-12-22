@@ -1086,6 +1086,8 @@ test("enemy damage to a companion displays a floating damage number over that al
     scene.playCombatFeedback(previous, current, {});
     return {
       allyHp: current.allies[0].hp,
+      allyX: current.allies[0].x,
+      allyY: current.allies[0].y,
       playerHp: current.player.hp,
       events: scene.combatEvents.deriveCombatEvents(previous, current)
     };
@@ -1097,6 +1099,8 @@ test("enemy damage to a companion displays a floating damage number over that al
   });
   await expect.poll(() => page.evaluate(() =>
     window.aetherboundBattleScene.__allyDamageLabels
-  )).toContainEqual({ text: "-9", color: "#ffd58a", x: 320, y: 298 });
+  )).toContainEqual({
+    text: "-9", color: "#ffd58a", x: outcome.allyX, y: outcome.allyY - 92
+  });
   await page.locator("#battle-exit").click();
 });
