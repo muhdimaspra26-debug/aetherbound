@@ -5,16 +5,15 @@
 Status di bagian ini menggantikan status fase/PR bertanggal sebelumnya di dokumen ini.
 
 - Fase 0–3: fondasi proyek, eksplorasi, combat/party, dan stabilitas arsitektur inti telah tersedia; detail milestone historis tetap tercatat di dokumen status.
-- Main post-merge run #519 selesai success: 95 Node smoke tests dan 28 Chromium E2E; audit reachable history dan validasi modular asset sukses.
-- **Fase 4: 60%, masih berlangsung.** PR #13/#14/#16/#17/#18/#20/#22/#23 sudah merged. Post-merge main run #519 sukses: 95 smoke tests, 28 Chromium E2E, history audit, dan modular asset validation.
-- PR #20 Decision Consolidation telah merged melalui squash; current-head run #515 sukses dengan 95 Node smoke tests dan 28 Chromium E2E. PR #22 proposal editorial juga telah merged tanpa mengubah canon.
-- PR #22 (proposal editorial The Weaver) dan PR #23 (proposal registri S2–S3) telah merged sebagai dokumen non-canon. Post-merge main run #522 sukses; run #532 setelah PR #23 sukses. PR #21 status refresh current-head run #534 juga sukses setelah PR #23.
+- **Fase 4: 60%, masih berlangsung.** PR #13/#14/#16/#17/#18/#20/#22/#23 sudah merged.
+- Main post-merge run #519 (setelah PR #20), #522 (setelah PR #22), dan #532 (setelah PR #23) semuanya sukses: masing-masing 95 Node smoke tests, 28 Chromium E2E, reachable-history audit, dan modular asset validation.
+- PR #20 Decision Consolidation current-head run #515 sukses. PR #22 proposal editorial The Weaver dan PR #23 proposal registri S2–S3 telah merged sebagai dokumen non-canon; PR-head runs #518 dan #529 sukses.
+- PR #21 status refresh current head `de9371726e43a5fd9a2d02f0f29da620c5227c0a` lulus run #534: 95 Node smoke tests, 28 Chromium E2E, history audit, dan modular asset validation. Perlu review diff terhadap main terbaru sebelum integrasi.
 - D-01–D-14 memerlukan keputusan canon/produk; D-15 rewrite sejarah Git dan D-16 disposisi root legacy memerlukan persetujuan eksplisit; D-17 repository Public selesai.
 - Semantic publication review seluruh sejarah publik, provenance tujuh manifest aset (saat ini kosong), dan verifikasi independen endpoint produksi tetap terbuka.
 - Fase 5 tetap diblokir sampai seluruh exit criteria Fase 4 dipenuhi.
 
 Repository tetap Public. Tidak ada rewrite sejarah Git, penghapusan legacy, atau perubahan canon tanpa persetujuan yang sesuai.
-
 
 Dokumen ini menjadi sistem kerja utama agar implementasi, pengujian, audit data, dan publikasi tidak tercampur.
 
