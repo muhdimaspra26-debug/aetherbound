@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scan every reachable Git blob for common credential patterns without printing values."""
+"""Scan every reachable Git blob for credentials and common-format PII patterns without printing values."""
 from __future__ import annotations
 
 import argparse
