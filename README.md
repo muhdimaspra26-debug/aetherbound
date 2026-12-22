@@ -3,10 +3,10 @@
 
 ## Verified checkpoint — 2026-12-23
 
-- PR #13, #14, #16, #17, and #18 are merged to `main`.
-- Main post-merge run #512: **95/95 Node smoke tests** and **28/28 Chromium E2E tests** passed; reachable-history audit scanned 766 text blobs with 0 skipped and 0 heuristic findings.
+- PR #13, #14, #16, #17, #18, and #20 are merged to `main`.
+- Main post-merge run #519: **95/95 Node smoke tests** and **28/28 Chromium E2E tests** passed; reachable-history audit and modular asset validation succeeded.
 - Seven modular asset manifests validate but remain empty; no final production art/audio assets are registered.
-- Phase 4 remains **60%**. PR #20 Decision Consolidation is merged; current-head CI run #515 passed 95 Node smoke and 28 Chromium E2E tests.
+- Phase 4 remains **60%**. PR #20 Decision Consolidation is merged; current-head CI run #515 passed 95 Node smoke and 28 Chromium E2E tests. PR #21 status refresh run #520 and PR #22 Weaver proposal run #518 also passed current-head CI; final integration is pending.
 - D-17 repository Public is resolved. D-01–D-14 canon/product choices, D-15 history rewrite, and D-16 root legacy disposition remain gated appropriately.
 - Semantic publication review, asset provenance, and independent production endpoint/runtime verification remain open. Phase 5 is blocked.
 - Chromium E2E is not physical Android QA; successful CI/Preview is not production endpoint verification.
