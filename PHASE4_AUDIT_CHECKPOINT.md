@@ -61,3 +61,13 @@ Fase 4: 59% (sebelumnya 58%). Kenaikan satu poin hanya untuk menutup sub-gate re
 - [ ] Provenance/licensing per aset produksi ketika aset pertama diajukan.
 
 Fase 5 tetap tertahan sampai review Fase 4 memenuhi exit criteria. Tidak ada canon, sejarah Git, atau file legacy yang diubah oleh checkpoint ini.
+
+
+## Addendum — dependency integrity merge (2026-12-22)
+
+- PR #9 telah di-merge ke main melalui squash pada commit `920a4518a294dc03221f82a8e38caa623cd8f70c`.
+- Perubahan yang kini berada di main: `package-lock.json` lockfileVersion 3; CI menggunakan `npm ci`; dependency GitHub Actions dipin ke full commit SHA; permission workflow `contents: read`; timeout 25 menit; concurrency membatalkan run usang; Phaser 3.80.1 memakai SHA-384 SRI dan `crossorigin="anonymous"`.
+- PR-head GitHub Actions run #474 / ID `51026454712` sukses penuh, termasuk asset validation, Node smoke tests, instalasi Chromium, dan browser E2E.
+- Push validation main run #475 / ID `51027307743` sedang berjalan ketika addendum ini ditulis; smoke tests dan asset validation telah sukses, browser E2E masih berjalan. Cloudflare Workers Builds untuk commit merge juga masih `in_progress` (build ID `5174028a-c717-4b03-b203-c00de7b06de3`). Belum ada klaim deployment sukses.
+- Dependency hardening telah diimplementasikan dan merge; status gate keseluruhan serta persentase fase menunggu hasil CI pasca-merge. SRI dan lockfile kini tercatat sebagai ada pada main, tetapi deployment Cloudflare tetap gate terpisah.
+- PR #1 dan #5 tetap belum diintegrasikan. D-01–D-16, semantic PII/publication review, serta provenance aset produksi tetap terbuka.
