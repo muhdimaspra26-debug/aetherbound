@@ -19,6 +19,17 @@ A deterministic pattern scan covered **76 of 76 text files** discovered in the c
 
 The 76-file scope includes maintained Markdown documentation, source maps and decision records, HTML/CSS, JavaScript/CommonJS, JSON/JSONC manifests and lockfiles, Python audit tooling, tests, workflow YAML, asset-package README/manifest files, and the legacy trailing-dot `AI_HANDOVER.md.` archive notice.
 
+## Separate reachable-history heuristic scan
+
+The post-PR #23 main push run #532 / ID `51136508757` also completed successfully. Its uploaded `history-security-audit.json` artifact reports:
+
+- Scope: unique Git blobs reachable from all refs available in that CI checkout.
+- **809 text blobs scanned**.
+- **0 binary blobs and 0 oversized blobs skipped**.
+- **0 heuristic findings** across private-key headers, GitHub tokens, AWS access-key IDs, Google API keys, Slack tokens, Stripe secret keys, JWT-like tokens, credential assignments, and credential-bearing URLs.
+
+This is independent of the 76-file current-HEAD content scan above. The history scanner itself states that it is heuristic, covers only refs fetched into that checkout, and cannot detect unrecognized formats or secrets split across files. It does not constitute semantic PII clearance or resolve D-15.
+
 ## Interpretation and limitations
 
 This result closes only a **current-HEAD automated pattern-scan subtask**. It is not semantic publication clearance and must not be described as proof that the repository contains no personal information or secrets.
