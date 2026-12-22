@@ -78,6 +78,10 @@ test("Sektor 9 Dodge enforces its energy cost", () => {
 
 test("Sektor 9 melee combo cycles through three authored damage steps", () => {
   const previous = sektor9.createState(battleLogic.createBattleState());
+  previous.player.x = 620;
+  previous.player.y = 360;
+  previous.enemy.y = 360;
+  previous.enemies = [previous.enemy];
   const strike = (state, hp, comboTimer = 0, comboIndex = 0) => sektor9.step({
     ...state,
     player: { ...state.player, comboTimer, comboIndex }
