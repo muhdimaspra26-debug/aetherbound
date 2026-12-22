@@ -280,9 +280,10 @@
             .setOrigin(0).setLineWidth(4).setDepth(depth + 1);
           const impact = this.add.circle(target.x, endY, 12, 0x55eaff, 0.16)
             .setStrokeStyle(3, 0xd8ffff, 1).setDepth(depth + 2);
-          this.tweens.add({ targets: [beamGlow, beamCore, impact],
-            alpha: 0, scale: 1.65, duration: ability.effectDurationMs,
-            onComplete: () => {
+          this.tweens.add({ targets: [beamGlow, beamCore],
+            alpha: 0, duration: ability.effectDurationMs });
+          this.tweens.add({ targets: impact, alpha: 0, scale: 2.2,
+            duration: ability.effectDurationMs, onComplete: () => {
               beamGlow.destroy();
               beamCore.destroy();
               impact.destroy();
