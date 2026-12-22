@@ -1,21 +1,19 @@
 # PHASE 4 — AUDIT CHECKPOINT (historical baseline 2026-12-22)
 
-## Checkpoint terbaru — 2026-12-23 (pasca PR #22)
+## Checkpoint terbaru — 2026-12-23 (pasca PR #23)
 
-- Main saat ini berada pada PR #23 squash merge `9518cb961de70c3475b168306959ea0ee7e0bfcd`; PR #22 sebelumnya merged pada `f90a3d9e423a19b731e7291dc5a6a4138b61afff`, dan PR #20 pada `e5a2dd6c8bd4c0f1457bb6adced22a10acce75fd`.
-- Post-merge main run #519 / ID `51131539668` setelah PR #20 selesai **success**: 95/95 Node smoke, 28/28 Chromium E2E, asset validation, dan reachable-history audit sukses.
-- Post-merge main run #522 / ID `51134086051` setelah PR #22 selesai **success**; 95/95 Node smoke, 28/28 Chromium E2E, audit reachable history, dan modular asset validation lulus.
-- PR #23 proposal registri S2–S3 merged; current-head run #529 / ID `51135728394` sukses. Post-merge main run #532 / ID `51136508757` selesai **success**; 95 Node smoke tests, 28 Chromium E2E, history audit, dan asset validation lulus.
-- PR #20 Decision Consolidation merged melalui squash; current-head run #515 / ID `51130884762` selesai success.
-- PR #22 proposal editorial The Weaver merged melalui squash; PR-head run #518 / ID `51131367848` selesai success. Naskah sumber dan canon tidak berubah.
-- PR #21 status refresh current head `de9371726e43a5fd9a2d02f0f29da620c5227c0a` lulus run #534 / ID `51136718843`; 95 Node smoke tests, 28 Chromium E2E, history audit, dan asset validation sukses.
-- PR #13, #14, #16, #17, #18, #20, dan #22 merged. PR #1/#5 superseded; PR #15 stale; PR #19 redundant test guard — seluruhnya ditutup. PR #23 registri S2–S3 telah merged sebagai proposal non-canon; D-13 tetap menunggu keputusan pemilik.
+- Main berada pada PR #23 squash merge `9518cb961de70c3475b168306959ea0ee7e0bfcd`; PR #22 merged pada `f90a3d9e423a19b731e7291dc5a6a4138b61afff`, dan PR #20 pada `e5a2dd6c8bd4c0f1457bb6adced22a10acce75fd`.
+- Post-merge main run #519 / ID `51131539668` setelah PR #20, run #522 / ID `51134086051` setelah PR #22, dan run #532 / ID `51136508757` setelah PR #23 semuanya **success**: 95/95 Node smoke, 28/28 Chromium E2E, modular asset validation, dan reachable-history audit.
+- PR #23 proposal registri S2–S3 merged; current-head run #529 / ID `51135728394` sukses. D-13 tetap menunggu keputusan pemilik.
+- PR #20 Decision Consolidation merged melalui squash; current-head run #515 / ID `51130884762` sukses.
+- PR #22 proposal editorial The Weaver merged melalui squash; PR-head run #518 / ID `51131367848` sukses. Naskah sumber dan canon tidak berubah.
+- PR #21 status refresh current head `de9371726e43a5fd9a2d02f0f29da620c5227c0a` lulus run #534 / ID `51136718843`: 95 Node smoke, 28 Chromium E2E, reachable-history audit, dan modular asset validation. Branch tertinggal tiga commit dari main dan memerlukan penyelarasan/review diff sebelum merge.
+- PR #13, #14, #16, #17, #18, #20, #22, dan #23 merged. PR #1/#5 superseded; PR #15 stale; PR #19 redundant test guard — seluruhnya ditutup. PR #23 adalah proposal non-canon; D-13 tetap owner-dependent.
 - Phase 4 tetap **60%**. D-01–D-14 owner-dependent; D-15/D-16 explicit destructive approvals; D-17 Public resolved.
-- Semantic publication review seluruh historical public content, produksi asset provenance, dan independent production endpoint/runtime verification masih terbuka.
+- Semantic publication review seluruh historical public content, provenance aset produksi, dan independent production endpoint/runtime verification masih terbuka.
 - Tujuh manifest runtime kosong. Tidak ada aset produksi final yang terdaftar. Phase 5 tetap blocked.
 
 Bukti CI adalah automated browser/Node validation, bukan Android fisik, speaker fisik, atau verifikasi endpoint produksi.
-
 
 ## Tujuan dan batas
 Checkpoint ini merekam bukti yang dapat diverifikasi dari snapshot main setelah PR #7. Ini bukan persetujuan canon, bukan semantic PII clearance, dan bukan konfirmasi deployment production.
