@@ -921,3 +921,78 @@ test("manifest network failure does not block exploration startup or movement", 
   expect(after.x).toBeLessThan(before.x);
   expect(pageErrors).toEqual([]);
 });
+
+
+test("manifest-backed Phaser adapter loads a real synthetic spritesheet and plays its animation", async ({ page }) => {
+  await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 4;
+    canvas.height = 2;
+    const context = canvas.getContext("2d");
+    context.fillStyle = "#e04b4b";
+    context.fillRect(0, 0, 2, 2);
+    context.fillStyle = "#4b7de0";
+    context.fillRect(2, 0, 2, 2);
+    const dataUrl = canvas.toDataURL("image/png");
+    const assetId = "test.synthetic.actor";
+    const registry = {
+      get: id => id === assetId ? {
+        asset_id: assetId,
+        kind: "spritesheet",
+        status: "integrated",
+        frame: { width: 2, height: 2, count: 2 },
+        animations: { walk: { frames: [0, 1], frameRate: 4, repeat: -1 } }
+      } : null,
+      resolve: id => id === assetId ? dataUrl : null
+    };
+    const adapters = window.AetherboundPhaserAssetAdapters.createPhaserAssetAdapters({ registry });
+    const host = document.createElement("div");
+    host.id = "phaser-adapter-probe";
+    document.body.append(host);
+    class AdapterProbeScene extends Phaser.Scene {
+      constructor() { super("AdapterProbeScene"); }
+      preload() {
+        window.__phaserAdapterProbeQueued = adapters.queueSpritesheet(this, assetId);
+      }
+      create() {
+        const animationsCreated = adapters.createAnimations(this, assetId);
+        const sprite = this.add.sprite(16, 16, assetId);
+        const playAccepted = adapters.play(sprite, assetId, "walk");
+        window.__phaserAdapterProbe = {
+          queued: window.__phaserAdapterProbeQueued,
+          textureExists: this.textures.exists(assetId),
+          animationsCreated,
+          animationExists: this.anims.exists(assetId + ".walk"),
+          playAccepted,
+          currentAnimation: sprite.anims.currentAnim?.key || null
+        };
+      }
+    }
+    window.__phaserAdapterProbeGame = new Phaser.Game({
+      type: Phaser.CANVAS,
+      width: 32,
+      height: 32,
+      parent: host,
+      audio: { noAudio: true },
+      scene: [AdapterProbeScene]
+    });
+  });
+
+  await expect.poll(() => page.evaluate(() => window.__phaserAdapterProbe || null))
+    .toMatchObject({
+      queued: true,
+      textureExists: true,
+      animationsCreated: ["test.synthetic.actor.walk"],
+      animationExists: true,
+      playAccepted: true,
+      currentAnimation: "test.synthetic.actor.walk"
+    });
+
+  await page.evaluate(() => {
+    window.__phaserAdapterProbeGame?.destroy(true);
+    document.getElementById("phaser-adapter-probe")?.remove();
+    delete window.__phaserAdapterProbe;
+    delete window.__phaserAdapterProbeGame;
+    delete window.__phaserAdapterProbeQueued;
+  });
+});
