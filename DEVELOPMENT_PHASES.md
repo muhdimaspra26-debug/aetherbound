@@ -106,3 +106,12 @@ Laporan signifikan mencantumkan: fase/milestone, perubahan konkret, test pass/fa
 - PR #17 (`security/phase4-history-audit-mainline`) is the current security integration PR; current-head CI and Cloudflare checks are pending.
 - PR #16 is the source traceability/owner docket and public handover cleanup PR. Its latest run #499 has smoke tests passed; Chromium install/E2E are still pending.
 - Phase 4 remains **60%** until PR #17 and PR #16 are merged and the remaining owner-dependent, semantic publication, production runtime, and asset provenance gates are separately assessed. Phase 5 remains blocked.
+
+
+## Status correction — PR #17 security scanner integrated, 2026-12-22
+
+- PR #17 merged at `f75dbdb`; main CI now fetches full available Git history and runs the credential-pattern scanner on each workflow run.
+- PR-head run #500: **94/94 smoke**, **28/28 Chromium E2E**, 744 text blobs scanned, 0 binary/oversized skipped, 0 heuristic findings. Cloudflare Preview deployed.
+- Post-merge main run #503 and Cloudflare build were still running at this checkpoint; keep that verification gate open until both complete.
+- PR #16 docs/traceability/handover cleanup run #502 passed and its Preview deployed; PR #18 ability tuning source-of-truth cleanup is validating.
+- Phase 4 remains **60%**; Phase 5 remains gated.
