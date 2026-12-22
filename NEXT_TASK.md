@@ -60,7 +60,7 @@ Dokumen fase dan review gate: [DEVELOPMENT_PHASES.md](DEVELOPMENT_PHASES.md).
 - Fase 1 (eksplorasi): fondasi prototype selesai; uji Android awal pernah dikonfirmasi pengguna.
 - Fase 2 (combat & party): fondasi battle, party, ability framework, multi-enemy AI, dan dynamic aggro tersedia; angka/unit uji tetap non-canon.
 - Fase 3 (stabilitas arsitektur): fondasi inti telah diimplementasikan dan diuji. PR #1 masih perlu sinkronisasi aman terhadap main sebelum integrasi final.
-- Fase 4 (review data menyeluruh): sedang berlangsung, estimasi terakhir 58%. Gate yang tersisa mencakup keputusan pemilik D-01–D-16, semantic PII/publication review, serta verifikasi deployment independen.
+- Fase 4 (review data menyeluruh): sedang berlangsung, estimasi terakhir 59%. Gate yang tersisa mencakup keputusan pemilik D-01–D-16, semantic PII/publication review, serta verifikasi deployment independen.
 - Fase 5 (produksi visual/audio): pipeline brief dan manifest sudah tersedia melalui PR #2/#3 yang telah merge; produksi/impor aset final belum dimulai.
 - Fase 6 (konten & persistensi) dan Fase 7 (release readiness): belum dimulai.
 
@@ -95,4 +95,13 @@ Dokumen fase dan review gate: [DEVELOPMENT_PHASES.md](DEVELOPMENT_PHASES.md).
 - Post-merge GitHub Actions push run `51013351796` selesai **success**; asset package validation, Node smoke tests, Chromium setup, dan browser E2E semuanya berhasil.
 - PR #5 run #461 pada head PR tetap **success**, tetapi PR masih divergen dari main; Cloudflare build pada head itu tetap Failed / Not deployed. Jangan menyamakan CI dengan deployment.
 - PR #1 dan #5 belum aman untuk merge karena divergence. Jangan force-push, menimpa main, atau membuat klaim sinkronisasi sebelum pemeriksaan konflik dan tes current-head selesai.
-- Prioritas teknis: cari jalur integrasi aman untuk adapter dan combat branches, periksa status review threads/CI terkini, serta audit Phase 4 non-owner-dependent. Owner-dependent D-01–D-16, semantic publication review, dan deployment verification tetap menjadi gate. Progress tetap 58%.
+- Prioritas teknis: cari jalur integrasi aman untuk adapter dan combat branches, periksa status review threads/CI terkini, serta audit Phase 4 non-owner-dependent. Owner-dependent D-01–D-16, semantic publication review, dan deployment verification tetap menjadi gate. Progress diperbarui menjadi 59% setelah sub-gate CI reconciliation dan inventory manifest selesai; dependency integrity, semantic review, owner decisions, dan deployment tetap terbuka.
+
+
+## Audit checkpoint terbaru — 2026-12-22
+
+- Lihat [PHASE4_AUDIT_CHECKPOINT.md](PHASE4_AUDIT_CHECKPOINT.md) untuk bukti dan gate rinci.
+- PR #7 merged; head run #468 / ID `51015139389` sukses. Push run pasca-merge #469 / ID `51018095490` masih berjalan pada saat checkpoint.
+- Tujuh manifest aset diperiksa langsung; seluruhnya scaffold dan kosong. Aset produksi belum ada.
+- Phaser 3.80.1 berlisensi MIT menurut sumber resmi, tetapi tag CDN di `public/index.html` belum memakai SRI/crossorigin dan repo belum memiliki lockfile. Jangan klaim supply-chain gate selesai.
+- Fase 4: **59%**. Kenaikan satu poin berasal dari rekonsiliasi CI current-main dan inventaris manifest, bukan penutupan gate owner-dependent atau publication review.
