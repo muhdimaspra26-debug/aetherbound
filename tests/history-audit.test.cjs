@@ -41,6 +41,8 @@ test("history audit detects email and Indonesian mobile patterns without printin
     const serialized = JSON.stringify(report);
     assert.equal(serialized.includes(email), false, "report must not expose matched email values");
     assert.equal(serialized.includes(mobile), false, "report must not expose matched phone values");
+    assert.equal(result.stdout.includes(email), false, "console output must not expose matched email values");
+    assert.equal(result.stdout.includes(mobile), false, "console output must not expose matched phone values");
     assert.match(result.stdout, /2 heuristic findings/);
   } finally {
     fs.rmSync(temp, { recursive: true, force: true });
