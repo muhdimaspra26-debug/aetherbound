@@ -150,3 +150,28 @@ test("stale image failure cannot evict a newer request after cache clearing", as
   assert.equal(secondImage, images[1]);
   assert.equal(thirdImage, images[1]);
 });
+
+test("registry lookup and URL resolution failures stay non-fatal", async () => {
+  const errors = [];
+  const brokenLookup = createAssetAdapters({
+    registry: {
+      get() { throw new Error("registry lookup failed"); },
+      resolve() { throw new Error("should not resolve"); }
+    },
+    onError: event => errors.push(event)
+  });
+  assert.equal(await brokenLookup.loadImage("sprite.broken"), null);
+  assert.equal(await brokenLookup.playAudio("audio.broken"), false);
+  assert.deepEqual(errors.map(event => event.kind), ["image", "audio"]);
+
+  const brokenResolve = createAssetAdapters({
+    registry: {
+      get: id => ({ kind: id.startsWith("sprite") ? "sprite" : "audio" }),
+      resolve() { throw new Error("URL resolution failed"); }
+    },
+    onError: event => errors.push(event)
+  });
+  assert.equal(await brokenResolve.loadImage("sprite.broken"), null);
+  assert.equal(await brokenResolve.playAudio("audio.broken"), false);
+  assert.deepEqual(errors.slice(2).map(event => event.kind), ["image", "audio"]);
+});
