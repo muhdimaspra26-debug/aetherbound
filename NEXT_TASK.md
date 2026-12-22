@@ -4,8 +4,8 @@
 
 Status ini menggantikan prioritas dan estimasi lama yang tercatat di bagian riwayat bawah.
 
-1. Selesaikan integrasi PR #21 (refresh status Phase 4) setelah run #521 current-head lulus; PR #22 sudah merged sebagai proposal editorial non-canon.
-3. Lanjutkan semantic publication review secara bertahap untuk current HEAD dan reachable history; jangan menganggap heuristic scan sebagai semantik clearance.
+1. Selesaikan integrasi PR #21 (refresh status Phase 4); current-head run #524 telah lulus dan PR #22 sudah merged sebagai proposal editorial non-canon.
+2. Lanjutkan semantic publication review secara bertahap untuk current HEAD dan reachable history; jangan menganggap heuristic scan sebagai semantik clearance.
 4. Jika D-05 disetujui kelak, lakukan editorial pass terpisah pada naskah sumber; proposal Bab 09 sudah tersedia di main dan belum disetujui sebagai canon.
 5. Lengkapi registri S2–S3 dengan klasifikasi yang didukung sumber; jangan mengarang lokasi/backstory.
 6. Audit provenance/lisensi untuk setiap aset yang akan masuk; tujuh manifest saat ini kosong.
