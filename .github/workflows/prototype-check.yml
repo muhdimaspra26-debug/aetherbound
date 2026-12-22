@@ -2,7 +2,7 @@ name: Aetherbound Prototype Checks
 
 on:
   push:
-    branches: [main, feature/modular-asset-packages]
+    branches: [main, feature/modular-asset-packages, feature/asset-runtime-adapters]
   pull_request:
     branches: [main, feature/modular-asset-packages]
 
