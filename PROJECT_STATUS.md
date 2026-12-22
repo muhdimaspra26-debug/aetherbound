@@ -279,3 +279,13 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - Cloudflare Workers Builds pada commit yang sama: **success**. Komentar resmi Cloudflare mengonfirmasi branch preview **Deployed** di https://e18a3009-aetherbound.danprap1991.workers.dev . Ini adalah preview branch, bukan bukti deployment production.
 - PR #1 tetap Draft, open, unmerged. Branch `feature/combat-effects` 118 commit ahead dan 0 behind `main`; `main` tidak berubah.
 - Batas validasi tetap: Chromium E2E bukan uji Android fisik; audio cue dispatch bukan bukti keluaran speaker; preview bukan production deployment. Fase 4 tetap **58%** dan Fase 5 tetap ditahan.
+
+
+## Checkpoint Fase 4 & handoff produksi — 2026-12-22
+
+- GitHub Actions run #404 / ID `50996964674` pada commit `3009fca887194f58a32621e8e1ff1e31ae40ac1b` selesai **success**; seluruh langkah job, termasuk history heuristic audit, `npm ci`, smoke, Chromium install, dan browser E2E, selesai.
+- Deep-freeze rekursif world config dan regression guards nested config sudah ada. Sektor 9 dilepas dari runtime tanpa menghapus eksplorasi/combat inti.
+- Audit tree runtime: tidak ditemukan file image/spritesheet/font/music/SFX produksi; visual masih programmatic placeholder dan audio masih Web Audio synthesis. Belum ada aset produksi yang diklaim.
+- Dokumen `PHASE4_CLOSEOUT_PRODUCTION_HANDOFF.md` memuat closeout gates dan vertical-slice brief visual/audio.
+- Fase 4 tetap belum 100%: D-01–D-16 menunggu keputusan/review pemilik; semantic publication review dan production deployment verification tetap terbuka. D-17 Public sudah dipilih pemilik.
+- PR #1 Draft/open/unmerged; `main` tidak diubah. Run #404 tidak membuktikan Android fisik, output speaker, atau production deployment.
