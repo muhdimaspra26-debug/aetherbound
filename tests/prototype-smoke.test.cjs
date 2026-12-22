@@ -1037,3 +1037,29 @@ test("asset registry rejects unsafe paths, invalid manifests and duplicate IDs",
     assets: [{ asset_id: "actor.unique", path: "two.png", kind: "sprite", status: "proposed" }]
   }), /Duplicate asset_id/);
 });
+
+test("asset registry rejects URL-normalized and encoded traversal paths", () => {
+  const base = {
+    schema_version: 1, package_id: "aetherbound.paths", package_version: "1.0.0",
+    runtime_root: "public/assets/characters", assets: []
+  };
+  for (const unsafe of ["%2e%2e/secret.png", "%2E%2E/secret.png", "nested%2f..%2fsecret.png", "bad%", "image.png?x=1", "image.png#fragment"]) {
+    assert.throws(() => assetRegistry.validateManifest({
+      ...base, assets: [{ asset_id: "asset.test", path: unsafe, kind: "image", status: "proposed" }]
+    }), /unsafe|URL delimiters/);
+  }
+});
+
+test("asset registry rejects duplicate package IDs across fetched manifests atomically", async () => {
+  const manifest = {
+    schema_version: 1, package_id: "aetherbound.duplicate", package_version: "1.0.0",
+    runtime_root: "public/assets/characters", assets: []
+  };
+  const registry = assetRegistry.createAssetRegistry({
+    manifests: ["assets/one/manifest.json", "assets/two/manifest.json"],
+    fetch: async () => ({ ok: true, json: async () => manifest })
+  });
+  await assert.rejects(registry.load(), /Duplicate package_id/);
+  assert.equal(registry.isLoaded(), false);
+  assert.equal(registry.list().length, 0);
+});
