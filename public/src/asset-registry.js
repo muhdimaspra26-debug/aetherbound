@@ -70,11 +70,15 @@
     const baseUrl = options.baseUrl || "";
     const manifestPaths = options.manifests || DEFAULT_MANIFESTS;
     const records = new Map();
+    const registeredPackages = new Set();
     let loaded = false;
     let loadingPromise = null;
 
     function registerManifest(manifest, source = "inline manifest") {
       const parsed = validateManifest(manifest, source);
+      if (registeredPackages.has(parsed.packageId)) {
+        throw new Error("Duplicate package_id: " + parsed.packageId);
+      }
       const pending = [];
       for (const asset of parsed.assets) {
         if (records.has(asset.asset_id)) throw new Error("Duplicate asset_id: " + asset.asset_id);
@@ -85,6 +89,7 @@
         })]);
       }
       for (const [id, record] of pending) records.set(id, record);
+      registeredPackages.add(parsed.packageId);
       return pending.length;
     }
 
@@ -98,7 +103,7 @@
         staged.push([await response.json(), safePath]);
       }
       const next = new Map();
-      const packageIds = new Set();
+      const packageIds = new Set(registeredPackages);
       for (const [manifest, source] of staged) {
         const parsed = validateManifest(manifest, source);
         if (packageIds.has(parsed.packageId)) {
@@ -117,6 +122,7 @@
         }
       }
       for (const [id, record] of next) records.set(id, record);
+      for (const packageId of packageIds) registeredPackages.add(packageId);
       loaded = true;
       return registry;
     }
