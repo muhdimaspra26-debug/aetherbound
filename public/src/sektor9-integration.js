@@ -154,6 +154,45 @@
     const proto = Scene.prototype;
     const originalCreate = proto.create;
     const originalUpdate = proto.update;
+    const originalDrawArena = proto.drawArena;
+    proto.drawArena = function () {
+      if (!root.AetherboundSektor9Mode?.active) return originalDrawArena.call(this);
+      this.cameras.main.setBackgroundColor("#0b1118");
+      const g = this.add.graphics().setDepth(0);
+      g.fillStyle(0x101820, 1).fillRect(0, 0, 960, 540);
+      g.fillStyle(0x1b2730, 1).fillRect(0, 0, 960, 326);
+      g.fillStyle(0x26343d, 1).fillPoints([
+        { x: 0, y: 326 }, { x: 960, y: 326 }, { x: 960, y: 540 }, { x: 0, y: 540 }
+      ], true);
+      g.lineStyle(2, 0x50616b, 0.8);
+      for (let x = 32; x <= 960; x += 96) {
+        g.lineBetween(x, 34, x, 320);
+        g.lineBetween(x, 320, 480 + (x - 480) * 0.92, 540);
+      }
+      for (const x of [110, 310, 650, 850]) {
+        g.fillStyle(0x344550, 1).fillRect(x, 78, 42, 238);
+        g.lineStyle(2, 0x71818a, 0.75).strokeRect(x, 78, 42, 238);
+        g.fillStyle(0x22d3ee, 0.85).fillRect(x + 17, 94, 5, 202);
+      }
+      g.lineStyle(4, 0x22d3ee, 0.65).lineBetween(0, 112, 960, 112);
+      g.lineStyle(2, 0x0891b2, 0.85).lineBetween(0, 122, 960, 122);
+      g.lineStyle(3, 0xf59e0b, 0.85).lineBetween(0, 330, 960, 330);
+      g.lineStyle(3, 0xf59e0b, 0.65).lineBetween(0, 468, 960, 468);
+      for (const y of [360, 390, 420]) {
+        g.lineStyle(1, 0x22d3ee, 0.24).lineBetween(0, y, 960, y);
+        g.fillStyle(0x22d3ee, 0.055).fillRect(0, y - 13, 960, 26);
+      }
+      for (let x = 24; x < 960; x += 48) {
+        g.fillStyle(0xf59e0b, 0.75).fillRect(x, 334, 24, 5);
+        g.fillStyle(0xf59e0b, 0.55).fillRect(x, 460, 24, 5);
+      }
+      for (let i = 0; i < 38; i++) {
+        const x = (i * 137) % 960;
+        const y = 145 + ((i * 71) % 300);
+        g.fillStyle(i % 3 === 0 ? 0x22d3ee : 0x94a3b8, 0.2);
+        g.fillCircle(x, y, i % 4 === 0 ? 2 : 1);
+      }
+    };
 
     proto.create = function () {
       originalCreate.call(this);
