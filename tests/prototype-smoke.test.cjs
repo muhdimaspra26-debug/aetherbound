@@ -256,6 +256,16 @@ test("Arc Pulse tuning has one source of truth in the ability registry", () => {
   assert.match(battleLogicSource, /ABILITIES\?\.getAbility/);
 });
 
+test("smoke test command includes every Node test suite", () => {
+  const packageJson = JSON.parse(fs.readFileSync("package.json", "utf8"));
+  assert.equal(packageJson.scripts["test:smoke"], "node --test tests/*.test.cjs");
+  const testFiles = fs.readdirSync("tests").filter(name => name.endsWith(".test.cjs"));
+  assert.ok(testFiles.includes("prototype-smoke.test.cjs"));
+  assert.ok(testFiles.includes("asset-adapters.test.cjs"));
+  assert.ok(testFiles.includes("asset-registry.test.cjs"));
+  assert.ok(testFiles.includes("asset-runtime.test.cjs"));
+});
+
 test("Cloudflare publishes only the public game directory", () => {
   assert.match(config, /"directory"\s*:\s*"\.\/public"/);
 });
