@@ -22,6 +22,8 @@ PATTERNS = {
         rb"(?i)(?:api[_-]?key|access[_-]?token|client[_-]?secret|password|secret)\s*[:=]\s*['\"]?([A-Za-z0-9/+_=-]{16,})"
     ),
     "credential-url": re.compile(rb"https?://[^/\s:@]+:[^/\s@]+@"),
+    "email-address": re.compile(rb"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.IGNORECASE),
+    "indonesian-mobile-number": re.compile(rb"(?<![A-Za-z0-9])(?:\+?62[\s.-]?|0)8[1-9](?:[\s().-]?\d){7,11}(?!\d)"),
 }
 
 
