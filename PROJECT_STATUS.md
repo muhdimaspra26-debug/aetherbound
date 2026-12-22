@@ -5,10 +5,10 @@
 Bagian ini adalah status terbaru yang berlaku. Entri milestone bertanggal lebih lama di bawahnya dipertahankan sebagai riwayat, bukan status terkini.
 
 - **Main:** `f90a3d9e423a19b731e7291dc5a6a4138b61afff` (PR #22 proposal editorial The Weaver adalah HEAD main saat checkpoint ini disusun).
-- **Post-merge main CI:** run #519 / ID `51131539668` selesai **success**; 95/95 Node smoke tests dan 28/28 Chromium E2E lulus. Reachable-history audit dan modular asset validation juga sukses. Run #522 / ID `51134086051` untuk merge PR #22 sedang berjalan.
+- **Post-merge main CI:** run #519 / ID `51131539668` setelah PR #20 dan run #522 / ID `51134086051` setelah PR #22 keduanya selesai **success**; masing-masing menjalankan 95/95 Node smoke tests dan 28/28 Chromium E2E, serta audit reachable history dan validasi modular asset.
 - **Integrasi yang sudah merged:** PR #13, #14, #16, #17, #18, #20, dan #22. PR #1 dan #5 ditutup sebagai superseded; PR #15 ditutup stale setelah scanner dipindahkan selektif ke PR #17; PR #19 ditutup karena guard test yang diusulkan redundan.
 - **PR #20:** Decision Consolidation telah di-merge melalui squash pada `e5a2dd6c8bd4c0f1457bb6adced22a10acce75fd`; run #515 / ID `51130884762` sukses penuh (95 Node smoke, 28 Chromium E2E).
-- **PR #21:** refresh dokumentasi Phase 4, pembaruan terakhir branch telah memicu run #521 / ID `51134056383`; run #520 lulus pada head sebelumnya. Tunggu CI current-head sebelum integrasi.
+- **PR #21:** refresh dokumentasi Phase 4, current head `33fd7c5a6ac5936f5a7ed737e8755026e438c478` lulus run #524 / ID `51134440437`; 95 Node smoke tests, 28 Chromium E2E, audit riwayat Git, dan validasi asset sukses. Siap diintegrasikan setelah review.
 - **PR #22:** proposal editorial Bab 09 The Weaver telah merged pada `f90a3d9e423a19b731e7291dc5a6a4138b61afff`; head CI run #518 sukses (95 Node smoke, 28 Chromium E2E). Proposal tidak mengubah naskah sumber atau canon.
 - **Phase 4: 60%.** Tidak ada kenaikan otomatis dari PR dokumentasi. Phase 5 tetap diblokir sampai exit criteria Phase 4 ditutup.
 - **Keputusan:** D-01–D-14 masih memerlukan pilihan pemilik karena menyentuh canon/arah produk; D-15 (rewrite sejarah Git) dan D-16 (disposisi file legacy root) memerlukan persetujuan eksplisit karena destruktif; D-17 selesai — repository tetap Public.
