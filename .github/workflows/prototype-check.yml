@@ -18,6 +18,8 @@ jobs:
           node-version: 22
       - name: Install test dependencies
         run: npm install --no-audit --no-fund
+      - name: Validate modular asset packages
+        run: npm run validate:assets
       - name: Run prototype smoke tests
         run: npm run test:smoke
       - name: Install Chromium for Playwright
