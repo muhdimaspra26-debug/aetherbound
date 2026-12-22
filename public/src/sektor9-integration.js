@@ -42,6 +42,15 @@
     const dt = Math.max(0, Math.min(100, Number(deltaMs) || 0));
     const oldEnemy = previous.enemy;
     const command = { ...(input || {}) };
+    const laneDirection = Math.sign(Number(command.moveY) || 0);
+    const lanes = [360, 390, 420];
+    let laneTarget = null;
+    if (laneDirection && (previous.player.laneChangeCooldownMs || 0) <= 0) {
+      let laneIndex = lanes.reduce((best, lane, index) =>
+        Math.abs(lane - previous.player.y) < Math.abs(lanes[best] - previous.player.y) ? index : best, 0);
+      laneTarget = lanes[Math.max(0, Math.min(lanes.length - 1, laneIndex + laneDirection))];
+    }
+    command.moveY = 0;
     const manualOverride = Boolean(command.attack || command.skill || command.dodge ||
       command.guard || command.move || command.moveX || command.moveY);
     if (root.__aetherboundSektor9Ai && !manualOverride) {
@@ -65,14 +74,29 @@
       ? (previous.player.guarding ? (previous.player.guardAgeMs || 0) + dt : dt) : 0;
     const dodgeWasActive = startedDodge || (previous.player.dodgeMs || 0) > 0;
     const next = originalStep(previous, command, dt);
-    let player = next.player;
+    let player = { ...next.player,
+      y: laneTarget === null ? next.player.y : laneTarget,
+      laneChangeCooldownMs: laneTarget === null
+        ? Math.max(0, (previous.player.laneChangeCooldownMs || 0) - dt) : 220
+    };
     let enemy = next.enemy;
     let energy = player.energy || 0;
 
     if (startedDodge && command.dodge && player.dodgeMs > 0) energy = Math.max(0, energy - RULES.dodgeCost);
 
     const hitEnemy = enemy.hp < oldEnemy.hp;
-    if (hitEnemy && command.attack && player.attackMs > 0) energy = Math.min(player.maxEnergy || 100, energy + RULES.meleeEnergy);
+    const comboTimer = Math.max(0, (previous.player.comboTimer || 0) - dt);
+    if (hitEnemy && command.attack && player.attackMs > 0) {
+      const comboIndex = (previous.player.comboTimer || 0) > 0
+        ? ((previous.player.comboIndex || 0) + 1) % 3 : 0;
+      const comboDamage = [14, 17, 25][comboIndex];
+      enemy = { ...enemy, hp: Math.max(0, oldEnemy.hp - comboDamage), hitFlash: 150 };
+      player = { ...player, comboIndex, comboTimer: 680 };
+      energy = Math.min(player.maxEnergy || 100, energy + RULES.meleeEnergy);
+      if (enemy.hp > 0) next.result = null;
+    } else {
+      player = { ...player, comboTimer };
+    }
 
     const enemyAttackResolved = oldEnemy.telegraphMs > 0 && oldEnemy.telegraphMs <= dt;
     const aimedAtPlayer = oldEnemy.targetId === player.id;
