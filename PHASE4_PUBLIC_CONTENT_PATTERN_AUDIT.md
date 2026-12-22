@@ -6,7 +6,7 @@ Scope: current reachable HEAD text files only.
 
 ## Result
 
-A deterministic pattern scan covered **75 of 75 text files** discovered in the complete, non-truncated recursive Git tree for the reviewed snapshot. Every listed text file was fetched and scanned. No matches were returned for the pattern families below.
+A deterministic pattern scan covered **76 of 76 text files** discovered in the complete, non-truncated recursive Git tree for the reviewed snapshot. Every listed text file was fetched and scanned. No matches were returned for the pattern families below.
 
 | Pattern family | Coverage | Matches |
 |---|---|---:|
@@ -17,7 +17,7 @@ A deterministic pattern scan covered **75 of 75 text files** discovered in the c
 | Indonesian mobile numbers | `08…` / `+62 8…` mobile-number shape with common separators | 0 |
 | Mail links | `mailto:` references | 0 |
 
-The 75-file scope includes maintained Markdown documentation, source maps and decision records, HTML/CSS, JavaScript/CommonJS, JSON/JSONC manifests and lockfiles, Python audit tooling, tests, workflow YAML, and asset-package README/manifest files.
+The 76-file scope includes maintained Markdown documentation, source maps and decision records, HTML/CSS, JavaScript/CommonJS, JSON/JSONC manifests and lockfiles, Python audit tooling, tests, workflow YAML, asset-package README/manifest files, and the legacy trailing-dot `AI_HANDOVER.md.` archive notice.
 
 ## Interpretation and limitations
 
