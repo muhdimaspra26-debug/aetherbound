@@ -65,6 +65,20 @@
       }
     }
 
+    function validateAnimation(animationId, definition, frame) {
+      if (!ANIMATION_ID.test(animationId) || !definition || typeof definition !== "object" ||
+          !Array.isArray(definition.frames) || definition.frames.length === 0 ||
+          !definition.frames.every(index => Number.isInteger(index) && index >= 0) ||
+          !Number.isFinite(definition.frameRate) || definition.frameRate <= 0 ||
+          !Number.isInteger(definition.repeat) || definition.repeat < -1) {
+        return new TypeError("Invalid animation definition: " + animationId);
+      }
+      if (frame.count !== undefined && definition.frames.some(index => index >= frame.count)) {
+        return new RangeError("Animation frame is outside the declared sheet: " + animationId);
+      }
+      return null;
+    }
+
     function createAnimations(scene, assetId) {
       const resolved = resolveSheet(assetId);
       const manager = scene && scene.anims;
@@ -74,17 +88,9 @@
       if (!definitions || typeof definitions !== "object" || Array.isArray(definitions)) return [];
       const created = [];
       for (const [animationId, definition] of Object.entries(definitions)) {
-        if (!ANIMATION_ID.test(animationId) || !definition || typeof definition !== "object" ||
-            !Array.isArray(definition.frames) || definition.frames.length === 0 ||
-            !definition.frames.every(frame => Number.isInteger(frame) && frame >= 0) ||
-            !Number.isFinite(definition.frameRate) || definition.frameRate <= 0 ||
-            !Number.isInteger(definition.repeat) || definition.repeat < -1) {
-          report("animation", assetId, new TypeError("Invalid animation definition: " + animationId));
-          continue;
-        }
-        if (resolved.frame.count !== undefined &&
-            definition.frames.some(frame => frame >= resolved.frame.count)) {
-          report("animation", assetId, new RangeError("Animation frame is outside the declared sheet: " + animationId));
+        const validationError = validateAnimation(animationId, definition, resolved.frame);
+        if (validationError) {
+          report("animation", assetId, validationError);
           continue;
         }
         const key = assetId + "." + animationId;
@@ -108,7 +114,8 @@
       if (!sprite || typeof sprite.play !== "function" || !ANIMATION_ID.test(animationId || "")) return false;
       const resolved = resolveSheet(assetId);
       if (!resolved || !resolved.record.animations ||
-          !Object.prototype.hasOwnProperty.call(resolved.record.animations, animationId)) return false;
+          !Object.prototype.hasOwnProperty.call(resolved.record.animations, animationId) ||
+          validateAnimation(animationId, resolved.record.animations[animationId], resolved.frame)) return false;
       const key = assetId + "." + animationId;
       try {
         if (typeof sprite.anims?.exists === "function" && !sprite.anims.exists(key)) return false;
