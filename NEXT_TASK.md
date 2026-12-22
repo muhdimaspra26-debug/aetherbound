@@ -248,3 +248,18 @@ Cloudflare Workers Builds failed on this same commit (build ID `697f8c95-d9ea-4f
 3. Teruskan pemetaan implementasi terhadap `GAME_DESIGN.md` dan tandai fixture/non-canon vs keputusan desain yang belum disetujui.
 4. Pertahankan D-01–D-16 sebagai keputusan pemilik; jangan mengubah canon, rewrite riwayat, atau menghapus prototype root legacy tanpa persetujuan eksplisit.
 5. Fase 5 tetap ditahan sampai gate Fase 4 ditutup dan diterima.
+
+
+## Checkpoint terbaru — 2026-12-22, run #397
+
+- Run #397 pada `7ec9f9631cb53338dccdd4f9d3dcbb2c00242520`: 65/65 smoke dan 27/27 Chromium E2E sukses.
+- History heuristic scan: 600 reachable text blobs, 0 binary/oversized skipped, 0 temuan. Ini bukan semantic PII review.
+- Cloudflare branch preview Deployed: https://e18a3009-aetherbound.danprap1991.workers.dev . Production deployment tidak diverifikasi.
+- Fase 4 tetap 58%; PR #1 tetap Draft/open/unmerged; jangan merge atau mengubah main.
+
+## Pekerjaan independen berikutnya
+
+1. Lanjutkan audit semantik dokumen publik dan cakupan refs tanpa menyalin detail pribadi ke laporan.
+2. Lanjutkan penelusuran desain/runtime untuk fixture non-kanon, placeholder teknis, dan mismatch yang bisa diperbaiki tanpa keputusan canon.
+3. Pertahankan owner decisions D-01–D-16; jangan mengubah canon, rewrite Git history, atau menghapus prototype root legacy tanpa persetujuan eksplisit.
+4. Jangan mulai produksi aset Fase 5 sebelum Fase 4 ditutup.
