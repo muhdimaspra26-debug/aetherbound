@@ -69,3 +69,21 @@ test("invalid registry factory results fail safely without escaping initializati
   assert.equal(result.media, null);
   assert.match(result.error.message, /invalid registry/);
 });
+
+
+test("adapter options cannot replace the registry initialized by the runtime", async () => {
+  const registry = { load: async () => {} };
+  const untrustedRegistry = { load: async () => {} };
+  let received;
+  const result = await initialize({
+    registryApi: { createAssetRegistry: () => registry },
+    adaptersApi: { createAssetAdapters: options => {
+      received = options.registry;
+      return {};
+    } },
+    adapterOptions: { registry: untrustedRegistry }
+  });
+  assert.equal(result.ready, true);
+  assert.equal(received, registry);
+  assert.equal(result.registry, registry);
+});
