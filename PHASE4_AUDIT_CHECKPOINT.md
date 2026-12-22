@@ -1,10 +1,13 @@
 # PHASE 4 — AUDIT CHECKPOINT (historical baseline 2026-12-22)
 
-## Checkpoint terbaru — 2026-12-23 (pasca PR #16)
+## Checkpoint terbaru — 2026-12-23 (pasca PR #22)
 
-- PR #16 telah merge ke `main` pada `3602201ccc16ed83089491bdefaf1f608cc944a6`.
-- Post-merge main run #512 / ID `51125051670` selesai **success**: 95/95 Node smoke, 28/28 Chromium E2E, asset validation sukses, reachable-history audit 766 text blobs / 0 skipped / 0 heuristic findings.
-- PR #20 Decision Consolidation telah merged melalui squash pada `e5a2dd6c8bd4c0f1457bb6adced22a10acce75fd`; current-head run #515 / ID `51130884762` selesai success.
+- Main saat ini berada pada PR #22 squash merge `f90a3d9e423a19b731e7291dc5a6a4138b61afff`; PR #20 sebelumnya merged pada `e5a2dd6c8bd4c0f1457bb6adced22a10acce75fd`.
+- Post-merge main run #519 / ID `51131539668` setelah PR #20 selesai **success**: 95/95 Node smoke, 28/28 Chromium E2E, asset validation, dan reachable-history audit sukses.
+- Post-merge main run #522 / ID `51134086051` setelah PR #22 masih berjalan saat checkpoint ini disusun.
+- PR #20 Decision Consolidation merged melalui squash; current-head run #515 / ID `51130884762` selesai success.
+- PR #22 proposal editorial The Weaver merged melalui squash; PR-head run #518 / ID `51131367848` selesai success. Naskah sumber dan canon tidak berubah.
+- PR #21 status refresh masih terbuka; run #521 / ID `51134056383` memvalidasi head dokumentasi terbaru dan belum selesai pada saat checkpoint ini.
 - PR #13, #14, #16, #17, #18 merged. PR #1/#5 superseded; PR #15 stale; PR #19 redundant test guard — seluruhnya ditutup.
 - Phase 4 tetap **60%**. D-01–D-14 owner-dependent; D-15/D-16 explicit destructive approvals; D-17 Public resolved.
 - Semantic publication review seluruh historical public content, produksi asset provenance, dan independent production endpoint/runtime verification masih terbuka.
