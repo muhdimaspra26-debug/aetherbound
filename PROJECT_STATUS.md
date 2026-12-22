@@ -198,3 +198,12 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - PR #17 (`security/phase4-history-audit-mainline`) is the current security integration PR; current-head CI and Cloudflare checks are pending.
 - PR #16 is the source traceability/owner docket and public handover cleanup PR. Its latest run #499 has smoke tests passed; Chromium install/E2E are still pending.
 - Phase 4 remains **60%** until PR #17 and PR #16 are merged and the remaining owner-dependent, semantic publication, production runtime, and asset provenance gates are separately assessed. Phase 5 remains blocked.
+
+
+## Latest integration correction — 2026-12-22
+
+- PR #17 merged at `f75dbdb`; reachable-history heuristic scanning is now active in main CI. PR-head run #500 passed 94 smoke + 28 Chromium E2E, and the 744-blob audit artifact recorded 0 heuristic findings. Main post-merge run #503 and Cloudflare build were still pending.
+- PR #15 is closed as superseded by PR #17. Its prior run #493 also passed.
+- PR #16 source traceability, owner docket, third-party notices, README/lore links, and public handover cleanup: run #502 passed; Cloudflare Preview deployed. Awaiting merge.
+- PR #18 keeps Arc Pulse tuning solely in the ability registry; current-head CI is in progress.
+- Phase 4 remains **60%** until PR #16/#18 and post-merge validation close their gates. Owner decisions, semantic publication review, production runtime verification, and production asset provenance remain open.
