@@ -44,6 +44,10 @@ Asset records use stable `asset_id`, relative `path`, `kind`, lifecycle `status`
 
 Gameplay modules consume semantic IDs through dedicated visual/audio adapters. They must not embed category asset paths throughout combat or exploration rules. Missing asset references must fail safely and preserve gameplay.
 
+## Runtime registry
+
+The browser-safe registry is exposed as `window.AetherboundAssetRegistry`. Create an instance with `createAssetRegistry()` and call `load()` to fetch the seven package manifests. `get(assetId)` and `resolve(assetId)` expose only entries with lifecycle status `integrated`; proposed, review and approved records remain catalog-only. `list()` is intended for diagnostics and tooling. The registry does not preload or decode binary assets, and gameplay does not depend on it yet; visual/audio adapters will be integrated when approved production assets exist.
+
 ## Distribution
 
 This directory is the source of truth during development. Android OBB/app-bundle asset packaging, compression and split delivery are distribution steps that can be added later without changing package IDs or source manifests.
