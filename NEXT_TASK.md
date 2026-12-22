@@ -105,3 +105,13 @@ Dokumen fase dan review gate: [DEVELOPMENT_PHASES.md](DEVELOPMENT_PHASES.md).
 - Tujuh manifest aset diperiksa langsung; seluruhnya scaffold dan kosong. Aset produksi belum ada.
 - Phaser 3.80.1 berlisensi MIT menurut sumber resmi, tetapi tag CDN di `public/index.html` belum memakai SRI/crossorigin dan repo belum memiliki lockfile. Jangan klaim supply-chain gate selesai.
 - Fase 4: **59%**. Kenaikan satu poin berasal dari rekonsiliasi CI current-main dan inventaris manifest, bukan penutupan gate owner-dependent atau publication review.
+
+
+## Checkpoint terbaru — PR #9 dependency integrity (2026-12-22)
+
+- PR #9 telah merge ke main pada `920a4518a294dc03221f82a8e38caa623cd8f70c`.
+- Lockfile npm dan `npm ci` sekarang aktif; workflow memakai least-privilege permission, pinned action SHAs, timeout, serta concurrency; Phaser CDN sudah memakai SRI SHA-384 dan CORS.
+- PR-head run #474 sukses penuh, termasuk Chromium E2E. Main push run #475 masih menjalankan browser E2E setelah smoke dan asset validation sukses.
+- Cloudflare build merge commit masih berjalan; jangan klaim deployment berhasil sampai check Cloudflare menyatakan success.
+- Prioritas teknis berikutnya: (1) selesaikan verifikasi main run #475 dan Cloudflare build; (2) buat rekonsiliasi dokumentasi/hasil audit; (3) integrasikan PR #5 adapter dan PR #1 combat secara tiga-arah dari main terbaru, tanpa force-push; (4) lanjutkan audit non-owner-dependent sambil menahan gate D-01–D-16 dan semantic publication review.
+- Persentase Fase 4 belum dinaikkan dari 59% sampai CI pasca-merge terkonfirmasi.
