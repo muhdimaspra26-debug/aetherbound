@@ -297,6 +297,14 @@ test("world configuration defines a consistent exploration grid and layers", () 
   assert.equal(world.width % world.tileSize, 0);
   assert.ok(world.height % world.tileSize < world.tileSize);
   assert.equal(world.obstacles.length, 8);
+  assert.ok(Object.isFrozen(world), "world config root must be immutable");
+  assert.ok(Object.isFrozen(world.bounds), "world bounds must be immutable");
+  assert.ok(Object.isFrozen(world.depth), "render depth config must be immutable");
+  assert.ok(Object.isFrozen(world.renderDepthOffsets), "render offsets must be immutable");
+  assert.ok(Object.isFrozen(world.obstacles) && world.obstacles.every(Object.isFrozen),
+    "obstacle coordinates must be immutable");
+  assert.ok(Object.isFrozen(world.lights) && world.lights.every(Object.isFrozen),
+    "light coordinates must be immutable");
   assert.deepEqual(world.renderDepthOffsets, { player: 15, rubble: 9, npc: 20, terminal: 22, beacon: 47 });
   assert.ok(world.depth.ground < world.depth.groundDetails);
   assert.ok(world.depth.groundDetails < world.depth.actorBase);
