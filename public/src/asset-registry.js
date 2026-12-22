@@ -19,7 +19,7 @@
   const LIFECYCLE = new Set(["proposed", "review", "approved", "integrated", "rejected", "retired"]);
 
   function normalizePath(value) {
-    if (typeof value !== "string" || !value.trim() || value.includes("\\\\") ||
+    if (typeof value !== "string" || !value.trim() || value.includes("\\") ||
         value.startsWith("/") || /^[a-z][a-z0-9+.-]*:/i.test(value)) {
       throw new Error("Asset path must be a relative URL path.");
     }
@@ -36,7 +36,7 @@
     }
     if (manifest.schema_version !== 1 || !PACKAGE_ID.test(manifest.package_id || "") ||
         typeof manifest.package_version !== "string" ||
-        !/^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$/.test(manifest.package_version) ||
+        !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(manifest.package_version) ||
         !Array.isArray(manifest.assets)) {
       throw new Error("Manifest header is invalid: " + source);
     }
