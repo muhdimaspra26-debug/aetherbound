@@ -1,15 +1,15 @@
 # Aetherbound
 **An Original Adventure Story RPG**
 
-## Checkpoint otoritatif terbaru — 2026-12-21, commit 845c6b4
+## Checkpoint otoritatif terbaru — 2026-12-22, commit 28b41c6
 
-- GitHub Actions run #356 / ID `50778339510`: **success**. Smoke tests **63/63**, Chromium Playwright E2E **26/26**, total **89/89** lulus; 0 smoke test gagal dan 0 dilewati.
-- History heuristic scan: **537 text blobs**, 0 binary/oversized skipped, 0 temuan pada sembilan keluarga pola credential. Ini bukan semantic PII review dan hanya mencakup blob yang reachable dari refs checkout.
-- Cloudflare Workers Builds untuk head ini sukses; PR Preview terkonfirmasi Deployed: https://8927ad2d-aetherbound.danpra1991.workers.dev . Preview bukan production deployment.
-- PR #1 tetap Draft, open, belum merged; branch `feature/combat-effects` berjarak 51 commit di depan dan 0 di belakang `main`. `main` tidak berubah.
-- Fase 4 tetap **58%**. Owner decisions D-01–D-17 belum disetujui; tidak ada canon, legacy file, atau Git history yang diubah tanpa persetujuan. Fase 5 tetap ditahan.
-- Batas validasi: Chromium CI bukan uji Android fisik; dispatch/state audio bukan bukti keluaran speaker; Preview bukan production deployment.
-
+- GitHub Actions run #385 / ID `50949426427`: **success**. Smoke tests **72/72**, Chromium Playwright E2E **28/28**, total **100/100** lulus.
+- E2E terbaru mencakup mode Sektor 9: bootstrap mode, telegraph Ram, transisi tiga gelombang, AI Assist, serta layout mobile 390×844.
+- Reachable Git-history heuristic scan: **583 text blobs**, 0 binary/oversized skipped, 0 temuan pada sembilan keluarga pola credential. Ini bukan semantic PII review.
+- Cloudflare PR Preview head `28b41c6`: **Deployed** — https://36c02094-aetherbound.danpra1991.workers.dev . Ini Preview, bukan production deployment.
+- PR #1 tetap Draft, open, belum merged; `main` tidak berubah.
+- Fase 4 tetap **58%**. Owner decisions dan audit semantik yang tersisa belum ditutup.
+- Batas validasi: Chromium mobile emulation bukan uji Android fisik; dispatch audio bukan bukti keluaran speaker. Sprite produksi Kaelen/musuh belum diimpor; Sektor 9 masih menggunakan rig prosedural sebagai placeholder.
 
 Aetherbound is an original adventure story RPG featuring a 2.5D HD pixel-art world, exploration, story-driven character recruitment, tactical real-time combat, equipment collection, and an evolving story.
 
@@ -31,7 +31,7 @@ Aetherbound is an original adventure story RPG featuring a 2.5D HD pixel-art wor
 - Dungeons, bosses, headquarters, and progression systems
 
 ## Current prototype status
-The battle test runtime includes a three-member test party (two companions are non-canon fixtures), two selectable dummy enemies, target-specific attacks/FOCUS commands, Arc Pulse, independent multi-enemy AI, and dynamic aggro toward living party members. Combat action resolution, event derivation, and presentation feedback are separated into testable modules. Latest completed GitHub Actions run #348 on branch head `89797a5` passed **63/63 smoke tests** and **26/26 Chromium E2E tests**. The workflow's checkout v5, setup-node v5, and upload-artifact v6 actions are pinned to immutable SHAs. Browser automation is not a physical Android device test, and the current test units/enemies are not story canon.
+The battle test runtime includes a three-member test party (two companions are non-canon fixtures), selectable dummy enemies, target-specific attacks/FOCUS commands, Arc Pulse, independent multi-enemy AI, and dynamic aggro toward living party members. The optional **Sektor 9 · 3 Gelombang** mode reuses the main Phaser combat runtime and adds a three-lane industrial arena, three sequential enemy waves, Ram/Laser/Slam telegraphs, a three-hit combo, energy costs/gains, Perfect Guard/Dodge, and hybrid AI Assist with manual override. Combat action resolution, event derivation, and presentation feedback remain separated into testable modules. The mode currently uses procedural placeholder character/enemy rigs; production sprite sheets have not yet been imported. Latest completed GitHub Actions run #385 passed **72/72 smoke tests** and **28/28 Chromium E2E tests**. The workflow actions remain pinned to immutable SHAs. Browser automation is not a physical Android device test, and the current test units/enemies are not story canon.
 
 ## Repository prototype
 The repository currently contains:
@@ -44,14 +44,15 @@ The repository currently contains:
 All battle arenas, dummy characters, companion fixtures, test dialogue/quests, and combat numbers are technical placeholders, not approved canon or production assets.
 
 ## Automated validation
-Latest completed GitHub Actions run #349 (PR #1, branch head `8476bace`):
-- Node.js smoke tests: **63 passed, 0 failed**
-- Playwright Chromium browser E2E: **26 passed, 0 failed**
-- Dependency install: `npm ci` from the committed `package-lock.json` passed.
-- Phaser 3.80.1 CDN script uses a verified SHA-384 SRI hash and `crossorigin="anonymous"`.
-- Git-history audit: **514 reachable text blobs scanned, 0 binary/oversized blobs skipped, 0 heuristic findings** across nine credential pattern families.
 
-Chromium viewport/touch emulation is not a substitute for testing on a physical Android device. Audio dispatch tests do not verify audible output on every device. Cloudflare deployment must be verified separately; a GitHub commit does not automatically prove that the latest build is live.
+Latest completed GitHub Actions run #385 (branch head `28b41c6`):
+- Node.js smoke tests: **72 passed, 0 failed**.
+- Playwright Chromium browser E2E: **28 passed, 0 failed**.
+- Total: **100/100 automated tests passed**.
+- Dependency install: `npm ci` from the committed `package-lock.json` passed.
+- Git-history heuristic scan: **583 reachable text blobs**, 0 binary/oversized blobs skipped, 0 heuristic findings across nine credential-pattern families.
+- Sektor 9 browser coverage includes three-wave progression, telegraph rendering, AI Assist toggle, and mobile viewport overflow checks at 390×844.
+- Chromium mobile emulation is not a substitute for a physical Android device test. Audio dispatch does not verify audible output on every device. Cloudflare Preview does not prove production deployment.
 
 ## Technology direction
 - Phaser 3, JavaScript, HTML5
