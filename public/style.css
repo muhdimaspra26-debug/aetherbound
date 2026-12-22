@@ -200,8 +200,8 @@ body.battle-active #battle-launch, body.battle-active #sektor9-launch, body.batt
 body.battle-active #game-ui { visibility:hidden; }
 @media (max-width:480px) {
   .battle-bars { gap:8px; }
-  .battle-actions { gap:6px; }
-  .battle-actions button { font-size:11px; }
+  .battle-actions { gap:6px;flex-wrap:wrap; }
+  .battle-actions button { flex:1 1 calc(33.333% - 6px);min-width:calc(33.333% - 6px);font-size:11px; }
 }
 
 .battle-target-label { display:flex;align-items:center;gap:9px;color:#aebfc8;font-size:10px;letter-spacing:.06em; }
