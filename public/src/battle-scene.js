@@ -256,19 +256,38 @@
         for (const cue of feedback.audioCues) this.audio.playTone(cue);
       }
       for (const effect of feedback.visualEffects) {
-        if (effect.type !== "ability-pulse") continue;
         const target = this.state.enemies.find(enemy => enemy.id === effect.targetId) ||
           this.state.enemy;
         if (!target) continue;
         const ability = this.abilities.getAbility(effect.abilityId);
-        const pulse = this.add.circle(target.x, target.y - 46, 18, 0x8dd9d0, 0.18)
-          .setStrokeStyle(4, 0xd8fff8, 1).setDepth(40 + target.y);
-        this.skillEffect = pulse;
-        this.tweens.add({ targets: pulse, scale: 2.8, alpha: 0,
-          duration: ability.effectDurationMs, onComplete: () => {
-            pulse.destroy();
-            if (this.skillEffect === pulse) this.skillEffect = null;
-          } });
+        if (effect.type === "ability-pulse") {
+          const pulse = this.add.circle(target.x, target.y - 46, 18, 0x8dd9d0, 0.18)
+            .setStrokeStyle(4, 0xd8fff8, 1).setDepth(40 + target.y);
+          this.skillEffect = pulse;
+          this.tweens.add({ targets: pulse, scale: 2.8, alpha: 0,
+            duration: ability.effectDurationMs, onComplete: () => {
+              pulse.destroy();
+              if (this.skillEffect === pulse) this.skillEffect = null;
+            } });
+        } else if (effect.type === "ability-lance") {
+          const startX = this.state.player.x;
+          const startY = this.state.player.y - 46;
+          const endY = target.y - 46;
+          const depth = 50 + Math.max(this.state.player.y, target.y);
+          const beamGlow = this.add.line(0, 0, startX, startY, target.x, endY, 0x36dfff, 0.42)
+            .setOrigin(0).setLineWidth(14).setDepth(depth);
+          const beamCore = this.add.line(0, 0, startX, startY, target.x, endY, 0xe8ffff, 0.98)
+            .setOrigin(0).setLineWidth(4).setDepth(depth + 1);
+          const impact = this.add.circle(target.x, endY, 12, 0x55eaff, 0.16)
+            .setStrokeStyle(3, 0xd8ffff, 1).setDepth(depth + 2);
+          this.tweens.add({ targets: [beamGlow, beamCore, impact],
+            alpha: 0, scale: 1.65, duration: ability.effectDurationMs,
+            onComplete: () => {
+              beamGlow.destroy();
+              beamCore.destroy();
+              impact.destroy();
+            } });
+        }
       }
       return events;
     }
