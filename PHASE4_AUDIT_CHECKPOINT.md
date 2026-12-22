@@ -1,4 +1,17 @@
-# PHASE 4 — AUDIT CHECKPOINT (2026-12-22)
+# PHASE 4 — AUDIT CHECKPOINT (historical baseline 2026-12-22)
+
+## Checkpoint terbaru — 2026-12-23 (pasca PR #16)
+
+- PR #16 telah merge ke `main` pada `3602201ccc16ed83089491bdefaf1f608cc944a6`.
+- Post-merge main run #512 / ID `51125051670` selesai **success**: 95/95 Node smoke, 28/28 Chromium E2E, asset validation sukses, reachable-history audit 766 text blobs / 0 skipped / 0 heuristic findings.
+- PR #20 Decision Consolidation masih Draft/open. Run #513 / ID `51130043034` pada pemeriksaan terakhir masih berada di langkah Chromium E2E; belum layak merge sampai CI selesai.
+- PR #13, #14, #16, #17, #18 merged. PR #1/#5 superseded; PR #15 stale; PR #19 redundant test guard — seluruhnya ditutup.
+- Phase 4 tetap **60%**. D-01–D-14 owner-dependent; D-15/D-16 explicit destructive approvals; D-17 Public resolved.
+- Semantic publication review seluruh historical public content, produksi asset provenance, dan independent production endpoint/runtime verification masih terbuka.
+- Tujuh manifest runtime kosong. Tidak ada aset produksi final yang terdaftar. Phase 5 tetap blocked.
+
+Bukti CI adalah automated browser/Node validation, bukan Android fisik, speaker fisik, atau verifikasi endpoint produksi.
+
 
 ## Tujuan dan batas
 Checkpoint ini merekam bukti yang dapat diverifikasi dari snapshot main setelah PR #7. Ini bukan persetujuan canon, bukan semantic PII clearance, dan bukan konfirmasi deployment production.
