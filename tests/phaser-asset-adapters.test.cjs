@@ -115,6 +115,9 @@ test("animation metadata rejects out-of-range and malformed frame definitions", 
   assert.deepEqual(adapters.createAnimations(scene, "character.test.battle"), []);
   assert.equal(created.length, 0);
   assert.equal(errors.length, 4);
+  const played = [];
+  assert.equal(adapters.play({ play: key => played.push(key) }, "character.test.battle", "invalidFrame"), false);
+  assert.equal(played.length, 0, "invalid frame metadata must not reach Phaser playback");
 });
 
 test("error observer exceptions are contained", () => {
