@@ -124,3 +124,29 @@ test("synchronous image factory failure is evicted and can be retried", async ()
   images[0].onload();
   assert.ok(await retry);
 });
+
+test("stale image failure cannot evict a newer request after cache clearing", async () => {
+  const images = [];
+  const adapters = createAssetAdapters({
+    registry: registry({ "sprite.race": { kind: "sprite", url: "/assets/race.png" } }),
+    createImage: () => {
+      const image = {};
+      images.push(image);
+      return image;
+    }
+  });
+  const first = adapters.loadImage("sprite.race");
+  adapters.clearImageCache("sprite.race");
+  const second = adapters.loadImage("sprite.race");
+  assert.equal(images.length, 2);
+
+  images[0].onerror(new Error("stale request failed"));
+  assert.equal(await first, null);
+  const third = adapters.loadImage("sprite.race");
+  assert.equal(images.length, 2, "newer in-flight request should remain cached");
+
+  images[1].onload();
+  const [secondImage, thirdImage] = await Promise.all([second, third]);
+  assert.equal(secondImage, images[1]);
+  assert.equal(thirdImage, images[1]);
+});
