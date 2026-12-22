@@ -148,7 +148,7 @@ test("combat event derivation stays pure and reports independent gameplay outcom
       { id: "enemy-a", hp: 62, telegraphMs: 420 },
       { id: "enemy-b", hp: 76, telegraphMs: 0 }
     ],
-    result: "victory"
+    selectedTargetId: "enemy-b", result: "victory"
   };
   const events = combatEvents.deriveCombatEvents(previous, current,
     { abilityId: "arc-pulse", attack: true, guard: true }, abilityConfig);
@@ -156,6 +156,8 @@ test("combat event derivation stays pure and reports independent gameplay outcom
     "ability-cast", "player-attack", "player-guard", "enemy-hit",
     "enemy-hit", "player-hit", "enemy-telegraph", "battle-end"
   ]);
+  assert.equal(events.find(event => event.type === "ability-cast").targetId, "enemy-b",
+    "ability presentation must retain the selected target identity");
   assert.deepEqual(events.filter(event => event.type === "enemy-hit")
     .map(event => ({ id: event.targetId, damage: event.damage })), [
       { id: "enemy-a", damage: 38 }, { id: "enemy-b", damage: 24 }
