@@ -360,8 +360,17 @@
     const exit = document.getElementById("battle-exit");
     launch?.addEventListener("click", () => {
       api.activate();
+      root.document?.body?.classList.add("sektor9-active");
       standard?.click();
     });
-    exit?.addEventListener("click", () => api.deactivate());
+    exit?.addEventListener("click", () => {
+      api.deactivate();
+      root.document?.body?.classList.remove("sektor9-active");
+      root.__aetherboundSektor9Ai = false;
+      if (aiToggle) {
+        aiToggle.textContent = "AI ASSIST: OFF";
+        aiToggle.setAttribute("aria-pressed", "false");
+      }
+    });
   }
 })(typeof window !== "undefined" ? window : globalThis);
