@@ -38,9 +38,9 @@ Review Fase 4 meliputi:
 - Fase 0: selesai.
 - Fase 1: fondasi prototype selesai; validasi awal Android pernah dikonfirmasi pengguna. Uji Android terbaru belum dilakukan ulang.
 - Fase 2: fondasi battle/party/skill/multi-enemy/dynamic aggro tersedia; seluruh angka dan unit uji tetap non-canon.
-- Fase 3: sedang berjalan. Pure combat event derivation sudah dipisah; berikutnya lanjutkan pemisahan action resolution dan effect/presentation serta deterministic tests.
-- Fase 4: belum dimulai; review penuh dijadwalkan setelah Fase 3 stabil.
-- Fase 5–7: belum dimulai.
+- Fase 3: fondasi arsitektur inti telah diimplementasikan dan diuji pada feature branch; integrasi PR #1 masih memerlukan sinkronisasi aman.
+- Fase 4: sedang berjalan, 59% per 2026-12-22. Lihat PHASE4_AUDIT_CHECKPOINT.md untuk bukti, scope, dan gate terbuka.
+- Fase 5–7: belum dimulai; Fase 5 tetap ditahan sampai exit criteria Fase 4 terpenuhi.
 
 ## GitHub Actions baseline
 - Workflow: .github/workflows/prototype-check.yml
@@ -56,7 +56,16 @@ Review Fase 4 meliputi:
 - [ ] Audit lisensi aset, font, audio, library, dan kontribusi.
 - [ ] Periksa workflow permissions, third-party actions, dependency, dan artifact.
 - [ ] Pastikan pemilik memahami bahwa public repo dapat di-clone/fork dan perubahan visibility tidak menarik kembali salinan yang sudah dibuat orang lain.
-- [ ] Ubah visibility ke Public melalui GitHub Settings oleh pemilik repo, lalu verifikasi badge Public dan jalankan workflow ulang.
+- [x] Repository Public sesuai keputusan pemilik D-17. Jangan meminta perubahan visibility; lanjutkan semantic review isi publik dan sejarah secara terpisah.
 
 ## Kebijakan laporan
 Laporan signifikan mencantumkan: fase/milestone, perubahan konkret, test pass/fail, GitHub Actions run number, batas pengujian, dan progress meter fase. Jangan menampilkan persentase proyek keseluruhan tanpa denominator deliverable yang disepakati.
+
+
+## Status otoritatif terbaru — 2026-12-22
+
+- Repository Public sesuai keputusan pemilik; D-17 selesai. Visibility tidak perlu diubah.
+- Fase 3 fondasi arsitektur telah tersedia; PR #1 masih perlu integrasi aman terhadap main.
+- Fase 4 **59%**. Sub-gate rekonsiliasi CI current-main dan inventaris tujuh manifest runtime ditutup. Lihat PHASE4_AUDIT_CHECKPOINT.md.
+- Phaser 3.80.1 MIT license teridentifikasi dari sumber resmi, tetapi CDN SRI/crossorigin dan dependency lockfile belum ada; jangan menyatakan supply-chain gate lulus.
+- D-01–D-16, semantic PII/publication review, deployment verification, dan integrasi PR #1/#5 tetap terbuka. Fase 5 tidak dimulai sebelum Fase 4 ditutup.
