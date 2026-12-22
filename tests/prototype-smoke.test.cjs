@@ -1078,3 +1078,17 @@ test("asset registry enforces package ID uniqueness for direct registration", ()
   }), /Duplicate package_id/);
   assert.equal(registry.list().length, 0);
 });
+
+test("npm lockfile pins every dependency to HTTPS npm registry with SHA-512 integrity", () => {
+  const manifest = JSON.parse(fs.readFileSync("package.json", "utf8"));
+  const lock = JSON.parse(fs.readFileSync("package-lock.json", "utf8"));
+  assert.equal(lock.lockfileVersion, 3);
+  assert.deepEqual(lock.packages[""].devDependencies, manifest.devDependencies);
+  const entries = Object.entries(lock.packages).filter(([path]) => path.startsWith("node_modules/"));
+  assert.ok(entries.length > 0, "lockfile must contain installed packages");
+  for (const [path, dependency] of entries) {
+    assert.ok(dependency.version, `${path} must pin a version`);
+    assert.match(dependency.resolved || "", /^https:\/\/registry\.npmjs\.org\//, `${path} must resolve from the npm registry over HTTPS`);
+    assert.match(dependency.integrity || "", /^sha512-[A-Za-z0-9+/]+=*$/, `${path} must include SHA-512 integrity`);
+  }
+});
