@@ -101,6 +101,8 @@ test("manifest validation rejects duplicate IDs within a package and unsafe root
     "public/assets/%2e%2e/outside",
     "public/assets/%2Foutside",
     "public/assets/%",
+    "public/assets/%252e%252e/outside",
+    "public/assets/%252Foutside",
     "public/assets/folder?query=1",
     "public/assets/folder#fragment"
   ]) {
@@ -108,5 +110,16 @@ test("manifest validation rejects duplicate IDs within a package and unsafe root
       ...manifest("aetherbound.characters"),
       runtime_root: runtimeRoot
     }), /unsafe segment|URL delimiters|relative URL path/);
+  }
+});
+
+
+test("asset paths reject double-encoded separators and traversal", () => {
+  const registry = createAssetRegistry({ fetch: async () => ({ ok: true, json: async () => ({}) }) });
+  for (const unsafePath of ["%252e%252e/secret.png", "nested%252f..%252fsecret.png", "literal%25name.png"]) {
+    assert.throws(() => registry.registerManifest({
+      ...manifest("aetherbound.doubleencoding"),
+      assets: [{ asset_id: "asset.test", path: unsafePath, kind: "sprite", status: "proposed" }]
+    }), /unsafe segment/);
   }
 });
