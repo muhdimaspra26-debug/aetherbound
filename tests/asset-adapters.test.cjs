@@ -104,3 +104,23 @@ test("adapter factory and error callback failures never escape into gameplay", a
   assert.equal(await adapters.playAudio("audio.bad"), false);
   assert.deepEqual(errors.map(event => event.kind), ["image", "audio"]);
 });
+
+test("synchronous image factory failure is evicted and can be retried", async () => {
+  let attempts = 0;
+  const images = [];
+  const adapters = createAssetAdapters({
+    registry: registry({ "sprite.retry": { kind: "sprite", url: "/assets/retry.png" } }),
+    createImage: () => {
+      attempts++;
+      if (attempts === 1) throw new Error("temporary allocation failure");
+      const image = {};
+      images.push(image);
+      return image;
+    }
+  });
+  assert.equal(await adapters.loadImage("sprite.retry"), null);
+  const retry = adapters.loadImage("sprite.retry");
+  assert.equal(attempts, 2);
+  images[0].onload();
+  assert.ok(await retry);
+});
