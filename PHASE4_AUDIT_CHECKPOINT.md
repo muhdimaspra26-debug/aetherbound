@@ -2,13 +2,14 @@
 
 ## Checkpoint terbaru — 2026-12-23 (pasca PR #22)
 
-- Main saat ini berada pada PR #22 squash merge `f90a3d9e423a19b731e7291dc5a6a4138b61afff`; PR #20 sebelumnya merged pada `e5a2dd6c8bd4c0f1457bb6adced22a10acce75fd`.
+- Main saat ini berada pada PR #23 squash merge `9518cb961de70c3475b168306959ea0ee7e0bfcd`; PR #22 sebelumnya merged pada `f90a3d9e423a19b731e7291dc5a6a4138b61afff`, dan PR #20 pada `e5a2dd6c8bd4c0f1457bb6adced22a10acce75fd`.
 - Post-merge main run #519 / ID `51131539668` setelah PR #20 selesai **success**: 95/95 Node smoke, 28/28 Chromium E2E, asset validation, dan reachable-history audit sukses.
 - Post-merge main run #522 / ID `51134086051` setelah PR #22 selesai **success**; 95/95 Node smoke, 28/28 Chromium E2E, audit reachable history, dan modular asset validation lulus.
+- PR #23 proposal registri S2–S3 merged; current-head run #529 / ID `51135728394` sukses. Post-merge main run #532 / ID `51136508757` masih berjalan.
 - PR #20 Decision Consolidation merged melalui squash; current-head run #515 / ID `51130884762` selesai success.
 - PR #22 proposal editorial The Weaver merged melalui squash; PR-head run #518 / ID `51131367848` selesai success. Naskah sumber dan canon tidak berubah.
-- PR #21 status refresh latest head `6a791a3038c4bf24983c9deb8b06c58529357baf` lulus run #528 / ID `51135321613`; 95 Node smoke, 28 Chromium E2E, history audit, dan asset validation sukses. PR siap diintegrasikan setelah review.
-- PR #13, #14, #16, #17, #18, #20, dan #22 merged. PR #1/#5 superseded; PR #15 stale; PR #19 redundant test guard — seluruhnya ditutup. PR #23 registri S2–S3 masih proposal draft.
+- PR #21 status refresh telah lulus run #528 / ID `51135321613` pada head sebelumnya; setelah PR #23 masuk, branch dokumentasi sedang menjalani current-head revalidation sebelum integrasi.
+- PR #13, #14, #16, #17, #18, #20, dan #22 merged. PR #1/#5 superseded; PR #15 stale; PR #19 redundant test guard — seluruhnya ditutup. PR #23 registri S2–S3 telah merged sebagai proposal non-canon; D-13 tetap menunggu keputusan pemilik.
 - Phase 4 tetap **60%**. D-01–D-14 owner-dependent; D-15/D-16 explicit destructive approvals; D-17 Public resolved.
 - Semantic publication review seluruh historical public content, produksi asset provenance, dan independent production endpoint/runtime verification masih terbuka.
 - Tujuh manifest runtime kosong. Tidak ada aset produksi final yang terdaftar. Phase 5 tetap blocked.
