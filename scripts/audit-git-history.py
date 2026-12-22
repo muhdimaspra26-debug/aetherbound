@@ -108,7 +108,7 @@ def main() -> int:
         "finding_count": len(findings),
         "findings": findings,
         "limitations": [
-            "This is heuristic secret-pattern scanning, not semantic PII review.",
+            "This is heuristic secret and common-format PII pattern scanning, not semantic PII review.",
             "Binary blobs and blobs larger than 10 MiB are skipped.",
             "Unrecognized token formats and secrets split across files are not detected.",
             "Only refs fetched into the current checkout are included.",
