@@ -6,7 +6,7 @@
 - PR #13, #14, #16, #17, and #18 are merged to `main`.
 - Main post-merge run #512: **95/95 Node smoke tests** and **28/28 Chromium E2E tests** passed; reachable-history audit scanned 766 text blobs with 0 skipped and 0 heuristic findings.
 - Seven modular asset manifests validate but remain empty; no final production art/audio assets are registered.
-- Phase 4 remains **60%**. PR #20 Decision Consolidation is Draft/open while current-head CI run #515 is still completing Chromium E2E; it has not been merged.
+- Phase 4 remains **60%**. PR #20 Decision Consolidation is merged; current-head CI run #515 passed 95 Node smoke and 28 Chromium E2E tests.
 - D-17 repository Public is resolved. D-01–D-14 canon/product choices, D-15 history rewrite, and D-16 root legacy disposition remain gated appropriately.
 - Semantic publication review, asset provenance, and independent production endpoint/runtime verification remain open. Phase 5 is blocked.
 - Chromium E2E is not physical Android QA; successful CI/Preview is not production endpoint verification.
@@ -74,4 +74,4 @@ The reachable Git-history heuristic scanner is now merged into the main CI workf
 
 ## Current integration checkpoint — 2026-12-23
 
-PR #16 source traceability and public handover cleanup is merged and its post-merge main CI run #512 passed. PR #20 consolidates the owner decision docket without changing canon; its run #515 is still in progress at the Chromium E2E stage and the PR remains Draft. The repository remains Public. See `PROJECT_STATUS.md` and `PHASE4_AUDIT_CHECKPOINT.md` for current gates.
+PR #16 source traceability and public handover cleanup and PR #20 decision consolidation are merged. PR #20 current-head run #515 passed. Neither changed canon. The repository remains Public. See `PROJECT_STATUS.md` and `PHASE4_AUDIT_CHECKPOINT.md` for current gates.
