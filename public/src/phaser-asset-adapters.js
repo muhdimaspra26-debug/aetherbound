@@ -118,7 +118,8 @@
           validateAnimation(animationId, resolved.record.animations[animationId], resolved.frame)) return false;
       const key = assetId + "." + animationId;
       try {
-        if (typeof sprite.anims?.exists === "function" && !sprite.anims.exists(key)) return false;
+        const manager = sprite.scene && sprite.scene.anims;
+        if (!manager || typeof manager.exists !== "function" || !manager.exists(key)) return false;
         sprite.play(key);
         return true;
       } catch (error) {
