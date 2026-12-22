@@ -19,7 +19,7 @@ Every package contains a `README.md` describing its ownership and conventions pl
 3. Keep source files outside the shipped runtime tree. Only optimized runtime files belong here.
 4. Record creator/source, acquisition date, license, attribution, proof, SHA-256 hashes and approval state.
 5. Only `approved` or `integrated` entries with complete provenance may be shipped. `proposed` and `review` entries are not production-ready.
-6. Do not add fictional entries for files that do not exist. Empty manifests are intentional until real assets are approved.
+6. Do not add fictional entries. A technically verified external candidate may be catalogued with `status: proposed`, an intended runtime export path, source-archive path/hash and explicit unknown provenance/license fields. Proposed entries are catalog-only: their runtime files may be absent and they are never loaded or shipped. Empty manifests remain intentional when no verified candidate exists.
 7. Do not package assets into Android OBB files during development. OBB/app-bundle packaging is a later distribution concern; these manifests remain the source of truth.
 
 See `ASSET_PACKAGE_SYSTEM.md` for the schema, lifecycle and validation contract.
