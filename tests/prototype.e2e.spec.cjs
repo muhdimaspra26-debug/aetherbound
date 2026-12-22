@@ -917,6 +917,23 @@ test("Sektor 9 mode launches, renders three sequential waves, and supports AI as
   expect(await page.evaluate(() => window.__aetherboundSektor9Ai)).toBe(true);
   await page.locator("#sektor9-ai-toggle").click();
 
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.state = {
+      ...scene.state,
+      player: { ...scene.state.player, x: 300, y: 390 },
+      allies: scene.state.allies.map(ally => ({ ...ally, hp: 0 })),
+      enemy: { ...scene.state.enemy, x: 340, y: 390, attackCooldown: 0, telegraphMs: 0 },
+      enemies: [{ ...scene.state.enemy, x: 340, y: 390, attackCooldown: 0, telegraphMs: 0 }]
+    };
+  });
+  await expect.poll(() => page.evaluate(() =>
+    window.aetherboundBattleScene.state.enemy.telegraphMs
+  )).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.aetherboundBattleScene.state.enemy.telegraphType))
+    .toBe("RAM");
+  expect(await page.evaluate(() => window.aetherboundBattleScene.sektor9Hazard.visible)).toBe(true);
+
   for (const [waveIndex, waveName] of [
     [1, "STRIKER DRONE MK-II"], [2, "SENTINEL CORE MK-III"]
   ]) {
