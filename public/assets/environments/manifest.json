@@ -1,10 +1,193 @@
 {
   "schema_version": 1,
   "package_id": "aetherbound.environments",
-  "package_version": "0.1.0",
+  "package_version": "0.2.0",
   "category": "environments",
   "description": "Terrain, tile transitions, structures, props, decals and environmental set dressing.",
   "runtime_root": "public/assets/environments",
-  "status": "scaffold",
-  "assets": []
+  "status": "active",
+  "assets": [
+    {
+      "asset_id": "environment.sector9.arena.sideview",
+      "path": "arenas/sector9-sideview.png",
+      "kind": "background",
+      "status": "proposed",
+      "provenance": {
+        "creator": "unknown",
+        "acquired_at": "",
+        "source_url": "",
+        "proof_reference": "Library archive Aetherbound_Phaser3_Assets_v1.zip; SHA-256 b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306; source entry environments/arena_sektor9_sideview.png",
+        "source_sha256": "84f8c7bcaf8cd45a03b5ca4f6ebe9447d95309fbadf402f4c7074e67b7ef56",
+        "source_archive": "Aetherbound_Phaser3_Assets_v1.zip",
+        "source_archive_sha256": "b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306",
+        "source_path": "environments/arena_sektor9_sideview.png"
+      },
+      "license": {
+        "name": "unknown",
+        "url": "",
+        "attribution": ""
+      },
+      "dimensions": {
+        "width": 640,
+        "height": 360
+      },
+      "approval": {
+        "status": "proposed",
+        "reviewer": "",
+        "approved_at": ""
+      },
+      "scale": "pixelArt; source virtual resolution 640x360; runtime scale policy pending",
+      "runtime_budget_kb": 9,
+      "source_resolution": {
+        "width": 640,
+        "height": 360
+      },
+      "lanes": [
+        {
+          "id": 0,
+          "bandY": [
+            216,
+            256
+          ],
+          "footY": 248,
+          "allyX": 148,
+          "enemyX": 496
+        },
+        {
+          "id": 1,
+          "bandY": [
+            258,
+            298
+          ],
+          "footY": 290,
+          "allyX": 148,
+          "enemyX": 496
+        },
+        {
+          "id": 2,
+          "bandY": [
+            300,
+            340
+          ],
+          "footY": 332,
+          "allyX": 148,
+          "enemyX": 496
+        }
+      ],
+      "notes": "Three-lane candidate arena. Lane coordinates map by 1.5x to the current 960x540 world; current combat logic is a single continuous y-band and needs an explicit lane-model decision."
+    },
+    {
+      "asset_id": "environment.sector9.arena.background",
+      "path": "arenas/sector9-background.png",
+      "kind": "background",
+      "status": "proposed",
+      "provenance": {
+        "creator": "unknown",
+        "acquired_at": "",
+        "source_url": "",
+        "proof_reference": "Library archive Aetherbound_Phaser3_Assets_v1.zip; SHA-256 b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306; source entry environments/arena_sektor9_bg.png",
+        "source_sha256": "88c81d4e5ac2752a59cbf042b268e53ef468610c34674d0fe3ce0b5fbee286d0",
+        "source_archive": "Aetherbound_Phaser3_Assets_v1.zip",
+        "source_archive_sha256": "b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306",
+        "source_path": "environments/arena_sektor9_bg.png"
+      },
+      "license": {
+        "name": "unknown",
+        "url": "",
+        "attribution": ""
+      },
+      "dimensions": {
+        "width": 640,
+        "height": 360
+      },
+      "approval": {
+        "status": "proposed",
+        "reviewer": "",
+        "approved_at": ""
+      },
+      "scale": "pixelArt; source virtual resolution 640x360; runtime scale policy pending",
+      "runtime_budget_kb": 8,
+      "source_resolution": {
+        "width": 640,
+        "height": 360
+      },
+      "notes": "Plain background variant without lane markings; 1.5x mapping to the current 960x540 world requires pixel-art scale QA."
+    },
+    {
+      "asset_id": "environment.sector9.tileset.topdown",
+      "path": "tilesets/sector9-topdown.png",
+      "kind": "tileset",
+      "status": "proposed",
+      "provenance": {
+        "creator": "unknown",
+        "acquired_at": "",
+        "source_url": "",
+        "proof_reference": "Library archive Aetherbound_Phaser3_Assets_v1.zip; SHA-256 b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306; source entry environments/tileset_sektor9_topdown.png",
+        "source_sha256": "ed60324060ee5f85ad58a2d68a42e92258f133a6311e088f291756d636828802",
+        "source_archive": "Aetherbound_Phaser3_Assets_v1.zip",
+        "source_archive_sha256": "b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306",
+        "source_path": "environments/tileset_sektor9_topdown.png"
+      },
+      "license": {
+        "name": "unknown",
+        "url": "",
+        "attribution": ""
+      },
+      "dimensions": {
+        "width": 256,
+        "height": 128
+      },
+      "approval": {
+        "status": "proposed",
+        "reviewer": "",
+        "approved_at": ""
+      },
+      "scale": "pixelArt; source virtual resolution 640x360; runtime scale policy pending",
+      "runtime_budget_kb": 5,
+      "frame": {
+        "width": 32,
+        "height": 32,
+        "count": 32
+      },
+      "grid": {
+        "columns": 8,
+        "rows": 4
+      },
+      "tile_names": {
+        "0": "steel_grate",
+        "1": "deck_plate_riveted",
+        "2": "concrete_patch",
+        "3": "hazard_stripe_floor",
+        "4": "floor_conduit_cyan_h",
+        "5": "floor_conduit_cyan_v",
+        "6": "cracked_rubble_floor",
+        "7": "abyss_pit_edge",
+        "8": "wall_riveted_top",
+        "9": "wall_riveted_front",
+        "10": "wall_scrap_corrugated",
+        "11": "wall_hazard_trim",
+        "12": "wall_pillar_cyan",
+        "13": "low_metal_rail",
+        "14": "rusted_pipe_h",
+        "15": "grate_vent_dark",
+        "16": "prop_crate_rusted",
+        "17": "prop_crate_stack",
+        "18": "prop_terminal_standby",
+        "19": "prop_terminal_active",
+        "20": "prop_signal_beacon",
+        "21": "decal_npc_pad",
+        "22": "prop_scrap_pile",
+        "23": "prop_core_pedestal",
+        "24": "pad_battle_zone",
+        "25": "decal_oil_stain",
+        "26": "decal_arrow_right",
+        "27": "overlay_shadow_top",
+        "28": "overlay_shadow_left",
+        "29": "overlay_glow_amber",
+        "30": "prop_broken_ibeam",
+        "31": "prop_junction_box"
+      },
+      "notes": "32 unique tile names. Source tiles are 32x32; the current world grid is 48 units, so 1.5x scaling is not integer pixel scaling."
+    }
+  ]
 }
