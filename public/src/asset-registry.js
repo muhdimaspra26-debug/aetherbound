@@ -23,8 +23,16 @@
         value.startsWith("/") || /^[a-z][a-z0-9+.-]*:/i.test(value)) {
       throw new Error("Asset path must be a relative URL path.");
     }
+    if (/[?#\\u0000-\\u001f\\u007f]/.test(value)) {
+      throw new Error("Asset path contains URL delimiters or control characters.");
+    }
     const parts = value.split("/");
-    if (parts.some(part => !part || part === "." || part === "..")) {
+    if (parts.some(part => {
+      if (!part) return true;
+      let decoded;
+      try { decoded = decodeURIComponent(part); } catch (_) { return true; }
+      return decoded === "." || decoded === ".." || /[\\/\\u0000-\\u001f\\u007f]/.test(decoded);
+    })) {
       throw new Error("Asset path contains an unsafe segment.");
     }
     return parts.join("/");
@@ -90,8 +98,13 @@
         staged.push([await response.json(), safePath]);
       }
       const next = new Map();
+      const packageIds = new Set();
       for (const [manifest, source] of staged) {
         const parsed = validateManifest(manifest, source);
+        if (packageIds.has(parsed.packageId)) {
+          throw new Error("Duplicate package_id: " + parsed.packageId);
+        }
+        packageIds.add(parsed.packageId);
         for (const asset of parsed.assets) {
           if (next.has(asset.asset_id) || records.has(asset.asset_id)) {
             throw new Error("Duplicate asset_id: " + asset.asset_id);
