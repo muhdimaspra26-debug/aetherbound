@@ -1100,6 +1100,8 @@ test("optional asset runtime scripts load after the registry and before gameplay
   const gameScript = html.indexOf('src="src/main.js"');
   assert.ok(registryScript >= 0 && adaptersScript > registryScript);
   assert.ok(runtimeScript > adaptersScript && gameScript > runtimeScript);
-  assert.match(game, /AetherboundAssetRuntimeReady\s*=\s*window\.AetherboundAssetRuntime\.initialize\(\)/);
+  assert.match(game, /AetherboundAssetRuntimeReady\s*=\s*typeof assetRuntimeApi\?\.initialize/);
+  assert.match(game, /Promise\.resolve\(\)\s*\.then\(\(\) => assetRuntimeApi\.initialize\(\)\)/);
+  assert.match(game, /Asset runtime API is unavailable/);
   assert.match(game, /procedural fallback remains active/);
 });
