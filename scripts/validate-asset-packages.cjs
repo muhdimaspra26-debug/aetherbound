@@ -50,7 +50,7 @@ for (const file of walk(assetRoot)) {
     fail(file, `duplicate package_id "${doc.package_id}"`);
   } else packageIds.add(doc.package_id);
 
-  if (typeof doc.package_version !== "string" || !/^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$/.test(doc.package_version)) {
+  if (typeof doc.package_version !== "string" || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(doc.package_version)) {
     fail(file, "package_version must follow semantic version syntax");
   }
   if (!Array.isArray(doc.assets)) {
