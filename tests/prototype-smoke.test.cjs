@@ -105,6 +105,17 @@ test("Vector Lance cast validates energy, cooldown, range, damage cap and immuta
   assert.equal(outOfRange.target, target);
 });
 
+test("combat feedback maps Vector Lance casts to a dedicated lance visual effect", () => {
+  const events = [{ type: "ability-cast", abilityId: "vector-lance",
+    targetId: "enemy", cues: abilityConfig.getAbility("vector-lance").audio }];
+  const feedback = combatFeedback.deriveCombatFeedback(events);
+  assert.equal(feedback.visualEffects.length, 1);
+  assert.deepEqual(feedback.visualEffects[0], {
+    type: "ability-lance", abilityId: "vector-lance", targetId: "enemy"
+  });
+  assert.equal(feedback.audioCues.length, 2);
+});
+
 test("combat action module resolves melee hit and miss with deterministic cooldown", () => {
   const attacker = { id: "ally", attackCooldown: 0, attackMs: 0 };
   const target = { id: "enemy", hp: 10, hitFlash: 0 };
