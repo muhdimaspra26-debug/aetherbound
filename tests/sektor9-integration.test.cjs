@@ -113,3 +113,45 @@ test("Sektor 9 lane movement snaps between three depth lanes", () => {
   assert.equal(next.player.y, 420);
   assert.equal(next.player.laneChangeCooldownMs, 220);
 });
+
+
+test("Sektor 9 perfect guard window remains active when Guard is held across frames", () => {
+  const previous = sektor9.createState(battleLogic.createBattleState());
+  previous.enemy.telegraphMs = 100;
+  previous.enemy.targetId = previous.player.id;
+  const windup = sektor9.step(previous, { guard: true }, 16, state => ({
+    ...state,
+    player: { ...state.player, guarding: true },
+    enemy: { ...state.enemy, telegraphMs: 84 },
+    enemies: [{ ...state.enemy, telegraphMs: 84 }]
+  }));
+  const impact = sektor9.step(windup, { guard: true }, 100, state => ({
+    ...state,
+    player: { ...state.player, hp: state.player.hp - 3, guarding: true },
+    enemy: { ...state.enemy, telegraphMs: 0 },
+    enemies: [{ ...state.enemy, telegraphMs: 0 }]
+  }));
+  assert.equal(impact.player.hp, previous.player.hp);
+  assert.equal(impact.lastDefense, "PERFECT GUARD");
+});
+
+test("Sektor 9 perfect dodge is recognized when the dodge begins before impact", () => {
+  const previous = sektor9.createState(battleLogic.createBattleState());
+  previous.player.energy = 50;
+  previous.enemy.telegraphMs = 100;
+  previous.enemy.targetId = previous.player.id;
+  const dodgeStart = sektor9.step(previous, { dodge: true }, 16, state => ({
+    ...state,
+    player: { ...state.player, dodgeMs: 520, dodgeCooldown: 900 },
+    enemy: { ...state.enemy, telegraphMs: 84 },
+    enemies: [{ ...state.enemy, telegraphMs: 84 }]
+  }));
+  const impact = sektor9.step(dodgeStart, {}, 100, state => ({
+    ...state,
+    player: { ...state.player, dodgeMs: 420 },
+    enemy: { ...state.enemy, telegraphMs: 0 },
+    enemies: [{ ...state.enemy, telegraphMs: 0 }]
+  }));
+  assert.equal(impact.player.energy, 52);
+  assert.equal(impact.lastDefense, "PERFECT DODGE");
+});
