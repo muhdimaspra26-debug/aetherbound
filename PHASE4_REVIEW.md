@@ -327,3 +327,13 @@ No lore, character identity, timeline, world canon, game balance, monetization, 
 - Cloudflare Workers Builds pada commit yang sama: **success**. Komentar resmi Cloudflare mengonfirmasi branch preview **Deployed** di https://e18a3009-aetherbound.danprap1991.workers.dev . Ini adalah preview branch, bukan bukti deployment production.
 - PR #1 tetap Draft, open, unmerged. Branch `feature/combat-effects` 118 commit ahead dan 0 behind `main`; `main` tidak berubah.
 - Batas validasi tetap: Chromium E2E bukan uji Android fisik; audio cue dispatch bukan bukti keluaran speaker; preview bukan production deployment. Fase 4 tetap **58%** dan Fase 5 tetap ditahan.
+
+
+## Checkpoint audit & closeout — 2026-12-22
+
+- Run #404 / ID `50996964674` pada commit `3009fca887194f58a32621e8e1ff1e31ae40ac1b` selesai **success**. Job menyelesaikan history heuristic audit, `npm ci`, smoke tests, Chromium install, browser E2E, dan diagnostics upload.
+- `world-config.js` recursive deep-freeze dan nested immutability regression guards telah ditambahkan. Arc Pulse assertions mengikuti ability registry sebagai satu sumber cooldown config.
+- Inventaris recursive tree baseline (52 entries) dan runtime `public/` tidak menemukan file image, spritesheet, font, musik, atau SFX produksi. Runtime visual masih programmatic geometry; audio masih Web Audio synthesis. Tidak ada produksi aset yang bisa diklaim selesai.
+- Detail closeout, blockers, dan vertical-slice brief dicatat di `PHASE4_CLOSEOUT_PRODUCTION_HANDOFF.md`.
+- Fase 4 tetap terbuka: D-01–D-16 memerlukan keputusan/review pemilik; semantic publication review masih belum lengkap; cakupan seluruh remote refs/dangling objects belum dibuktikan; production deployment belum diverifikasi. D-17 Public sudah disetujui.
+- Run #404 tidak membuktikan uji Android fisik, output speaker, semantic PII clearance, atau production deployment. Tidak ada canon change, Git history rewrite, atau penghapusan legacy file.
