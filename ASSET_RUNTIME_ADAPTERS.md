@@ -7,7 +7,7 @@ This module is an optional presentation boundary between the manifest-backed ass
 - Construct with an initialized AetherboundAssetRegistry instance.
 - Image loading accepts only registered assets with lifecycle state integrated and kind sprite or image.
 - Audio playback accepts only registered integrated assets with kind audio.
-- Image requests are single-flight and successful images are cached. Failed loads are evicted so a later call can retry.
+- Image requests are single-flight and successful images are cached. Failed loads are evicted so a later call can retry. Cache eviction is identity-checked, so a stale request cannot evict a newer in-flight request after an explicit cache clear.
 - Audio playback is explicit: calling playAudio is the only operation that requests playback. Browser autoplay rejection is converted to false and reported through the optional error callback.
 - Missing, unapproved, unsupported, or failed assets return null / false; they must not stop gameplay.
 - onError is diagnostic only. Errors thrown by the observer are contained.
@@ -31,4 +31,4 @@ The adapters are loaded as a browser module but are not wired into exploration, 
 
 ## Verification
 
-The dedicated Node test file covers lifecycle gating, single-flight image caching, failure/retry behavior, explicit audio playback, volume clamping, autoplay rejection, and observer/factory failures. These tests verify adapter logic, not browser decoding or physical-device speaker output.
+The dedicated Node test file covers lifecycle gating, single-flight image caching, failure/retry behavior, stale-request cache races, explicit audio playback, volume clamping, autoplay rejection, and observer/factory failures. These tests verify adapter logic, not browser decoding or physical-device speaker output.
