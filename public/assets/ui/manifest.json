@@ -37,7 +37,6 @@
         "approved_at": ""
       },
       "scale": "pixelArt; source virtual resolution 640x360; runtime scale policy pending",
-      "runtime_budget_kb": 1,
       "frame": {
         "width": 32,
         "height": 32,
