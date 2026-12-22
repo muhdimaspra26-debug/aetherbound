@@ -1048,3 +1048,59 @@ test("Vector Lance displays a floating damage number over the struck enemy", asy
   )).toContain("-22");
   await page.locator("#battle-exit").click();
 });
+
+
+test("enemy damage to a companion displays a floating damage number over that ally", async ({ page }) => {
+  await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
+  const outcome = await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.setPartyCommand("test-ally-01", "DEFEND");
+    const allies = scene.state.allies.map(ally => ({
+      ...ally, x: 320, y: 390, hp: 100, attackCooldown: 10000
+    }));
+    const enemies = scene.state.enemies.map((enemy, index) => index === 0
+      ? { ...enemy, x: 300, y: 390, facing: 1, hp: 100,
+          attackCooldown: 0, telegraphMs: 100, targetId: "test-ally-01" }
+      : { ...enemy, hp: 0, telegraphMs: 0, targetId: null });
+    scene.state = {
+      ...scene.state,
+      player: { ...scene.state.player, x: 600, y: 390, hp: 100 },
+      allies, enemies, enemy: enemies[0]
+    };
+    const addText = scene.add.text.bind(scene.add);
+    scene.__allyDamageLabels = [];
+    scene.add.text = (x, y, value, style) => {
+      const label = addText(x, y, value, style);
+      if (String(value).startsWith("-")) {
+        scene.__allyDamageLabels.push({
+          text: String(value), color: style.color, x, y
+        });
+      }
+      return label;
+    };
+    scene.scene.pause();
+    const previous = scene.state;
+    const current = scene.logic.stepBattle(previous, {}, 100);
+    scene.state = current;
+    scene.playCombatFeedback(previous, current, {});
+    return {
+      allyHp: current.allies[0].hp,
+      allyX: current.allies[0].x,
+      allyY: current.allies[0].y,
+      playerHp: current.player.hp,
+      events: scene.combatEvents.deriveCombatEvents(previous, current)
+    };
+  });
+  expect(outcome.allyHp).toBeLessThan(100);
+  expect(outcome.playerHp).toBe(100);
+  expect(outcome.events).toContainEqual({
+    type: "ally-hit", targetId: "test-ally-01", damage: 9
+  });
+  await expect.poll(() => page.evaluate(() =>
+    window.aetherboundBattleScene.__allyDamageLabels
+  )).toContainEqual({
+    text: "-9", color: "#ffd58a", x: outcome.allyX, y: outcome.allyY - 92
+  });
+  await page.locator("#battle-exit").click();
+});
