@@ -831,10 +831,10 @@ test("Arc Pulse controls and feedback are wired into the battle scene", () => {
   assert.match(html, /id="battle-skill"/);
   assert.match(battleSceneSource, /performSkill\(\)/);
   assert.match(battleSceneSource, /skillCooldownMs/);
-  assert.match(battleSceneSource, /this\.skillEffect = this\.add\.circle/);
+  assert.match(battleSceneSource, /const pulse = this\.add\.circle/);
   assert.match(battleSceneSource, /this\.abilities\.getAbility/);
   assert.match(battleSceneSource, /this\.combatEvents\.deriveCombatEvents/);
-  assert.match(battleSceneSource, /for \(const cue of event\.cues/);
+  assert.match(battleSceneSource, /this\.combatFeedback\.deriveCombatFeedback/);
   assert.match(game, /battle-skill/);
 });
 
