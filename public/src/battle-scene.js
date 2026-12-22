@@ -6,6 +6,7 @@
       this.logic = root.AetherboundBattleLogic;
       this.abilities = root.AetherboundAbilities;
       this.combatEvents = root.AetherboundCombatEvents;
+      this.combatFeedback = root.AetherboundCombatFeedback;
       this.audio = root.AetherboundAudioManager || null;
       this.partyLogic = root.AetherboundPartyLogic;
       this.partyState = this.partyLogic.createPartyState();
@@ -158,12 +159,6 @@
       const used = this.state.player.skillCooldownMs > previous.player.skillCooldownMs;
       if (used) {
         this.playCombatFeedback(previous, this.state, { skill: true });
-        const target = this.state.enemy;
-        const ability = this.abilities.getAbility("arc-pulse");
-        this.skillEffect = this.add.circle(target.x, target.y - 46, 18, 0x8dd9d0, 0.18)
-          .setStrokeStyle(4, 0xd8fff8, 1).setDepth(40 + target.y);
-        this.tweens.add({ targets: this.skillEffect, scale: 2.8, alpha: 0,
-          duration: ability.effectDurationMs, onComplete: () => this.skillEffect?.destroy() });
       }
       this.syncHud();
       return used;
@@ -249,28 +244,24 @@
     playCombatFeedback(previous, current, input) {
       const events = this.combatEvents.deriveCombatEvents(
         previous, current, input, this.abilities);
-      if (!this.audio) return events;
-      const cues = {
-        "player-attack": [
-          { frequency: 185, duration: 0.11, wave: "sawtooth" },
-          { frequency: 420, duration: 0.07, wave: "triangle" }
-        ],
-        "player-dodge": [{ frequency: 680, duration: 0.12, wave: "sine" }],
-        "player-guard": [{ frequency: 260, duration: 0.08, wave: "triangle" }],
-        "enemy-hit": [{ frequency: 105, duration: 0.16, wave: "square" }],
-        "player-hit": [{ frequency: 82, duration: 0.19, wave: "sawtooth" }],
-        "enemy-telegraph": [{ frequency: 540, duration: 0.09, wave: "triangle" }]
-      };
-      for (const event of events) {
-        if (event.type === "ability-cast") {
-          for (const cue of event.cues) this.audio.playTone({ ...cue, bus: "sfx" });
-        } else if (event.type === "battle-end") {
-          this.audio.playTone(event.result === "victory"
-            ? { frequency: 880, duration: 0.24, wave: "sine", bus: "sfx" }
-            : { frequency: 120, duration: 0.28, wave: "sawtooth", bus: "sfx" });
-        } else {
-          for (const cue of cues[event.type] || []) this.audio.playTone({ ...cue, bus: "sfx" });
-        }
+      const feedback = this.combatFeedback.deriveCombatFeedback(events);
+      if (this.audio) {
+        for (const cue of feedback.audioCues) this.audio.playTone(cue);
+      }
+      for (const effect of feedback.visualEffects) {
+        if (effect.type !== "ability-pulse") continue;
+        const target = this.state.enemies.find(enemy => enemy.id === effect.targetId) ||
+          this.state.enemy;
+        if (!target) continue;
+        const ability = this.abilities.getAbility(effect.abilityId);
+        const pulse = this.add.circle(target.x, target.y - 46, 18, 0x8dd9d0, 0.18)
+          .setStrokeStyle(4, 0xd8fff8, 1).setDepth(40 + target.y);
+        this.skillEffect = pulse;
+        this.tweens.add({ targets: pulse, scale: 2.8, alpha: 0,
+          duration: ability.effectDurationMs, onComplete: () => {
+            pulse.destroy();
+            if (this.skillEffect === pulse) this.skillEffect = null;
+          } });
       }
       return events;
     }

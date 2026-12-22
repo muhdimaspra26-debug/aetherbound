@@ -7,6 +7,7 @@ const battleLogic = require("../public/src/battle-logic.js");
 const battleLogicSource = fs.readFileSync("public/src/battle-logic.js", "utf8");
 const abilityConfig = require("../public/src/ability-config.js");
 const combatEvents = require("../public/src/combat-events.js");
+const combatFeedback = require("../public/src/combat-feedback.js");
 const combatActions = require("../public/src/combat-actions.js");
 const partyLogic = require("../public/src/party-logic.js");
 const battleSceneSource = fs.readFileSync("public/src/battle-scene.js", "utf8");
@@ -147,7 +148,7 @@ test("combat event derivation stays pure and reports independent gameplay outcom
       { id: "enemy-a", hp: 62, telegraphMs: 420 },
       { id: "enemy-b", hp: 76, telegraphMs: 0 }
     ],
-    result: "victory"
+    selectedTargetId: "enemy-b", result: "victory"
   };
   const events = combatEvents.deriveCombatEvents(previous, current,
     { abilityId: "arc-pulse", attack: true, guard: true }, abilityConfig);
@@ -155,6 +156,8 @@ test("combat event derivation stays pure and reports independent gameplay outcom
     "ability-cast", "player-attack", "player-guard", "enemy-hit",
     "enemy-hit", "player-hit", "enemy-telegraph", "battle-end"
   ]);
+  assert.equal(events.find(event => event.type === "ability-cast").targetId, "enemy-b",
+    "ability presentation must retain the selected target identity");
   assert.deepEqual(events.filter(event => event.type === "enemy-hit")
     .map(event => ({ id: event.targetId, damage: event.damage })), [
       { id: "enemy-a", damage: 38 }, { id: "enemy-b", damage: 24 }
@@ -830,10 +833,10 @@ test("Arc Pulse controls and feedback are wired into the battle scene", () => {
   assert.match(html, /id="battle-skill"/);
   assert.match(battleSceneSource, /performSkill\(\)/);
   assert.match(battleSceneSource, /skillCooldownMs/);
-  assert.match(battleSceneSource, /this\.skillEffect = this\.add\.circle/);
+  assert.match(battleSceneSource, /const pulse = this\.add\.circle/);
   assert.match(battleSceneSource, /this\.abilities\.getAbility/);
   assert.match(battleSceneSource, /this\.combatEvents\.deriveCombatEvents/);
-  assert.match(battleSceneSource, /for \(const cue of event\.cues/);
+  assert.match(battleSceneSource, /this\.combatFeedback\.deriveCombatFeedback/);
   assert.match(game, /battle-skill/);
 });
 
@@ -1110,4 +1113,41 @@ test("Cloudflare Workers preview configuration is explicit", () => {
   const config = JSON.parse(fs.readFileSync("wrangler.jsonc", "utf8"));
   assert.deepEqual(config.previews, {});
   assert.equal(config.assets.directory, "./public");
+});
+
+
+test("combat feedback maps pure events to deterministic audio and visual descriptions", () => {
+  const events = [
+    { type: "player-attack" },
+    { type: "enemy-hit", targetId: "enemy-a", damage: 12 },
+    { type: "ability-cast", abilityId: "arc-pulse", targetId: "enemy-b",
+      cues: [{ frequency: 320, duration: 0.2, wave: "sine" }] },
+    { type: "battle-end", result: "victory" }
+  ];
+  const feedback = combatFeedback.deriveCombatFeedback(events);
+  assert.deepEqual(feedback.visualEffects, [
+    { type: "ability-pulse", abilityId: "arc-pulse", targetId: "enemy-b" }
+  ]);
+  assert.deepEqual(feedback.audioCues, [
+    { frequency: 185, duration: 0.11, wave: "sawtooth", bus: "sfx" },
+    { frequency: 420, duration: 0.07, wave: "triangle", bus: "sfx" },
+    { frequency: 105, duration: 0.16, wave: "square", bus: "sfx" },
+    { frequency: 320, duration: 0.2, wave: "sine", bus: "sfx" },
+    { frequency: 880, duration: 0.24, wave: "sine", bus: "sfx" }
+  ]);
+  assert.deepEqual(combatFeedback.deriveCombatFeedback([
+    { type: "battle-end", result: "defeat" }
+  ]).audioCues, [
+    { frequency: 120, duration: 0.28, wave: "sawtooth", bus: "sfx" }
+  ]);
+  assert.deepEqual(events[2].cues, [{ frequency: 320, duration: 0.2, wave: "sine" }],
+    "feedback derivation must not mutate source events");
+});
+
+test("battle scene delegates feedback mapping to the pure presentation module", () => {
+  assert.ok(html.includes('src="src/combat-feedback.js"'));
+  assert.ok(html.indexOf('src="src/combat-feedback.js"') <
+    html.indexOf('src="src/battle-scene.js"'));
+  assert.match(battleSceneSource, /this\.combatFeedback\.deriveCombatFeedback/);
+  assert.equal(battleSceneSource.includes("const cues = {"), false);
 });
