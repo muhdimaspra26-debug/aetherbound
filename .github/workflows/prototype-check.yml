@@ -20,6 +20,18 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+      - name: Audit reachable Git history for common secrets
+        run: python3 scripts/audit-git-history.py --output history-security-audit.json --fail-on-findings
+      - name: Upload Git history security audit report
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: aetherbound-history-security-audit
+          path: history-security-audit.json
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Set up Node.js
         uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
