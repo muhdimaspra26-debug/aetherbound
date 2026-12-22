@@ -35,3 +35,11 @@
 - GitHub Actions run #314: 63/63 smoke tests and 26/26 Chromium E2E passed.
 - Work is on `feature/combat-effects` and proposed through PR #1; no merge to `main` performed.
 - Began Phase 4 review; no lore/canon changes.
+
+
+## 2026-12-22 — Return to core Aetherbound development
+
+- Removed the experimental Sektor 9 arena mode, its runtime adapter, UI controls, dedicated tests, and CSS.
+- Preserved exploration, standard combat, party tactics, multi-enemy AI, aggro, and Arc Pulse.
+- Run #392 passed 63/63 smoke tests and 27/27 Chromium E2E tests after removal.
+- Added core-only runtime and immutable battle API regression guards; run #393 is validating those latest tests.
