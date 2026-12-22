@@ -19,7 +19,7 @@
   const LIFECYCLE = new Set(["proposed", "review", "approved", "integrated", "rejected", "retired"]);
 
   function normalizePath(value) {
-    if (typeof value !== "string" || !value.trim() || value.includes("\\") ||
+    if (typeof value !== "string" || !value.trim() || value.includes("\\\\") ||
         value.startsWith("/") || /^[a-z][a-z0-9+.-]*:/i.test(value)) {
       throw new Error("Asset path must be a relative URL path.");
     }
@@ -36,7 +36,7 @@
     }
     if (manifest.schema_version !== 1 || !PACKAGE_ID.test(manifest.package_id || "") ||
         typeof manifest.package_version !== "string" ||
-        !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(manifest.package_version) ||
+        !/^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$/.test(manifest.package_version) ||
         !Array.isArray(manifest.assets)) {
       throw new Error("Manifest header is invalid: " + source);
     }
@@ -44,8 +44,9 @@
     if (!packageRoot.startsWith("public/assets/")) throw new Error("Manifest runtime_root must be inside public/assets/.");
     const localIds = new Set();
     const assets = manifest.assets.map(asset => {
-      if (!asset || typeof asset !== "object" || !ASSET_ID.test(asset.asset_id || "") ||
-          typeof asset.kind !== "string" || !LIFECYCLE.has(asset.status)) {
+      if (!asset || typeof asset !== "object" || Array.isArray(asset) ||
+          !ASSET_ID.test(asset.asset_id || "") || typeof asset.kind !== "string" ||
+          !LIFECYCLE.has(asset.status)) {
         throw new Error("Asset record is invalid in " + source);
       }
       if (localIds.has(asset.asset_id)) throw new Error("Duplicate asset_id in manifest: " + asset.asset_id);
@@ -62,6 +63,7 @@
     const manifestPaths = options.manifests || DEFAULT_MANIFESTS;
     const records = new Map();
     let loaded = false;
+    let loadingPromise = null;
 
     function registerManifest(manifest, source = "inline manifest") {
       const parsed = validateManifest(manifest, source);
@@ -78,8 +80,7 @@
       return pending.length;
     }
 
-    async function load() {
-      if (loaded) return registry;
+    async function performLoad() {
       if (typeof fetcher !== "function") throw new Error("Fetch is unavailable; cannot load asset manifests.");
       const staged = [];
       for (const manifestPath of manifestPaths) {
@@ -92,7 +93,9 @@
       for (const [manifest, source] of staged) {
         const parsed = validateManifest(manifest, source);
         for (const asset of parsed.assets) {
-          if (next.has(asset.asset_id)) throw new Error("Duplicate asset_id: " + asset.asset_id);
+          if (next.has(asset.asset_id) || records.has(asset.asset_id)) {
+            throw new Error("Duplicate asset_id: " + asset.asset_id);
+          }
           next.set(asset.asset_id, Object.freeze({
             ...asset,
             package_id: parsed.packageId,
@@ -103,6 +106,13 @@
       for (const [id, record] of next) records.set(id, record);
       loaded = true;
       return registry;
+    }
+
+    function load() {
+      if (loaded) return Promise.resolve(registry);
+      if (loadingPromise) return loadingPromise;
+      loadingPromise = performLoad().finally(() => { loadingPromise = null; });
+      return loadingPromise;
     }
 
     function get(assetId) {
