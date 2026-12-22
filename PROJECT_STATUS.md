@@ -239,3 +239,12 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - PR #1 tetap Draft, open, belum merged; branch `feature/combat-effects` berjarak 51 commit di depan dan 0 di belakang `main`. `main` tidak berubah.
 - Fase 4 tetap **58%**. Owner decisions D-01–D-17 belum disetujui; tidak ada canon, legacy file, atau Git history yang diubah tanpa persetujuan. Fase 5 tetap ditahan.
 - Batas validasi: Chromium CI bukan uji Android fisik; dispatch/state audio bukan bukti keluaran speaker; Preview bukan production deployment.
+
+
+## Core-only runtime checkpoint — 2026-12-22
+
+- Experimental Sektor 9 mode removed from the game runtime, styles, and browser E2E suite.
+- Standard exploration, battle, party, multi-enemy AI, aggro, and Arc Pulse remain.
+- GitHub Actions run #392: 63/63 smoke tests and 27/27 Chromium E2E passed; 591 reachable text blobs scanned, 0 heuristic findings.
+- Added regression guards for absence of experimental runtime references and frozen/immutable shared battle logic. Run #393 is pending validation.
+- Phase 4 remains 58%; owner decisions and semantic publication review remain open. Phase 5 is still gated.
