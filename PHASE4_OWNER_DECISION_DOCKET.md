@@ -51,3 +51,11 @@ Approve suggested defaults only where explicitly acceptable; otherwise identify 
 - Replaced the stale active handover with a current engineering navigation guide and replaced the trailing-period legacy handover file with an archive notice.
 - Removed unnecessary personal/workflow profile details and obsolete project-foundation instructions from these current public documents.
 - No lore/canon, runtime behavior, Git history, or root legacy prototype files were changed. This does not resolve the separate D-15 historical-rewrite decision or D-16 root legacy-file disposition.
+
+
+## Status correction — 2026-12-22
+
+- PR #17 is now merged into main at `f75dbdb`; current CI runs include reachable-history heuristic scanning.
+- PR-head scan: 744 text blobs, 0 skipped binary/oversized blobs, 0 heuristic findings. This does not close semantic PII review or resolve D-15.
+- PR #16 carries this docket into main along with source traceability and a sanitized public handover. Its current-head CI and Preview passed.
+- D-01–D-16 remain owner-dependent; D-17 Public remains resolved.
