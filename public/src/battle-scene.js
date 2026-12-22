@@ -252,6 +252,22 @@
       const events = this.combatEvents.deriveCombatEvents(
         previous, current, input, this.abilities);
       const feedback = this.combatFeedback.deriveCombatFeedback(events);
+      for (const event of events) {
+        if (event.type !== "enemy-hit" && event.type !== "player-hit") continue;
+        const actor = event.type === "player-hit" ? this.state.player :
+          this.state.enemies.find(enemy => enemy.id === event.targetId);
+        if (!actor || !event.damage) continue;
+        const label = this.add.text(actor.x, actor.y - 92, "-" + event.damage, {
+          fontFamily: "monospace", fontSize: "20px", fontStyle: "bold",
+          color: event.type === "player-hit" ? "#ff9b86" : "#e8ffff",
+          stroke: "#17232d", strokeThickness: 5
+        }).setOrigin(0.5).setDepth(1200 + actor.y);
+        this.tweens.add({
+          targets: label, y: label.y - 34, alpha: 0,
+          duration: 620, ease: "Cubic.Out",
+          onComplete: () => label.destroy()
+        });
+      }
       if (this.audio) {
         for (const cue of feedback.audioCues) this.audio.playTone(cue);
       }
