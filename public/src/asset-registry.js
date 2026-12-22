@@ -31,7 +31,7 @@
       if (!part) return true;
       let decoded;
       try { decoded = decodeURIComponent(part); } catch (_) { return true; }
-      return decoded === "." || decoded === ".." || /[\/\u0000-\u001f\u007f]/.test(decoded);
+      return decoded === "." || decoded === ".." || decoded.includes("%") || /[\\/\u0000-\u001f\u007f]/.test(decoded);
     })) {
       throw new Error("Asset path contains an unsafe segment.");
     }
