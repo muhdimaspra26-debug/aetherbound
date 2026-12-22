@@ -4,10 +4,9 @@
 
 Status ini menggantikan prioritas dan estimasi lama yang tercatat di bagian riwayat bawah.
 
-1. Selesaikan integrasi PR #21 (refresh status Phase 4) setelah koreksi pointer main dan hasil CI terbaru tercatat.
-2. Selesaikan integrasi PR #22 sebagai proposal editorial terpisah; jangan menerapkan ke naskah sumber tanpa persetujuan D-05.
+1. Selesaikan integrasi PR #21 (refresh status Phase 4) setelah run #521 current-head lulus; PR #22 sudah merged sebagai proposal editorial non-canon.
 3. Lanjutkan semantic publication review secara bertahap untuk current HEAD dan reachable history; jangan menganggap heuristic scan sebagai semantik clearance.
-4. Siapkan proposal editorial Bab 9 The Weaver secara terpisah, dengan kutipan sumber dan before/after; jangan ubah naskah sumber sebelum persetujuan.
+4. Jika D-05 disetujui kelak, lakukan editorial pass terpisah pada naskah sumber; proposal Bab 09 sudah tersedia di main dan belum disetujui sebagai canon.
 5. Lengkapi registri S2–S3 dengan klasifikasi yang didukung sumber; jangan mengarang lokasi/backstory.
 6. Audit provenance/lisensi untuk setiap aset yang akan masuk; tujuh manifest saat ini kosong.
 7. Verifikasi endpoint/runtime produksi melalui bukti Cloudflare yang otoritatif dan pemeriksaan endpoint independen bila tersedia.
