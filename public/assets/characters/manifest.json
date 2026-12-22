@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "package_id": "aetherbound.characters",
+  "package_version": "0.1.0",
+  "category": "characters",
+  "description": "Character sprites, portraits, animation sheets and actor metadata.",
+  "runtime_root": "public/assets/characters",
+  "status": "scaffold",
+  "assets": []
+}
