@@ -70,6 +70,41 @@ test("combat action module resolves ability costs, cooldowns and damage without 
   assert.equal(blocked.target, target);
 });
 
+test("Vector Lance cast validates energy, cooldown, range, damage cap and immutable state", () => {
+  const lance = abilityConfig.getAbility("vector-lance");
+  const actor = { id: "player", energy: 40, maxEnergy: 100,
+    abilityCooldowns: { "arc-pulse": 900, "vector-lance": 0 } };
+  const target = { id: "enemy", hp: 10, hitFlash: 0 };
+  const result = combatActions.resolveAbilityCast(actor, target, lance, abilityConfig, () => true);
+  assert.equal(result.ok, true);
+  assert.equal(result.actor.energy, 20);
+  assert.equal(result.actor.abilityCooldowns["vector-lance"], 1800);
+  assert.equal(result.actor.abilityCooldowns["arc-pulse"], 900);
+  assert.equal(result.target.hp, 0);
+  assert.equal(result.damage, 10);
+  assert.equal(result.defeated, true);
+  assert.equal(actor.energy, 40);
+  assert.equal(target.hp, 10);
+
+  const lowEnergy = combatActions.resolveAbilityCast(
+    { ...actor, energy: 19 }, target, lance, abilityConfig, () => true);
+  assert.equal(lowEnergy.ok, false);
+  assert.equal(lowEnergy.reason, "insufficient-energy");
+  assert.equal(lowEnergy.actor.energy, 19);
+
+  const onCooldown = combatActions.resolveAbilityCast({
+    ...actor, abilityCooldowns: { "vector-lance": 1 }
+  }, target, lance, abilityConfig, () => true);
+  assert.equal(onCooldown.ok, false);
+  assert.equal(onCooldown.reason, "cooldown");
+  assert.equal(onCooldown.cooldownMs, 1);
+
+  const outOfRange = combatActions.resolveAbilityCast(actor, target, lance, abilityConfig, () => false);
+  assert.equal(outOfRange.ok, false);
+  assert.equal(outOfRange.reason, "out-of-range");
+  assert.equal(outOfRange.target, target);
+});
+
 test("combat action module resolves melee hit and miss with deterministic cooldown", () => {
   const attacker = { id: "ally", attackCooldown: 0, attackMs: 0 };
   const target = { id: "enemy", hp: 10, hitFlash: 0 };
