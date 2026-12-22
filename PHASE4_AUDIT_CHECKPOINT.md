@@ -4,7 +4,7 @@
 
 - PR #16 telah merge ke `main` pada `3602201ccc16ed83089491bdefaf1f608cc944a6`.
 - Post-merge main run #512 / ID `51125051670` selesai **success**: 95/95 Node smoke, 28/28 Chromium E2E, asset validation sukses, reachable-history audit 766 text blobs / 0 skipped / 0 heuristic findings.
-- PR #20 Decision Consolidation masih Draft/open. Run #515 / ID `51130043034` pada pemeriksaan terakhir masih berada di langkah Chromium E2E; belum layak merge sampai CI selesai.
+- PR #20 Decision Consolidation telah merged melalui squash pada `e5a2dd6c8bd4c0f1457bb6adced22a10acce75fd`; current-head run #515 / ID `51130884762` selesai success.
 - PR #13, #14, #16, #17, #18 merged. PR #1/#5 superseded; PR #15 stale; PR #19 redundant test guard — seluruhnya ditutup.
 - Phase 4 tetap **60%**. D-01–D-14 owner-dependent; D-15/D-16 explicit destructive approvals; D-17 Public resolved.
 - Semantic publication review seluruh historical public content, produksi asset provenance, dan independent production endpoint/runtime verification masih terbuka.
