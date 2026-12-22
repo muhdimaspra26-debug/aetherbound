@@ -21,7 +21,7 @@ test("Sektor 9 perfect guard negates a late telegraphed hit and grants energy", 
   previous.player.guarding = false;
   previous.enemy.telegraphMs = 220;
   previous.enemy.targetId = previous.player.id;
-  const next = sektor9.step(previous, { guard: true }, 100, state => ({
+  const next = sektor9.step(previous, { guard: true }, 220, state => ({
     ...state,
     player: { ...state.player, hp: state.player.hp - 3, guarding: true },
     enemy: { ...state.enemy, telegraphMs: 0, attackCooldown: 1050 },
@@ -39,7 +39,7 @@ test("Sektor 9 perfect dodge grants bonus energy after an active telegraph", () 
   previous.enemy.telegraphMs = 120;
   previous.enemy.targetId = previous.player.id;
   previous.player.dodgeCooldown = 0;
-  const next = sektor9.step(previous, { dodge: true }, 100, state => ({
+  const next = sektor9.step(previous, { dodge: true }, 120, state => ({
     ...state,
     player: { ...state.player, dodgeMs: 520, dodgeCooldown: 900 },
     enemy: { ...state.enemy, telegraphMs: 0, attackCooldown: 1050 },
