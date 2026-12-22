@@ -5,11 +5,11 @@
 Bagian ini adalah status terbaru yang berlaku. Entri milestone bertanggal lebih lama di bawahnya dipertahankan sebagai riwayat, bukan status terkini.
 
 - **Main:** `9518cb961de70c3475b168306959ea0ee7e0bfcd` (PR #23 proposal registri S2–S3 telah merged setelah PR #22).
-- **Post-merge main CI:** run #519 / ID `51131539668` setelah PR #20 dan run #522 / ID `51134086051` setelah PR #22 selesai **success**; 95/95 Node smoke tests dan 28/28 Chromium E2E, serta audit reachable history dan validasi modular asset lulus. Post-merge run #532 / ID `51136508757` setelah PR #23 selesai **success**.
+- **Post-merge main CI:** run #519 / ID `51131539668` setelah PR #20, run #522 / ID `51134086051` setelah PR #22, dan run #532 / ID `51136508757` setelah PR #23 semuanya selesai **success**. Setiap snapshot tervalidasi dengan 95/95 Node smoke tests, 28/28 Chromium E2E, reachable-history audit, dan modular asset validation.
 - **Integrasi yang sudah merged:** PR #13, #14, #16, #17, #18, #20, #22, dan #23. PR #1 dan #5 ditutup sebagai superseded; PR #15 ditutup stale setelah scanner dipindahkan selektif ke PR #17; PR #19 ditutup karena guard test yang diusulkan redundan.
-- **PR #20:** Decision Consolidation telah di-merge melalui squash pada `e5a2dd6c8bd4c0f1457bb6adced22a10acce75fd`; run #515 / ID `51130884762` sukses penuh (95 Node smoke, 28 Chromium E2E).
-- **PR #21:** refresh dokumentasi Phase 4, current head `de9371726e43a5fd9a2d02f0f29da620c5227c0a` lulus run #534 / ID `51136718843`; 95 Node smoke tests, 28 Chromium E2E, audit riwayat Git, dan validasi asset sukses. Siap diintegrasikan setelah review.
-- **PR #22:** proposal editorial Bab 09 The Weaver merged pada `f90a3d9e423a19b731e7291dc5a6a4138b61afff`; head CI run #518 sukses (95 Node smoke, 28 Chromium E2E). Proposal tidak mengubah naskah sumber atau canon.
+- **PR #20:** Decision Consolidation merged melalui squash pada `e5a2dd6c8bd4c0f1457bb6adced22a10acce75fd`; run #515 / ID `51130884762` sukses penuh.
+- **PR #21:** refresh dokumentasi Phase 4, current head `de9371726e43a5fd9a2d02f0f29da620c5227c0a`, lulus run #534 / ID `51136718843`; reachable-history audit, modular asset validation, 95/95 Node smoke tests, dan 28/28 Chromium E2E semuanya sukses. Menunggu review akhir integrasi setelah penyelarasan base.
+- **PR #22:** proposal editorial Bab 09 The Weaver merged pada `f90a3d9e423a19b731e7291dc5a6a4138b61afff`; head CI run #518 sukses. Proposal tidak mengubah naskah sumber atau canon.
 - **PR #23:** proposal registri entitas/lokasi S2–S3 merged pada `9518cb961de70c3475b168306959ea0ee7e0bfcd`; head CI run #529 sukses. D-13 tetap owner-dependent; proposal tidak mengubah canon.
 - **Phase 4: 60%.** Tidak ada kenaikan otomatis dari PR dokumentasi. Phase 5 tetap diblokir sampai exit criteria Phase 4 ditutup.
 - **Keputusan:** D-01–D-14 masih memerlukan pilihan pemilik karena menyentuh canon/arah produk; D-15 (rewrite sejarah Git) dan D-16 (disposisi file legacy root) memerlukan persetujuan eksplisit karena destruktif; D-17 selesai — repository tetap Public.
