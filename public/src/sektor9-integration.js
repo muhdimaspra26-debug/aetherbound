@@ -240,6 +240,21 @@
 
     proto.sektor9AfterUpdate = function (before, current, delta) {
       if (!this.sektor9Hazard || !current.enemy) return;
+      if ((current.perfectGuardCount || 0) > (before?.perfectGuardCount || 0) ||
+          (current.perfectDodgeCount || 0) > (before?.perfectDodgeCount || 0)) {
+        const guardPerfect = (current.perfectGuardCount || 0) > (before?.perfectGuardCount || 0);
+        this.audio?.playTone({
+          frequency: guardPerfect ? 1040 : 1320, duration: 0.16,
+          wave: "sine", bus: "sfx"
+        });
+        const label = this.add.text(this.state.player.x, this.state.player.y - 108,
+          guardPerfect ? "PERFECT GUARD" : "PERFECT DODGE", {
+            fontFamily: "monospace", fontSize: "17px", color: "#fbbf24",
+            stroke: "#101820", strokeThickness: 4
+          }).setOrigin(0.5).setDepth(1300);
+        this.tweens.add({ targets: label, y: label.y - 34, alpha: 0, duration: 620,
+          onComplete: () => label.destroy() });
+      }
       if (current.result === "victory" && this.sektor9WaveIndex < WAVES.length - 1) {
         this.sektor9WaveIndex += 1;
         const nextWave = WAVES[this.sektor9WaveIndex];
