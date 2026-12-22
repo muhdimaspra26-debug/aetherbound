@@ -1092,3 +1092,14 @@ test("npm lockfile pins every dependency to HTTPS npm registry with SHA-512 inte
     assert.match(dependency.integrity || "", /^sha512-[A-Za-z0-9+/]+=*$/, `${path} must include SHA-512 integrity`);
   }
 });
+
+test("optional asset runtime scripts load after the registry and before gameplay", () => {
+  const registryScript = html.indexOf('src="src/asset-registry.js"');
+  const adaptersScript = html.indexOf('src="src/asset-adapters.js"');
+  const runtimeScript = html.indexOf('src="src/asset-runtime.js"');
+  const gameScript = html.indexOf('src="src/main.js"');
+  assert.ok(registryScript >= 0 && adaptersScript > registryScript);
+  assert.ok(runtimeScript > adaptersScript && gameScript > runtimeScript);
+  assert.match(game, /AetherboundAssetRuntimeReady\s*=\s*window\.AetherboundAssetRuntime\.initialize\(\)/);
+  assert.match(game, /procedural fallback remains active/);
+});
