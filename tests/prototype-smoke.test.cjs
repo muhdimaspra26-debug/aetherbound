@@ -315,7 +315,7 @@ test("ability registry exposes independent Arc Pulse and Vector Lance tuning", (
 test("battle state initializes cooldowns from the complete ability registry", () => {
   const state = battleLogic.createBattleState();
   assert.deepEqual(state.player.abilityCooldowns, {
-    "arc-pulse": 0, "vector-lance": 0
+    "arc-pulse": 0, "vector-lance": 0, "aether-break": 0
   });
 });
 
