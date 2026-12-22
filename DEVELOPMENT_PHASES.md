@@ -77,3 +77,12 @@ Laporan signifikan mencantumkan: fase/milestone, perubahan konkret, test pass/fa
 - Main kini menggunakan npm lockfile + `npm ci`, GitHub Actions pinned full SHA dan permission minimum, serta Phaser CDN dengan SRI/CORS.
 - PR-head CI run #474 sukses penuh. Push validation main run #475 masih berjalan (browser E2E belum selesai pada saat catatan ini dibuat); Cloudflare Workers Build untuk merge commit juga masih berjalan.
 - Fase 4 tetap **59%** sampai verifikasi post-merge selesai. Owner decisions D-01–D-16, semantic publication review, deployment verification, serta integrasi aman PR #1/#5 tetap menjadi gate terpisah.
+
+
+
+## Koreksi status fase — 2026-12-22
+
+- PR #9 dependency integrity merged ke main pada `920a4518a294dc03221f82a8e38caa623cd8f70c`.
+- PR-head CI #474 dan main push CI #475 / ID `51027307743` selesai **success**, termasuk browser E2E. Cloudflare Workers Builds check `157542352096` juga **success** untuk merge commit.
+- Sub-gate dependency integrity ditutup. Fase 4 kini **60%**.
+- Verifikasi endpoint/runtime independen, owner decisions D-01–D-16, semantic PII/publication review, integrasi PR #1/#5, dan provenance aset produksi tetap terbuka. Fase 5 tetap tertahan sampai seluruh exit criteria Fase 4 terpenuhi.
