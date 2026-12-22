@@ -145,16 +145,10 @@
 
   function install() {
     const logic = root.AetherboundBattleLogic;
-    if (!logic || logic.__sektor9Wrapped) return false;
-    const originalStep = logic.stepBattle;
-    root.AetherboundBattleLogic = Object.freeze({
-      ...logic,
-      stepBattle(previous, input = {}, deltaMs = 16) {
-        return step(previous, input, deltaMs, originalStep);
-      },
-      __sektor9Wrapped: true
-    });
+    if (!logic || typeof logic.stepBattle !== "function") return false;
 
+    // Keep the shared combat logic immutable. Sektor 9 gets a scene-local
+    // adapter only after its own battle state is created.
     const Scene = root.AetherboundBattleScene;
     if (!Scene?.prototype || Scene.prototype.__sektor9Wrapped) return false;
     const proto = Scene.prototype;
@@ -204,7 +198,13 @@
       originalCreate.call(this);
       if (!root.AetherboundSektor9Mode?.active) return;
       this.state = createState(this.state);
-      this.logic = root.AetherboundBattleLogic;
+      const sharedLogic = root.AetherboundBattleLogic;
+      this.logic = Object.freeze({
+        ...sharedLogic,
+        stepBattle(previous, input = {}, deltaMs = 16) {
+          return step(previous, input, deltaMs, sharedLogic.stepBattle.bind(sharedLogic));
+        }
+      });
       if (this.targetSelect) {
         this.targetSelect.replaceChildren(new Option(WAVES[0].name, WAVES[0].id));
         this.targetSelect.value = WAVES[0].id;
