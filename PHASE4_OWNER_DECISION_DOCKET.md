@@ -59,3 +59,12 @@ Approve suggested defaults only where explicitly acceptable; otherwise identify 
 - PR-head scan: 744 text blobs, 0 skipped binary/oversized blobs, 0 heuristic findings. This does not close semantic PII review or resolve D-15.
 - PR #16 carries this docket into main along with source traceability and a sanitized public handover. Its current-head CI and Preview passed.
 - D-01–D-16 remain owner-dependent; D-17 Public remains resolved.
+
+
+## Status correction — 2026-12-22, after PR #18
+
+- PR #18 merged at `30acff3`; ability tuning is now sourced from the registry rather than duplicate combat constants.
+- PR #17 security scanner is merged and post-merge CI passed 94 smoke + 28 Chromium E2E; the scanner inspected 750 text blobs with 0 heuristic findings.
+- PR #16 source maps, docket, dependency notices, README links, and sanitized handover passed current-head CI and Preview; merge is pending.
+- PR #1 should be closed as superseded after PR #16 is merged; no divergent history is imported.
+- D-01–D-16 remain owner-dependent. D-17 Public remains resolved.
