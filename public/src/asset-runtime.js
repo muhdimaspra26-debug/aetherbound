@@ -19,7 +19,7 @@
       }
       await registry.load();
       const media = adaptersApi && typeof adaptersApi.createAssetAdapters === "function"
-        ? adaptersApi.createAssetAdapters({ registry, ...(options.adapterOptions || {}) }) : null;
+        ? adaptersApi.createAssetAdapters({ ...(options.adapterOptions || {}), registry }) : null;
       return Object.freeze({ ready: true, registry, media, error: null });
     } catch (error) {
       // Asset availability is optional: preserve the registry for diagnostics,
