@@ -145,3 +145,12 @@ Dokumen fase dan review gate: [DEVELOPMENT_PHASES.md](DEVELOPMENT_PHASES.md).
 - PR #17 (`security/phase4-history-audit-mainline`) is the current security integration PR; current-head CI and Cloudflare checks are pending.
 - PR #16 is the source traceability/owner docket and public handover cleanup PR. Its latest run #499 has smoke tests passed; Chromium install/E2E are still pending.
 - Phase 4 remains **60%** until PR #17 and PR #16 are merged and the remaining owner-dependent, semantic publication, production runtime, and asset provenance gates are separately assessed. Phase 5 remains blocked.
+
+
+## Latest priorities — after PR #17 — 2026-12-22
+
+1. Verify main post-merge run #503 and Cloudflare build for commit `f75dbdb`; only then close the reachable-history CI integration sub-gate.
+2. Merge PR #16 after current-head CI and Preview are confirmed; it restores source traceability, owner decision docket, dependency notices, and sanitized public handover docs.
+3. Finish PR #18's current-head smoke/Chromium E2E and Preview; merge only if all checks pass.
+4. Close legacy PR #1 as superseded after the remaining selective deltas are merged; do not merge its divergent history or rewrite refs.
+5. Continue owner-dependent D-01–D-16 review, semantic PII/publication review, independent production runtime verification, and asset provenance. Keep Phase 5 blocked.
