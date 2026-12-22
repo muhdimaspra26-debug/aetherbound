@@ -4,7 +4,7 @@
 
 Status ini menggantikan prioritas dan estimasi lama yang tercatat di bagian riwayat bawah.
 
-1. Selesaikan integrasi PR #21 (refresh status Phase 4); current-head run #528 telah lulus dan PR #22 sudah merged sebagai proposal editorial non-canon.
+1. Selesaikan integrasi PR #21 (refresh status Phase 4); current-head revalidation berjalan setelah PR #23 merged; PR #22 dan #23 adalah proposal non-canon.
 2. Lanjutkan semantic publication review secara bertahap untuk current HEAD dan reachable history; jangan menganggap heuristic scan sebagai semantik clearance.
 3. Jika D-05 disetujui kelak, lakukan editorial pass terpisah pada naskah sumber; proposal Bab 09 sudah tersedia di main dan belum disetujui sebagai canon.
 4. Siapkan ringkasan keputusan D-13 berdasarkan proposal registri S2–S3 yang sudah merged; klasifikasi tetap menunggu persetujuan pemilik.
