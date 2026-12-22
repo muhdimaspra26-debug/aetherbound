@@ -44,30 +44,18 @@
       "lanes": [
         {
           "id": 0,
-          "bandY": [
-            216,
-            256
-          ],
           "footY": 248,
           "allyX": 148,
           "enemyX": 496
         },
         {
           "id": 1,
-          "bandY": [
-            258,
-            298
-          ],
           "footY": 290,
           "allyX": 148,
           "enemyX": 496
         },
         {
           "id": 2,
-          "bandY": [
-            300,
-            340
-          ],
           "footY": 332,
           "allyX": 148,
           "enemyX": 496
