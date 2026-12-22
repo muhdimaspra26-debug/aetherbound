@@ -25,11 +25,7 @@
     defenderAggroRange: 115,
     defenderAggroBonus: 40,
     maxEnergy: 100,
-    energyRegenPerSecond: 8,
-    skillCost: 35,
-    skillDamage: 38,
-    skillRange: 170,
-    skillCooldownMs: 3200
+    energyRegenPerSecond: 8
   });
 
   function makeCombatant(id, side, x, hp, speed) {
