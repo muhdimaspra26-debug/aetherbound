@@ -235,7 +235,7 @@ test("CI audits reachable Git history and preserves a machine-readable report", 
   assert.match(workflow, /aetherbound-history-security-audit/);
   assert.match(scanner, /git\(\["rev-list", "--objects", "--all"\]\)/);
   assert.match(scanner, /"limitations":/);
-  assert.match(scanner, /This is heuristic secret-pattern scanning, not semantic PII review/);
+  assert.match(scanner, /This is heuristic .* pattern scanning, not semantic PII review/);
   assert.doesNotMatch(scanner, /print\([^\n]*(?:token|secret|password)\s*=/i);
 });
 

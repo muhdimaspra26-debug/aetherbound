@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scan every reachable Git blob for common credential patterns without printing values."""
+"""Scan every reachable Git blob for credentials and common-format PII patterns without printing values."""
 from __future__ import annotations
 
 import argparse
@@ -22,6 +22,8 @@ PATTERNS = {
         rb"(?i)(?:api[_-]?key|access[_-]?token|client[_-]?secret|password|secret)\s*[:=]\s*['\"]?([A-Za-z0-9/+_=-]{16,})"
     ),
     "credential-url": re.compile(rb"https?://[^/\s:@]+:[^/\s@]+@"),
+    "email-address": re.compile(rb"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.IGNORECASE),
+    "indonesian-mobile-number": re.compile(rb"(?<![A-Za-z0-9])(?:\+?62[\s.-]?|0)8[1-9](?:[\s().-]?\d){7,11}(?!\d)"),
 }
 
 
@@ -108,7 +110,7 @@ def main() -> int:
         "finding_count": len(findings),
         "findings": findings,
         "limitations": [
-            "This is heuristic secret-pattern scanning, not semantic PII review.",
+            "This is heuristic secret and common-format PII pattern scanning, not semantic PII review.",
             "Binary blobs and blobs larger than 10 MiB are skipped.",
             "Unrecognized token formats and secrets split across files are not detected.",
             "Only refs fetched into the current checkout are included.",
