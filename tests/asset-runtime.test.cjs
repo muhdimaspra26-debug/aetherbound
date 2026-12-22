@@ -46,3 +46,26 @@ test("runtime remains usable without optional adapter API", async () => {
   assert.equal(result.registry, registry);
   assert.equal(result.media, null);
 });
+
+test("registry factory failures are contained as an unavailable optional runtime", async () => {
+  const failure = new Error("registry construction failed");
+  const result = await initialize({
+    registryApi: { createAssetRegistry: () => { throw failure; } },
+    adaptersApi: { createAssetAdapters: () => { throw new Error("must not construct"); } }
+  });
+  assert.equal(result.ready, false);
+  assert.equal(result.registry, null);
+  assert.equal(result.media, null);
+  assert.equal(result.error, failure);
+});
+
+test("invalid registry factory results fail safely without escaping initialization", async () => {
+  const result = await initialize({
+    registryApi: { createAssetRegistry: () => ({}) },
+    adaptersApi: null
+  });
+  assert.equal(result.ready, false);
+  assert.equal(result.registry.load, undefined);
+  assert.equal(result.media, null);
+  assert.match(result.error.message, /invalid registry/);
+});
