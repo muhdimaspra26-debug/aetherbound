@@ -159,3 +159,12 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - Inventaris langsung memeriksa tujuh manifest aset; semuanya scaffold dengan daftar aset kosong. Tidak ada aset produksi yang dapat dinyatakan memiliki provenance final.
 - Phaser 3.80.1 MIT license dan sumber rilis resmi telah diidentifikasi, tetapi runtime CDN belum memiliki SRI/crossorigin; package lockfile juga belum ada. Dependency integrity belum ditutup.
 - Fase 4 naik dari 58% menjadi **59%** hanya untuk sub-gate rekonsiliasi CI dan inventaris aset. Owner decisions, semantic publication review, deployment, serta dependency hardening tetap menjadi blocker.
+
+
+## Addendum status — 2026-12-22, setelah PR #9
+
+- PR #9 merged ke main pada `920a4518a294dc03221f82a8e38caa623cd8f70c`; branch dependency integrity sudah selesai.
+- Main kini memiliki `package-lock.json` (lockfileVersion 3), CI `npm ci`, GitHub Actions pinned full SHA, workflow permission minimum `contents: read`, job timeout/concurrency, serta Phaser 3.80.1 SHA-384 SRI dan CORS.
+- PR-head run #474 / ID `51026454712` sukses penuh, termasuk Chromium browser E2E. Push run main #475 / ID `51027307743` masih berjalan pada saat pembaruan ini; E2E masih berlangsung setelah smoke dan asset validation sukses.
+- Cloudflare Workers Builds untuk merge commit sedang berjalan (build ID `5174028a-c717-4b03-b203-c00de7b06de3`). Status deployment belum dapat dinyatakan sukses.
+- Fase 4 tetap 59% sementara menunggu hasil CI pasca-merge. PR #1/#5, owner decisions D-01–D-16, semantic publication review, dan verifikasi deployment masih terbuka.
