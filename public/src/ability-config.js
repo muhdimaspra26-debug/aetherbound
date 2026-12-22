@@ -16,6 +16,15 @@
         Object.freeze({ frequency: 920, duration: 0.11, wave: "triangle" }),
         Object.freeze({ frequency: 520, duration: 0.09, wave: "sine" })
       ])
+    }),
+    "aether-break": Object.freeze({
+      id: "aether-break", name: "AETHER BREAK", cost: 45, damage: 54,
+      range: 110, cooldownMs: 5200, effectDurationMs: 360,
+      audio: Object.freeze([
+        Object.freeze({ frequency: 240, duration: 0.18, wave: "sawtooth" }),
+        Object.freeze({ frequency: 110, duration: 0.24, wave: "square" }),
+        Object.freeze({ frequency: 680, duration: 0.12, wave: "triangle" })
+      ])
     })
   });
   function getAbility(id) { return ABILITIES[id] || null; }
