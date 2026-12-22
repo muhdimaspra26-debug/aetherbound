@@ -248,3 +248,12 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - GitHub Actions run #392: 63/63 smoke tests and 27/27 Chromium E2E passed; 591 reachable text blobs scanned, 0 heuristic findings.
 - Added regression guards for absence of experimental runtime references and frozen/immutable shared battle logic. Run #393 is pending validation.
 - Phase 4 remains 58%; owner decisions and semantic publication review remain open. Phase 5 is still gated.
+
+
+## Validasi branch-head terbaru — 2026-12-22
+
+- GitHub Actions run #393 (commit `83ec9b6`) dan run #395 (branch-head dokumentasi `1ca912e`) keduanya **success**.
+- Masing-masing: **65/65 smoke tests** dan **27/27 Chromium E2E** lulus (92/92). Run #395 memeriksa **596 reachable text blobs**, 0 binary/oversized skipped, 0 heuristic credential-pattern findings.
+- Dependency terpasang dengan `npm ci` dari lockfile committed. Browser E2E bukan uji Android fisik; audio cue dispatch bukan bukti speaker output; GitHub Actions bukan bukti production deployment.
+- Fase 4 tetap **58%**. Semantic PII/publication review, pemilik D-01–D-16, Cloudflare production verification, dan beberapa gate dokumentasi/aset tetap terbuka. D-17 hanya mengunci pilihan repository Public.
+- PR #1 tetap Draft, open, unmerged; `main` tidak berubah. Sektor 9 tetap dikeluarkan dari runtime.
