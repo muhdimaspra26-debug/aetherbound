@@ -1,0 +1,46 @@
+(function (root) {
+  "use strict";
+
+  const ACTION_CUES = Object.freeze({
+    "player-attack": [
+      { frequency: 185, duration: 0.11, wave: "sawtooth" },
+      { frequency: 420, duration: 0.07, wave: "triangle" }
+    ],
+    "player-dodge": [{ frequency: 680, duration: 0.12, wave: "sine" }],
+    "player-guard": [{ frequency: 260, duration: 0.08, wave: "triangle" }],
+    "enemy-hit": [{ frequency: 105, duration: 0.16, wave: "square" }],
+    "player-hit": [{ frequency: 82, duration: 0.19, wave: "sawtooth" }],
+    "enemy-telegraph": [{ frequency: 540, duration: 0.09, wave: "triangle" }]
+  });
+
+  function deriveCombatFeedback(events = []) {
+    const audioCues = [];
+    const visualEffects = [];
+    for (const event of events) {
+      if (!event || typeof event !== "object") continue;
+      if (event.type === "ability-cast") {
+        for (const cue of event.cues || []) audioCues.push({ ...cue, bus: "sfx" });
+        if (event.abilityId === "arc-pulse") {
+          visualEffects.push({
+            type: "ability-pulse",
+            abilityId: event.abilityId,
+            targetId: event.targetId || null
+          });
+        }
+      } else if (event.type === "battle-end") {
+        audioCues.push(event.result === "victory"
+          ? { frequency: 880, duration: 0.24, wave: "sine", bus: "sfx" }
+          : { frequency: 120, duration: 0.28, wave: "sawtooth", bus: "sfx" });
+      } else {
+        for (const cue of ACTION_CUES[event.type] || []) {
+          audioCues.push({ ...cue, bus: "sfx" });
+        }
+      }
+    }
+    return { audioCues, visualEffects };
+  }
+
+  const api = Object.freeze({ deriveCombatFeedback });
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.AetherboundCombatFeedback = api;
+})(typeof window !== "undefined" ? window : globalThis);
