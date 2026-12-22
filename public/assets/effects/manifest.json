@@ -1,10 +1,56 @@
 {
   "schema_version": 1,
   "package_id": "aetherbound.effects",
-  "package_version": "0.1.0",
+  "package_version": "0.2.0",
   "category": "effects",
   "description": "Combat and environmental visual effects, particles and flipbooks.",
   "runtime_root": "public/assets/effects",
-  "status": "scaffold",
-  "assets": []
+  "status": "active",
+  "assets": [
+    {
+      "asset_id": "effect.kaelen.vfx-sheet",
+      "path": "sheets/kaelen-vfx-sheet.png",
+      "kind": "spritesheet",
+      "status": "proposed",
+      "provenance": {
+        "creator": "unknown",
+        "acquired_at": "",
+        "source_url": "",
+        "proof_reference": "Library archive Aetherbound_Phaser3_Assets_v1.zip; SHA-256 b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306; source entry vfx/kaelen_vfx_sheet.png",
+        "source_sha256": "bd685a9aec9833b19a2fdaee888e2e6406f6c11105a0312a90c370d3bfa80552",
+        "source_archive": "Aetherbound_Phaser3_Assets_v1.zip",
+        "source_archive_sha256": "b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306",
+        "source_path": "vfx/kaelen_vfx_sheet.png"
+      },
+      "license": {
+        "name": "unknown",
+        "url": "",
+        "attribution": ""
+      },
+      "dimensions": {
+        "width": 672,
+        "height": 96
+      },
+      "approval": {
+        "status": "proposed",
+        "reviewer": "",
+        "approved_at": ""
+      },
+      "scale": "pixelArt; source virtual resolution 640x360; runtime scale policy pending",
+      "frame": {
+        "width": 112,
+        "height": 96,
+        "count": 6
+      },
+      "frame_names": {
+        "dormant_core": 0,
+        "arc_charge": 1,
+        "arc_projectile": 2,
+        "strike_trail": 3,
+        "dcr_flare": 4,
+        "shield_barrier": 5
+      },
+      "notes": "Six individual VFX PNGs in the archive are pixel-identical to these six sheet frames; do not register duplicate runtime assets."
+    }
+  ]
 }

@@ -1,10 +1,58 @@
 {
   "schema_version": 1,
   "package_id": "aetherbound.ui",
-  "package_version": "0.1.0",
+  "package_version": "0.2.0",
   "category": "ui",
   "description": "Interface panels, icons, prompts, typography and status graphics.",
   "runtime_root": "public/assets/ui",
-  "status": "scaffold",
-  "assets": []
+  "status": "active",
+  "assets": [
+    {
+      "asset_id": "ui.telegraph-alert",
+      "path": "icons/telegraph-alert.png",
+      "kind": "spritesheet",
+      "status": "proposed",
+      "provenance": {
+        "creator": "unknown",
+        "acquired_at": "",
+        "source_url": "",
+        "proof_reference": "Library archive Aetherbound_Phaser3_Assets_v1.zip; SHA-256 b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306; source entry ui/telegraph_alert.png",
+        "source_sha256": "d74a8e01751f78314448a71e612517be0688d931c82ca62c9dd392479330ff59",
+        "source_archive": "Aetherbound_Phaser3_Assets_v1.zip",
+        "source_archive_sha256": "b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306",
+        "source_path": "ui/telegraph_alert.png"
+      },
+      "license": {
+        "name": "unknown",
+        "url": "",
+        "attribution": ""
+      },
+      "dimensions": {
+        "width": 64,
+        "height": 32
+      },
+      "approval": {
+        "status": "proposed",
+        "reviewer": "",
+        "approved_at": ""
+      },
+      "scale": "pixelArt; source virtual resolution 640x360; runtime scale policy pending",
+      "frame": {
+        "width": 32,
+        "height": 32,
+        "count": 2
+      },
+      "animations": {
+        "blink": {
+          "frames": [
+            0,
+            1
+          ],
+          "frameRate": 6,
+          "repeat": -1
+        }
+      },
+      "notes": "Two-frame telegraph icon; gameplay timing and alert semantics remain owned by combat logic."
+    }
+  ]
 }
