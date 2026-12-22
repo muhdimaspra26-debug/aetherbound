@@ -127,3 +127,14 @@ Fase 5 tetap tertahan sampai review Fase 4 memenuhi exit criteria. Tidak ada can
 - PR #17 (`security/phase4-history-audit-mainline`) is the current security integration PR; current-head CI and Cloudflare checks are pending.
 - PR #16 is the source traceability/owner docket and public handover cleanup PR. Its latest run #499 has smoke tests passed; Chromium install/E2E are still pending.
 - Phase 4 remains **60%** until PR #17 and PR #16 are merged and the remaining owner-dependent, semantic publication, production runtime, and asset provenance gates are separately assessed. Phase 5 remains blocked.
+
+
+## Security gate integration — PR #17 merged, 2026-12-22
+
+- PR #17 merged to main via squash at `f75dbdb93651101b6532027c0105486b9cf63704`. Reachable-history heuristic scanning is now active in the main CI workflow with `fetch-depth: 0`, fail-on-findings, and JSON artifact upload.
+- PR-head run #500 passed **94/94 smoke tests** and **28/28 Chromium E2E**. Audit artifact: **744 text blobs**, 0 binary/oversized skipped, **0 heuristic findings** across 9 pattern families.
+- Cloudflare Workers Preview for the PR #17 head deployed at https://4e224dd1-aetherbound.danpra1991.workers.dev .
+- Main push run #503 and Cloudflare build for merge commit `f75dbdb` were still in progress at this checkpoint. The security gate is integrated but post-merge verification remains pending.
+- PR #15 was closed as stale and superseded by PR #17; its own run #493 also passed. No branch history was rewritten.
+- PR #16 source traceability and handover cleanup PR has current-head run #502 passed; Cloudflare Preview deployed at https://b4f185c6-aetherbound.danpra1991.workers.dev .
+- PR #18 removes duplicate Arc Pulse tuning from `COMBAT_RULES`; its current-head CI is still running.
