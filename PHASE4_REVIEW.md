@@ -306,3 +306,14 @@ No lore, character identity, timeline, world canon, game balance, monetization, 
 - PR #1 tetap Draft, open, belum merged; branch `feature/combat-effects` berjarak 51 commit di depan dan 0 di belakang `main`. `main` tidak berubah.
 - Fase 4 tetap **58%**. Owner decisions D-01–D-17 belum disetujui; tidak ada canon, legacy file, atau Git history yang diubah tanpa persetujuan. Fase 5 tetap ditahan.
 - Batas validasi: Chromium CI bukan uji Android fisik; dispatch/state audio bukan bukti keluaran speaker; Preview bukan production deployment.
+
+
+## Validasi branch-head terbaru — 2026-12-22, run #393 dan #395
+
+- Run #393 / ID `50994016099` pada commit `83ec9b60797779366e9f5f8fadc8793a3670c11d`: **success**. Smoke **65/65**, Chromium Playwright E2E **27/27**, total **92/92**. History heuristic scan: **592 reachable text blobs**, 0 binary/oversized skipped, 0 temuan.
+- Run #395 / ID `50994143220` pada branch-head dokumentasi `1ca912e914d828474c4ecd610a8d4a90a082fe22`: **success**. Smoke **65/65**, Chromium Playwright E2E **27/27**, total **92/92**. History heuristic scan: **596 reachable text blobs**, 0 binary/oversized skipped, 0 temuan.
+- Kedua run menginstal dependency melalui `npm ci` dari lockfile committed. E2E mencakup eksplorasi, touch/mobile emulation, dialog/quest, battle controls, party, multi-enemy AI, aggro, target switching, Arc Pulse, combat poses, dan audio cue dispatch.
+- History scan hanya memeriksa blob teks reachable dari refs yang ada pada checkout dan sembilan keluarga pola credential. Hasil nol bukan semantic PII review dan tidak membuktikan semua materi publik aman.
+- Run #395 memvalidasi branch-head dokumentasi terbaru; tidak ada bukti uji Android fisik, speaker output, atau production deployment dari hasil CI ini.
+- Fase 4 tetap **58%**. D-01–D-16 tetap membutuhkan keputusan pemilik; D-17 hanya menyetujui visibility Public, bukan persetujuan semua materi publik. Semantic publication review, keputusan riwayat/legacy, dan deployment verification tetap terbuka. Fase 5 tetap ditahan.
+- PR #1 tetap Draft/open/unmerged; branch `feature/combat-effects` menuju `main`. Tidak ada perubahan pada `main`.
