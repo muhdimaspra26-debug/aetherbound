@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "package_id": "aetherbound.audio.ambience",
+  "package_version": "0.1.0",
+  "category": "audio.ambience",
+  "description": "Environmental room tones, machinery beds and ambient loops.",
+  "runtime_root": "public/assets/audio/ambience",
+  "status": "scaffold",
+  "assets": []
+}
