@@ -4,10 +4,12 @@
 
 Bagian ini adalah status terbaru yang berlaku. Entri milestone bertanggal lebih lama di bawahnya dipertahankan sebagai riwayat, bukan status terkini.
 
-- **Main:** `3602201ccc16ed83089491bdefaf1f608cc944a6` (PR #16 source traceability + public handover cleanup telah merged).
-- **Post-merge main CI:** run #512 / ID `51125051670` selesai **success**; 95/95 Node smoke tests dan 28/28 Chromium E2E lulus. Reachable-history audit memeriksa 766 text blobs, 0 binary/oversized skipped, 0 heuristic findings.
+- **Main:** `e5a2dd6c8bd4c0f1457bb6adced22a10acce75fd` (PR #20 Decision Consolidation adalah HEAD main saat checkpoint ini disusun).
+- **Post-merge main CI:** run #519 / ID `51131539668` selesai **success**; 95/95 Node smoke tests dan 28/28 Chromium E2E lulus. Reachable-history audit dan modular asset validation juga sukses. Run #512 adalah checkpoint historis sebelum PR #20.
 - **Integrasi yang sudah merged:** PR #13, #14, #16, #17, dan #18. PR #1 dan #5 ditutup sebagai superseded; PR #15 ditutup stale setelah scanner dipindahkan selektif ke PR #17; PR #19 ditutup karena guard test yang diusulkan redundan.
 - **PR #20:** Decision Consolidation telah di-merge melalui squash pada `e5a2dd6c8bd4c0f1457bb6adced22a10acce75fd`; run #515 / ID `51130884762` sukses penuh (95 Node smoke, 28 Chromium E2E).
+- **PR #21:** refresh dokumentasi Phase 4, head CI run #520 / ID `51131697895` sukses (95 Node smoke, 28 Chromium E2E); integrasi masih menunggu pemeriksaan akhir.
+- **PR #22:** proposal editorial Bab 09 The Weaver, head CI run #518 / ID `51131367848` sukses (95 Node smoke, 28 Chromium E2E); proposal tidak mengubah naskah sumber atau canon.
 - **Phase 4: 60%.** Tidak ada kenaikan otomatis dari PR dokumentasi. Phase 5 tetap diblokir sampai exit criteria Phase 4 ditutup.
 - **Keputusan:** D-01–D-14 masih memerlukan pilihan pemilik karena menyentuh canon/arah produk; D-15 (rewrite sejarah Git) dan D-16 (disposisi file legacy root) memerlukan persetujuan eksplisit karena destruktif; D-17 selesai — repository tetap Public.
 - **Aset produksi:** tujuh manifest runtime masih kosong; belum ada aset final terdaftar. Placeholder/procedural visuals dan Web Audio synthesis bukan aset produksi.
