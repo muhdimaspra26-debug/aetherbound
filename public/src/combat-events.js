@@ -25,6 +25,15 @@
         events.push({ type: "enemy-hit", targetId: enemy.id, damage: oldEnemy.hp - enemy.hp });
       }
     }
+
+    const oldAllies = previous.allies || [];
+    const newAllies = current.allies || [];
+    for (const ally of newAllies) {
+      const oldAlly = oldAllies.find(item => item.id === ally.id);
+      if (oldAlly && ally.hp < oldAlly.hp) {
+        events.push({ type: "ally-hit", targetId: ally.id, damage: oldAlly.hp - ally.hp });
+      }
+    }
     if (current.player.hp < previous.player.hp) {
       events.push({ type: "player-hit", damage: previous.player.hp - current.player.hp });
     }
