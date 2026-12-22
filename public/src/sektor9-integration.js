@@ -314,6 +314,8 @@
         this.enemyVisuals[0].visual.root.setAlpha(1);
       }
       this.syncHud();
+      this.enemyHp.max = this.state.enemy.maxHp;
+      this.enemyHp.value = this.state.enemy.hp;
       const wave = WAVES[this.sektor9WaveIndex];
       const heading = document.getElementById("battle-enemy-heading");
       if (heading) heading.textContent = wave.name;
