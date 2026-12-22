@@ -84,9 +84,12 @@
 
     if (startedDodge && command.dodge && player.dodgeMs > 0) energy = Math.max(0, energy - RULES.dodgeCost);
 
+    const playerHit = Boolean(command.attack &&
+      (previous.player.attackCooldown || 0) <= dt &&
+      root.AetherboundBattleLogic?.inFrontAndRange?.(previous.player, oldEnemy, 78));
     const hitEnemy = enemy.hp < oldEnemy.hp;
     const comboTimer = Math.max(0, (previous.player.comboTimer || 0) - dt);
-    if (hitEnemy && command.attack && player.attackMs > 0) {
+    if (playerHit && hitEnemy && command.attack && player.attackMs > 0) {
       const comboIndex = (previous.player.comboTimer || 0) > 0
         ? ((previous.player.comboIndex || 0) + 1) % 3 : 0;
       const comboDamage = [14, 17, 25][comboIndex];
