@@ -975,3 +975,104 @@ test("battle scene renders aggro markers for threatened party members", () => {
   assert.match(battleSceneSource, /enemy\.targetId === entry\.id/);
   assert.match(battleSceneSource, /TARGET/);
 });
+
+
+const assetRegistry = require("../public/src/asset-registry.js");
+
+test("asset registry loads package manifests and exposes only integrated assets", async () => {
+  const manifest = {
+    schema_version: 1,
+    package_id: "aetherbound.characters",
+    package_version: "1.2.0",
+    runtime_root: "public/assets/characters",
+    assets: [
+      { asset_id: "actor.test.ready", path: "test/actor.png", kind: "sprite", status: "integrated" },
+      { asset_id: "actor.test.pending", path: "test/pending.png", kind: "sprite", status: "approved" }
+    ]
+  };
+  const registry = assetRegistry.createAssetRegistry({
+    baseUrl: "/",
+    manifests: ["assets/characters/manifest.json"],
+    fetch: async url => ({
+      ok: true,
+      json: async () => {
+        assert.equal(url, "/assets/characters/manifest.json");
+        return manifest;
+      }
+    })
+  });
+  assert.equal(registry.isLoaded(), false);
+  await registry.load();
+  assert.equal(registry.isLoaded(), true);
+  assert.equal(registry.get("actor.test.ready").package_id, "aetherbound.characters");
+  assert.equal(registry.resolve("actor.test.ready"), "/assets/characters/test/actor.png");
+  assert.equal(registry.get("actor.test.pending"), null);
+  assert.equal(registry.resolve("actor.missing"), null);
+  assert.equal(registry.list().length, 2);
+  assert.equal(registry.list({ status: "integrated" }).length, 1);
+  await registry.load();
+  assert.equal(registry.list().length, 2);
+});
+
+test("asset registry rejects unsafe paths, invalid manifests and duplicate IDs", () => {
+  const registry = assetRegistry.createAssetRegistry({ fetch: async () => ({ ok: true, json: async () => ({}) }) });
+  const base = {
+    schema_version: 1,
+    package_id: "aetherbound.characters",
+    package_version: "1.0.0",
+    runtime_root: "public/assets/characters",
+    assets: []
+  };
+  assert.throws(() => assetRegistry.validateManifest({
+    ...base,
+    assets: [{ asset_id: "actor.bad", path: "../outside.png", kind: "sprite", status: "integrated" }]
+  }), /unsafe segment/);
+  registry.registerManifest({
+    ...base,
+    assets: [{ asset_id: "actor.unique", path: "one.png", kind: "sprite", status: "proposed" }]
+  });
+  assert.throws(() => registry.registerManifest({
+    ...base,
+    package_id: "aetherbound.enemies",
+    assets: [{ asset_id: "actor.unique", path: "two.png", kind: "sprite", status: "proposed" }]
+  }), /Duplicate asset_id/);
+});
+
+test("asset registry rejects URL-normalized and encoded traversal paths", () => {
+  const base = {
+    schema_version: 1, package_id: "aetherbound.paths", package_version: "1.0.0",
+    runtime_root: "public/assets/characters", assets: []
+  };
+  for (const unsafe of ["%2e%2e/secret.png", "%2E%2E/secret.png", "nested%2f..%2fsecret.png", "bad%", "image.png?x=1", "image.png#fragment"]) {
+    assert.throws(() => assetRegistry.validateManifest({
+      ...base, assets: [{ asset_id: "asset.test", path: unsafe, kind: "image", status: "proposed" }]
+    }), /unsafe|URL delimiters/);
+  }
+});
+
+test("asset registry rejects duplicate package IDs across fetched manifests atomically", async () => {
+  const manifest = {
+    schema_version: 1, package_id: "aetherbound.duplicate", package_version: "1.0.0",
+    runtime_root: "public/assets/characters", assets: []
+  };
+  const registry = assetRegistry.createAssetRegistry({
+    manifests: ["assets/one/manifest.json", "assets/two/manifest.json"],
+    fetch: async () => ({ ok: true, json: async () => manifest })
+  });
+  await assert.rejects(registry.load(), /Duplicate package_id/);
+  assert.equal(registry.isLoaded(), false);
+  assert.equal(registry.list().length, 0);
+});
+
+test("asset registry enforces package ID uniqueness for direct registration", () => {
+  const registry = assetRegistry.createAssetRegistry({ manifests: [] });
+  const base = {
+    schema_version: 1, package_id: "aetherbound.unique", package_version: "1.0.0",
+    runtime_root: "public/assets/characters", assets: []
+  };
+  assert.equal(registry.registerManifest(base), 0);
+  assert.throws(() => registry.registerManifest({
+    ...base, assets: [{ asset_id: "actor.second", path: "second.png", kind: "sprite", status: "proposed" }]
+  }), /Duplicate package_id/);
+  assert.equal(registry.list().length, 0);
+});

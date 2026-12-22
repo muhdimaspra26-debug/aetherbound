@@ -4,8 +4,9 @@
   "private": true,
   "description": "Aetherbound browser prototype checks",
   "scripts": {
-    "test:smoke": "node --test tests/prototype-smoke.test.cjs",
-    "test:e2e": "playwright test --config=playwright.config.cjs"
+    "test:smoke": "node --test tests/*.test.cjs",
+    "test:e2e": "playwright test --config=playwright.config.cjs",
+    "validate:assets": "node scripts/validate-asset-packages.cjs"
   },
   "devDependencies": {
     "@playwright/test": "1.56.1"

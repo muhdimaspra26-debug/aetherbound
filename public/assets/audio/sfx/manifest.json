@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "package_id": "aetherbound.audio.sfx",
+  "package_version": "0.1.0",
+  "category": "audio.sfx",
+  "description": "UI, interaction, movement and combat sound effects.",
+  "runtime_root": "public/assets/audio/sfx",
+  "status": "scaffold",
+  "assets": []
+}
