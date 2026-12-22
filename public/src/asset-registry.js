@@ -23,7 +23,7 @@
         value.startsWith("/") || /^[a-z][a-z0-9+.-]*:/i.test(value)) {
       throw new Error("Asset path must be a relative URL path.");
     }
-    if (/[?#\\u0000-\\u001f\\u007f]/.test(value)) {
+    if (/[?#\u0000-\u001f\u007f]/.test(value)) {
       throw new Error("Asset path contains URL delimiters or control characters.");
     }
     const parts = value.split("/");
@@ -31,7 +31,7 @@
       if (!part) return true;
       let decoded;
       try { decoded = decodeURIComponent(part); } catch (_) { return true; }
-      return decoded === "." || decoded === ".." || /[\\/\\u0000-\\u001f\\u007f]/.test(decoded);
+      return decoded === "." || decoded === ".." || /[\/\u0000-\u001f\u007f]/.test(decoded);
     })) {
       throw new Error("Asset path contains an unsafe segment.");
     }
