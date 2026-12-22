@@ -95,3 +95,8 @@ The current-tree heuristic scan at `a74c84f` covered 43/43 tracked file blobs. C
 
 
 Latest branch-head verification: GitHub Actions run #349 / ID `50764612487` passed all 89 automated checks and scanned 514 reachable text blobs with zero heuristic secret-pattern findings. The separate Cloudflare Workers Builds check failed on this same head (build ID `9108ef94-bba8-4746-876a-421acf66cbda`); its private build log is not exposed in GitHub, so no deployment is claimed. See `PHASE4_REVIEW.md`.
+
+
+## Core-only runtime checkpoint — 2026-12-22
+
+The experimental Sektor 9 arena mode has been removed from the runtime, styling, and browser suite. Core exploration and standard combat remain the active product direction. GitHub Actions run #392 passed **63/63 smoke tests** and **27/27 Chromium E2E tests** after the removal; history scan covered **591 text blobs** with zero heuristic findings. A further regression-guard commit is queued for run #393. No production deployment is claimed; physical Android and speaker-output validation remain open.
