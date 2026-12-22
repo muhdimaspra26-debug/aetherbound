@@ -1,0 +1,63 @@
+# PHASE 4 — AUDIT CHECKPOINT (2026-12-22)
+
+## Tujuan dan batas
+Checkpoint ini merekam bukti yang dapat diverifikasi dari snapshot main setelah PR #7. Ini bukan persetujuan canon, bukan semantic PII clearance, dan bukan konfirmasi deployment production.
+
+## 1. Rekonsiliasi integrasi dan CI — sub-gate teknis ditutup
+- PR #6 merged pada 93e3a24ecc9ea6293afcbce778cbf394eefc3023.
+- Post-merge GitHub Actions run #467 / ID 51013351796 selesai success. Job smoke-tests menyelesaikan validasi modular asset packages, Node smoke tests, instalasi Chromium, dan browser E2E.
+- PR #7 (rekonsiliasi dokumentasi) merged melalui squash pada 63d1c52ef5f273b6e652ad40409b9a885736acd1. PR-head run #468 / ID 51015139389 selesai success, termasuk asset validation, smoke tests, dan Chromium E2E.
+- Push run pasca-merge PR #7 / ID 51018095490 telah dimulai; pada saat checkpoint ditulis, smoke dan asset validation sukses, Chromium/E2E masih berjalan. Jangan mengklaim run ini selesai sebelum status final tersedia.
+- Ini menutup rekonsiliasi status CI terhadap snapshot dan dokumentasi saat ini. Tidak membuktikan Android fisik, output speaker, atau deployment Cloudflare.
+
+## 2. Inventaris aset runtime dan provenance
+Pemeriksaan tree main menemukan tujuh manifest runtime:
+- public/assets/characters/manifest.json
+- public/assets/environments/manifest.json
+- public/assets/effects/manifest.json
+- public/assets/ui/manifest.json
+- public/assets/audio/music/manifest.json
+- public/assets/audio/ambience/manifest.json
+- public/assets/audio/sfx/manifest.json
+
+Ketujuh manifest berstatus scaffold dan memiliki assets: []. Artinya tidak ada aset produksi yang terdaftar/diimpor pada paket tersebut. README paket mengharuskan creator/source, acquisition date, license, attribution, proof, hash, approval state, dan hanya entry approved/integrated yang boleh dirilis. Kebijakan ini terdokumentasi dan validator paket dijalankan CI.
+Runtime saat ini masih memakai procedural visuals dan Web Audio synthesis sebagai placeholder. Tidak ada dasar untuk mengklaim spritesheet, font, musik, atau SFX produksi telah tersedia. Gate provenance untuk aset produksi tetap terbuka sampai aset pertama diusulkan; bukti per aset wajib diverifikasi sebelum masuk runtime.
+
+## 3. Dependency pihak ketiga
+- public/index.html memuat Phaser 3.80.1 dari jsDelivr: https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js .
+- Halaman rilis resmi Phaser menyebut rilis 3.80.1 dan URL CDN tersebut; halaman lisensi resmi menyatakan Phaser berlisensi MIT: https://phaser.io/download/release/v3.80.1 dan https://phaser.io/download/license .
+- Temuan yang perlu diperbaiki: script tag runtime pada public/index.html saat ini tidak memiliki atribut integrity maupun crossorigin. Dokumen lama yang menyebut SHA-384 SRI aktif pada runtime snapshot ini tidak akurat.
+- package.json hanya mencantumkan @playwright/test versi tetap sebagai devDependency; belum ada lockfile. CI menggunakan instalasi tanpa lockfile, bukan npm ci.
+- Tindakan lanjutan: ambil hash dari byte artefak rilis yang diverifikasi atau vendorkan dependency dengan provenance; uji current head sebelum menyatakan SRI/supply-chain gate tertutup. Jangan menebak hash.
+
+## 4. Security, privacy, dan publikasi
+- Repository Public sesuai keputusan pemilik D-17. Semua konten dan riwayat reachable harus diperlakukan sebagai publik.
+- Heuristic scanner memeriksa pola kredensial umum pada blob yang reachable dari refs checkout; hasil nol temuan tidak setara semantic PII review, tidak mencakup format tak dikenal, binary/oversized, dangling objects, atau refs yang tidak di-fetch.
+- Semantic review seluruh dokumen dan seluruh sejarah/remote refs belum ditutup. D-15 (rewrite sejarah) dan D-16 (disposisi root legacy index.html, src/, style.css) tetap keputusan pemilik; tidak ada rewrite atau penghapusan.
+- Audit isi publik harus membedakan materi game yang memang dimaksudkan publik, informasi operasional, dan data personal. Jangan menampilkan ulang detail personal yang sudah dihapus dari HEAD.
+
+## 5. Canon dan design decisions
+- D-01–D-14 masih menunggu keputusan pemilik; docket berisi usulan editorial, bukan canon aktif.
+- D-15 dan D-16 masih menunggu keputusan eksplisit sebelum tindakan destruktif.
+- D-17: keputusan repository Public sudah diberikan pemilik. Ini tidak otomatis menyetujui setiap dokumen atau seluruh historical content untuk publikasi.
+- Konflik C-21–C-25 (Core taxonomy, Celestial terms, registry, DCR/Neural Bridge, Omni-Anchor/host strain) tetap terbuka dan tidak diubah.
+
+## 6. Integrasi branch dan deployment
+- PR #1 dan #5 masih divergen terhadap main; keduanya tidak di-force-push dan belum di-merge. Sinkronisasi harus memakai rekonsiliasi tiga-arah dan validasi ulang current head.
+- PR #5 pernah memiliki GitHub Actions success pada head yang tercatat, tetapi Cloudflare build untuk head tersebut Failed / Not deployed. CI sukses tidak mengubah status ini.
+- Deployment production Cloudflare belum diverifikasi independen.
+
+## 7. Persentase dan alasan perubahan
+Fase 4: 59% (sebelumnya 58%). Kenaikan satu poin hanya untuk menutup sub-gate rekonsiliasi teknis: snapshot main setelah PR #6 dan dokumen rekonsiliasi PR #7 memiliki bukti CI lengkap, dan inventaris tujuh manifest runtime telah diperiksa langsung. Kenaikan ini tidak mengurangi bobot gate owner-dependent, semantic publication review, dependency integrity, atau deployment.
+
+## Gate yang masih terbuka
+- [ ] D-01–D-14: keputusan canon/design pemilik.
+- [ ] D-15: keputusan pemilik terkait rewrite sejarah publik.
+- [ ] D-16: keputusan pemilik terkait root legacy prototype.
+- [ ] Semantic PII/publication review seluruh konten dan reachable history/refs.
+- [ ] Audit dependency: SRI atau vendoring Phaser 3.80.1 yang dapat diverifikasi; lockfile reproducible dan npm ci.
+- [ ] Deployment production diverifikasi melalui sumber Cloudflare yang otoritatif.
+- [ ] PR #1 dan #5 diintegrasikan secara aman serta divalidasi ulang.
+- [ ] Provenance/licensing per aset produksi ketika aset pertama diajukan.
+
+Fase 5 tetap tertahan sampai review Fase 4 memenuhi exit criteria. Tidak ada canon, sejarah Git, atau file legacy yang diubah oleh checkpoint ini.
