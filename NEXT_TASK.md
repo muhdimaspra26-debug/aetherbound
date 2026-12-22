@@ -154,3 +154,12 @@ Dokumen fase dan review gate: [DEVELOPMENT_PHASES.md](DEVELOPMENT_PHASES.md).
 3. Finish PR #18's current-head smoke/Chromium E2E and Preview; merge only if all checks pass.
 4. Close legacy PR #1 as superseded after the remaining selective deltas are merged; do not merge its divergent history or rewrite refs.
 5. Continue owner-dependent D-01–D-16 review, semantic PII/publication review, independent production runtime verification, and asset provenance. Keep Phase 5 blocked.
+
+
+## Latest priorities — after PR #18 — 2026-12-22
+
+1. Finish PR #16's final documentation status refresh and merge after its latest current-head CI/Preview checks pass.
+2. Close legacy PR #1 as superseded once PR #16 is integrated. Do not merge its divergent history; its meaningful code/security/source-map changes have been selectively ported.
+3. Verify the current main post-merge CI after PR #18 commit `30acff3`; do not infer production runtime from a Preview/check-run dashboard path.
+4. Continue owner-dependent D-01–D-16 review, semantic PII review of historical public content, independent production endpoint verification, and production asset provenance.
+5. Keep Phase 5 blocked until Phase 4 exit criteria are met. Current Phase 4 estimate remains **60%**.
