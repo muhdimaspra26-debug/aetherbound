@@ -323,6 +323,8 @@
           const strikeCore = this.add.line(0, 0, startX, startY, endX, endY, 0xfff0c2, 1)
             .setOrigin(0).setLineWidth(5).setDepth(depth + 2);
           this.breakEffect = shockRing;
+          this.tweens.add({ targets: [strikeGlow, strikeCore], alpha: 0,
+            duration: ability.effectDurationMs });
           this.tweens.add({ targets: shockRing, scale: 2.7, alpha: 0,
             duration: ability.effectDurationMs, onComplete: () => {
               shockRing.destroy();
