@@ -124,3 +124,13 @@ Dokumen fase dan review gate: [DEVELOPMENT_PHASES.md](DEVELOPMENT_PHASES.md).
 - Main push CI run #475 / ID `51027307743` **success** penuh, termasuk npm ci, asset validation, smoke tests, Chromium, browser E2E, dan diagnostics upload. PR-head run #474 juga success.
 - Cloudflare Workers Builds check `157542352096` / build `5174028a-c717-4b03-b203-c00de7b06de3` **success**. Tetap lakukan verifikasi endpoint/runtime terpisah sebelum mengklaim seluruh production release gate selesai.
 - Dependency integrity sub-gate ditutup; Fase 4 kini **60%**. Prioritas berikutnya adalah port aman adapter PR #5 ke branch baru (PR #11), lalu rekonsiliasi PR #1; lanjutkan audit semantic/publication dan owner-dependent tanpa mengubah canon/sejarah.
+
+
+## Latest execution priorities — 2026-12-22
+
+1. Finish PR #15 current-head Chromium E2E and Cloudflare build; merge only after both succeed and review is clean. This restores ongoing reachable-history heuristic scanning to main.
+2. Merge the Phase 4 source traceability/documentation PR after checking its source references and CI.
+3. Selectively complete the remaining useful deltas from legacy PR #1, then close it as superseded; do not merge its 131-commit divergent history or rewrite refs.
+4. Verify the main Worker runtime independently; a successful Preview/build is not production endpoint verification.
+5. Continue semantic review of public documents/history and request owner decisions only for D-01–D-16, D-15 history rewrite, and D-16 root legacy-file disposition. Do not alter canon or delete legacy files without approval.
+6. Keep Phase 5 blocked until Phase 4 exit criteria are actually satisfied. Current Phase 4 estimate remains **60%**; do not increase it based only on open PRs or documentation additions.
