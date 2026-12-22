@@ -94,3 +94,11 @@ Fase 5 tetap tertahan sampai review Fase 4 memenuhi exit criteria. Tidak ada can
 - The source traceability maps and owner decision docket are being ported from the legacy branch into main as documentation-only artifacts. No source manuscripts or canon are changed.
 - PR #1 remains a divergent legacy branch (131 commits ahead, 56 behind at last comparison). Its unique runtime hardening is being selectively ported; do not merge its history wholesale.
 - Phase 4 remains **60%** pending completion of PR #15, post-merge validation, source-document integration, semantic publication review, owner decisions D-01–D-16, independent production runtime verification, and asset provenance. Phase 5 remains gated.
+
+
+## Source-archive privacy metadata check — 2026-12-22
+
+- The two Library source ZIPs were re-materialized and rechecked byte-for-byte: both are 179,427 bytes with identical SHA-256 `91fd496492d41c1358c3dc4e14a9efb432a33a0ed1c1a5d20ec69bfc5e64f701`; each contains 28 entries (26 Markdown and 2 DOCX).
+- Extracted text from all 28 entries was checked for email addresses, Indonesian/international phone patterns, credential URLs, private-key headers, and common credential formats. No matches were found in this heuristic pass. This is not a guarantee against every possible personal identifier or context-dependent disclosure.
+- Both DOCX files have no embedded comments, tracked insertions/deletions, or custom-property parts. Their core properties do include a non-empty creator field; its value is intentionally not reproduced here. Do not publish the original DOCX/ZIP files until that metadata is reviewed and explicitly approved or sanitized.
+- The source archives remain Library material and were not copied into the public Git repository. No source manuscript or metadata was modified.
