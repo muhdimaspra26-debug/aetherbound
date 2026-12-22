@@ -344,15 +344,9 @@
   root.AetherboundSektor9Mode = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 
+  // index.html loads this adapter after battle-logic.js and battle-scene.js.
+  // Avoid a polling timer: integration must be deterministic at script load.
   if (root.AetherboundBattleLogic && root.AetherboundBattleScene) install();
-  else if (root.document && root.setInterval) {
-    const timer = root.setInterval(() => {
-      if (root.AetherboundBattleLogic && root.AetherboundBattleScene) {
-        root.clearInterval(timer);
-        install();
-      }
-    }, 0);
-  }
 
   if (typeof document !== "undefined") {
     const aiToggle = document.getElementById("sektor9-ai-toggle");
