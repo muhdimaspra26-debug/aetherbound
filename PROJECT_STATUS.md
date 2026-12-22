@@ -269,3 +269,13 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - PR #1 tetap Draft/open/unmerged; `feature/combat-effects` berada 114 commit di depan dan 0 di belakang `main` pada pemeriksaan terakhir. `main` tidak diubah.
 - Fase 4 tetap **58%**. D-01–D-16 belum diputuskan; D-17 hanya menyetujui visibility Public. Semantic publication review dan verifikasi deployment tetap terbuka. Fase 5 tetap ditahan.
 - Chromium CI bukan uji Android fisik; audio cue dispatch bukan bukti keluaran speaker; hasil ini bukan bukti production deployment.
+
+
+## Validasi branch-head terbaru — 2026-12-22, run #397
+
+- GitHub Actions run #397 / ID `50995158530` memvalidasi commit `7ec9f9631cb53338dccdd4f9d3dcbb2c00242520`: **success**.
+- Smoke tests: **65/65** lulus; Chromium Playwright E2E: **27/27** lulus; total **92/92**.
+- Dependency dipasang melalui `npm ci` dari lockfile committed. History heuristic scan memeriksa **600 reachable text blobs**, melewati 0 binary/oversized blobs, dan menemukan **0 heuristic credential-pattern findings** pada sembilan keluarga pola. Ini bukan semantic PII review dan tidak membuktikan seluruh materi publik aman.
+- Cloudflare Workers Builds pada commit yang sama: **success**. Komentar resmi Cloudflare mengonfirmasi branch preview **Deployed** di https://e18a3009-aetherbound.danprap1991.workers.dev . Ini adalah preview branch, bukan bukti deployment production.
+- PR #1 tetap Draft, open, unmerged. Branch `feature/combat-effects` 118 commit ahead dan 0 behind `main`; `main` tidak berubah.
+- Batas validasi tetap: Chromium E2E bukan uji Android fisik; audio cue dispatch bukan bukti keluaran speaker; preview bukan production deployment. Fase 4 tetap **58%** dan Fase 5 tetap ditahan.
