@@ -25,6 +25,17 @@ function walk(dir) {
   });
 }
 
+function isSafeRelativeUrlPath(value) {
+  if (typeof value !== "string" || !value.trim() || path.isAbsolute(value) ||
+      value.includes("\\\\") || /[?#\\u0000-\\u001f\\u007f]/.test(value) ||
+      /^[a-z][a-z0-9+.-]*:/i.test(value)) return false;
+  return value.split("/").every((segment) => {
+    if (!segment) return false;
+    let decoded;
+    try { decoded = decodeURIComponent(segment); } catch (_) { return false; }
+    return decoded !== "." && decoded !== ".." && !/[\\/\\u0000-\\u001f\\u007f]/.test(decoded);
+  });
+}
 function isSha256(value) {
   return typeof value === "string" && /^[a-f0-9]{64}$/i.test(value);
 }
