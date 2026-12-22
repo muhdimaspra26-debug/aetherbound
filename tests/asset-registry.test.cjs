@@ -96,8 +96,17 @@ test("manifest validation rejects duplicate IDs within a package and unsafe root
       { asset_id: "actor.same", path: "b.png", kind: "sprite", status: "proposed" }
     ]
   }), /Duplicate asset_id in manifest/);
-  assert.throws(() => registry.registerManifest({
-    ...manifest("aetherbound.characters"),
-    runtime_root: "public/assets/../outside"
-  }), /unsafe segment/);
+  for (const runtimeRoot of [
+    "public/assets/../outside",
+    "public/assets/%2e%2e/outside",
+    "public/assets/%2Foutside",
+    "public/assets/%",
+    "public/assets/folder?query=1",
+    "public/assets/folder#fragment"
+  ]) {
+    assert.throws(() => registry.registerManifest({
+      ...manifest("aetherbound.characters"),
+      runtime_root: runtimeRoot
+    }), /unsafe segment|URL delimiters|relative URL path/);
+  }
 });
