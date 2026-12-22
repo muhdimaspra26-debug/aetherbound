@@ -1,0 +1,106 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { createAssetAdapters } = require("../public/src/asset-adapters.js");
+
+function registry(records) {
+  return {
+    get: id => records[id] || null,
+    resolve: id => records[id] && records[id].url || null
+  };
+}
+
+test("asset adapters require a registry and only resolve integrated supported records", async () => {
+  assert.throws(() => createAssetAdapters(), /asset registry is required/);
+  const adapters = createAssetAdapters({ registry: registry({
+    "sprite.ready": { kind: "sprite", url: "/assets/actor.png" },
+    "sprite.pending": null,
+    "audio.ready": { kind: "audio", url: "/assets/cue.ogg" },
+    "other.ready": { kind: "font", url: "/assets/font.woff2" }
+  }) });
+  assert.equal(await adapters.loadImage("sprite.pending"), null);
+  assert.equal(await adapters.loadImage("audio.ready"), null);
+  assert.equal(await adapters.playAudio("sprite.ready"), false);
+  assert.equal(await adapters.playAudio("other.ready"), false);
+});
+
+test("image adapter caches successful loads and shares concurrent requests", async () => {
+  let created = 0;
+  const images = [];
+  const adapters = createAssetAdapters({
+    registry: registry({ "sprite.actor": { kind: "sprite", url: "/assets/actor.png" } }),
+    createImage: () => {
+      created++;
+      const image = {};
+      images.push(image);
+      return image;
+    }
+  });
+  const first = adapters.loadImage("sprite.actor");
+  const second = adapters.loadImage("sprite.actor");
+  assert.equal(created, 1);
+  images[0].onload();
+  const [a, b] = await Promise.all([first, second]);
+  assert.equal(a, b);
+  assert.equal(a.src, "/assets/actor.png");
+  assert.equal(await adapters.loadImage("sprite.actor"), a);
+  assert.equal(created, 1);
+});
+
+test("failed image loads are non-fatal and retryable", async () => {
+  let attempts = 0;
+  const errors = [];
+  const adapters = createAssetAdapters({
+    registry: registry({ "sprite.actor": { kind: "image", url: "/assets/actor.png" } }),
+    createImage: () => {
+      attempts++;
+      return {
+        set src(value) {
+          this._src = value;
+          queueMicrotask(() => this.onerror(new Error("decode failed")));
+        },
+        get src() { return this._src; }
+      };
+    },
+    onError: event => errors.push(event)
+  });
+  assert.equal(await adapters.loadImage("sprite.actor"), null);
+  assert.equal(await adapters.loadImage("sprite.actor"), null);
+  assert.equal(attempts, 2);
+  assert.equal(errors.length, 2);
+  assert.equal(errors[0].kind, "image");
+});
+
+test("audio adapter waits for explicit play, clamps volume and handles rejection", async () => {
+  const calls = [];
+  const adapters = createAssetAdapters({
+    registry: registry({ "audio.cue": { kind: "audio", url: "/assets/cue.ogg" } }),
+    createAudio: url => ({
+      url,
+      play() { calls.push({ url: this.url, loop: this.loop, volume: this.volume }); return Promise.resolve(); }
+    })
+  });
+  assert.equal(await adapters.playAudio("audio.cue", { loop: true, volume: 4 }), true);
+  assert.deepEqual(calls, [{ url: "/assets/cue.ogg", loop: true, volume: 1 }]);
+
+  const denied = createAssetAdapters({
+    registry: registry({ "audio.cue": { kind: "audio", url: "/assets/cue.ogg" } }),
+    createAudio: () => ({ play: () => Promise.reject(new Error("autoplay blocked")) })
+  });
+  assert.equal(await denied.playAudio("audio.cue"), false);
+});
+
+test("adapter factory and error callback failures never escape into gameplay", async () => {
+  const errors = [];
+  const adapters = createAssetAdapters({
+    registry: registry({
+      "sprite.bad": { kind: "sprite", url: "/assets/bad.png" },
+      "audio.bad": { kind: "audio", url: "/assets/bad.ogg" }
+    }),
+    createImage: () => { throw new Error("image unavailable"); },
+    createAudio: () => { throw new Error("audio unavailable"); },
+    onError: event => { errors.push(event); throw new Error("observer failure"); }
+  });
+  assert.equal(await adapters.loadImage("sprite.bad"), null);
+  assert.equal(await adapters.playAudio("audio.bad"), false);
+  assert.deepEqual(errors.map(event => event.kind), ["image", "audio"]);
+});
