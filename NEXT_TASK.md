@@ -232,3 +232,19 @@ Cloudflare Workers Builds failed on this same commit (build ID `697f8c95-d9ea-4f
 2. Continue Phase 4 independent review: trace source-to-runtime IDs and placeholder/canon boundaries without changing lore.
 3. Keep D-01–D-14 canon decisions, D-15 history rewrite, and D-16 root legacy disposition owner-controlled; do not infer approval.
 4. Keep production art/audio work gated until Phase 4 is accepted. Preserve the planned 2.5D HD pixel-art direction; do not reintroduce geometric arena experiments as production visuals.
+
+
+## Checkpoint validasi terbaru — 2026-12-22
+
+- Run #395 / ID `50994143220` pada branch head dokumentasi `1ca912e914d828474c4ecd610a8d4a90a082fe22`: **success**, 65/65 smoke dan 27/27 Chromium E2E (92/92).
+- History heuristic scan memeriksa 596 reachable text blobs; 0 binary/oversized skipped dan 0 temuan pada sembilan keluarga pola credential. Ini bukan semantic PII review.
+- CI memakai `npm ci` dari lockfile committed. Hasil Chromium tidak menggantikan uji Android fisik, speaker output, atau verifikasi deployment Cloudflare.
+- PR #1 tetap Draft/open/unmerged; jangan merge dan jangan mengubah `main`.
+
+## Pekerjaan independen berikutnya
+
+1. Lanjutkan audit semantik dokumen publik tanpa menyalin detail pribadi ke laporan; catat hanya path/kategori dan siapkan remediasi yang tidak mengubah sejarah Git.
+2. Verifikasi deployment Cloudflare dari bukti build terbaru; jangan mengubah remote settings atau mengklaim live tanpa log/deployment evidence.
+3. Teruskan pemetaan implementasi terhadap `GAME_DESIGN.md` dan tandai fixture/non-canon vs keputusan desain yang belum disetujui.
+4. Pertahankan D-01–D-16 sebagai keputusan pemilik; jangan mengubah canon, rewrite riwayat, atau menghapus prototype root legacy tanpa persetujuan eksplisit.
+5. Fase 5 tetap ditahan sampai gate Fase 4 ditutup dan diterima.
