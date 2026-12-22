@@ -61,7 +61,9 @@
     const startedDodge = Boolean(command.dodge && previous.player.dodgeCooldown <= 0);
     if (startedDodge && (previous.player.energy || 0) < RULES.dodgeCost) command.dodge = false;
     const oldHp = previous.player.hp;
-    const wasGuarding = previous.player.guarding;
+    const guardAgeMs = command.guard
+      ? (previous.player.guarding ? (previous.player.guardAgeMs || 0) + dt : dt) : 0;
+    const dodgeWasActive = startedDodge || (previous.player.dodgeMs || 0) > 0;
     const next = originalStep(previous, command, dt);
     let player = next.player;
     let enemy = next.enemy;
@@ -78,8 +80,7 @@
     let perfectGuard = false;
     let perfectDodge = false;
 
-    if (enemyAttackResolved && aimedAtPlayer && incomingDamage > 0 && command.guard &&
-        !wasGuarding && oldEnemy.telegraphMs <= RULES.perfectGuardWindowMs) {
+    if (enemyAttackResolved && aimedAtPlayer && incomingDamage > 0 && command.guard && guardAgeMs <= RULES.perfectGuardWindowMs) {
       perfectGuard = true;
       energy = Math.min(player.maxEnergy || 100, energy + RULES.perfectGuardEnergy);
       player = { ...player, hp: oldHp };
@@ -91,8 +92,8 @@
       player = { ...player, hp: Math.min(player.maxHp, player.hp + incomingDamage - desiredDamage) };
     }
 
-    if (enemyAttackResolved && aimedAtPlayer && startedDodge && command.dodge &&
-        player.dodgeMs > 0 && incomingDamage === 0) {
+    if (enemyAttackResolved && aimedAtPlayer && dodgeWasActive &&
+        (player.dodgeMs > 0 || previous.player.dodgeMs > 0) && incomingDamage === 0) {
       perfectDodge = true;
       energy = Math.min(player.maxEnergy || 100, energy + RULES.perfectDodgeEnergy);
     }
@@ -102,7 +103,7 @@
       next.perfectDodgeCount = (previous.perfectDodgeCount || 0) + (perfectDodge ? 1 : 0);
       next.lastDefense = perfectGuard ? "PERFECT GUARD" : "PERFECT DODGE";
     }
-    next.player = { ...player, energy };
+    next.player = { ...player, energy, guardAgeMs };
     enemy = { ...enemy, staggerMs: (oldEnemy.staggerMs || 0) > 0 ? Math.max(0, oldEnemy.staggerMs - dt) : (enemy.staggerMs || 0) };
     next.enemy = enemy;
     next.enemies = [enemy];
