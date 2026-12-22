@@ -42,3 +42,9 @@
 - Merged PR #17: main CI now fetches full available Git history, scans reachable blobs for nine common credential-pattern families, fails on findings, and uploads a JSON audit artifact.
 - Current PR-head audit scanned 744 text blobs with 0 binary/oversized skips and 0 heuristic findings; run #500 passed 94 smoke and 28 Chromium E2E tests.
 - Post-merge main validation is recorded separately; this scanner remains heuristic and does not replace semantic PII review.
+
+
+## 2026-12-22 — Arc Pulse configuration integrity
+
+- Merged PR #18: removed duplicate Arc Pulse tuning constants from battle rules; the ability registry is the single source of truth.
+- Run #504 passed 95 smoke tests and 28 Chromium E2E tests; Cloudflare Preview deployed.
