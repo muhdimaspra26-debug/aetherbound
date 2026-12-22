@@ -68,3 +68,8 @@ See `PROJECT_STATUS.md`, `NEXT_TASK.md`, `AI_HANDOVER.md`, `DEVELOPMENT_PHASES.m
 ## Security audit status — 2026-12-22
 
 The reachable Git-history heuristic scanner is now merged into the main CI workflow (PR #17, commit `f75dbdb`). Its PR-head audit scanned 744 text blobs with 0 skipped binary/oversized blobs and 0 heuristic findings; run #500 passed 94 smoke and 28 Chromium E2E tests. Post-merge main validation remains a separate check. This scan does not replace semantic PII review.
+
+
+## Arc Pulse configuration checkpoint — 2026-12-22
+
+PR #18 merged the final selective runtime delta from legacy PR #1: Arc Pulse cost, damage, range, and cooldown now come only from the ability registry. No gameplay values changed. Run #504 passed **95/95 smoke tests** and **28/28 Chromium E2E tests**; the Preview deployed. PR #16's source-traceability documentation and public handover cleanup have passed current-head validation and are awaiting merge.
