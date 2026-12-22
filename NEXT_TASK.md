@@ -4,8 +4,8 @@
 
 Status ini menggantikan prioritas dan estimasi lama yang tercatat di bagian riwayat bawah.
 
-1. PR #20 sudah merged melalui squash; lanjutkan rekonsiliasi dokumentasi dan audit Phase 4 yang tidak memerlukan keputusan canon.
-2. Sinkronkan dokumen Phase 4 pasca-PR #16 dan koreksi referensi PR #1/#16 yang sudah tidak berlaku.
+1. Selesaikan integrasi PR #21 (refresh status Phase 4) setelah koreksi pointer main dan hasil CI terbaru tercatat.
+2. Selesaikan integrasi PR #22 sebagai proposal editorial terpisah; jangan menerapkan ke naskah sumber tanpa persetujuan D-05.
 3. Lanjutkan semantic publication review secara bertahap untuk current HEAD dan reachable history; jangan menganggap heuristic scan sebagai semantik clearance.
 4. Siapkan proposal editorial Bab 9 The Weaver secara terpisah, dengan kutipan sumber dan before/after; jangan ubah naskah sumber sebelum persetujuan.
 5. Lengkapi registri S2–S3 dengan klasifikasi yang didukung sumber; jangan mengarang lokasi/backstory.
