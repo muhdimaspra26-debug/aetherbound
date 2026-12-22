@@ -49,7 +49,7 @@ Latest completed main validation is GitHub Actions run #532 after PR #23:
 - Node.js smoke tests: **95 passed, 0 failed**.
 - Playwright Chromium browser E2E: **28 passed, 0 failed**.
 - Reachable-history audit and modular asset validation passed; 7 manifests checked, 0 production assets registered.
-- Cloudflare Workers Builds: **success** for the same merge commit.
+- Run #532 confirms GitHub Actions validation only; it does not establish Cloudflare production deployment or endpoint/runtime availability.
 
 Chromium viewport/touch emulation is not a physical Android device test. Audio dispatch does not verify audible speaker output. A successful Workers build does not independently verify the production endpoint/runtime.
 
