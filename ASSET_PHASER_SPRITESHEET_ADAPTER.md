@@ -19,7 +19,7 @@ Use an integrated `spritesheet` record only after provenance, license, design ap
 }
 ```
 
-The existing registry lifecycle gate exposes only `integrated` records. The adapter checks the `spritesheet` kind and frame metadata before it queues anything. Animation definitions use zero-based frame indices; when `frame.count` is present, indices are checked against it.
+The existing registry lifecycle gate exposes only `integrated` records. The adapter checks the `spritesheet` kind and frame metadata before it queues anything. Animation definitions use zero-based frame indices; `frame.count` is required so every animation frame index is checked against the declared sheet bounds.
 
 ## Scene usage
 
