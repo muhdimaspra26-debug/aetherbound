@@ -155,3 +155,21 @@ test("Sektor 9 perfect dodge is recognized when the dodge begins before impact",
   assert.equal(impact.player.energy, 52);
   assert.equal(impact.lastDefense, "PERFECT DODGE");
 });
+
+
+test("loading Sektor 9 never replaces or wraps the shared battle logic API", () => {
+  assert.equal(globalThis.AetherboundBattleLogic, battleLogic);
+  assert.equal(globalThis.AetherboundBattleLogic.stepBattle, battleLogic.stepBattle);
+  const standard = battleLogic.createBattleState();
+  const next = battleLogic.stepBattle(standard, {}, 16);
+  assert.equal(next.enemies.length, 2);
+  assert.equal(Object.hasOwn(next, "sektor9"), false);
+  assert.equal(Object.hasOwn(next, "waveIndex"), false);
+});
+
+test("Sektor 9 state adapter preserves shared combat API identity", () => {
+  const state = sektor9.createState(battleLogic.createBattleState());
+  assert.equal(state.sektor9, true);
+  assert.equal(battleLogic.stepBattle, globalThis.AetherboundBattleLogic.stepBattle);
+  assert.equal(state.enemies.length, 1);
+});
