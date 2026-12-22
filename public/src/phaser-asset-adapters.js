@@ -22,7 +22,7 @@
     function resolveSheet(assetId) {
       try {
         const record = registry.get(assetId);
-        if (!record || record.kind !== "spritesheet") return null;
+        if (!record || record.status !== "integrated" || record.kind !== "spritesheet") return null;
         const url = registry.resolve(assetId);
         if (!url) return null;
         const frame = record.frame;
