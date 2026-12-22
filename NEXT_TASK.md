@@ -87,3 +87,12 @@ Dokumen fase dan review gate: [DEVELOPMENT_PHASES.md](DEVELOPMENT_PHASES.md).
 - PR #1 combat effects masih Draft/open dan perlu disinkronkan terhadap main setelah merge PR lain sebelum dapat dievaluasi untuk merge.
 - Fase 4 tetap terbuka pada estimasi terakhir 58%. D-01–D-16 dan audit semantic PII/publication masih membutuhkan tindak lanjut; D-17 (repository Public) telah diputuskan pemilik.
 - Jangan memulai impor aset produksi besar sebelum gate Phase 4 ditutup. Gunakan brief visual/audio yang sudah tersedia sebagai pedoman, bukan klaim bahwa aset final telah dibuat.
+
+
+## Rekonsiliasi terbaru — 2026-12-22
+
+- PR #6 telah merge ke main pada `93e3a24ecc9ea6293afcbce778cbf394eefc3023`.
+- Post-merge GitHub Actions push run `51013351796` selesai **success**; asset package validation, Node smoke tests, Chromium setup, dan browser E2E semuanya berhasil.
+- PR #5 run #461 pada head PR tetap **success**, tetapi PR masih divergen dari main; Cloudflare build pada head itu tetap Failed / Not deployed. Jangan menyamakan CI dengan deployment.
+- PR #1 dan #5 belum aman untuk merge karena divergence. Jangan force-push, menimpa main, atau membuat klaim sinkronisasi sebelum pemeriksaan konflik dan tes current-head selesai.
+- Prioritas teknis: cari jalur integrasi aman untuk adapter dan combat branches, periksa status review threads/CI terkini, serta audit Phase 4 non-owner-dependent. Owner-dependent D-01–D-16, semantic publication review, dan deployment verification tetap menjadi gate. Progress tetap 58%.

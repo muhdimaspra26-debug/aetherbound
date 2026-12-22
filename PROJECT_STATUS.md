@@ -140,3 +140,13 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - Fase 4 masih terbuka. Estimasi terakhir yang didokumentasikan adalah 58%; keputusan pemilik D-01–D-16, semantic PII/publication review, dan verifikasi deployment tetap menjadi gate. D-17 mengonfirmasi keputusan Public.
 - Fase 5 belum dimulai. Brief pipeline sudah ada, tetapi produksi visual/audio baru dimulai setelah Phase 4 ditutup dan keputusan canon/visual yang diperlukan tersedia.
 - Batas validasi: CI GitHub Actions tidak sama dengan Cloudflare deployment, dan Chromium bukan uji Android fisik atau bukti output speaker.
+
+
+## Rekonsiliasi CI dan integrasi — 2026-12-22
+
+- PR #6 (status sync) telah di-merge ke main melalui squash pada commit `93e3a24ecc9ea6293afcbce778cbf394eefc3023`.
+- GitHub Actions push run `51013351796` pada commit merge tersebut selesai dengan **success**. Job `smoke-tests` menyelesaikan validasi modular asset packages, Node smoke tests, instalasi Chromium, dan browser E2E; seluruh langkah sukses.
+- Hasil ini memvalidasi snapshot main setelah PR #6, termasuk regression coverage yang sudah ada pada commit tersebut. Ini bukan pengujian perangkat Android fisik, output speaker, atau deployment Cloudflare.
+- PR #5 head `5a4c6fa21314d629e5eff3183c0705accffe2a26` memiliki GitHub Actions run #461 sukses, tetapi branch tetap divergen terhadap main dan Cloudflare build untuk head itu berstatus Failed / Not deployed. Kedua masalah tersebut belum terselesaikan.
+- PR #1 tetap Draft/open dan divergen terhadap main. Tidak ada merge atau force-push dilakukan; sinkronisasi membutuhkan integrasi tiga-arah dan validasi ulang karena beberapa file runtime, workflow, test, dan status docs berubah pada kedua sisi.
+- Progress Fase 4 tidak dinaikkan dari 58%: keberhasilan CI menutup satu verifikasi teknis, bukan keputusan canon/publikasi pemilik, semantic review, atau deployment verification.
