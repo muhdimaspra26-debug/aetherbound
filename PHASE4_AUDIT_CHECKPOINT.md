@@ -109,3 +109,10 @@ Fase 5 tetap tertahan sampai review Fase 4 memenuhi exit criteria. Tidak ada can
 - Replaced the stale active handover with a current engineering navigation guide and replaced the trailing-period legacy handover file with an archive notice.
 - Removed unnecessary personal/workflow profile details and obsolete project-foundation instructions from these current public documents.
 - No lore/canon, runtime behavior, Git history, or root legacy prototype files were changed. This does not resolve the separate D-15 historical-rewrite decision or D-16 root legacy-file disposition.
+
+
+## Targeted current-document privacy pass — 2026-12-22
+
+- Fourteen maintained project/design/technical/production documents on main were checked for email addresses, Indonesian phone patterns, credential-bearing URLs, private-key headers, the owner's full name, and the obsolete personal-profile phrases identified during handover review.
+- No matches were found in those 14 documents.
+- This is a targeted pattern/context pass, not exhaustive semantic PII clearance of every repository file or every reachable historical blob. The two handover files are being replaced in this documentation PR and must be rechecked on the merged main head.
