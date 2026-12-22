@@ -134,7 +134,7 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - PR #4 (modular asset packages) telah di-merge ke main pada commit 8176db7388b8c4c42f4798fce69d4fb48676a6c1.
 - PR #2 (visual production pipeline) telah di-merge melalui squash pada commit c1e2ec9872146093d8079f964319e2da56dd6104. Brief produksi visual dan template manifest tersedia; belum ada aset visual produksi yang diimpor.
 - PR #3 (audio production pipeline) telah di-merge melalui squash pada commit b3b9b855237503928c6364742499c0381e437046. Brief audio dan template manifest tersedia; belum ada aset audio produksi yang diimpor.
-- PR #5 (asset runtime adapters) masih Draft/open dan belum merge. Head 5a4c6fa tertinggal 14 commit dari main; Cloudflare Workers Builds melaporkan Failed / Not deployed. GitHub Actions untuk head tersebut belum mengembalikan run. Jangan klaim runtime adapter teruji pada head terbaru atau deployment berhasil.
+- PR #5 (asset runtime adapters) masih Draft/open dan belum merge. Head 5a4c6fa tertinggal 16 commit dari main; Cloudflare Workers Builds melaporkan Failed / Not deployed. GitHub Actions untuk head tersebut belum mengembalikan run. Jangan klaim runtime adapter teruji pada head terbaru atau deployment berhasil.
 - PR #1 (combat effects + Phase 4 audit) masih Draft/open dan belum merge; branch belum sinkron dengan main setelah PR #4 dan PR #2/#3. Rebase/merge conflict resolution dan pemeriksaan ulang diperlukan sebelum merge.
 - Repository tetap Public sesuai keputusan pemilik. Tidak ada perubahan visibilitas.
 - Fase 4 masih terbuka. Estimasi terakhir yang didokumentasikan adalah 58%; keputusan pemilik D-01–D-16, semantic PII/publication review, dan verifikasi deployment tetap menjadi gate. D-17 mengonfirmasi keputusan Public.
