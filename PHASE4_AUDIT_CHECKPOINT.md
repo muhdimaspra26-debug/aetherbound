@@ -81,3 +81,16 @@ Fase 5 tetap tertahan sampai review Fase 4 memenuhi exit criteria. Tidak ada can
 - Dengan merge PR #9 dan CI post-merge sukses, sub-gate dependency integrity ditutup: lockfile npm reproducible, npm ci, SRI/CORS Phaser, pinned Actions, permission minimum, timeout, dan concurrency telah berada di main dan tervalidasi.
 - Fase 4 diperbarui dari **59% menjadi 60%** hanya untuk penutupan sub-gate dependency integrity. Owner decisions D-01–D-16, semantic PII/publication review, integrasi PR #1/#5, provenance aset produksi, dan verifikasi runtime/deployment independen tetap terbuka.
 - Catatan sebelumnya yang menyebut run #475 atau Cloudflare build masih berjalan adalah snapshot sebelum hasil final; bagian ini merupakan status otoritatif terbaru.
+
+
+## Update — 2026-12-22, combat modularization and security audit restoration
+
+- PR #13 merged to main via squash at `78069dd5ff88b0c024dff2126a4d92f30ab6d347`. GitHub Actions run #490 passed smoke tests and Chromium E2E; Cloudflare Workers Preview for the same head was deployed at https://7cc02f92-aetherbound.danpra1991.workers.dev .
+- PR #14 merged to main via squash at `3bec9e4bad578fbed7dc3ca6651f5de7defb1fc3`. PR-head run #492 passed smoke tests and Chromium E2E. Cloudflare Preview was deployed at https://7c38c831-aetherbound.danpra1991.workers.dev . Main push CI and Cloudflare build for the merge commit were still running at this checkpoint.
+- PR #14 adds recursive deep-freeze for nested world configuration, regression checks for nested structures, Chromium touch-emulation coverage for battle attack/Arc Pulse/dodge, and narrow-screen battle control wrapping.
+- PR #5 was closed as superseded by the merged PR #12; no divergent history was merged or rewritten.
+- A new selective security branch/PR #15 restores the reachable Git-history scanner in CI with checkout `fetch-depth: 0`, fail-on-findings behavior, and a short-retention JSON artifact. Initial scan on the PR checkout: **729 text blobs**, 0 binary skipped, 0 oversized skipped, **0 heuristic findings**. Smoke tests passed; Chromium E2E and Cloudflare build were still in progress.
+- The scanner is heuristic and only covers blobs reachable from refs available in that checkout. It does not replace semantic PII review or prove that every remote/dangling ref is present.
+- The source traceability maps and owner decision docket are being ported from the legacy branch into main as documentation-only artifacts. No source manuscripts or canon are changed.
+- PR #1 remains a divergent legacy branch (131 commits ahead, 56 behind at last comparison). Its unique runtime hardening is being selectively ported; do not merge its history wholesale.
+- Phase 4 remains **60%** pending completion of PR #15, post-merge validation, source-document integration, semantic publication review, owner decisions D-01–D-16, independent production runtime verification, and asset provenance. Phase 5 remains gated.
