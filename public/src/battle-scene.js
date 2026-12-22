@@ -18,7 +18,7 @@
       this.partyState = this.partyLogic.setActiveParty(
         this.partyState, ["kaelen", "test-ally-01", "test-ally-02"]).state;
       this.state = this.logic.createBattleState(this.partyState);
-      this.keys = this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,J,K,L,U,SPACE");
+      this.keys = this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,J,K,L,U,I,SPACE");
       // Keep keyboard input routed to Phaser after the launch button loses focus.
       const canvas = this.game.canvas;
       if (canvas) {
@@ -152,14 +152,14 @@
     }
     setGuard(active) { this.guardTouch = Boolean(active); }
     performDodge() { this.dodgeQueued = true; }
-    performSkill() {
-      if (this.state.result) return false;
+    performSkill() { return this.performAbility("arc-pulse"); }
+    performAbility(abilityId) {
+      if (this.state.result || !this.abilities.getAbility(abilityId)) return false;
       const previous = this.state;
-      this.state = this.logic.stepBattle(previous, { skill: true }, 0);
-      const used = this.state.player.skillCooldownMs > previous.player.skillCooldownMs;
-      if (used) {
-        this.playCombatFeedback(previous, this.state, { skill: true });
-      }
+      this.state = this.logic.stepBattle(previous, { abilityId }, 0);
+      const used = (this.state.player.abilityCooldowns?.[abilityId] || 0) >
+        (previous.player.abilityCooldowns?.[abilityId] || 0);
+      if (used) this.playCombatFeedback(previous, this.state, { abilityId });
       this.syncHud();
       return used;
     }
@@ -179,11 +179,18 @@
         this.partyState.commands.kaelen?.type === "DEFEND";
       const dodge = this.dodgeQueued || Phaser.Input.Keyboard.JustDown(k.L);
       const skill = Phaser.Input.Keyboard.JustDown(k.U);
+      const vectorLance = Phaser.Input.Keyboard.JustDown(k.I);
       this.attackQueued = false;
       this.dodgeQueued = false;
       const previous = this.state;
-      this.state = this.logic.stepBattle(previous, { move, moveY, attack, guard, dodge, skill }, delta);
-      this.playCombatFeedback(previous, this.state, { attack, guard, dodge, skill });
+      this.state = this.logic.stepBattle(previous, {
+        move, moveY, attack, guard, dodge,
+        abilityId: skill ? "arc-pulse" : vectorLance ? "vector-lance" : null
+      }, delta);
+      this.playCombatFeedback(previous, this.state, {
+        attack, guard, dodge,
+        abilityId: skill ? "arc-pulse" : vectorLance ? "vector-lance" : null
+      });
 
       this.playerVisual.root.setPosition(this.state.player.x, this.state.player.y);
       this.playerVisual.root.setScale(this.state.player.facing, 1);
@@ -278,19 +285,24 @@
       this.playerHp.value = this.state.player.hp;
       const energyBar = document.getElementById("battle-energy");
       const energyLabel = document.getElementById("battle-energy-label");
-      const skillButton = document.getElementById("battle-skill");
-      const skill = this.abilities.getAbility("arc-pulse");
+      const abilityButtons = [
+        ["arc-pulse", "battle-skill"],
+        ["vector-lance", "battle-vector-lance"]
+      ];
       const playerEnergy = this.state.player.energy ?? this.state.player.maxEnergy ?? 100;
       const maxEnergy = this.state.player.maxEnergy ?? 100;
       if (energyBar) { energyBar.max = maxEnergy; energyBar.value = playerEnergy; }
       if (energyLabel) energyLabel.textContent = Math.floor(playerEnergy) + " / " + maxEnergy;
-      if (skillButton) {
-        const cooldown = this.state.player.skillCooldownMs || 0;
-        skillButton.disabled = Boolean(this.state.result) || playerEnergy < skill.cost || cooldown > 0;
-        skillButton.textContent = cooldown > 0
-          ? skill.name + " · " + (cooldown / 1000).toFixed(1) + "s"
-          : playerEnergy < skill.cost
-            ? skill.name + " · ENERGI KURANG" : skill.name + " · " + skill.cost + " EN";
+      for (const [abilityId, buttonId] of abilityButtons) {
+        const button = document.getElementById(buttonId);
+        const ability = this.abilities.getAbility(abilityId);
+        if (!button || !ability) continue;
+        const cooldown = this.state.player.abilityCooldowns?.[abilityId] || 0;
+        button.disabled = Boolean(this.state.result) || playerEnergy < ability.cost || cooldown > 0;
+        button.textContent = cooldown > 0
+          ? ability.name + " · " + (cooldown / 1000).toFixed(1) + "s"
+          : playerEnergy < ability.cost
+            ? ability.name + " · ENERGI KURANG" : ability.name + " · " + ability.cost + " EN";
       }
       this.enemyHp.value = this.state.enemy.hp;
       if (this.targetSelect && this.targetSelect.value !== this.state.selectedTargetId) {
