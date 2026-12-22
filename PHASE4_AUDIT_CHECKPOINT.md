@@ -7,7 +7,7 @@
 - Post-merge main run #522 / ID `51134086051` setelah PR #22 selesai **success**; 95/95 Node smoke, 28/28 Chromium E2E, audit reachable history, dan modular asset validation lulus.
 - PR #20 Decision Consolidation merged melalui squash; current-head run #515 / ID `51130884762` selesai success.
 - PR #22 proposal editorial The Weaver merged melalui squash; PR-head run #518 / ID `51131367848` selesai success. Naskah sumber dan canon tidak berubah.
-- PR #21 status refresh current head `33fd7c5a6ac5936f5a7ed737e8755026e438c478` lulus run #524 / ID `51134440437`; 95 Node smoke, 28 Chromium E2E, history audit, dan asset validation sukses. PR siap diintegrasikan setelah review.
+- PR #21 status refresh latest head `4d3f92529b77ef1f0360ac95bf41ed83f0442962` lulus run #527 / ID `51135215784`; 95 Node smoke, 28 Chromium E2E, history audit, dan asset validation sukses. PR siap diintegrasikan setelah review.
 - PR #13, #14, #16, #17, #18 merged. PR #1/#5 superseded; PR #15 stale; PR #19 redundant test guard — seluruhnya ditutup.
 - Phase 4 tetap **60%**. D-01–D-14 owner-dependent; D-15/D-16 explicit destructive approvals; D-17 Public resolved.
 - Semantic publication review seluruh historical public content, produksi asset provenance, dan independent production endpoint/runtime verification masih terbuka.
