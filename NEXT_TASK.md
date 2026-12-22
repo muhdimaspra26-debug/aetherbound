@@ -134,3 +134,14 @@ Dokumen fase dan review gate: [DEVELOPMENT_PHASES.md](DEVELOPMENT_PHASES.md).
 4. Verify the main Worker runtime independently; a successful Preview/build is not production endpoint verification.
 5. Continue semantic review of public documents/history and request owner decisions only for D-01–D-16, D-15 history rewrite, and D-16 root legacy-file disposition. Do not alter canon or delete legacy files without approval.
 6. Keep Phase 5 blocked until Phase 4 exit criteria are actually satisfied. Current Phase 4 estimate remains **60%**; do not increase it based only on open PRs or documentation additions.
+
+
+
+## Correction — latest integration and branch status, 2026-12-22
+
+- PR #14 merge commit `3bec9e4bad578fbed7dc3ca6651f5de7defb1fc3` post-merge GitHub Actions run #494 / ID `51036094010` completed **success**, including smoke tests and Chromium E2E.
+- Cloudflare Workers Builds check for the same main merge commit (build ID `347e0a03-d86a-4ea8-a2fc-aa572b05bf0c`) completed **success**. This confirms the build pipeline for that commit, not independent production endpoint/runtime behavior.
+- PR #15 was closed as stale after main advanced; its run #493 passed, including the first live history scan: **729 text blobs**, 0 binary/oversized skipped, 0 heuristic findings, smoke tests and Chromium E2E success, plus a deployed Preview. Its scanner changes were cleanly ported to current main in PR #17.
+- PR #17 (`security/phase4-history-audit-mainline`) is the current security integration PR; current-head CI and Cloudflare checks are pending.
+- PR #16 is the source traceability/owner docket and public handover cleanup PR. Its latest run #499 has smoke tests passed; Chromium install/E2E are still pending.
+- Phase 4 remains **60%** until PR #17 and PR #16 are merged and the remaining owner-dependent, semantic publication, production runtime, and asset provenance gates are separately assessed. Phase 5 remains blocked.
