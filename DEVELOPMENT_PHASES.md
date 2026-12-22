@@ -86,3 +86,12 @@ Laporan signifikan mencantumkan: fase/milestone, perubahan konkret, test pass/fa
 - PR-head CI #474 dan main push CI #475 / ID `51027307743` selesai **success**, termasuk browser E2E. Cloudflare Workers Builds check `157542352096` juga **success** untuk merge commit.
 - Sub-gate dependency integrity ditutup. Fase 4 kini **60%**.
 - Verifikasi endpoint/runtime independen, owner decisions D-01–D-16, semantic PII/publication review, integrasi PR #1/#5, dan provenance aset produksi tetap terbuka. Fase 5 tetap tertahan sampai seluruh exit criteria Fase 4 terpenuhi.
+
+
+## Status refresh — 2026-12-22, after PR #13 and PR #14
+
+- PR #13 combat feedback modularization is merged to main; run #490 passed smoke and Chromium E2E, and its Cloudflare Preview deployed.
+- PR #14 nested world configuration immutability and mobile touchscreen battle regression coverage is merged to main; run #492 passed smoke and Chromium E2E, and its Cloudflare Preview deployed. Post-merge main validation and Cloudflare build were pending at checkpoint time.
+- PR #5 is closed as superseded by PR #12. PR #1 remains a legacy divergent branch and is being selectively superseded rather than merged wholesale.
+- PR #15 is restoring reachable Git-history heuristic scanning in CI. Its initial PR scan covered 729 text blobs with zero findings; full workflow and Cloudflare checks were pending.
+- Phase 4 remains **60%** pending PR #15 merge/post-merge verification, source traceability documentation integration, semantic publication review, owner decisions D-01–D-16, independent production runtime verification, and production asset provenance. Phase 5 remains held.
