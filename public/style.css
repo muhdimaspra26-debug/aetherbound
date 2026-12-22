@@ -208,3 +208,5 @@ body.battle-active #game-ui { visibility:hidden; }
 .battle-resource progress { width:100%;height:10px;accent-color:#8dd9d0; }
 #battle-skill { border-color:#8dd9d0;background:linear-gradient(120deg,#285a61,#24414e);color:#e5fffb; }
 #battle-skill:disabled { opacity:.55;filter:saturate(.45); }
+#battle-vector-lance { border-color:#55cfe8;background:linear-gradient(120deg,#174d65,#203f58);color:#e5faff; }
+#battle-vector-lance:disabled { opacity:.55;filter:saturate(.45); }
