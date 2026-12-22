@@ -1,7 +1,7 @@
 # Aetherbound
 **An Original Adventure Story RPG**
 
-## Checkpoint otoritatif terbaru — 2026-12-22, commit 28b41c6
+## Checkpoint otoritatif terbaru — 2026-12-22, commit bf107a7
 
 - GitHub Actions run #385 / ID `50949426427`: **success**. Smoke tests **72/72**, Chromium Playwright E2E **28/28**, total **100/100** lulus.
 - E2E terbaru mencakup mode Sektor 9: bootstrap mode, telegraph Ram, transisi tiga gelombang, AI Assist, serta layout mobile 390×844.
