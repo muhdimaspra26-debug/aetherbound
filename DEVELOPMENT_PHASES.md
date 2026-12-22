@@ -5,8 +5,10 @@
 Status di bagian ini menggantikan status fase/PR bertanggal sebelumnya di dokumen ini.
 
 - Fase 0–3: fondasi proyek, eksplorasi, combat/party, dan stabilitas arsitektur inti telah tersedia; detail milestone historis tetap tercatat di dokumen status.
+- Main post-merge run #519 selesai success: 95 Node smoke tests dan 28 Chromium E2E; audit reachable history dan validasi modular asset sukses.
 - **Fase 4: 60%, masih berlangsung.** PR #13/#14/#16/#17/#18 sudah merged. Post-merge main run #512 sukses: 95 smoke tests, 28 Chromium E2E, dan history heuristic scan 766 text blobs tanpa temuan.
 - PR #20 Decision Consolidation telah merged melalui squash; current-head run #515 sukses dengan 95 Node smoke tests dan 28 Chromium E2E.
+- PR #21 (status refresh) run #520 dan PR #22 (proposal editorial The Weaver) run #518 sukses pada head masing-masing; integrasi akhir sedang dilakukan.
 - D-01–D-14 memerlukan keputusan canon/produk; D-15 rewrite sejarah Git dan D-16 disposisi root legacy memerlukan persetujuan eksplisit; D-17 repository Public selesai.
 - Semantic publication review seluruh sejarah publik, provenance tujuh manifest aset (saat ini kosong), dan verifikasi independen endpoint produksi tetap terbuka.
 - Fase 5 tetap diblokir sampai seluruh exit criteria Fase 4 dipenuhi.
