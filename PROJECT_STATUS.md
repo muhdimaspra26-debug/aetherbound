@@ -257,3 +257,15 @@ LORE_DATABASE.md adalah ringkasan sumber dan konflik yang belum diputuskan. Jang
 - Dependency terpasang dengan `npm ci` dari lockfile committed. Browser E2E bukan uji Android fisik; audio cue dispatch bukan bukti speaker output; GitHub Actions bukan bukti production deployment.
 - Fase 4 tetap **58%**. Semantic PII/publication review, pemilik D-01–D-16, Cloudflare production verification, dan beberapa gate dokumentasi/aset tetap terbuka. D-17 hanya mengunci pilihan repository Public.
 - PR #1 tetap Draft, open, unmerged; `main` tidak berubah. Sektor 9 tetap dikeluarkan dari runtime.
+
+
+## Checkpoint branch-head terbaru — 2026-12-22, run #395
+
+- GitHub Actions run #395 / ID `50994143220` memvalidasi head dokumentasi `1ca912e914d828474c4ecd610a8d4a90a082fe22`: **success**.
+- Smoke tests: **65/65** lulus; Chromium Playwright E2E: **27/27** lulus; total **92/92**.
+- Dependency dipasang dengan `npm ci` dari lockfile committed.
+- History heuristic scan: **596 reachable text blobs**, 0 binary/oversized skipped, 0 temuan pada sembilan keluarga pola credential. Hasil ini bukan semantic PII review dan tidak membuktikan seluruh materi publik aman.
+- E2E mencakup gerak/eksplorasi, dialog/quest, viewport dan touch emulation, audio manager/cue dispatch, battle attack/guard/dodge, party, target switching, multi-enemy AI, aggro, dan Arc Pulse.
+- PR #1 tetap Draft/open/unmerged; `feature/combat-effects` berada 114 commit di depan dan 0 di belakang `main` pada pemeriksaan terakhir. `main` tidak diubah.
+- Fase 4 tetap **58%**. D-01–D-16 belum diputuskan; D-17 hanya menyetujui visibility Public. Semantic publication review dan verifikasi deployment tetap terbuka. Fase 5 tetap ditahan.
+- Chromium CI bukan uji Android fisik; audio cue dispatch bukan bukti keluaran speaker; hasil ini bukan bukti production deployment.
