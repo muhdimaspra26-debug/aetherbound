@@ -17,7 +17,7 @@
         "acquired_at": "",
         "source_url": "",
         "proof_reference": "Library archive Aetherbound_Phaser3_Assets_v1.zip; SHA-256 b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306; source entry environments/arena_sektor9_sideview.png",
-        "source_sha256": "84f8c7bcaf8cd45a03b5ca4f6ebe9447d95309fbadf402f4c7074e67b7ef56",
+        "source_sha256": "84f8c7bcaf8cd45a03b5ca4f6ebe9447d95309fbadf402f8f4c7074e67b7ef56",
         "source_archive": "Aetherbound_Phaser3_Assets_v1.zip",
         "source_archive_sha256": "b08e89b9c29b7eb6f6dc08584fcd18e15ff9359941e600a2c204d1031c199306",
         "source_path": "environments/arena_sektor9_sideview.png"
