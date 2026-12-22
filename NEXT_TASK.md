@@ -73,3 +73,13 @@ Repository saat ini masih Private. Standard GitHub-hosted runner seperti ubuntu-
 2. Pertahankan CI hijau untuk setiap perubahan dan sinkronkan status dokumentasi.
 3. Setelah Fase 3 stabil, mulai Fase 4 review seluruh data sebelum produksi aset.
 4. Jalankan security/publication audit sebelum repository dijadikan Public.
+
+
+## Checkpoint kerja — 2026-12-22
+
+- PR #4 modular asset packages telah merge ke main.
+- PR #2 visual production pipeline dan PR #3 audio production pipeline telah merge ke main. Keduanya hanya menambahkan brief/template dan belum menyediakan aset produksi.
+- PR #5 asset runtime adapters masih tertahan: branch tertinggal 14 commit dari main, Cloudflare build terakhir Failed / Not deployed, dan tidak ada GitHub Actions run yang terkonfirmasi pada head terakhir. Sinkronisasi dan diagnosis build diperlukan.
+- PR #1 combat effects masih Draft/open dan perlu disinkronkan terhadap main setelah merge PR lain sebelum dapat dievaluasi untuk merge.
+- Fase 4 tetap terbuka pada estimasi terakhir 58%. D-01–D-16 dan audit semantic PII/publication masih membutuhkan tindak lanjut; D-17 (repository Public) telah diputuskan pemilik.
+- Jangan memulai impor aset produksi besar sebelum gate Phase 4 ditutup. Gunakan brief visual/audio yang sudah tersedia sebagai pedoman, bukan klaim bahwa aset final telah dibuat.
