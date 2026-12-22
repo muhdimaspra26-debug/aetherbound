@@ -52,17 +52,20 @@ test("spritesheet queue is lifecycle-gated, semantic, and idempotent per loader"
 test("queue failure and malformed frame metadata fail safely", () => {
   const errors = [];
   const bad = { ...makeSheet(), frame: { width: 0, height: 48, count: 8 } };
+  const noCount = { ...makeSheet(), frame: { width: 32, height: 48 } };
   const adapters = createPhaserAssetAdapters({
     registry: registry({
       "character.bad": bad,
-      "character.good": makeSheet()
+      "character.good": makeSheet(),
+      "character.no-count": noCount
     }),
     onError: event => errors.push(event)
   });
   assert.equal(adapters.queueSpritesheet({ load: {} }, "character.good"), false);
   assert.equal(adapters.queueSpritesheet({ load: { spritesheet() { throw new Error("loader failure"); } } }, "character.good"), false);
   assert.equal(adapters.queueSpritesheet({ load: { spritesheet() {} } }, "character.bad"), false);
-  assert.equal(errors.length, 3);
+  assert.equal(adapters.queueSpritesheet({ load: { spritesheet() {} } }, "character.no-count"), false);
+  assert.equal(errors.length, 4);
 });
 
 test("animation definitions register with stable semantic keys and can be replayed", () => {
