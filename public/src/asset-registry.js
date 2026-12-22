@@ -41,14 +41,14 @@
       throw new Error("Manifest header is invalid: " + source);
     }
     const packageRoot = normalizePath(manifest.runtime_root);
-    if (!packageRoot.startsWith("assets/")) throw new Error("Manifest runtime_root must be inside assets/.");
+    if (!packageRoot.startsWith("public/assets/")) throw new Error("Manifest runtime_root must be inside public/assets/.");
     const assets = manifest.assets.map(asset => {
       if (!asset || typeof asset !== "object" || !ASSET_ID.test(asset.asset_id || "") ||
           typeof asset.kind !== "string" || !LIFECYCLE.has(asset.status)) {
         throw new Error("Asset record is invalid in " + source);
       }
       const relative = normalizePath(asset.path);
-      return Object.freeze({ ...asset, path: packageRoot + "/" + relative });
+      return Object.freeze({ ...asset, path: packageRoot.slice("public/".length) + "/" + relative });
     });
     return { packageId: manifest.package_id, packageVersion: manifest.package_version, assets };
   }
