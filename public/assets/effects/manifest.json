@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "package_id": "aetherbound.effects",
+  "package_version": "0.1.0",
+  "category": "effects",
+  "description": "Combat and environmental visual effects, particles and flipbooks.",
+  "runtime_root": "public/assets/effects",
+  "status": "scaffold",
+  "assets": []
+}
