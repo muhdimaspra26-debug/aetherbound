@@ -227,6 +227,18 @@ test("movement has arena bounds and obstacle collision", () => {
   assert.match(game, /this\.obstacles/);
 });
 
+test("CI audits reachable Git history and preserves a machine-readable report", () => {
+  const workflow = fs.readFileSync(".github/workflows/prototype-check.yml", "utf8");
+  const scanner = fs.readFileSync("scripts/audit-git-history.py", "utf8");
+  assert.match(workflow, /fetch-depth:\s*0/);
+  assert.match(workflow, /python3 scripts\/audit-git-history\.py .*--fail-on-findings/);
+  assert.match(workflow, /aetherbound-history-security-audit/);
+  assert.match(scanner, /git\(\["rev-list", "--objects", "--all"\]\)/);
+  assert.match(scanner, /"limitations":/);
+  assert.match(scanner, /This is heuristic secret-pattern scanning, not semantic PII review/);
+  assert.doesNotMatch(scanner, /print\([^\n]*(?:token|secret|password)\s*=/i);
+});
+
 test("Cloudflare publishes only the public game directory", () => {
   assert.match(config, /"directory"\s*:\s*"\.\/public"/);
 });
