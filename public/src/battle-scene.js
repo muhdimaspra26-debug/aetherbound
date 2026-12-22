@@ -18,7 +18,7 @@
       this.partyState = this.partyLogic.setActiveParty(
         this.partyState, ["kaelen", "test-ally-01", "test-ally-02"]).state;
       this.state = this.logic.createBattleState(this.partyState);
-      this.keys = this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,J,K,L,U,I,SPACE");
+      this.keys = this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,J,K,L,U,I,O,SPACE");
       // Keep keyboard input routed to Phaser after the launch button loses focus.
       const canvas = this.game.canvas;
       if (canvas) {
@@ -180,16 +180,19 @@
       const dodge = this.dodgeQueued || Phaser.Input.Keyboard.JustDown(k.L);
       const skill = Phaser.Input.Keyboard.JustDown(k.U);
       const vectorLance = Phaser.Input.Keyboard.JustDown(k.I);
+      const aetherBreak = Phaser.Input.Keyboard.JustDown(k.O);
       this.attackQueued = false;
       this.dodgeQueued = false;
       const previous = this.state;
       this.state = this.logic.stepBattle(previous, {
         move, moveY, attack, guard, dodge,
-        abilityId: skill ? "arc-pulse" : vectorLance ? "vector-lance" : null
+        abilityId: skill ? "arc-pulse" : vectorLance ? "vector-lance" :
+          aetherBreak ? "aether-break" : null
       }, delta);
       this.playCombatFeedback(previous, this.state, {
         attack, guard, dodge,
-        abilityId: skill ? "arc-pulse" : vectorLance ? "vector-lance" : null
+        abilityId: skill ? "arc-pulse" : vectorLance ? "vector-lance" :
+          aetherBreak ? "aether-break" : null
       });
 
       this.playerVisual.root.setPosition(this.state.player.x, this.state.player.y);
@@ -307,6 +310,26 @@
               beamCore.destroy();
               impact.destroy();
             } });
+        } else if (effect.type === "ability-break") {
+          const startX = this.state.player.x;
+          const startY = this.state.player.y - 48;
+          const endX = target.x;
+          const endY = target.y - 48;
+          const depth = 60 + Math.max(this.state.player.y, target.y);
+          const shockRing = this.add.circle(endX, endY, 22, 0xffb45f, 0.12)
+            .setStrokeStyle(6, 0xffd58a, 0.95).setDepth(depth);
+          const strikeGlow = this.add.line(0, 0, startX, startY, endX, endY, 0xff9b48, 0.65)
+            .setOrigin(0).setLineWidth(18).setDepth(depth + 1);
+          const strikeCore = this.add.line(0, 0, startX, startY, endX, endY, 0xfff0c2, 1)
+            .setOrigin(0).setLineWidth(5).setDepth(depth + 2);
+          this.breakEffect = shockRing;
+          this.tweens.add({ targets: shockRing, scale: 2.7, alpha: 0,
+            duration: ability.effectDurationMs, onComplete: () => {
+              shockRing.destroy();
+              strikeGlow.destroy();
+              strikeCore.destroy();
+              if (this.breakEffect === shockRing) this.breakEffect = null;
+            } });
         }
       }
       return events;
@@ -326,7 +349,8 @@
       const energyLabel = document.getElementById("battle-energy-label");
       const abilityButtons = [
         ["arc-pulse", "battle-skill"],
-        ["vector-lance", "battle-vector-lance"]
+        ["vector-lance", "battle-vector-lance"],
+        ["aether-break", "battle-aether-break"]
       ];
       const playerEnergy = this.state.player.energy ?? this.state.player.maxEnergy ?? 100;
       const maxEnergy = this.state.player.maxEnergy ?? 100;
