@@ -265,7 +265,7 @@
         this.sektor9WaveIndex += 1;
         const nextWave = WAVES[this.sektor9WaveIndex];
         const enemy = makeWaveEnemy(nextWave, this.sektor9WaveIndex);
-        this.state = withEnemy({ ...current, result: null }, enemy);
+        this.state = withEnemy({ ...current, result: null, waveIndex: this.sektor9WaveIndex }, enemy);
         this.enemyVisuals[0].id = enemy.id;
         this.enemyVisuals[0].visual.root.setVisible(true);
         this.enemyVisuals[0].visual.root.setAlpha(1);
