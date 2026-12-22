@@ -1,5 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
 const battleLogic = require("../public/src/battle-logic.js");
 const sektor9 = require("../public/src/sektor9-integration.js");
 
@@ -172,4 +174,20 @@ test("Sektor 9 state adapter preserves shared combat API identity", () => {
   assert.equal(state.sektor9, true);
   assert.equal(battleLogic.stepBattle, globalThis.AetherboundBattleLogic.stepBattle);
   assert.equal(state.enemies.length, 1);
+});
+
+
+test("installing the Sektor 9 scene adapter preserves the shared logic API", () => {
+  class Scene {}
+  Scene.prototype.create = function () {};
+  Scene.prototype.update = function () {};
+  Scene.prototype.drawArena = function () {};
+  const originalStep = () => ({ standard: true });
+  const logic = Object.freeze({ stepBattle: originalStep, inFrontAndRange: () => false });
+  const root = { AetherboundBattleLogic: logic, AetherboundBattleScene: Scene };
+  const context = { window: root, module: { exports: {} } };
+  vm.runInNewContext(fs.readFileSync("public/src/sektor9-integration.js", "utf8"), context);
+  assert.equal(root.AetherboundBattleLogic, logic);
+  assert.equal(root.AetherboundBattleLogic.stepBattle, originalStep);
+  assert.equal(Scene.prototype.__sektor9Wrapped, true);
 });
