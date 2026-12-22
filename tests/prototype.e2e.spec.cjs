@@ -903,3 +903,42 @@ test("multiple enemies independently attack different party members in one brows
   expect(result.allyHp).toBe(91);
   await page.locator("#battle-exit").click();
 });
+
+
+test("Sektor 9 mode launches, renders three sequential waves, and supports AI assist", async ({ page }) => {
+  await page.locator("#sektor9-launch").click();
+  await waitForBattleScene(page);
+  await expect.poll(() => page.evaluate(() => window.aetherboundBattleScene.state.sektor9)).toBe(true);
+  await expect(page.locator("#battle-enemy-heading")).toHaveText("SCRAP DRONE MK-I");
+  await expect(page.locator("#sektor9-ai-toggle")).toHaveText("AI ASSIST: OFF");
+
+  await page.locator("#sektor9-ai-toggle").click();
+  await expect(page.locator("#sektor9-ai-toggle")).toHaveText("AI ASSIST: ON");
+  expect(await page.evaluate(() => window.__aetherboundSektor9Ai)).toBe(true);
+  await page.locator("#sektor9-ai-toggle").click();
+
+  for (const [waveIndex, waveName] of [
+    [1, "STRIKER DRONE MK-II"], [2, "SENTINEL CORE MK-III"]
+  ]) {
+    await page.evaluate(() => {
+      const scene = window.aetherboundBattleScene;
+      scene.state = { ...scene.state, enemy: { ...scene.state.enemy, hp: 0 },
+        enemies: [{ ...scene.state.enemy, hp: 0 }] };
+    });
+    await expect.poll(() => page.evaluate(() => window.aetherboundBattleScene.sektor9WaveIndex))
+      .toBe(waveIndex);
+    await expect(page.locator("#battle-enemy-heading")).toHaveText(waveName);
+  }
+
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.state = { ...scene.state, enemy: { ...scene.state.enemy, hp: 0 },
+      enemies: [{ ...scene.state.enemy, hp: 0 }] };
+  });
+  await expect.poll(() => page.evaluate(() => window.aetherboundBattleScene.state.result))
+    .toBe("victory");
+  await expect.poll(() => page.evaluate(() =>
+    window.aetherboundBattleScene.sektor9Banner.text.includes("SEMUA GELOMBANG SELESAI")
+  )).toBe(true);
+  await page.locator("#battle-exit").click();
+});
