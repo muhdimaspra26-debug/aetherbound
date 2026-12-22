@@ -79,7 +79,8 @@ Every runtime asset must have a manifest entry before it is referenced by game c
 - Prefer lossless PNG for pixel art, UI, line art, and spritesheets. Do not use lossy WebP/JPEG for pixel-art edges or transparent character sprites.
 - WebP may be evaluated for large photographic/painted backgrounds only after visual comparison and browser testing; retain the lossless source.
 - Use integer scaling for pixel-art presentation where practical. Avoid repeated resampling; export once at the intended logical resolution.
-- Spritesheet metadata must declare frame width/height, frame count, row/column layout, animation name, frame rate or per-frame durations, and pivot.
+- Spritesheet metadata must declare frame width/height, a positive frame count, row/column layout, animation name, frame rate or per-frame durations, and pivot.
+- Phaser spritesheet records use `kind: spritesheet` and a manifest `animations` map with zero-based `frames`, positive `frameRate`, and `repeat` (`-1` for looping or a non-negative integer).
 - Each animated frame in a sheet must use equal-sized cells. Keep transparent padding consistent and avoid trimming frames independently unless trim offsets are recorded.
 - Store collision footprint separately from visual bounds. Store the feet/pivot anchor explicitly; do not infer it from the image center.
 - Atlas packing is deferred until there are enough assets to justify it. If introduced, preserve a deterministic atlas manifest and stable frame keys.
