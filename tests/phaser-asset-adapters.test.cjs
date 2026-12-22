@@ -87,6 +87,9 @@ test("animation definitions register with stable semantic keys and can be replay
   assert.equal(adapters.play(sprite, "character.test.battle", "idle"), true);
   assert.deepEqual(played, ["character.test.battle.idle"]);
   assert.equal(adapters.play(sprite, "character.test.battle", "missing"), false);
+  const looseSprite = { play: key => played.push(key) };
+  assert.equal(adapters.play(looseSprite, "character.test.battle", "missing"), false);
+  assert.equal(played.length, 1, "unregistered animations must never be played");
 });
 
 test("animation metadata rejects out-of-range and malformed frame definitions", () => {
