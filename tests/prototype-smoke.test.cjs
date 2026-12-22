@@ -52,6 +52,21 @@ test("battle logic delegates enemy incoming hit resolution to pure combat action
   assert.ok(battleLogicSource.includes("COMBAT_ACTIONS.resolveIncomingAttack"));
 });
 
+test("Arc Pulse tuning has one source of truth in the ability registry", () => {
+  const ability = abilityConfig.getAbility("arc-pulse");
+  assert.deepEqual({
+    cost: ability.cost,
+    damage: ability.damage,
+    range: ability.range,
+    cooldownMs: ability.cooldownMs
+  }, { cost: 35, damage: 38, range: 170, cooldownMs: 3200 });
+  for (const duplicate of ["skillCost:", "skillDamage:", "skillRange:", "skillCooldownMs:"]) {
+    assert.equal(battleLogicSource.includes(duplicate), false,
+      `battle logic must not duplicate registry field ${duplicate}`);
+  }
+  assert.match(battleLogicSource, /ABILITIES\?\.getAbility/);
+});
+
 test("combat action module resolves ability costs, cooldowns and damage without mutating inputs", () => {
   const actor = { id: "player", energy: 100, maxEnergy: 100, abilityCooldowns: {}, skillCooldownMs: 0 };
   const target = { id: "enemy", hp: 50, hitFlash: 0 };
