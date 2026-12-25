@@ -1536,7 +1536,7 @@ test("combat events distinguish a successful dodge from a defensive input", () =
   };
   const dodged = { ...previous,
     player: { ...previous.player, dodgeMs: 420 },
-    enemies: [{ ...previous.enemies[0], telegraphMs: 0, telegraphTargetId: null }] };
+    enemies: [{ ...previous.enemies[0], telegraphMs: 0, attackMs: 240, telegraphTargetId: null }] };
   assert.deepEqual(combatEvents.deriveCombatEvents(previous, dodged, { dodge: true })
     .filter(event => event.type === "player-dodge-success"), [{ type: "player-dodge-success" }]);
   const merelyStarted = { ...previous, player: { ...previous.player, dodgeMs: 420 } };
