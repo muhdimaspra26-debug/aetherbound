@@ -64,6 +64,12 @@
           stroke: "#17232d", strokeThickness: 4
         }).setOrigin(0.5).setVisible(false)
       }));
+      this.incomingLabels = ["player-dummy", ...this.state.allies.map(ally => ally.id)].map(id => ({
+        id, label: this.add.text(0, 0, "INCOMING", {
+          fontFamily: "monospace", fontSize: "12px", fontStyle: "bold",
+          color: "#ffd58a", stroke: "#17232d", strokeThickness: 5
+        }).setOrigin(0.5).setVisible(false)
+      }));
       this.partySlots = [...document.querySelectorAll("[data-party-member]")];
       this.comboLabel = document.getElementById("battle-combo-label");
       this.comboMeter = document.getElementById("battle-combo-meter");
@@ -243,6 +249,7 @@
         entry.label.setVisible(actor.hp > 0 && threatCount > 0);
         entry.label.setDepth(1100 + actor.y);
       }
+      this.syncIncomingMarkers();
       for (const entry of this.telegraphLabels) {
         const enemy = this.state.enemies.find(item => item.id === entry.id);
         if (!enemy) continue;
@@ -383,6 +390,22 @@
       visual.shield.setVisible(Boolean(actor.guarding));
       visual.slash.setVisible(Boolean(attacking && !actor.guarding));
       visual.slash.setAlpha(Math.min(1, actor.attackMs / 95));
+    }
+
+    syncIncomingMarkers() {
+      // Display the locked wind-up target; fall back to live aggro before lock exists.
+      for (const entry of this.incomingLabels) {
+        const actor = entry.id === "player-dummy" ? this.state.player :
+          this.state.allies.find(ally => ally.id === entry.id);
+        const incomingCount = this.state.enemies.filter(enemy =>
+          enemy.hp > 0 && enemy.telegraphMs > 0 &&
+          (enemy.telegraphTargetId || enemy.targetId) === entry.id).length;
+        if (!actor) { entry.label.setVisible(false); continue; }
+        entry.label.setPosition(actor.x, actor.y - 140);
+        entry.label.setText(incomingCount > 1 ? "INCOMING ×" + incomingCount : "INCOMING");
+        entry.label.setVisible(actor.hp > 0 && incomingCount > 0);
+        entry.label.setDepth(1150 + actor.y);
+      }
     }
 
     syncHud() {
