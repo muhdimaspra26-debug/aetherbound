@@ -114,6 +114,14 @@ test("combat feedback maps Vector Lance casts to a dedicated lance visual effect
     type: "ability-lance", abilityId: "vector-lance", targetId: "enemy"
   });
   assert.equal(feedback.audioCues.length, 2);
+  const breakerFeedback = combatFeedback.deriveCombatFeedback([{
+    type: "ability-cast", abilityId: "aether-break", targetId: "enemy",
+    cues: abilityConfig.getAbility("aether-break").audio
+  }]);
+  assert.deepEqual(breakerFeedback.visualEffects, [{
+    type: "ability-break", abilityId: "aether-break", targetId: "enemy"
+  }]);
+  assert.equal(breakerFeedback.audioCues.length, 3);
 });
 
 test("combat action module resolves melee hit and miss with deterministic cooldown", () => {
@@ -297,12 +305,17 @@ test("ability registry exposes independent Arc Pulse and Vector Lance tuning", (
   assert.notEqual(arc.id, lance.id);
   assert.ok(Object.isFrozen(abilityConfig.ABILITIES));
   assert.ok(Object.isFrozen(lance.audio));
+  const breaker = abilityConfig.getAbility("aether-break");
+  assert.deepEqual(
+    [breaker.cost, breaker.damage, breaker.range, breaker.cooldownMs],
+    [45, 54, 110, 5200]);
+  assert.ok(Object.isFrozen(breaker.audio));
 });
 
 test("battle state initializes cooldowns from the complete ability registry", () => {
   const state = battleLogic.createBattleState();
   assert.deepEqual(state.player.abilityCooldowns, {
-    "arc-pulse": 0, "vector-lance": 0
+    "arc-pulse": 0, "vector-lance": 0, "aether-break": 0
   });
 });
 

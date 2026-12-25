@@ -20,9 +20,10 @@
       if (!event || typeof event !== "object") continue;
       if (event.type === "ability-cast") {
         for (const cue of event.cues || []) audioCues.push({ ...cue, bus: "sfx" });
-        if (event.abilityId === "arc-pulse" || event.abilityId === "vector-lance") {
+        if (["arc-pulse", "vector-lance", "aether-break"].includes(event.abilityId)) {
           visualEffects.push({
-            type: event.abilityId === "vector-lance" ? "ability-lance" : "ability-pulse",
+            type: event.abilityId === "vector-lance" ? "ability-lance" :
+              event.abilityId === "aether-break" ? "ability-break" : "ability-pulse",
             abilityId: event.abilityId,
             targetId: event.targetId || null
           });

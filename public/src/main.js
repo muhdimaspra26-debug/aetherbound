@@ -304,6 +304,9 @@ document.getElementById("battle-skill").addEventListener("click", () => {
 document.getElementById("battle-vector-lance").addEventListener("click", () => {
   window.aetherboundBattleScene?.performAbility("vector-lance");
 });
+document.getElementById("battle-aether-break").addEventListener("click", () => {
+  window.aetherboundBattleScene?.performAbility("aether-break");
+});
 const battleGuard = document.getElementById("battle-guard");
 const setBattleGuard = active => { window.aetherboundBattleScene?.setGuard(active); };
 battleGuard.addEventListener("pointerdown", event => { event.preventDefault(); setBattleGuard(true); });
