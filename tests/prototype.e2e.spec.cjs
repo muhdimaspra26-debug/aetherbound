@@ -839,6 +839,55 @@ test("Arc Pulse skill consumes energy, damages selected target, and enters coold
   await page.locator("#battle-exit").click();
 });
 
+test("incoming attack markers identify and count the party members under telegraph", async ({ page }) => {
+  await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
+  const result = await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    const allies = scene.state.allies.map(ally => ({
+      ...ally, x: 320, y: 390, hp: 100, attackCooldown: 10000
+    }));
+    const enemies = scene.state.enemies.map(enemy => ({
+      ...enemy, hp: 100, telegraphMs: 240, targetId: "test-ally-01"
+    }));
+    scene.state = {
+      ...scene.state,
+      player: { ...scene.state.player, x: 600, y: 390, hp: 100 },
+      allies, enemies, enemy: enemies[0]
+    };
+    scene.scene.pause();
+    scene.update(0, 16);
+    const allyMarker = scene.incomingLabels.find(entry => entry.id === "test-ally-01").label;
+    const playerMarker = scene.incomingLabels.find(entry => entry.id === "player-dummy").label;
+    const first = {
+      allyVisible: allyMarker.visible,
+      allyText: allyMarker.text,
+      playerVisible: playerMarker.visible
+    };
+
+    // One attacker switches to the player; the markers must follow the live target.
+    scene.state.enemies = scene.state.enemies.map((enemy, index) => index === 0
+      ? { ...enemy, targetId: "player-dummy" } : enemy);
+    scene.update(0, 16);
+    return {
+      first,
+      allyAfterRetarget: allyMarker.text,
+      allyVisibleAfterRetarget: allyMarker.visible,
+      playerTextAfterRetarget: playerMarker.text,
+      playerVisibleAfterRetarget: playerMarker.visible
+    };
+  });
+  expect(result.first).toEqual({
+    allyVisible: true, allyText: "INCOMING ×2", playerVisible: false
+  });
+  expect(result.allyAfterRetarget).toBe("INCOMING");
+  expect(result.allyVisibleAfterRetarget).toBe(true);
+  expect(result.playerTextAfterRetarget).toBe("INCOMING");
+  expect(result.playerVisibleAfterRetarget).toBe(true);
+  await page.locator("#battle-exit").click();
+});
+
+
 test("enemy aggro visibly marks and attacks a nearby companion", async ({ page }) => {
   await page.locator("#battle-launch").click();
   await waitForBattleScene(page);
