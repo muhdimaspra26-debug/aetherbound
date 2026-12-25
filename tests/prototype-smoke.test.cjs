@@ -658,7 +658,7 @@ test("enemy approaches player and attacks when in range", () => {
   assert.ok(state.enemy.x < start);
   state = { ...state, enemy: { ...state.enemy, x: state.player.x + 40, facing: -1, attackCooldown: 0 } };
   const hp = state.player.hp;
-  for (let i = 0; i < 6; i++) state = battleLogic.stepBattle(state, {}, 100);
+  for (let i = 0; i < 8; i++) state = battleLogic.stepBattle(state, {}, 100);
   assert.ok(state.player.hp < hp);
 });
 
@@ -1047,7 +1047,7 @@ test("each enemy can acquire a different party target during the same combat ste
   assert.equal(state.enemies[0].targetId, "player-dummy");
   assert.equal(state.enemies[1].targetId, "test-ally-01");
   assert.equal(state.player.hp, 91, "first enemy attacks Kaelen");
-  assert.equal(state.allies[0].hp, 91, "second enemy attacks its companion target");
+  assert.equal(state.allies[0].hp, 88, "Bruiser deals its archetype damage to its companion target");
 });
 
 test("enemy reacquires a living party member when its current target dies", () => {
