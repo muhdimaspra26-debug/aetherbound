@@ -892,11 +892,13 @@ test("both enemies run independent AI and the unselected enemy can strike once",
   }));
   state.enemy = state.enemies[0];
   const initialHp = state.player.hp;
-  for (let i = 0; i < 6; i++) state = battleLogic.stepBattle(state, {}, 100);
+  for (let i = 0; i < 8; i++) state = battleLogic.stepBattle(state, {}, 100);
   assert.ok(state.enemies[0].attackCooldown > 0, "selected enemy must attack");
   assert.ok(state.enemies[1].attackCooldown > 0, "unselected enemy must attack independently");
-  assert.equal(state.player.hp, initialHp - 2 * battleLogic.COMBAT_RULES.enemyDamage,
-    "each enemy resolves exactly one strike");
+  const expectedDamage = state.enemies.reduce((total, enemy) =>
+    total + battleLogic.ENEMY_ARCHETYPES[enemy.archetype].damage, 0);
+  assert.equal(state.player.hp, initialHp - expectedDamage,
+    "each enemy resolves one strike using its own archetype damage");
   const hpAfterStrikes = state.player.hp;
   for (let i = 0; i < 8; i++) state = battleLogic.stepBattle(state, {}, 100);
   assert.equal(state.player.hp, hpAfterStrikes, "attack cooldown prevents duplicate damage");
@@ -1045,7 +1047,7 @@ test("each enemy can acquire a different party target during the same combat ste
   assert.equal(state.enemies[0].targetId, "player-dummy");
   assert.equal(state.enemies[1].targetId, "test-ally-01");
   assert.equal(state.player.hp, 91, "first enemy attacks Kaelen");
-  assert.equal(state.allies[0].hp, 91, "second enemy attacks its companion target");
+  assert.equal(state.allies[0].hp, 88, "Bruiser deals its archetype damage to its companion target");
 });
 
 test("enemy reacquires a living party member when its current target dies", () => {
@@ -1386,4 +1388,38 @@ test("Aether Break staggers enemies and interrupts telegraphs", () => {
   );
   assert.ok(events.some(event => event.type === "enemy-staggered" &&
     event.targetId === targetId && event.durationMs === 900));
+});
+
+
+test("enemy archetypes expose distinct telegraph, recovery, and damage profiles", () => {
+  let state = battleLogic.createBattleState();
+  assert.deepEqual(state.enemies.map(enemy => enemy.archetype), ["raider", "bruiser"]);
+  assert.deepEqual(battleLogic.ENEMY_ARCHETYPES.raider, {
+    telegraphMs: 420, cooldownMs: 1050, attackMs: 240, damage: 9
+  });
+  assert.deepEqual(battleLogic.ENEMY_ARCHETYPES.bruiser, {
+    telegraphMs: 680, cooldownMs: 1450, attackMs: 320, damage: 12
+  });
+
+  state.player = { ...state.player, x: 500, y: 390 };
+  state.allies = state.allies.map(ally => ({ ...ally, hp: 0 }));
+  state.enemies = state.enemies.map((enemy, index) => ({
+    ...enemy, x: index === 0 ? 545 : 540, y: 390,
+    facing: -1, attackCooldown: 0, telegraphMs: 0
+  }));
+  state.enemy = state.enemies[0];
+
+  state = battleLogic.stepBattle(state, {}, 0);
+  assert.deepEqual(state.enemies.map(enemy => enemy.telegraphMs), [420, 680]);
+  for (let tick = 0; tick < 5; tick++) state = battleLogic.stepBattle(state, {}, 100);
+  assert.equal(state.enemies[0].attackCooldown, 1050);
+  assert.equal(state.enemies[1].telegraphMs, 180);
+  assert.equal(state.player.hp, 91);
+
+  state = battleLogic.stepBattle(state, {}, 100);
+  assert.equal(state.enemies[1].telegraphMs, 80);
+  state = battleLogic.stepBattle(state, {}, 100);
+  assert.equal(state.enemies[1].attackCooldown, 1450);
+  assert.equal(state.enemies[1].attackMs, 320);
+  assert.equal(state.player.hp, 79);
 });

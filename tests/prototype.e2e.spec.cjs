@@ -781,21 +781,26 @@ test("both enemies telegraph and attack independently during browser battle", as
     scene.scene.pause();
     let state = scene.logic.stepBattle(scene.state, {}, 16);
     const telegraphStates = state.enemies.map(enemy => enemy.telegraphMs > 0);
+    scene.state = state;
+    scene.update(0, 0);
+    const telegraphLabels = scene.telegraphLabels.map(entry => entry.label.text);
     state.enemies = state.enemies.map(enemy => ({ ...enemy, telegraphMs: 0, attackCooldown: 0 }));
     state.enemy = state.enemies.find(enemy => enemy.id === state.selectedTargetId);
-    for (let i = 0; i < 6; i++) state = scene.logic.stepBattle(state, {}, 100);
+    for (let i = 0; i < 8; i++) state = scene.logic.stepBattle(state, {}, 100);
     scene.state = state;
     return {
       cooldowns: state.enemies.map(enemy => enemy.attackCooldown),
       telegraphs: telegraphStates,
+      telegraphLabels,
       hp: state.player.hp,
       enemies: state.enemies.length
     };
   });
   expect(result.enemies).toBe(2);
   expect(result.telegraphs).toEqual([true, true]);
+  expect(result.telegraphLabels).toEqual(["!", "HEAVY"]);
   expect(result.cooldowns.every(value => value > 0)).toBe(true);
-  expect(result.hp).toBe(82);
+  expect(result.hp).toBe(79);
   await page.evaluate(() => window.aetherboundBattleScene?.scene.resume());
   await page.locator("#battle-exit").click();
 });
@@ -901,7 +906,7 @@ test("multiple enemies independently attack different party members in one brows
   });
   expect(result.targets).toEqual(["player-dummy", "test-ally-01"]);
   expect(result.playerHp).toBe(91);
-  expect(result.allyHp).toBe(91);
+  expect(result.allyHp).toBe(88);
   await page.locator("#battle-exit").click();
 });
 
