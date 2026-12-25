@@ -1050,6 +1050,35 @@ test("each enemy can acquire a different party target during the same combat ste
   assert.equal(state.allies[0].hp, 88, "Bruiser deals its archetype damage to its companion target");
 });
 
+test("enemy archetypes approach at distinct speeds and engage at distinct ranges", () => {
+  let state = battleLogic.createBattleState();
+  state.player = { ...state.player, x: 500, y: 390 };
+  state.allies = [];
+  state.enemies = state.enemies.map((enemy, index) => ({
+    ...enemy, x: index === 0 ? 620 : 700, y: 390,
+    attackCooldown: 0, telegraphMs: 0
+  }));
+  state.enemy = state.enemies[0];
+
+  const moved = battleLogic.stepBattle(state, {}, 100);
+  assert.equal(moved.enemies[0].x, 611.8,
+    "Raider should close distance at 82 units per second");
+  assert.equal(moved.enemies[1].x, 693.8,
+    "Bruiser should close distance more deliberately at 62 units per second");
+
+  const near = {
+    ...state,
+    enemies: state.enemies.map((enemy, index) => ({
+      ...enemy, x: index === 0 ? 560 : 560, attackCooldown: 0, telegraphMs: 0
+    }))
+  };
+  near.enemy = near.enemies[0];
+  const engaged = battleLogic.stepBattle(near, {}, 0);
+  assert.equal(engaged.enemies[0].telegraphMs, 420);
+  assert.equal(engaged.enemies[1].telegraphMs, 680,
+    "Bruiser can begin its heavier wind-up from a wider distance");
+});
+
 test("enemy reacquires a living party member when its current target dies", () => {
   const player = { id: "player", x: 300, y: 390, hp: 100 };
   const ally = { id: "ally", x: 340, y: 390, hp: 0 };
@@ -1395,10 +1424,12 @@ test("enemy archetypes expose distinct telegraph, recovery, and damage profiles"
   let state = battleLogic.createBattleState();
   assert.deepEqual(state.enemies.map(enemy => enemy.archetype), ["raider", "bruiser"]);
   assert.deepEqual(battleLogic.ENEMY_ARCHETYPES.raider, {
-    telegraphMs: 420, cooldownMs: 1050, attackMs: 240, damage: 9
+    telegraphMs: 420, cooldownMs: 1050, attackMs: 240, damage: 9,
+    movementSpeed: 82, attackRange: 54
   });
   assert.deepEqual(battleLogic.ENEMY_ARCHETYPES.bruiser, {
-    telegraphMs: 680, cooldownMs: 1450, attackMs: 320, damage: 12
+    telegraphMs: 680, cooldownMs: 1450, attackMs: 320, damage: 12,
+    movementSpeed: 62, attackRange: 68
   });
 
   state.player = { ...state.player, x: 500, y: 390 };
