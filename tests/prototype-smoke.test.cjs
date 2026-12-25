@@ -1026,6 +1026,23 @@ test("defend command increases aggro and target selection has hysteresis", () =>
   assert.equal(battleLogic.selectEnemyTarget(enemy, player, [deadDefender], party.commands).id, "player");
 });
 
+test("enemy target selection pressures exposed party members but respects ordered defenders", () => {
+  const player = { id: "player", x: 300, y: 390, hp: 100, guarding: false };
+  const ally = { id: "ally", x: 330, y: 390, hp: 100, guarding: false };
+  const enemy = { id: "enemy", x: 350, y: 390, targetId: "player" };
+
+  assert.equal(battleLogic.selectEnemyTarget(enemy, player, [ally], {}).id, "player",
+    "hysteresis keeps the current target when the alternatives are close");
+  assert.equal(battleLogic.selectEnemyTarget(enemy, { ...player, guarding: true }, [ally], {}).id, "ally",
+    "a guarded player is less attractive than a nearby exposed companion");
+  assert.equal(battleLogic.selectEnemyTarget(enemy, { ...player, guarding: true },
+    [{ ...ally, guarding: true }], {}).id, "player",
+    "when every candidate is guarded, the current target remains stable");
+  assert.equal(battleLogic.selectEnemyTarget(enemy, { ...player, guarding: true },
+    [{ ...ally, guarding: true }], { ally: { type: "DEFEND" } }).id, "ally",
+    "an explicitly ordered defender continues to draw enemy aggro");
+});
+
 test("each enemy can acquire a different party target during the same combat step", () => {
   let party = partyLogic.createPartyState();
   party = partyLogic.recruitMember(party, "test-ally-01").state;
