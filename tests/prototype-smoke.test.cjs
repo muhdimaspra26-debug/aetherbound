@@ -1430,6 +1430,41 @@ test("battle logic applies combo-scaled damage only to landed player melee hits"
 });
 
  
+test("enemy telegraph is locked to its target and restarts when aggro changes", () => {
+  let state = battleLogic.createBattleState();
+  state.player = { ...state.player, x: 500, y: 390, guarding: false };
+  state.allies = [{
+    ...state.allies[0], id: "test-defender", x: 535, y: 390, hp: 100
+  }];
+  state.partyCommands = { "test-defender": { type: "DEFEND" } };
+  state.enemies = state.enemies.map((enemy, index) => index === 0
+    ? { ...enemy, x: 545, y: 390, facing: -1, attackCooldown: 0,
+        telegraphMs: 120, telegraphTargetId: "player-dummy" }
+    : { ...enemy, hp: 0, attackCooldown: 10000 });
+  state.enemy = state.enemies[0];
+
+  state = battleLogic.stepBattle(state, {}, 16);
+  assert.equal(state.enemy.targetId, "test-defender",
+    "DEFEND aggro can redirect the enemy to the companion");
+  assert.equal(state.enemy.telegraphTargetId, "test-defender");
+  assert.equal(state.enemy.telegraphMs, battleLogic.ENEMY_ARCHETYPES.raider.telegraphMs,
+    "retargeting restarts the complete telegraph instead of inheriting the old wind-up");
+  assert.equal(state.player.hp, 100);
+  assert.equal(state.allies[0].hp, 100,
+    "the newly targeted defender receives a reaction window before damage");
+
+  state = battleLogic.stepBattle(state, {}, 100);
+  assert.equal(state.enemy.telegraphTargetId, "test-defender");
+  assert.equal(state.enemy.telegraphMs, 320);
+  assert.equal(state.allies[0].hp, 100);
+
+  state = battleLogic.stepBattle(state, {}, 400);
+  assert.equal(state.enemy.telegraphMs, 0);
+  assert.equal(state.enemy.telegraphTargetId, null);
+  assert.equal(state.allies[0].hp, 91,
+    "damage resolves only after the target-specific telegraph completes");
+});
+
 test("Aether Break staggers enemies and interrupts telegraphs", () => {
   let state = battleLogic.createBattleState();
   const targetId = state.enemy.id;
