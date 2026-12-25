@@ -1171,3 +1171,31 @@ test("three landed melee hits build a visible combo and trigger a finisher", asy
   expect(result.meter).toBe(0);
   await page.locator("#battle-exit").click();
 });
+
+ 
+test("Aether Break staggers an enemy and interrupts its pending attack", async ({ page }) => {
+  await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
+  await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.setPartyCommand("test-ally-01", "DEFEND");
+    scene.setPartyCommand("test-ally-02", "DEFEND");
+    const target = scene.state.enemies.find(enemy => enemy.id === scene.state.selectedTargetId);
+    scene.state.player = { ...scene.state.player, x: target.x - 80, y: target.y,
+      facing: 1, energy: 100 };
+    scene.state.enemies = scene.state.enemies.map(enemy => enemy.id === target.id
+      ? { ...enemy, hp: 100, attackCooldown: 0, telegraphMs: 180 }
+      : { ...enemy, hp: 0, attackCooldown: 10000, telegraphMs: 0 });
+    scene.state.enemy = scene.state.enemies.find(enemy => enemy.id === target.id);
+    scene.syncHud();
+    scene.scene.pause();
+  });
+  await page.locator("#battle-aether-break").click();
+  const result = await page.evaluate(() => ({
+    hp: window.aetherboundBattleScene.state.enemy.hp,
+    staggerMs: window.aetherboundBattleScene.state.enemy.staggerMs,
+    telegraphMs: window.aetherboundBattleScene.state.enemy.telegraphMs
+  }));
+  expect(result).toEqual({ hp: 46, staggerMs: 900, telegraphMs: 0 });
+  await page.locator("#battle-exit").click();
+});
