@@ -1074,7 +1074,8 @@ test("enemy archetypes approach at distinct speeds and engage at distinct ranges
   };
   near.enemy = near.enemies[0];
   const engaged = battleLogic.stepBattle(near, {}, 0);
-  assert.equal(engaged.enemies[0].telegraphMs, 420);
+  assert.equal(engaged.enemies[0].telegraphMs, 0,
+    "Raider must close further before entering attack range");
   assert.equal(engaged.enemies[1].telegraphMs, 680,
     "Bruiser can begin its heavier wind-up from a wider distance");
 });
