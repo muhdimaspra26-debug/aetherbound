@@ -284,9 +284,18 @@
         enemy.telegraphTargetId = null;
         continue;
       }
-      if (enemy.telegraphMs <= 0 || enemy.telegraphTargetId !== target.id) {
-        // A telegraph belongs to one target. If aggro changes mid-windup,
-        // restart the tell so the newly targeted actor gets a fair reaction window.
+      if (enemy.telegraphMs <= 0) {
+        // A new telegraph starts with a full target-specific reaction window.
+        enemy.telegraphMs = archetype.telegraphMs;
+        enemy.telegraphTargetId = target.id;
+        continue;
+      }
+      if (!enemy.telegraphTargetId) {
+        // Adopt pre-existing wind-ups created before target locks were introduced.
+        enemy.telegraphTargetId = target.id;
+      } else if (enemy.telegraphTargetId !== target.id) {
+        // If aggro changes mid-windup, restart the tell so the newly targeted
+        // actor gets a fair reaction window rather than inheriting stale timing.
         enemy.telegraphMs = archetype.telegraphMs;
         enemy.telegraphTargetId = target.id;
         continue;
