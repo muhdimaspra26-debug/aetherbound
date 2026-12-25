@@ -1409,12 +1409,14 @@ test("enemy archetypes expose distinct telegraph, recovery, and damage profiles"
 
   state = battleLogic.stepBattle(state, {}, 0);
   assert.deepEqual(state.enemies.map(enemy => enemy.telegraphMs), [420, 680]);
-  state = battleLogic.stepBattle(state, {}, 420);
+  for (let tick = 0; tick < 5; tick++) state = battleLogic.stepBattle(state, {}, 100);
   assert.equal(state.enemies[0].attackCooldown, 1050);
-  assert.equal(state.enemies[1].telegraphMs, 260);
+  assert.equal(state.enemies[1].telegraphMs, 180);
   assert.equal(state.player.hp, 91);
 
-  state = battleLogic.stepBattle(state, {}, 260);
+  state = battleLogic.stepBattle(state, {}, 100);
+  assert.equal(state.enemies[1].telegraphMs, 80);
+  state = battleLogic.stepBattle(state, {}, 100);
   assert.equal(state.enemies[1].attackCooldown, 1450);
   assert.equal(state.enemies[1].attackMs, 320);
   assert.equal(state.player.hp, 79);
