@@ -249,6 +249,23 @@
         entry.label.setVisible(actor.hp > 0 && threatCount > 0);
         entry.label.setDepth(1100 + actor.y);
       }
+      this.syncIncomingMarkers();
+      for (const entry of this.telegraphLabels) {
+        const enemy = this.state.enemies.find(item => item.id === entry.id);
+        if (!enemy) continue;
+        entry.label.setPosition(enemy.x, enemy.y - 112);
+        const heavyTell = enemy.archetype === "bruiser";
+        entry.label.setText(heavyTell ? "HEAVY" : "!");
+        entry.label.setColor(heavyTell ? "#ff9b86" : "#ffd58a");
+        entry.label.setFontSize(heavyTell ? "15px" : "24px");
+        entry.label.setVisible(enemy.hp > 0 && enemy.telegraphMs > 0);
+        entry.label.setDepth(1000 + enemy.y);
+      }
+      this.telegraphLabel = this.telegraphLabels.find(entry => entry.id === this.state.selectedTargetId)?.label || this.telegraphLabel;
+      this.syncHud();
+    }
+
+    syncIncomingMarkers() {
       // Make the threatened party member readable, not just the attacking enemy.
       // Prefer the explicit wind-up lock when available; targetId is the fallback
       // for older combat states and remains synchronized with the active aggro.
@@ -264,19 +281,6 @@
         entry.label.setVisible(actor.hp > 0 && incomingCount > 0);
         entry.label.setDepth(1150 + actor.y);
       }
-      for (const entry of this.telegraphLabels) {
-        const enemy = this.state.enemies.find(item => item.id === entry.id);
-        if (!enemy) continue;
-        entry.label.setPosition(enemy.x, enemy.y - 112);
-        const heavyTell = enemy.archetype === "bruiser";
-        entry.label.setText(heavyTell ? "HEAVY" : "!");
-        entry.label.setColor(heavyTell ? "#ff9b86" : "#ffd58a");
-        entry.label.setFontSize(heavyTell ? "15px" : "24px");
-        entry.label.setVisible(enemy.hp > 0 && enemy.telegraphMs > 0);
-        entry.label.setDepth(1000 + enemy.y);
-      }
-      this.telegraphLabel = this.telegraphLabels.find(entry => entry.id === this.state.selectedTargetId)?.label || this.telegraphLabel;
-      this.syncHud();
     }
 
     playCombatFeedback(previous, current, input) {
