@@ -1459,7 +1459,7 @@ test("enemy telegraph is locked to its target and restarts when aggro changes", 
   assert.equal(state.enemy.telegraphMs, 320);
   assert.equal(state.allies[0].hp, 100);
 
-  state = battleLogic.stepBattle(state, {}, 400);
+  for (let tick = 0; tick < 4; tick++) state = battleLogic.stepBattle(state, {}, 100);
   assert.equal(state.enemy.telegraphMs, 0);
   assert.equal(state.enemy.telegraphTargetId, null);
   assert.equal(state.allies[0].hp, 91,
