@@ -4,8 +4,8 @@
   const COMBO_SYSTEM = root.AetherboundComboSystem || (typeof require === "function" ? require("./combo-system.js") : null);
   const BATTLE_BOUNDS = Object.freeze({ minX: 64, maxX: 896, minY: 350, maxY: 430, groundY: 390 });
   const ENEMY_ARCHETYPES = Object.freeze({
-    raider: Object.freeze({ telegraphMs: 420, cooldownMs: 1050, attackMs: 240, damage: 9 }),
-    bruiser: Object.freeze({ telegraphMs: 680, cooldownMs: 1450, attackMs: 320, damage: 12 })
+    raider: Object.freeze({ telegraphMs: 420, cooldownMs: 1050, attackMs: 240, damage: 9, movementSpeed: 82, attackRange: 54 }),
+    bruiser: Object.freeze({ telegraphMs: 680, cooldownMs: 1450, attackMs: 320, damage: 12, movementSpeed: 62, attackRange: 68 })
   });
   const COMBAT_RULES = Object.freeze({
     playerSpeed: 220,
@@ -259,11 +259,13 @@
       const target = selectEnemyTarget(enemy, state.player, state.allies, state.partyCommands);
       if (!target) { enemy.telegraphMs = 0; enemy.targetId = null; continue; }
       enemy.targetId = target.id;
+      const archetype = ENEMY_ARCHETYPES[enemy.archetype] || ENEMY_ARCHETYPES.raider;
       const gap = target.x - enemy.x;
       const laneGap = target.y - enemy.y;
-      if (Math.abs(gap) > COMBAT_RULES.enemyRange - 6) {
+      if (Math.abs(gap) > archetype.attackRange - 6) {
         enemy.facing = gap < 0 ? -1 : 1;
-        enemy.x = Math.max(BATTLE_BOUNDS.minX, Math.min(BATTLE_BOUNDS.maxX, enemy.x + enemy.facing * enemy.speed * dt / 1000));
+        enemy.x = Math.max(BATTLE_BOUNDS.minX, Math.min(BATTLE_BOUNDS.maxX,
+          enemy.x + enemy.facing * archetype.movementSpeed * dt / 1000));
         enemy.telegraphMs = 0; continue;
       }
       if (Math.abs(laneGap) > COMBAT_RULES.verticalTolerance) {
@@ -272,7 +274,6 @@
       }
       enemy.facing = gap < 0 ? -1 : 1;
       if (enemy.attackCooldown > 0) { enemy.telegraphMs = 0; continue; }
-      const archetype = ENEMY_ARCHETYPES[enemy.archetype] || ENEMY_ARCHETYPES.raider;
       if (enemy.telegraphMs <= 0) { enemy.telegraphMs = archetype.telegraphMs; continue; }
       if (enemy.telegraphMs > dt) { enemy.telegraphMs -= dt; continue; }
 
