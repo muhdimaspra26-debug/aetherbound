@@ -1043,6 +1043,33 @@ test("enemy target selection pressures exposed party members but respects ordere
     "an explicitly ordered defender continues to draw enemy aggro");
 });
 
+test("selected enemy auto-advances after defeat so companions keep attacking living targets", () => {
+  let party = partyLogic.createPartyState();
+  party = partyLogic.recruitMember(party, "test-ally-01").state;
+  party = partyLogic.setActiveParty(party, ["kaelen", "test-ally-01"]).state;
+  let state = battleLogic.createBattleState(party);
+  state.player = { ...state.player, x: 300, y: 390, facing: 1, attackCooldown: 0 };
+  state.allies = state.allies.map(ally => ({
+    ...ally, x: 460, y: 390, facing: 1, attackCooldown: 0
+  }));
+  state.enemies = state.enemies.map((enemy, index) => index === 0
+    ? { ...enemy, x: 360, y: 390, hp: 1, attackCooldown: 10000, telegraphMs: 0 }
+    : { ...enemy, x: 520, y: 390, hp: 100, attackCooldown: 10000, telegraphMs: 0 });
+  state.enemy = state.enemies[0];
+
+  const next = battleLogic.stepBattle(state, { attack: true }, 0);
+
+  assert.equal(next.enemies[0].hp, 0, "the selected enemy is defeated by Kaelen's strike");
+  assert.equal(next.selectedTargetId, "enemy-dummy-02",
+    "selection advances to the next living enemy immediately");
+  assert.equal(next.enemy.id, "enemy-dummy-02",
+    "the compatibility enemy alias follows the new selection");
+  assert.equal(next.enemies[1].hp, 88,
+    "the companion continues its AUTO attack against the newly selected living enemy");
+  assert.equal(state.enemies[0].hp, 1, "the previous snapshot remains immutable");
+  assert.equal(state.enemies[1].hp, 100, "the previous target snapshot remains immutable");
+});
+
 test("each enemy can acquire a different party target during the same combat step", () => {
   let party = partyLogic.createPartyState();
   party = partyLogic.recruitMember(party, "test-ally-01").state;
