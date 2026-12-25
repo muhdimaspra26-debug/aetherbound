@@ -895,8 +895,10 @@ test("both enemies run independent AI and the unselected enemy can strike once",
   for (let i = 0; i < 6; i++) state = battleLogic.stepBattle(state, {}, 100);
   assert.ok(state.enemies[0].attackCooldown > 0, "selected enemy must attack");
   assert.ok(state.enemies[1].attackCooldown > 0, "unselected enemy must attack independently");
-  assert.equal(state.player.hp, initialHp - 2 * battleLogic.COMBAT_RULES.enemyDamage,
-    "each enemy resolves exactly one strike");
+  const expectedDamage = state.enemies.reduce((total, enemy) =>
+    total + battleLogic.ENEMY_ARCHETYPES[enemy.archetype].damage, 0);
+  assert.equal(state.player.hp, initialHp - expectedDamage,
+    "each enemy resolves one strike using its own archetype damage");
   const hpAfterStrikes = state.player.hp;
   for (let i = 0; i < 8; i++) state = battleLogic.stepBattle(state, {}, 100);
   assert.equal(state.player.hp, hpAfterStrikes, "attack cooldown prevents duplicate damage");
