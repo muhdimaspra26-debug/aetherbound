@@ -1082,7 +1082,7 @@ test("enemy archetypes approach at distinct speeds and engage at distinct ranges
 
 test("enemy archetypes use their own movement speed while correcting lane position", () => {
   let state = battleLogic.createBattleState();
-  state.player = { ...state.player, x: 500, y: 420 };
+  state.player = { ...state.player, x: 500, y: 430 };
   state.allies = [];
   state.enemies = state.enemies.map((enemy, index) => ({
     ...enemy, x: index === 0 ? 540 : 540, y: 390,
