@@ -1387,3 +1387,35 @@ test("Aether Break staggers enemies and interrupts telegraphs", () => {
   assert.ok(events.some(event => event.type === "enemy-staggered" &&
     event.targetId === targetId && event.durationMs === 900));
 });
+
+
+test("enemy archetypes expose distinct telegraph, recovery, and damage profiles", () => {
+  let state = battleLogic.createBattleState();
+  assert.deepEqual(state.enemies.map(enemy => enemy.archetype), ["raider", "bruiser"]);
+  assert.deepEqual(battleLogic.ENEMY_ARCHETYPES.raider, {
+    telegraphMs: 420, cooldownMs: 1050, attackMs: 240, damage: 9
+  });
+  assert.deepEqual(battleLogic.ENEMY_ARCHETYPES.bruiser, {
+    telegraphMs: 680, cooldownMs: 1450, attackMs: 320, damage: 12
+  });
+
+  state.player = { ...state.player, x: 500, y: 390 };
+  state.allies = state.allies.map(ally => ({ ...ally, hp: 0 }));
+  state.enemies = state.enemies.map((enemy, index) => ({
+    ...enemy, x: index === 0 ? 545 : 540, y: 390,
+    facing: -1, attackCooldown: 0, telegraphMs: 0
+  }));
+  state.enemy = state.enemies[0];
+
+  state = battleLogic.stepBattle(state, {}, 0);
+  assert.deepEqual(state.enemies.map(enemy => enemy.telegraphMs), [420, 680]);
+  state = battleLogic.stepBattle(state, {}, 420);
+  assert.equal(state.enemies[0].attackCooldown, 1050);
+  assert.equal(state.enemies[1].telegraphMs, 260);
+  assert.equal(state.player.hp, 91);
+
+  state = battleLogic.stepBattle(state, {}, 260);
+  assert.equal(state.enemies[1].attackCooldown, 1450);
+  assert.equal(state.enemies[1].attackMs, 320);
+  assert.equal(state.player.hp, 79);
+});
