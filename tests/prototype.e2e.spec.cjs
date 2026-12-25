@@ -856,7 +856,7 @@ test("incoming attack markers identify and count the party members under telegra
       allies, enemies, enemy: enemies[0]
     };
     scene.scene.pause();
-    scene.update(0, 16);
+    scene.syncIncomingMarkers();
     const allyMarker = scene.incomingLabels.find(entry => entry.id === "test-ally-01").label;
     const playerMarker = scene.incomingLabels.find(entry => entry.id === "player-dummy").label;
     const first = {
@@ -868,7 +868,7 @@ test("incoming attack markers identify and count the party members under telegra
     // One attacker switches to the player; the markers must follow the live target.
     scene.state.enemies = scene.state.enemies.map((enemy, index) => index === 0
       ? { ...enemy, targetId: "player-dummy" } : enemy);
-    scene.update(0, 16);
+    scene.syncIncomingMarkers();
     return {
       first,
       allyAfterRetarget: allyMarker.text,
@@ -910,7 +910,7 @@ test("enemy aggro visibly marks and attacks a nearby companion", async ({ page }
     // browser frame pacing or background-tab throttling.
     scene.scene.pause();
     scene.state = scene.logic.stepBattle(scene.state, {}, 100);
-    scene.update(0, 16); // Refresh Phaser target marker from the resolved state.
+    scene.syncIncomingMarkers(); // Refresh Phaser target marker from the resolved state.
     return {
       playerHp: scene.state.player.hp,
       allyHp: scene.state.allies[0].hp,
