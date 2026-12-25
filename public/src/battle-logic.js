@@ -32,7 +32,7 @@
   function makeCombatant(id, side, x, hp, speed) {
     return { id, side, x, y: BATTLE_BOUNDS.groundY, hp, maxHp: hp, speed,
       facing: side === "enemy" ? -1 : 1, attackCooldown: 0, attackMs: 0, hitFlash: 0, guarding: false,
-      dodgeCooldown: 0, dodgeMs: 0, telegraphMs: 0 };
+      dodgeCooldown: 0, dodgeMs: 0, telegraphMs: 0, staggerMs: 0 };
   }
 
   function createBattleState(partyState = null) {
@@ -143,6 +143,7 @@
       actor.attackCooldown = Math.max(0, actor.attackCooldown - dt);
       actor.attackMs = Math.max(0, actor.attackMs - dt);
       actor.hitFlash = Math.max(0, actor.hitFlash - dt);
+      actor.staggerMs = Math.max(0, (actor.staggerMs || 0) - dt);
       actor.guarding = false;
       actor.dodgeCooldown = Math.max(0, actor.dodgeCooldown - dt);
     }
@@ -175,7 +176,9 @@
         () => inFrontAndRange(state.player, state.enemy, ability.range));
       if (cast.ok) {
         state.player = cast.actor;
-        setSelectedEnemy(cast.target);
+        setSelectedEnemy(ability.id === "aether-break"
+          ? { ...cast.target, staggerMs: Math.max(cast.target.staggerMs || 0, 900) }
+          : cast.target);
       }
     }
 
@@ -188,7 +191,9 @@
         canHit: () => landed
       });
       state.player = { ...strike.attacker, combo: combo.state };
-      if (strike.hit) setSelectedEnemy(strike.target);
+      if (strike.hit) setSelectedEnemy(combo.finisher
+        ? { ...strike.target, staggerMs: Math.max(strike.target.staggerMs || 0, 720) }
+        : strike.target);
     }
 
     // Active companions execute their tactical orders independently from
@@ -246,6 +251,7 @@
     // prevents rapid target flicker when party members move close together.
     for (const enemy of state.enemies) {
       if (enemy.hp <= 0) { enemy.telegraphMs = 0; enemy.targetId = null; continue; }
+      if (enemy.staggerMs > 0) { enemy.telegraphMs = 0; continue; }
       const target = selectEnemyTarget(enemy, state.player, state.allies, state.partyCommands);
       if (!target) { enemy.telegraphMs = 0; enemy.targetId = null; continue; }
       enemy.targetId = target.id;

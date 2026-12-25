@@ -1362,3 +1362,28 @@ test("battle logic applies combo-scaled damage only to landed player melee hits"
   assert.equal(state.player.combo.stage, 3);
   assert.equal(state.result, "victory");
 });
+
+ 
+test("Aether Break staggers enemies and interrupts telegraphs", () => {
+  let state = battleLogic.createBattleState();
+  const targetId = state.enemy.id;
+  state.player = { ...state.player, x: 540, y: 390, facing: 1 };
+  state.enemies = state.enemies.map((enemy, index) => index === 0
+    ? { ...enemy, x: 600, y: 390, hp: 100, facing: -1, attackCooldown: 0, telegraphMs: 180 }
+    : { ...enemy, hp: 0, attackCooldown: 10000 });
+  state.enemy = state.enemies[0];
+  state = battleLogic.stepBattle(state, { abilityId: "aether-break" }, 0);
+  assert.equal(state.enemy.hp, 46);
+  assert.equal(state.enemy.staggerMs, 900);
+  assert.equal(state.enemy.telegraphMs, 0);
+  const interrupted = battleLogic.stepBattle(state, {}, 100);
+  assert.equal(interrupted.enemy.staggerMs, 800);
+  assert.equal(interrupted.enemy.telegraphMs, 0);
+  assert.equal(interrupted.enemy.hp, 46);
+  const events = require("../public/src/combat-events.js").deriveCombatEvents(
+    { ...state, enemies: [{ ...state.enemy, staggerMs: 0 }, ...state.enemies.slice(1)] },
+    state
+  );
+  assert.ok(events.some(event => event.type === "enemy-staggered" &&
+    event.targetId === targetId && event.durationMs === 900));
+});

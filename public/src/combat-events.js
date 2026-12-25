@@ -28,6 +28,9 @@
       if (oldEnemy && enemy.hp < oldEnemy.hp) {
         events.push({ type: "enemy-hit", targetId: enemy.id, damage: oldEnemy.hp - enemy.hp });
       }
+      if (oldEnemy && (enemy.staggerMs || 0) > (oldEnemy.staggerMs || 0)) {
+        events.push({ type: "enemy-staggered", targetId: enemy.id, durationMs: enemy.staggerMs });
+      }
     }
 
     const oldAllies = previous.allies || [];

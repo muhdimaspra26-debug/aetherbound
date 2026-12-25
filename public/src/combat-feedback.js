@@ -9,6 +9,7 @@
     "player-dodge": [{ frequency: 680, duration: 0.12, wave: "sine" }],
     "player-guard": [{ frequency: 260, duration: 0.08, wave: "triangle" }],
     "enemy-hit": [{ frequency: 105, duration: 0.16, wave: "square" }],
+    "enemy-staggered": [{ frequency: 92, duration: 0.22, wave: "triangle" }],
     "player-hit": [{ frequency: 82, duration: 0.19, wave: "sawtooth" }],
     "enemy-telegraph": [{ frequency: 540, duration: 0.09, wave: "triangle" }]
   });
