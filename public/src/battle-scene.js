@@ -259,6 +259,23 @@
         previous, current, input, this.abilities);
       const feedback = this.combatFeedback.deriveCombatFeedback(events);
       for (const event of events) {
+        if (event.type === "player-combo-hit") {
+          const text = event.finisher ? "FINISHER!" : "COMBO ×" + event.stage;
+          const label = this.add.text(this.state.player.x, this.state.player.y - 128, text, {
+            fontFamily: "monospace", fontSize: event.finisher ? "24px" : "18px",
+            fontStyle: "bold", color: event.finisher ? "#ffd58a" : "#a8fff0",
+            stroke: "#17232d", strokeThickness: 5
+          }).setOrigin(0.5).setDepth(1300 + this.state.player.y);
+          this.tweens.add({ targets: label, y: label.y - 28, alpha: 0, scale: 1.18,
+            duration: 540, ease: "Cubic.Out", onComplete: () => label.destroy() });
+          if (event.finisher) {
+            const ring = this.add.circle(this.state.player.x, this.state.player.y - 42, 18, 0xffd58a, 0.08)
+              .setStrokeStyle(4, 0xffd58a, 0.95).setDepth(1250 + this.state.player.y);
+            this.tweens.add({ targets: ring, scale: 2.5, alpha: 0, duration: 360,
+              onComplete: () => ring.destroy() });
+          }
+          continue;
+        }
         if (!["enemy-hit", "player-hit", "ally-hit"].includes(event.type)) continue;
         const actor = event.type === "player-hit" ? this.state.player :
           event.type === "ally-hit"
