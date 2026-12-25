@@ -27,6 +27,7 @@
     allyCooldownMs: 760,
     allyGuardShare: 0.65,
     enemyTargetSwitchMargin: 28,
+    guardedTargetPenalty: 24,
     defenderAggroRange: 115,
     defenderAggroBonus: 40,
     maxEnergy: 100,
@@ -101,6 +102,11 @@
       const dy = Math.abs(actor.y - enemy.y);
       let value = dx + dy * 1.4;
       if (actor.id === player.id) value -= 20;
+      // Enemies look for an exposed target instead of repeatedly pressuring a
+      // guarded player. An ordered DEFEND companion still draws aggro below.
+      if (actor.guarding && !(actor.id !== player.id && commands[actor.id]?.type === "DEFEND")) {
+        value += COMBAT_RULES.guardedTargetPenalty;
+      }
       if (actor.id !== player.id && commands[actor.id]?.type === "DEFEND" &&
           dx <= COMBAT_RULES.defenderAggroRange &&
           dy <= COMBAT_RULES.verticalTolerance + 20) value -= COMBAT_RULES.defenderAggroBonus;
