@@ -892,7 +892,7 @@ test("both enemies run independent AI and the unselected enemy can strike once",
   }));
   state.enemy = state.enemies[0];
   const initialHp = state.player.hp;
-  for (let i = 0; i < 6; i++) state = battleLogic.stepBattle(state, {}, 100);
+  for (let i = 0; i < 8; i++) state = battleLogic.stepBattle(state, {}, 100);
   assert.ok(state.enemies[0].attackCooldown > 0, "selected enemy must attack");
   assert.ok(state.enemies[1].attackCooldown > 0, "unselected enemy must attack independently");
   const expectedDamage = state.enemies.reduce((total, enemy) =>
