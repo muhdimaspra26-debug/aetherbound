@@ -259,6 +259,22 @@
         previous, current, input, this.abilities);
       const feedback = this.combatFeedback.deriveCombatFeedback(events);
       for (const event of events) {
+        if (event.type === "enemy-staggered") {
+          const target = this.state.enemies.find(enemy => enemy.id === event.targetId);
+          if (target) {
+            const label = this.add.text(target.x, target.y - 118, "STAGGER!", {
+              fontFamily: "monospace", fontSize: "19px", fontStyle: "bold",
+              color: "#ffd58a", stroke: "#17232d", strokeThickness: 5
+            }).setOrigin(0.5).setDepth(1320 + target.y);
+            const ring = this.add.circle(target.x, target.y - 46, 24, 0xffb45f, 0.08)
+              .setStrokeStyle(5, 0xffd58a, 0.95).setDepth(1280 + target.y);
+            this.tweens.add({ targets: label, y: label.y - 24, alpha: 0,
+              duration: 620, ease: "Cubic.Out", onComplete: () => label.destroy() });
+            this.tweens.add({ targets: ring, scale: 2.1, alpha: 0,
+              duration: Math.min(520, event.durationMs), onComplete: () => ring.destroy() });
+          }
+          continue;
+        }
         if (event.type === "player-combo-hit") {
           const text = event.finisher ? "FINISHER!" : "COMBO ×" + event.stage;
           const label = this.add.text(this.state.player.x, this.state.player.y - 128, text, {
