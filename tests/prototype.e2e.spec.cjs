@@ -1255,3 +1255,91 @@ test("Aether Break staggers an enemy and interrupts its pending attack", async (
   expect(result).toEqual({ hp: 46, staggerMs: 900, telegraphMs: 0 });
   await page.locator("#battle-exit").click();
 });
+
+
+test("defensive combat outcomes render distinct browser labels and audio cues", async ({ page }) => {
+  await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
+
+  const result = await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.scene.pause();
+
+    const labels = [];
+    const cues = [];
+    const addText = scene.add.text.bind(scene.add);
+    scene.add.text = (x, y, value, style) => {
+      const label = addText(x, y, value, style);
+      if (["DODGE!", "GUARDED!", "GUARD INTERCEPT!"].includes(String(value))) {
+        labels.push({ text: String(value), x, y, color: style.color });
+      }
+      return label;
+    };
+    scene.audio = {
+      playTone(cue) {
+        cues.push({ frequency: cue.frequency, bus: cue.bus });
+        return true;
+      }
+    };
+
+    const base = scene.state;
+    const playerId = base.player.id;
+    const targetAlly = base.allies[0];
+
+    // Resolve a telegraph that was locked to the player while dodge is active.
+    const dodgePrevious = {
+      ...base,
+      player: { ...base.player, hp: 100, dodgeMs: 0, guarding: false },
+      enemies: base.enemies.map((enemy, index) => index === 0
+        ? { ...enemy, hp: 100, telegraphMs: 180, telegraphTargetId: playerId, attackMs: 0 }
+        : { ...enemy, hp: 0, telegraphMs: 0, telegraphTargetId: null })
+    };
+    const dodgeCurrent = {
+      ...dodgePrevious,
+      player: { ...dodgePrevious.player, dodgeMs: 300 },
+      enemies: dodgePrevious.enemies.map((enemy, index) => index === 0
+        ? { ...enemy, telegraphMs: 0, telegraphTargetId: null, attackMs: 240 }
+        : enemy)
+    };
+    scene.state = dodgeCurrent;
+    scene.playCombatFeedback(dodgePrevious, dodgeCurrent, {});
+
+    // Resolve a guarded player hit and companion interception in one combat step.
+    const guardPrevious = {
+      ...base,
+      player: { ...base.player, hp: 100, dodgeMs: 0, guarding: false },
+      allies: base.allies.map(ally => ({ ...ally, hp: 100 }))
+    };
+    const guardCurrent = {
+      ...guardPrevious,
+      player: { ...guardPrevious.player, hp: 97, guarding: true },
+      allies: guardPrevious.allies.map(ally => ally.id === targetAlly.id
+        ? { ...ally, hp: 94 } : ally)
+    };
+    scene.state = guardCurrent;
+    scene.playCombatFeedback(guardPrevious, guardCurrent, {});
+
+    return {
+      labels,
+      cues,
+      allyPosition: { x: targetAlly.x, y: targetAlly.y }
+    };
+  });
+
+  expect(result.labels.map(label => label.text)).toEqual([
+    "DODGE!", "GUARDED!", "GUARD INTERCEPT!"
+  ]);
+  expect(result.labels[0].color).toBe("#a8fff0");
+  expect(result.labels[1].color).toBe("#ffd58a");
+  expect(result.labels[2]).toMatchObject({
+    x: result.allyPosition.x,
+    y: result.allyPosition.y - 126
+  });
+  expect(result.cues).toEqual(expect.arrayContaining([
+    { frequency: 920, bus: "sfx" },
+    { frequency: 330, bus: "sfx" },
+    { frequency: 390, bus: "sfx" }
+  ]));
+
+  await page.locator("#battle-exit").click();
+});
