@@ -928,6 +928,41 @@ test("enemy aggro visibly marks and attacks a nearby companion", async ({ page }
 });
 
 
+test("defeating the selected enemy advances the HUD target and companion attacks the next living enemy", async ({ page }) => {
+  await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
+  const result = await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.setPartyCommand("test-ally-01", "AUTO");
+    scene.setPartyCommand("test-ally-02", "DEFEND");
+    const state = scene.state;
+    state.player = { ...state.player, x: 300, y: 390, facing: 1, attackCooldown: 0 };
+    state.allies = state.allies.map(ally => ally.id === "test-ally-01"
+      ? { ...ally, x: 460, y: 390, facing: 1, attackCooldown: 0, hp: 100 }
+      : { ...ally, hp: 0 });
+    state.enemies = state.enemies.map((enemy, index) => index === 0
+      ? { ...enemy, x: 360, y: 390, hp: 1, attackCooldown: 10000, telegraphMs: 0 }
+      : { ...enemy, x: 520, y: 390, hp: 100, attackCooldown: 10000, telegraphMs: 0 });
+    state.enemy = state.enemies[0];
+    scene.scene.pause();
+    scene.state = scene.logic.stepBattle(state, { attack: true }, 0);
+    scene.syncHud();
+    return {
+      selectedTargetId: scene.state.selectedTargetId,
+      enemyAliasId: scene.state.enemy.id,
+      nextEnemyHp: scene.state.enemies[1].hp,
+      targetSelectValue: scene.targetSelect?.value
+    };
+  });
+  expect(result).toEqual({
+    selectedTargetId: "enemy-dummy-02",
+    enemyAliasId: "enemy-dummy-02",
+    nextEnemyHp: 88,
+    targetSelectValue: "enemy-dummy-02"
+  });
+  await page.locator("#battle-exit").click();
+});
+
 test("multiple enemies independently attack different party members in one browser combat step", async ({ page }) => {
   await page.locator("#battle-launch").click();
   await waitForBattleScene(page);
