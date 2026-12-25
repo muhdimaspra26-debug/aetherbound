@@ -247,6 +247,10 @@
         const enemy = this.state.enemies.find(item => item.id === entry.id);
         if (!enemy) continue;
         entry.label.setPosition(enemy.x, enemy.y - 112);
+        const heavyTell = enemy.archetype === "bruiser";
+        entry.label.setText(heavyTell ? "HEAVY" : "!");
+        entry.label.setColor(heavyTell ? "#ff9b86" : "#ffd58a");
+        entry.label.setFontSize(heavyTell ? "15px" : "24px");
         entry.label.setVisible(enemy.hp > 0 && enemy.telegraphMs > 0);
         entry.label.setDepth(1000 + enemy.y);
       }
