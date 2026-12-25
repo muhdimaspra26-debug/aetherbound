@@ -269,7 +269,7 @@
         enemy.telegraphMs = 0; continue;
       }
       if (Math.abs(laneGap) > COMBAT_RULES.verticalTolerance) {
-        enemy.y = Math.max(BATTLE_BOUNDS.minY, Math.min(BATTLE_BOUNDS.maxY, enemy.y + Math.sign(laneGap) * enemy.speed * dt / 1000));
+        enemy.y = Math.max(BATTLE_BOUNDS.minY, Math.min(BATTLE_BOUNDS.maxY, enemy.y + Math.sign(laneGap) * archetype.movementSpeed * dt / 1000));
         enemy.telegraphMs = 0; continue;
       }
       enemy.facing = gap < 0 ? -1 : 1;
