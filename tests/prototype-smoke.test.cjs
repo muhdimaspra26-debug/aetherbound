@@ -632,7 +632,8 @@ test("attack cooldown prevents repeated hits until it expires", () => {
   assert.equal(state.enemy.hp, once);
   for (let i = 0; i < 5; i++) state = battleLogic.stepBattle(state, {}, 100);
   state = battleLogic.stepBattle(state, { attack: true }, 16);
-  assert.equal(state.enemy.hp, once - battleLogic.COMBAT_RULES.playerDamage);
+  assert.equal(state.enemy.hp, once - 32, "the second landed hit uses combo stage-two damage");
+  assert.equal(state.player.combo.stage, 2);
 });
 
 test("guard reduces incoming enemy damage and battle resolves on knockout", () => {
