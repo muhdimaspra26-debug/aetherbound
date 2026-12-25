@@ -210,3 +210,4 @@ body.battle-active #game-ui { visibility:hidden; }
 #battle-skill:disabled { opacity:.55;filter:saturate(.45); }
 #battle-vector-lance { border-color:#55cfe8;background:linear-gradient(120deg,#174d65,#203f58);color:#e5faff; }
 #battle-vector-lance:disabled { opacity:.55;filter:saturate(.45); }
+\n\n.battle-combo {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) minmax(90px, 1.2fr) auto;\n  align-items: center;\n  gap: 0.65rem;\n  margin: 0.65rem 0;\n  padding: 0.55rem 0.7rem;\n  border: 1px solid rgba(141, 217, 208, 0.32);\n  border-radius: 0.65rem;\n  background: rgba(18, 34, 43, 0.82);\n  color: #a8fff0;\n  font: 700 0.72rem/1.2 monospace;\n  letter-spacing: 0.04em;\n}\n.battle-combo progress { width: 100%; accent-color: #8dd9d0; }\n.battle-combo span:last-child { color: #ffd58a; font-size: 0.62rem; }\n@media (max-width: 420px) { .battle-combo { gap: 0.35rem; font-size: 0.64rem; } }\n
