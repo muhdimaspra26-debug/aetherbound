@@ -3,6 +3,10 @@
   const COMBAT_ACTIONS = root.AetherboundCombatActions || (typeof require === "function" ? require("./combat-actions.js") : null);
   const COMBO_SYSTEM = root.AetherboundComboSystem || (typeof require === "function" ? require("./combo-system.js") : null);
   const BATTLE_BOUNDS = Object.freeze({ minX: 64, maxX: 896, minY: 350, maxY: 430, groundY: 390 });
+  const ENEMY_ARCHETYPES = Object.freeze({
+    raider: Object.freeze({ telegraphMs: 420, cooldownMs: 1050, attackMs: 240, damage: 9 }),
+    bruiser: Object.freeze({ telegraphMs: 680, cooldownMs: 1450, attackMs: 320, damage: 12 })
+  });
   const COMBAT_RULES = Object.freeze({
     playerSpeed: 220,
     enemySpeed: 82,
@@ -46,8 +50,8 @@
       player: makeCombatant("player-dummy", "player", 300, 100, COMBAT_RULES.playerSpeed),
       allies, selectedTargetId: "enemy-dummy",
       enemies: [
-        makeCombatant("enemy-dummy", "enemy", 660, 100, COMBAT_RULES.enemySpeed),
-        makeCombatant("enemy-dummy-02", "enemy", 790, 100, COMBAT_RULES.enemySpeed)
+        { ...makeCombatant("enemy-dummy", "enemy", 660, 100, COMBAT_RULES.enemySpeed), archetype: "raider" },
+        { ...makeCombatant("enemy-dummy-02", "enemy", 790, 100, COMBAT_RULES.enemySpeed), archetype: "bruiser" }
       ],
       enemy: null
     };
@@ -268,12 +272,13 @@
       }
       enemy.facing = gap < 0 ? -1 : 1;
       if (enemy.attackCooldown > 0) { enemy.telegraphMs = 0; continue; }
-      if (enemy.telegraphMs <= 0) { enemy.telegraphMs = COMBAT_RULES.enemyTelegraphMs; continue; }
+      const archetype = ENEMY_ARCHETYPES[enemy.archetype] || ENEMY_ARCHETYPES.raider;
+      if (enemy.telegraphMs <= 0) { enemy.telegraphMs = archetype.telegraphMs; continue; }
       if (enemy.telegraphMs > dt) { enemy.telegraphMs -= dt; continue; }
 
       enemy.telegraphMs = 0;
-      enemy.attackCooldown = COMBAT_RULES.enemyCooldownMs;
-      enemy.attackMs = 240;
+      enemy.attackCooldown = archetype.cooldownMs;
+      enemy.attackMs = archetype.attackMs;
       const guardingAlly = target.id === state.player.id
         ? state.allies.find(ally =>
           ally.hp > 0 && state.partyCommands[ally.id]?.type === "DEFEND" &&
@@ -281,7 +286,7 @@
           Math.abs(ally.y - state.player.y) <= COMBAT_RULES.verticalTolerance + 20)
         : null;
       const incoming = COMBAT_ACTIONS.resolveIncomingAttack(state.player, state.allies, target.id, {
-        damage: COMBAT_RULES.enemyDamage,
+        damage: archetype.damage,
         playerGuarding: state.player.guarding,
         playerDodging: state.player.dodgeMs > 0,
         guardMultiplier: COMBAT_RULES.guardMultiplier,
@@ -301,7 +306,7 @@
     return state;
   }
 
-  const api = Object.freeze({ BATTLE_BOUNDS, COMBAT_RULES, createBattleState, stepBattle, selectEnemyTarget, inFrontAndRange, getHurtbox, getAttackHitbox, intersectsAabb });
+  const api = Object.freeze({ BATTLE_BOUNDS, COMBAT_RULES, ENEMY_ARCHETYPES, createBattleState, stepBattle, selectEnemyTarget, inFrontAndRange, getHurtbox, getAttackHitbox, intersectsAabb });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.AetherboundBattleLogic = api;
 })(typeof window !== "undefined" ? window : globalThis);
