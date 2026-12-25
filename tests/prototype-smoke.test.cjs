@@ -1525,3 +1525,49 @@ test("enemy archetypes expose distinct telegraph, recovery, and damage profiles"
   assert.equal(state.enemies[1].attackMs, 320);
   assert.equal(state.player.hp, 79);
 });
+
+
+test("combat events distinguish a successful dodge from a defensive input", () => {
+  const previous = {
+    player: { id: "player", hp: 100, attackMs: 0, attackCooldown: 0,
+      dodgeMs: 0, dodgeCooldown: 900, guarding: false, abilityCooldowns: {} },
+    enemies: [{ id: "raider", hp: 100, telegraphMs: 180, telegraphTargetId: "player" }],
+    allies: [], result: null
+  };
+  const dodged = { ...previous,
+    player: { ...previous.player, dodgeMs: 420 },
+    enemies: [{ ...previous.enemies[0], telegraphMs: 0, telegraphTargetId: null }] };
+  assert.deepEqual(combatEvents.deriveCombatEvents(previous, dodged, { dodge: true })
+    .filter(event => event.type === "player-dodge-success"), [{ type: "player-dodge-success" }]);
+  const merelyStarted = { ...previous, player: { ...previous.player, dodgeMs: 420 } };
+  assert.equal(combatEvents.deriveCombatEvents(previous, merelyStarted, { dodge: true })
+    .some(event => event.type === "player-dodge-success"), false);
+});
+
+test("combat events report guarded hits and companion interception separately", () => {
+  const previous = {
+    player: { id: "player", hp: 100, attackMs: 0, attackCooldown: 0,
+      dodgeMs: 0, dodgeCooldown: 0, guarding: false, abilityCooldowns: {} },
+    enemies: [{ id: "raider", hp: 100, telegraphMs: 180, telegraphTargetId: "player" }],
+    allies: [{ id: "defender", hp: 100 }], result: null
+  };
+  const current = { ...previous,
+    player: { ...previous.player, hp: 99, guarding: true },
+    allies: [{ id: "defender", hp: 94 }],
+    enemies: [{ ...previous.enemies[0], telegraphMs: 0, telegraphTargetId: null }] };
+  const events = combatEvents.deriveCombatEvents(previous, current);
+  assert.ok(events.some(event => event.type === "player-guarded-hit" && event.damage === 1));
+  assert.ok(events.some(event => event.type === "ally-intercepted-hit" && event.damage === 6));
+});
+
+test("defensive outcomes map to distinct audio cues and scene labels", () => {
+  const feedback = combatFeedback.deriveCombatFeedback([
+    { type: "player-dodge-success" }, { type: "player-guarded-hit" },
+    { type: "ally-intercepted-hit" }
+  ]);
+  assert.equal(feedback.audioCues.length, 3);
+  assert.ok(feedback.audioCues.every(cue => cue.bus === "sfx"));
+  assert.match(battleSceneSource, /DODGE!/);
+  assert.match(battleSceneSource, /GUARDED!/);
+  assert.match(battleSceneSource, /GUARD INTERCEPT!/);
+});
