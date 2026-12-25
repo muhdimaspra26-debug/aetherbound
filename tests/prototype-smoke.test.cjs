@@ -658,7 +658,7 @@ test("enemy approaches player and attacks when in range", () => {
   assert.ok(state.enemy.x < start);
   state = { ...state, enemy: { ...state.enemy, x: state.player.x + 40, facing: -1, attackCooldown: 0 } };
   const hp = state.player.hp;
-  for (let i = 0; i < 8; i++) state = battleLogic.stepBattle(state, {}, 100);
+  for (let i = 0; i < 6; i++) state = battleLogic.stepBattle(state, {}, 100);
   assert.ok(state.player.hp < hp);
 });
 
