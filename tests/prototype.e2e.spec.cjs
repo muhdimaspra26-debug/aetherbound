@@ -848,7 +848,9 @@ test("incoming attack markers identify and count the party members under telegra
       ...ally, x: 320, y: 390, hp: 100, attackCooldown: 10000
     }));
     const enemies = scene.state.enemies.map(enemy => ({
-      ...enemy, hp: 100, telegraphMs: 240, targetId: "test-ally-01"
+      ...enemy, hp: 100, telegraphMs: 240,
+      // Locked target takes precedence even while live aggro points elsewhere.
+      targetId: "player-dummy", telegraphTargetId: "test-ally-01"
     }));
     scene.state = {
       ...scene.state,
@@ -865,9 +867,9 @@ test("incoming attack markers identify and count the party members under telegra
       playerVisible: playerMarker.visible
     };
 
-    // One attacker switches to the player; the markers must follow the live target.
+    // One wind-up retargets; its locked target changes while live aggro stays unchanged.
     scene.state.enemies = scene.state.enemies.map((enemy, index) => index === 0
-      ? { ...enemy, targetId: "player-dummy" } : enemy);
+      ? { ...enemy, telegraphTargetId: "player-dummy" } : enemy);
     scene.syncIncomingMarkers();
     return {
       first,
