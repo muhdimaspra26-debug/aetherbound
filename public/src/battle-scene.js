@@ -6,7 +6,7 @@
       this.logic = root.AetherboundBattleLogic;
       this.abilities = root.AetherboundAbilities;
       this.combatEvents = root.AetherboundCombatEvents;
-      this.combatFeedback = root.AetherboundCombatFeedback;
+      this.combatFeedback = root.AetherboundCombatFeedback;\n      this.comboSystem = root.AetherboundComboSystem;
       this.audio = root.AetherboundAudioManager || null;
       this.partyLogic = root.AetherboundPartyLogic;
       this.partyState = this.partyLogic.createPartyState();
@@ -64,7 +64,7 @@
         }).setOrigin(0.5).setVisible(false)
       }));
       this.partySlots = [...document.querySelectorAll("[data-party-member]")];
-      this.playerHp = document.getElementById("battle-player-hp");
+      this.comboLabel = document.getElementById("battle-combo-label");\n      this.comboMeter = document.getElementById("battle-combo-meter");\n      this.playerHp = document.getElementById("battle-player-hp");
       this.enemyHp = document.getElementById("battle-enemy-hp");
       this.playerHpLabel = document.getElementById("battle-player-hp-label");
       this.enemyHpLabel = document.getElementById("battle-enemy-hp-label");
@@ -369,7 +369,7 @@
           : playerEnergy < ability.cost
             ? ability.name + " · ENERGI KURANG" : ability.name + " · " + ability.cost + " EN";
       }
-      this.enemyHp.value = this.state.enemy.hp;
+      if (this.comboLabel) {\n        const combo = this.state.player.combo || this.comboSystem.createComboState();\n        this.comboLabel.textContent = combo.stage === 3 ? "FINISHER SIAP" :\n          combo.windowMs > 0 ? "COMBO " + combo.count + " / 3" : "COMBO SIAP";\n      }\n      if (this.comboMeter) {\n        const combo = this.state.player.combo || this.comboSystem.createComboState();\n        this.comboMeter.value = combo.windowMs > 0 ? combo.count : 0;\n      }\n      this.enemyHp.value = this.state.enemy.hp;
       if (this.targetSelect && this.targetSelect.value !== this.state.selectedTargetId) {
         this.targetSelect.value = this.state.selectedTargetId;
       }
