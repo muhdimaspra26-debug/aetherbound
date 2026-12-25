@@ -1432,7 +1432,7 @@ test("battle logic applies combo-scaled damage only to landed player melee hits"
  
 test("enemy telegraph is locked to its target and restarts when aggro changes", () => {
   let state = battleLogic.createBattleState();
-  state.player = { ...state.player, x: 500, y: 390, guarding: false };
+  state.player = { ...state.player, x: 600, y: 390, guarding: false };
   state.allies = [{
     ...battleLogic.createBattleState({ active: ["test-defender"] }).allies[0],
     id: "test-defender", x: 535, y: 390, hp: 100
