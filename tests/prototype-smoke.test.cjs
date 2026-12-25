@@ -1080,6 +1080,23 @@ test("enemy archetypes approach at distinct speeds and engage at distinct ranges
     "Bruiser can begin its heavier wind-up from a wider distance");
 });
 
+test("enemy archetypes use their own movement speed while correcting lane position", () => {
+  let state = battleLogic.createBattleState();
+  state.player = { ...state.player, x: 500, y: 430 };
+  state.allies = [];
+  state.enemies = state.enemies.map((enemy, index) => ({
+    ...enemy, x: index === 0 ? 540 : 540, y: 390,
+    attackCooldown: 0, telegraphMs: 0
+  }));
+  state.enemy = state.enemies[0];
+
+  const moved = battleLogic.stepBattle(state, {}, 100);
+  assert.equal(moved.enemies[0].y, 398.2,
+    "Raider should correct its lane at 82 units per second");
+  assert.equal(moved.enemies[1].y, 396.2,
+    "Bruiser should correct its lane at 62 units per second");
+});
+
 test("enemy reacquires a living party member when its current target dies", () => {
   const player = { id: "player", x: 300, y: 390, hp: 100 };
   const ally = { id: "ally", x: 340, y: 390, hp: 0 };
