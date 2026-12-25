@@ -141,7 +141,9 @@
       enemy: null
     };
     let selectedIndex = Math.max(0, state.enemies.findIndex(enemy => enemy.id === state.selectedTargetId));
-    if (previous.enemies && previous.enemy !== previous.enemies[selectedIndex]) {
+    const legacyEnemyOverride = Boolean(previous.enemies &&
+      previous.enemy !== previous.enemies[selectedIndex]);
+    if (legacyEnemyOverride) {
       state.enemies[selectedIndex] = { ...previous.enemy };
     }
     const advanceSelectedTarget = () => {
@@ -153,7 +155,7 @@
       state.enemy = state.enemies[nextIndex];
     };
     state.enemy = state.enemies[selectedIndex];
-    advanceSelectedTarget();
+    if (!legacyEnemyOverride) advanceSelectedTarget();
     const setSelectedEnemy = actor => {
       state.enemy = actor;
       state.enemies[selectedIndex] = actor;
