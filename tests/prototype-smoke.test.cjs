@@ -261,8 +261,7 @@ test("mobile controls are present and styled", () => {
   assert.match(css, /touch-controls/);
   assert.match(css, /audio-controls\s*\{[^}]*flex-wrap:\s*wrap/s);
   assert.match(css, /@media \(min-width:\s*700px\)/);
-  assert.equal(css.includes("\
-@media"), false, "media query must not contain a literal escaped newline");
+  assert.equal(css.includes("\\n@media"), false, "media query must not contain a literal escaped newline");
   assert.match(html, /name="viewport" content="width=device-width, initial-scale=1"/);
 });
 
@@ -292,8 +291,7 @@ test("CI audits reachable Git history and preserves a machine-readable report", 
   assert.match(scanner, /git\(\["rev-list", "--objects", "--all"\]\)/);
   assert.match(scanner, /"limitations":/);
   assert.match(scanner, /This is heuristic .* pattern scanning, not semantic PII review/);
-  assert.doesNotMatch(scanner, /print\([^
-]*(?:token|secret|password)\s*=/i);
+  assert.doesNotMatch(scanner, /print\([^\n]*(?:token|secret|password)\s*=/i);
 });
 
 test("ability registry exposes independent Arc Pulse and Vector Lance tuning", () => {
