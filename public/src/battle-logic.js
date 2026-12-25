@@ -263,6 +263,7 @@
         });
         Object.assign(ally, strike.attacker);
         if (strike.hit) setSelectedEnemy(strike.target);
+        advanceSelectedTarget();
       }
       ally.x = Math.max(BATTLE_BOUNDS.minX, Math.min(BATTLE_BOUNDS.maxX, ally.x));
       ally.y = Math.max(BATTLE_BOUNDS.minY, Math.min(BATTLE_BOUNDS.maxY, ally.y));
