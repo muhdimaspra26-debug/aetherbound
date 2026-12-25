@@ -209,7 +209,7 @@ test("combat event derivation stays pure and reports independent gameplay outcom
     { abilityId: "arc-pulse", attack: true, guard: true }, abilityConfig);
   assert.deepEqual(events.map(event => event.type), [
     "ability-cast", "player-attack", "player-guard", "enemy-hit",
-    "enemy-hit", "player-hit", "enemy-telegraph", "battle-end"
+    "enemy-hit", "player-hit", "player-guarded-hit", "enemy-telegraph", "battle-end"
   ]);
   assert.equal(events.find(event => event.type === "ability-cast").targetId, "enemy-b",
     "ability presentation must retain the selected target identity");
