@@ -260,10 +260,10 @@
     // Each enemy independently acquires a living party target. Hysteresis
     // prevents rapid target flicker when party members move close together.
     for (const enemy of state.enemies) {
-      if (enemy.hp <= 0) { enemy.telegraphMs = 0; enemy.targetId = null; continue; }
-      if (enemy.staggerMs > 0) { enemy.telegraphMs = 0; continue; }
+      if (enemy.hp <= 0) { enemy.telegraphMs = 0; enemy.telegraphTargetId = null; enemy.targetId = null; continue; }
+      if (enemy.staggerMs > 0) { enemy.telegraphMs = 0; enemy.telegraphTargetId = null; continue; }
       const target = selectEnemyTarget(enemy, state.player, state.allies, state.partyCommands);
-      if (!target) { enemy.telegraphMs = 0; enemy.targetId = null; continue; }
+      if (!target) { enemy.telegraphMs = 0; enemy.telegraphTargetId = null; enemy.targetId = null; continue; }
       enemy.targetId = target.id;
       const archetype = ENEMY_ARCHETYPES[enemy.archetype] || ENEMY_ARCHETYPES.raider;
       const gap = target.x - enemy.x;
@@ -272,18 +272,38 @@
         enemy.facing = gap < 0 ? -1 : 1;
         enemy.x = Math.max(BATTLE_BOUNDS.minX, Math.min(BATTLE_BOUNDS.maxX,
           enemy.x + enemy.facing * archetype.movementSpeed * dt / 1000));
-        enemy.telegraphMs = 0; continue;
+        enemy.telegraphMs = 0; enemy.telegraphTargetId = null; continue;
       }
       if (Math.abs(laneGap) > COMBAT_RULES.verticalTolerance) {
         enemy.y = Math.max(BATTLE_BOUNDS.minY, Math.min(BATTLE_BOUNDS.maxY, enemy.y + Math.sign(laneGap) * archetype.movementSpeed * dt / 1000));
         enemy.telegraphMs = 0; continue;
       }
       enemy.facing = gap < 0 ? -1 : 1;
-      if (enemy.attackCooldown > 0) { enemy.telegraphMs = 0; continue; }
-      if (enemy.telegraphMs <= 0) { enemy.telegraphMs = archetype.telegraphMs; continue; }
+      if (enemy.attackCooldown > 0) {
+        enemy.telegraphMs = 0;
+        enemy.telegraphTargetId = null;
+        continue;
+      }
+      if (enemy.telegraphMs <= 0) {
+        // A new telegraph starts with a full target-specific reaction window.
+        enemy.telegraphMs = archetype.telegraphMs;
+        enemy.telegraphTargetId = target.id;
+        continue;
+      }
+      if (!enemy.telegraphTargetId) {
+        // Adopt pre-existing wind-ups created before target locks were introduced.
+        enemy.telegraphTargetId = target.id;
+      } else if (enemy.telegraphTargetId !== target.id) {
+        // If aggro changes mid-windup, restart the tell so the newly targeted
+        // actor gets a fair reaction window rather than inheriting stale timing.
+        enemy.telegraphMs = archetype.telegraphMs;
+        enemy.telegraphTargetId = target.id;
+        continue;
+      }
       if (enemy.telegraphMs > dt) { enemy.telegraphMs -= dt; continue; }
 
       enemy.telegraphMs = 0;
+      enemy.telegraphTargetId = null;
       enemy.attackCooldown = archetype.cooldownMs;
       enemy.attackMs = archetype.attackMs;
       const guardingAlly = target.id === state.player.id
