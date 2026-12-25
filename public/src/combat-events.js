@@ -41,9 +41,31 @@
         events.push({ type: "ally-hit", targetId: ally.id, damage: oldAlly.hp - ally.hp });
       }
     }
-    if (current.player.hp < previous.player.hp) {
-      events.push({ type: "player-hit", damage: previous.player.hp - current.player.hp });
+    const playerDamage = Math.max(0, previous.player.hp - current.player.hp);
+    const damagedAllies = (current.allies || []).map(ally => {
+      const oldAlly = oldAllies.find(item => item.id === ally.id);
+      return { id: ally.id, damage: oldAlly ? Math.max(0, oldAlly.hp - ally.hp) : 0 };
+    }).filter(item => item.damage > 0);
+    const allyDamage = damagedAllies.reduce((total, item) => total + item.damage, 0);
+    if (playerDamage > 0) {
+      events.push({ type: "player-hit", damage: playerDamage });
+      if (current.player.guarding) {
+        events.push({ type: "player-guarded-hit", damage: playerDamage });
+        if (allyDamage > 0) {
+          const intercepted = damagedAllies.reduce((largest, item) =>
+            item.damage > largest.damage ? item : largest, damagedAllies[0]);
+          events.push({ type: "ally-intercepted-hit", targetId: intercepted.id, damage: allyDamage });
+        }
+      }
     }
+    const dodgedThreat = newEnemies.some(enemy => {
+      const oldEnemy = oldEnemies.find(item => item.id === enemy.id);
+      return oldEnemy && oldEnemy.hp > 0 && oldEnemy.telegraphMs > 0 &&
+        oldEnemy.telegraphTargetId === current.player.id &&
+        enemy.telegraphMs <= 0 && enemy.attackMs > 0 &&
+        current.player.dodgeMs > 0 && playerDamage === 0;
+    });
+    if (dodgedThreat) events.push({ type: "player-dodge-success" });
     const startedTelegraph = newEnemies.some(enemy => enemy.telegraphMs > 0 &&
       (oldEnemies.find(oldEnemy => oldEnemy.id === enemy.id)?.telegraphMs || 0) <= 0);
     if (startedTelegraph) events.push({ type: "enemy-telegraph" });

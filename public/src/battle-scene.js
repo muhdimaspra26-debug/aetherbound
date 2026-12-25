@@ -303,6 +303,22 @@
           }
           continue;
         }
+        if (["player-dodge-success", "player-guarded-hit", "ally-intercepted-hit"].includes(event.type)) {
+          const isAlly = event.type === "ally-intercepted-hit";
+          const actor = isAlly
+            ? this.state.allies.find(ally => ally.id === event.targetId) || this.state.player
+            : this.state.player;
+          const message = event.type === "player-dodge-success" ? "DODGE!" :
+            isAlly ? "GUARD INTERCEPT!" : "GUARDED!";
+          const color = event.type === "player-dodge-success" ? "#a8fff0" : "#ffd58a";
+          const label = this.add.text(actor.x, actor.y - 126, message, {
+            fontFamily: "monospace", fontSize: "18px", fontStyle: "bold",
+            color, stroke: "#17232d", strokeThickness: 5
+          }).setOrigin(0.5).setDepth(1340 + actor.y);
+          this.tweens.add({ targets: label, y: label.y - 30, alpha: 0, scale: 1.12,
+            duration: 560, ease: "Cubic.Out", onComplete: () => label.destroy() });
+          continue;
+        }
         if (!["enemy-hit", "player-hit", "ally-hit"].includes(event.type)) continue;
         const actor = event.type === "player-hit" ? this.state.player :
           event.type === "ally-hit"
