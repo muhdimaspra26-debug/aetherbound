@@ -1434,7 +1434,8 @@ test("enemy telegraph is locked to its target and restarts when aggro changes", 
   let state = battleLogic.createBattleState();
   state.player = { ...state.player, x: 500, y: 390, guarding: false };
   state.allies = [{
-    ...state.allies[0], id: "test-defender", x: 535, y: 390, hp: 100
+    ...battleLogic.createBattleState({ active: ["test-defender"] }).allies[0],
+    id: "test-defender", x: 535, y: 390, hp: 100
   }];
   state.partyCommands = { "test-defender": { type: "DEFEND" } };
   state.enemies = state.enemies.map((enemy, index) => index === 0
