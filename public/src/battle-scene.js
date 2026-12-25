@@ -7,6 +7,7 @@
       this.abilities = root.AetherboundAbilities;
       this.combatEvents = root.AetherboundCombatEvents;
       this.combatFeedback = root.AetherboundCombatFeedback;
+      this.comboSystem = root.AetherboundComboSystem;
       this.audio = root.AetherboundAudioManager || null;
       this.partyLogic = root.AetherboundPartyLogic;
       this.partyState = this.partyLogic.createPartyState();
@@ -64,6 +65,8 @@
         }).setOrigin(0.5).setVisible(false)
       }));
       this.partySlots = [...document.querySelectorAll("[data-party-member]")];
+      this.comboLabel = document.getElementById("battle-combo-label");
+      this.comboMeter = document.getElementById("battle-combo-meter");
       this.playerHp = document.getElementById("battle-player-hp");
       this.enemyHp = document.getElementById("battle-enemy-hp");
       this.playerHpLabel = document.getElementById("battle-player-hp-label");
@@ -256,6 +259,23 @@
         previous, current, input, this.abilities);
       const feedback = this.combatFeedback.deriveCombatFeedback(events);
       for (const event of events) {
+        if (event.type === "player-combo-hit") {
+          const text = event.finisher ? "FINISHER!" : "COMBO ×" + event.stage;
+          const label = this.add.text(this.state.player.x, this.state.player.y - 128, text, {
+            fontFamily: "monospace", fontSize: event.finisher ? "24px" : "18px",
+            fontStyle: "bold", color: event.finisher ? "#ffd58a" : "#a8fff0",
+            stroke: "#17232d", strokeThickness: 5
+          }).setOrigin(0.5).setDepth(1300 + this.state.player.y);
+          this.tweens.add({ targets: label, y: label.y - 28, alpha: 0, scale: 1.18,
+            duration: 540, ease: "Cubic.Out", onComplete: () => label.destroy() });
+          if (event.finisher) {
+            const ring = this.add.circle(this.state.player.x, this.state.player.y - 42, 18, 0xffd58a, 0.08)
+              .setStrokeStyle(4, 0xffd58a, 0.95).setDepth(1250 + this.state.player.y);
+            this.tweens.add({ targets: ring, scale: 2.5, alpha: 0, duration: 360,
+              onComplete: () => ring.destroy() });
+          }
+          continue;
+        }
         if (!["enemy-hit", "player-hit", "ally-hit"].includes(event.type)) continue;
         const actor = event.type === "player-hit" ? this.state.player :
           event.type === "ally-hit"
@@ -368,6 +388,15 @@
           ? ability.name + " · " + (cooldown / 1000).toFixed(1) + "s"
           : playerEnergy < ability.cost
             ? ability.name + " · ENERGI KURANG" : ability.name + " · " + ability.cost + " EN";
+      }
+      if (this.comboLabel) {
+        const combo = this.state.player.combo || this.comboSystem.createComboState();
+        this.comboLabel.textContent = combo.stage === 3 ? "FINISHER SIAP" :
+          combo.windowMs > 0 ? "COMBO " + combo.count + " / 3" : "COMBO SIAP";
+      }
+      if (this.comboMeter) {
+        const combo = this.state.player.combo || this.comboSystem.createComboState();
+        this.comboMeter.value = combo.windowMs > 0 ? combo.count : 0;
       }
       this.enemyHp.value = this.state.enemy.hp;
       if (this.targetSelect && this.targetSelect.value !== this.state.selectedTargetId) {

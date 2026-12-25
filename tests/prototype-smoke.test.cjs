@@ -9,6 +9,7 @@ const abilityConfig = require("../public/src/ability-config.js");
 const combatEvents = require("../public/src/combat-events.js");
 const combatFeedback = require("../public/src/combat-feedback.js");
 const combatActions = require("../public/src/combat-actions.js");
+const comboSystem = require("../public/src/combo-system.js");
 const partyLogic = require("../public/src/party-logic.js");
 const battleSceneSource = fs.readFileSync("public/src/battle-scene.js", "utf8");
 
@@ -631,7 +632,8 @@ test("attack cooldown prevents repeated hits until it expires", () => {
   assert.equal(state.enemy.hp, once);
   for (let i = 0; i < 5; i++) state = battleLogic.stepBattle(state, {}, 100);
   state = battleLogic.stepBattle(state, { attack: true }, 16);
-  assert.equal(state.enemy.hp, once - battleLogic.COMBAT_RULES.playerDamage);
+  assert.equal(state.enemy.hp, once - 32, "the second landed hit uses combo stage-two damage");
+  assert.equal(state.player.combo.stage, 2);
 });
 
 test("guard reduces incoming enemy damage and battle resolves on knockout", () => {
@@ -1312,4 +1314,51 @@ test("battle scene renders companion damage feedback with its own target lookup 
   assert.match(battleSceneSource, /"ally-hit"/);
   assert.match(battleSceneSource, /this\.state\.allies\.find\(ally => ally\.id === event\.targetId\)/);
   assert.match(battleSceneSource, /event\.type === "ally-hit" \? "#ffd58a"/);
+});
+
+
+test("combo chain escalates damage, expires cleanly, and resets after a finisher or miss", () => {
+  let combo = comboSystem.createComboState();
+  const first = comboSystem.resolveComboHit(combo, true);
+  assert.equal(first.stage, 1);
+  assert.equal(first.damage, 24);
+  combo = first.state;
+  const second = comboSystem.resolveComboHit(combo, true);
+  assert.equal(second.stage, 2);
+  assert.equal(second.damage, 32);
+  combo = second.state;
+  const third = comboSystem.resolveComboHit(combo, true);
+  assert.equal(third.stage, 3);
+  assert.equal(third.damage, 44);
+  assert.equal(third.finisher, true);
+  assert.equal(third.state.count, 0);
+  assert.equal(third.state.windowMs, 0);
+  const afterFinisher = comboSystem.resolveComboHit(third.state, true);
+  assert.equal(afterFinisher.stage, 1);
+  const missed = comboSystem.resolveComboHit(second.state, false);
+  assert.equal(missed.state.count, 0);
+  assert.equal(missed.damage, 0);
+  assert.equal(comboSystem.tickCombo(second.state, 900).stage, 0);
+  assert.equal(second.state.count, 2, "combo resolution must not mutate its input");
+});
+
+test("battle logic applies combo-scaled damage only to landed player melee hits", () => {
+  let state = battleLogic.createBattleState();
+  state.player = { ...state.player, x: 500, y: 390, facing: 1 };
+  state.enemies = state.enemies.map((enemy, index) => index === 0
+    ? { ...enemy, x: 560, y: 390, facing: -1, attackCooldown: 10000 }
+    : { ...enemy, hp: 0, attackCooldown: 10000 });
+  state.enemy = state.enemies[0];
+  state = battleLogic.stepBattle(state, { attack: true }, 0);
+  assert.equal(state.enemy.hp, 76);
+  assert.equal(state.player.combo.stage, 1);
+  for (let i = 0; i < 5; i++) state = battleLogic.stepBattle(state, {}, 100);
+  state = battleLogic.stepBattle(state, { attack: true }, 0);
+  assert.equal(state.enemy.hp, 44);
+  assert.equal(state.player.combo.stage, 2);
+  for (let i = 0; i < 5; i++) state = battleLogic.stepBattle(state, {}, 100);
+  state = battleLogic.stepBattle(state, { attack: true }, 0);
+  assert.equal(state.enemy.hp, 0);
+  assert.equal(state.player.combo.stage, 3);
+  assert.equal(state.result, "victory");
 });

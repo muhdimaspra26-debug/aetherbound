@@ -1136,3 +1136,38 @@ test("enemy damage to a companion displays a floating damage number over that al
   });
   await page.locator("#battle-exit").click();
 });
+
+
+test("three landed melee hits build a visible combo and trigger a finisher", async ({ page }) => {
+  await page.locator("#battle-launch").click();
+  await waitForBattleScene(page);
+  const result = await page.evaluate(() => {
+    const scene = window.aetherboundBattleScene;
+    scene.setPartyCommand("test-ally-01", "DEFEND");
+    scene.setPartyCommand("test-ally-02", "DEFEND");
+    const target = scene.state.enemies.find(enemy => enemy.id === scene.state.selectedTargetId);
+    scene.state.player = { ...scene.state.player, x: target.x - 60, y: target.y, facing: 1 };
+    scene.state.enemies = scene.state.enemies.map(enemy => ({ ...enemy, attackCooldown: 10000 }));
+    scene.state.enemy = scene.state.enemies.find(enemy => enemy.id === target.id);
+    scene.scene.pause();
+    const hits = [];
+    for (let index = 0; index < 3; index++) {
+      const previous = scene.state;
+      const current = scene.logic.stepBattle(previous, { attack: true }, 0);
+      scene.state = current;
+      scene.playCombatFeedback(previous, current, { attack: true });
+      hits.push({ hp: current.enemy.hp, stage: current.player.combo.stage });
+      if (index < 2) {
+        for (let tick = 0; tick < 5; tick++) scene.state = scene.logic.stepBattle(scene.state, {}, 100);
+      }
+    }
+    scene.syncHud();
+    return { hits, label: scene.comboLabel?.textContent, meter: scene.comboMeter?.value };
+  });
+  expect(result.hits).toEqual([
+    { hp: 76, stage: 1 }, { hp: 44, stage: 2 }, { hp: 0, stage: 3 }
+  ]);
+  expect(result.label).toBe("FINISHER SIAP");
+  expect(result.meter).toBe(0);
+  await page.locator("#battle-exit").click();
+});

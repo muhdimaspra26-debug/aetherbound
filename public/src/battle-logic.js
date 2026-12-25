@@ -1,6 +1,7 @@
 (function (root) {
   const ABILITIES = root.AetherboundAbilities || (typeof require === "function" ? require("./ability-config.js") : null);
   const COMBAT_ACTIONS = root.AetherboundCombatActions || (typeof require === "function" ? require("./combat-actions.js") : null);
+  const COMBO_SYSTEM = root.AetherboundComboSystem || (typeof require === "function" ? require("./combo-system.js") : null);
   const BATTLE_BOUNDS = Object.freeze({ minX: 64, maxX: 896, minY: 350, maxY: 430, groundY: 390 });
   const COMBAT_RULES = Object.freeze({
     playerSpeed: 220,
@@ -53,6 +54,7 @@
     state.player.energy = COMBAT_RULES.maxEnergy;
     state.player.maxEnergy = COMBAT_RULES.maxEnergy;
     state.player.skillCooldownMs = 0;
+    state.player.combo = COMBO_SYSTEM.createComboState();
     state.player.abilityCooldowns = Object.fromEntries(
       Object.keys(ABILITIES?.ABILITIES || {}).map(id => [id, 0]));
     state.enemy = state.enemies[0];
@@ -113,6 +115,7 @@
       elapsedMs: previous.elapsedMs + dt,
       result: null,
       player: { ...previous.player,
+        combo: COMBO_SYSTEM.tickCombo(previous.player.combo || COMBO_SYSTEM.createComboState(), dt),
         energy: Math.min(COMBAT_RULES.maxEnergy,
           (previous.player.energy ?? COMBAT_RULES.maxEnergy) +
           COMBAT_RULES.energyRegenPerSecond * dt / 1000),
@@ -177,12 +180,14 @@
     }
 
     if ((input.attack || (leaderFocusValid && ["ATTACK", "FOCUS"].includes(leaderCommand.type))) && state.player.attackCooldown <= 0) {
+      const landed = inFrontAndRange(state.player, state.enemy, COMBAT_RULES.playerRange);
+      const combo = COMBO_SYSTEM.resolveComboHit(state.player.combo, landed);
       const strike = COMBAT_ACTIONS.resolveMeleeStrike(state.player, state.enemy, {
         cooldownMs: COMBAT_RULES.playerCooldownMs, attackMs: 190,
-        damage: COMBAT_RULES.playerDamage, hitFlashMs: 150,
-        canHit: () => inFrontAndRange(state.player, state.enemy, COMBAT_RULES.playerRange)
+        damage: combo.damage, hitFlashMs: 150,
+        canHit: () => landed
       });
-      state.player = strike.attacker;
+      state.player = { ...strike.attacker, combo: combo.state };
       if (strike.hit) setSelectedEnemy(strike.target);
     }
 

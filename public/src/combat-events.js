@@ -8,7 +8,11 @@
         (previous.player.abilityCooldowns?.[ability.id] || 0)) {
       events.push({ type: "ability-cast", abilityId: ability.id, targetId: current.selectedTargetId || current.enemy?.id || null, cues: ability.audio || [] });
     }
-    if (current.player.attackMs > 0 && previous.player.attackMs <= 0 &&
+    if (current.player.combo?.sequence > (previous.player.combo?.sequence || 0)) {
+      const combo = current.player.combo;
+      events.push({ type: "player-attack" });
+      if (combo.stage > 0) events.push({ type: "player-combo-hit", stage: combo.stage, finisher: combo.stage === 3 });
+    } else if (current.player.attackMs > 0 && previous.player.attackMs <= 0 &&
         previous.player.attackCooldown <= 0) events.push({ type: "player-attack" });
     if (input.dodge && current.player.dodgeMs > 0 && previous.player.dodgeCooldown <= 0) {
       events.push({ type: "player-dodge" });
