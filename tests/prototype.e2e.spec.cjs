@@ -1157,7 +1157,9 @@ test("three landed melee hits build a visible combo and trigger a finisher", asy
       scene.state = current;
       scene.playCombatFeedback(previous, current, { attack: true });
       hits.push({ hp: current.enemy.hp, stage: current.player.combo.stage });
-      for (let tick = 0; tick < 5; tick++) scene.state = scene.logic.stepBattle(scene.state, {}, 100);
+      if (index < 2) {
+        for (let tick = 0; tick < 5; tick++) scene.state = scene.logic.stepBattle(scene.state, {}, 100);
+      }
     }
     scene.syncHud();
     return { hits, label: scene.comboLabel?.textContent, meter: scene.comboMeter?.value };
