@@ -22,7 +22,7 @@
 - Combat: `public/src/battle-logic.js`, `combat-actions.js`, `combat-events.js`, `combat-feedback.js`, and `battle-scene.js`.
 - Party logic: `public/src/party-logic.js`.
 - Audio: `public/src/audio-manager.js`; current sound is synthesized/dispatch-based, not production recordings.
-- Asset runtime adapters and seven manifest scaffolds exist. Production manifests remain empty; no final production artwork, spritesheets, fonts, music, or SFX are registered.
+- Asset runtime adapters and seven manifests exist. Four visual manifests catalogue 10 proposed records (0 approved, 0 integrated); three audio manifests remain empty. Candidate metadata is not production clearance or runtime-loadable content.
 
 ## Development and validation rules
 1. Inspect current main and the exact feature branch before editing.
@@ -35,7 +35,10 @@
 8. Keep reports focused on verified milestones, actual test outcomes, blockers, and evidence-based Phase 4 progress.
 
 ## Current phase snapshot
-- Phase 4 is in progress; consult `PHASE4_AUDIT_CHECKPOINT.md` for the latest percentage and gates.
+- Main checkpoint 2026-12-27: commit `5982cbf95eb7115846c41baa1443c0467a2dd257`; PR #44 merged.
+- Main CI run #628 passed 122/122 Node smoke tests, 38/38 Chromium E2E tests, history audit, and asset validation. Cloudflare Workers build for the same main commit passed; this is not independent production endpoint verification.
+- PR #45 auto-advance target is still open and must pass current-head E2E and Workers build before merge.
+- Phase 4 is in progress at 60%; consult `PHASE4_AUDIT_CHECKPOINT.md` for the latest gates.
 - Phase 5 remains blocked until Phase 4 exit criteria are met.
 - D-01–D-16 remain owner decisions/review gates; D-17 Public is resolved.
 - Semantic publication review, production runtime verification, and production asset provenance remain distinct from CI and Preview checks.
