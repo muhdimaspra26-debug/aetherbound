@@ -632,7 +632,8 @@ test("critical in-game UI uses responsive accessible DOM overlays", () => {
   assert.ok(game.includes("event.stopPropagation()"));
   assert.ok(game.includes("this.dialogReturnFocus.focus()"));
   assert.ok(game.includes("this.questPanel.textContent"));
-  assert.ok(!game.includes("this.add.text("));
+  assert.ok(game.includes('this.add.text(item.x, item.y - 66, "OBJEKTIF SELESAI"'));
+  assert.ok(game.includes("this.questPanel.textContent"));
 });
 
 test("quest overlay is constrained on short game viewports and hidden during dialogue", () => {
