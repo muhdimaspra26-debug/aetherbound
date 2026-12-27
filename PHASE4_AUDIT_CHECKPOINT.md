@@ -2,11 +2,11 @@
 
 ## Checkpoint terbaru — 2026-12-27
 
-- Main commit `5982cbf95eb7115846c41baa1443c0467a2dd257`, PR #44 merged.
-- Main CI run #628: **122/122 smoke tests** dan **38/38 Chromium E2E** lulus; history audit dan asset validation sukses.
-- Cloudflare Workers build check pada commit main yang sama: **success**. Tidak membuktikan endpoint produksi dapat diakses atau runtime sudah diverifikasi independen.
+- Main commit `e774b270fd4ff5f11c2334f083991f6178a35348`; PR #44 dan PR #45 merged.
+- PR #45 current-head run #631: **123/123 smoke tests** dan **39/39 Chromium E2E** lulus; history audit, asset validation, dan Cloudflare Workers build sukses.
+- Post-merge main CI setelah PR #45 sedang berjalan; jangan menyebutnya selesai sebelum hasil final tersedia.
 - Aset: 10 visual candidates tercatat sebagai `proposed` di empat manifest visual; 0 approved, 0 integrated. Tiga manifest audio kosong.
-- PR #45 target auto-advance masih dalam validasi current-head. Jangan merge sebelum Chromium E2E, smoke, audit, asset validation, dan Workers build seluruhnya lulus.
+- PR #46 dokumentasi sedang divalidasi; belum merged.
 - Phase 4 tetap **60%**; Phase 5 blocked. D-01–D-14 owner decisions, D-15/D-16 destructive approvals, semantic publication review, asset provenance/redistribution, dan independent production runtime verification tetap terbuka.
 - Tidak ada canon, Git history, atau root legacy runtime files yang diubah.
 
