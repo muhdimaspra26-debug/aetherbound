@@ -1,6 +1,18 @@
 # PHASE 4 — AUDIT CHECKPOINT (historical baseline 2026-12-22)
 
-## Checkpoint terbaru — 2026-12-23 (pasca PR #23)
+## Checkpoint terbaru — 2026-12-27
+
+- Main commit `5982cbf95eb7115846c41baa1443c0467a2dd257`, PR #44 merged.
+- Main CI run #628: **122/122 smoke tests** dan **38/38 Chromium E2E** lulus; history audit dan asset validation sukses.
+- Cloudflare Workers build check pada commit main yang sama: **success**. Tidak membuktikan endpoint produksi dapat diakses atau runtime sudah diverifikasi independen.
+- Aset: 10 visual candidates tercatat sebagai `proposed` di empat manifest visual; 0 approved, 0 integrated. Tiga manifest audio kosong.
+- PR #45 target auto-advance masih dalam validasi current-head. Jangan merge sebelum Chromium E2E, smoke, audit, asset validation, dan Workers build seluruhnya lulus.
+- Phase 4 tetap **60%**; Phase 5 blocked. D-01–D-14 owner decisions, D-15/D-16 destructive approvals, semantic publication review, asset provenance/redistribution, dan independent production runtime verification tetap terbuka.
+- Tidak ada canon, Git history, atau root legacy runtime files yang diubah.
+
+Bukti CI/Workers build bukan physical Android QA, speaker-output verification, atau independent production endpoint verification.
+
+## Checkpoint historis — 2026-12-23 (pasca PR #23)
 
 - Main berada pada PR #23 squash merge `9518cb961de70c3475b168306959ea0ee7e0bfcd`; PR #22 merged pada `f90a3d9e423a19b731e7291dc5a6a4138b61afff`, dan PR #20 pada `e5a2dd6c8bd4c0f1457bb6adced22a10acce75fd`.
 - Post-merge main run #519 / ID `51131539668` setelah PR #20, run #522 / ID `51134086051` setelah PR #22, dan run #532 / ID `51136508757` setelah PR #23 semuanya **success**: 95/95 Node smoke, 28/28 Chromium E2E, modular asset validation, dan reachable-history audit.

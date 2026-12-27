@@ -1,6 +1,19 @@
 # PROJECT STATUS — AETHERBOUND
 
-## Checkpoint otoritatif — 2026-12-23
+## Checkpoint otoritatif — 2026-12-27
+
+Bagian ini adalah status terbaru yang berlaku. Checkpoint 2026-12-23 dan entri milestone di bawahnya dipertahankan sebagai riwayat.
+
+- **Main:** `5982cbf95eb7115846c41baa1443c0467a2dd257`; PR #44 (real companion guard interception regression coverage) sudah merged.
+- **Main CI run #628:** **122/122 Node smoke tests** dan **38/38 Chromium E2E** lulus; reachable-history audit dan modular asset validation juga lulus.
+- **Cloudflare Workers build:** check untuk commit main yang sama selesai **success**. Ini membuktikan build, bukan verifikasi independen endpoint/runtime produksi.
+- **PR #45:** auto-advance target setelah musuh tumbang masih terbuka dan belum merged; current-head E2E perlu lulus sebelum integrasi.
+- **Aset:** 7 manifest; 10 visual records berstatus `proposed` di empat manifest visual, 0 approved, 0 integrated. Tiga manifest audio masih kosong. Tidak ada kandidat yang boleh dianggap runtime-loadable atau cleared for redistribution.
+- **Phase 4: 60%.** Phase 5 tetap diblokir. D-17 Public selesai; D-01–D-14 owner-dependent; D-15 rewrite sejarah Git dan D-16 disposisi file legacy root memerlukan persetujuan eksplisit.
+- **Gate terbuka:** semantic PII/publication review, provenance dan hak redistribusi aset, keputusan pemilik, serta verifikasi endpoint/runtime produksi independen.
+- **Batas file:** `index.html`, `src/main.js`, dan `style.css` di root tidak dipindah atau dihapus. Tidak ada canon/lore yang diubah.
+
+## Checkpoint historis — 2026-12-23
 
 Bagian ini adalah status terbaru yang berlaku. Entri milestone bertanggal lebih lama di bawahnya dipertahankan sebagai riwayat, bukan status terkini.
 
