@@ -168,10 +168,23 @@ class ExplorationScene extends Phaser.Scene {
       terminal: "Periksa Terminal Uji",
       beacon: "Periksa Penanda Sinyal"
     };
-    this.questCompleted = new Set();
+    let savedProgress = null;
+    try { savedProgress = window.localStorage.getItem("aetherbound.exploration-quest.v1"); } catch (_) {}
+    this.questCompleted = new Set(window.AetherboundLogic.parseQuestProgress(savedProgress, this.questObjectives));
     this.questPanel = document.getElementById("quest-panel");
     if (!this.questPanel) throw new Error("Quest panel is missing from the page.");
     this.refreshQuestTracker();
+  }
+
+  persistQuestProgress() {
+    try {
+      const serialized = window.AetherboundLogic.serializeQuestProgress(this.questCompleted, this.questObjectives);
+      window.localStorage.setItem("aetherbound.exploration-quest.v1", serialized);
+      return true;
+    } catch (_) {
+      // Storage can be unavailable in private/restricted browser contexts; gameplay remains usable.
+      return false;
+    }
   }
 
   refreshQuestTracker() {
@@ -244,6 +257,7 @@ class ExplorationScene extends Phaser.Scene {
     });
     this.dialog = this.nearbyTarget;
     if (completeQuestObjective(this.questCompleted, this.dialog.questKey, this.questObjectives)) {
+      this.persistQuestProgress();
       this.refreshQuestTracker();
       this.audio?.playTone({ frequency: 960, duration: 0.12, wave: "sine", bus: "sfx" });
     }
