@@ -296,6 +296,14 @@ test("exploration interactions, dialogue and objectives exist", () => {
   }
 });
 
+test("exploration quest tracker restores versioned progress and tolerates unavailable storage", () => {
+  assert.match(game, /aetherbound\.exploration-quest\.v1/);
+  assert.match(game, /parseQuestProgress\(savedProgress, this\.questObjectives\)/);
+  assert.match(game, /serializeQuestProgress\(this\.questCompleted, this\.questObjectives\)/);
+  assert.match(game, /this\.persistQuestProgress\(\)/);
+  assert.match(game, /catch \(_\) \{\s*\/\/ Storage can be unavailable/s);
+});
+
 test("movement has arena bounds and obstacle collision", () => {
   assert.match(game, /resolveMovement\(/);
   assert.match(game, /findNearestInteractable\(/);
