@@ -24,6 +24,30 @@ const environment = require("../public/src/environment-kit.js");
 const audioSource = fs.readFileSync("public/src/audio-manager.js", "utf8");
 const audio = require("../public/src/audio-manager.js");
 
+const questObjectives = { npc: "Meet NPC", terminal: "Inspect terminal", beacon: "Inspect beacon" };
+
+test("quest progress serialization keeps only known unique objective keys", () => {
+  const serialized = logic.serializeQuestProgress(
+    new Set(["npc", "npc", "unknown", "beacon"]), questObjectives
+  );
+  assert.deepEqual(JSON.parse(serialized), { version: 1, completed: ["npc", "beacon"] });
+});
+
+test("quest progress parser restores known objectives and ignores duplicates or unknown keys", () => {
+  const restored = logic.parseQuestProgress(
+    JSON.stringify({ version: 1, completed: ["terminal", "npc", "terminal", "removed-objective", 42] }),
+    questObjectives
+  );
+  assert.deepEqual(restored, ["terminal", "npc"]);
+});
+
+test("quest progress parser safely rejects malformed or unsupported saves", () => {
+  assert.deepEqual(logic.parseQuestProgress("{not-json", questObjectives), []);
+  assert.deepEqual(logic.parseQuestProgress(JSON.stringify({ version: 2, completed: ["npc"] }), questObjectives), []);
+  assert.deepEqual(logic.parseQuestProgress(JSON.stringify({ version: 1, completed: "npc" }), questObjectives), []);
+});
+
+
 
 
 test("incoming combat action resolves dodge, guard interception, and direct companion damage immutably", () => {
