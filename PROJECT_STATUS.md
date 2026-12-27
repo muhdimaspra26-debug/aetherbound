@@ -4,10 +4,10 @@
 
 Bagian ini adalah status terbaru yang berlaku. Checkpoint 2026-12-23 dan entri milestone di bawahnya dipertahankan sebagai riwayat.
 
-- **Main:** `5982cbf95eb7115846c41baa1443c0467a2dd257`; PR #44 (real companion guard interception regression coverage) sudah merged.
-- **Main CI run #628:** **122/122 Node smoke tests** dan **38/38 Chromium E2E** lulus; reachable-history audit dan modular asset validation juga lulus.
-- **Cloudflare Workers build:** check untuk commit main yang sama selesai **success**. Ini membuktikan build, bukan verifikasi independen endpoint/runtime produksi.
-- **PR #45:** auto-advance target setelah musuh tumbang masih terbuka dan belum merged; current-head E2E perlu lulus sebelum integrasi.
+- **Main:** `e774b270fd4ff5f11c2334f083991f6178a35348`; PR #44 dan PR #45 sudah merged.
+- **PR #45 current-head run #631:** **123/123 Node smoke tests** dan **39/39 Chromium E2E** lulus; reachable-history audit, modular asset validation, dan Cloudflare Workers build juga sukses.
+- **Post-merge main CI:** run pasca-PR #45 sedang berjalan; hasilnya harus diperiksa terpisah sebelum menyatakan post-merge validation selesai.
+- **PR #46:** penyegaran dokumentasi dan relokasi archived handover notice sedang divalidasi; belum merged.
 - **Aset:** 7 manifest; 10 visual records berstatus `proposed` di empat manifest visual, 0 approved, 0 integrated. Tiga manifest audio masih kosong. Tidak ada kandidat yang boleh dianggap runtime-loadable atau cleared for redistribution.
 - **Phase 4: 60%.** Phase 5 tetap diblokir. D-17 Public selesai; D-01–D-14 owner-dependent; D-15 rewrite sejarah Git dan D-16 disposisi file legacy root memerlukan persetujuan eksplisit.
 - **Gate terbuka:** semantic PII/publication review, provenance dan hak redistribusi aset, keputusan pemilik, serta verifikasi endpoint/runtime produksi independen.
