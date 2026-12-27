@@ -3,12 +3,12 @@
 
 ## Verified checkpoint — 2026-12-27
 
-- PR #44 (real companion guard interception regression coverage) is merged to `main` at `5982cbf95eb7115846c41baa1443c0467a2dd257`.
-- Post-merge main run #628 passed **122/122 Node smoke tests** and **38/38 Chromium E2E tests**, reachable-history audit, and modular asset validation. The Cloudflare Workers build check for the same commit also passed.
+- PR #44 (companion guard interception tests) and PR #45 (automatic target advance after enemy defeat) are merged to `main`; latest main is `e774b270fd4ff5f11c2334f083991f6178a35348`.
+- PR #45 current-head run #631 passed **123/123 Node smoke tests** and **39/39 Chromium E2E tests**, reachable-history audit, and modular asset validation. Its Cloudflare Workers build check also passed. Post-merge main validation is running separately.
 - The asset catalog contains **10 proposed visual records** across four visual manifests. **0 are approved and 0 are integrated/runtime-loadable**; the three audio manifests remain empty. Candidate registration is not production asset clearance.
 - Phase 4 remains **60%**. D-17 repository Public is resolved. D-01–D-14 canon/product choices, D-15 history rewrite, and D-16 root legacy disposition remain gated appropriately.
 - Semantic publication review, asset provenance/redistribution rights, and independent production endpoint/runtime verification remain open. Phase 5 is blocked.
-- PR #45 target auto-advance work is still under validation and is not part of `main` yet.
+- PR #46 documentation refresh is open; its current head is being validated and has not yet merged.
 - Chromium E2E is not physical Android QA; a successful Workers build is not independent production endpoint/runtime verification.
 
 Aetherbound is an original adventure story RPG featuring a 2.5D HD pixel-art world, exploration, story-driven character recruitment, tactical real-time combat, equipment collection, and an evolving story.
@@ -31,7 +31,7 @@ Aetherbound is an original adventure story RPG featuring a 2.5D HD pixel-art wor
 - Dungeons, bosses, headquarters, and progression systems
 
 ## Current prototype status
-The battle test runtime includes a three-member test party (two companions are non-canon fixtures), selectable dummy enemies, target-specific attacks/FOCUS commands, Arc Pulse, independent multi-enemy AI, and dynamic aggro toward living party members. Combat actions, event derivation, and feedback presentation are separated into testable modules. World configuration is deeply immutable, and the browser suite covers mobile touch attack, skill, and dodge input. Latest main validation: **122/122 smoke tests** and **38/38 Chromium E2E tests** passed (post-merge run #628 after PR #44). Browser automation is not a physical Android device test; test units/enemies remain non-canon.
+The battle test runtime includes a three-member test party (two companions are non-canon fixtures), selectable dummy enemies, target-specific attacks/FOCUS commands, Arc Pulse, independent multi-enemy AI, and dynamic aggro toward living party members. Combat actions, event derivation, and feedback presentation are separated into testable modules. World configuration is deeply immutable, and the browser suite covers mobile touch attack, skill, and dodge input. Latest verified feature-head validation: **123/123 smoke tests** and **39/39 Chromium E2E tests** passed on PR #45 run #631. The post-merge main run is tracked separately. Browser automation is not a physical Android device test; test units/enemies remain non-canon.
 
 ## Repository prototype
 The repository currently contains:
@@ -44,12 +44,12 @@ The repository currently contains:
 All battle arenas, dummy characters, companion fixtures, test dialogue/quests, and combat numbers are technical placeholders, not approved canon or production assets.
 
 ## Automated validation
-Latest completed main validation is GitHub Actions run #628 after PR #44:
-- Node.js smoke tests: **122 passed, 0 failed**.
-- Playwright Chromium browser E2E: **38 passed, 0 failed**.
+Latest completed feature-head validation is PR #45 run #631:
+- Node.js smoke tests: **123 passed, 0 failed**.
+- Playwright Chromium browser E2E: **39 passed, 0 failed**.
 - Reachable-history audit and modular asset validation passed.
 - Seven manifests are present: four visual manifests catalogue 10 proposed records; three audio manifests are empty. No proposed candidate is approved or integrated.
-- The Cloudflare Workers build check for the same main commit passed. This does not establish independent production endpoint/runtime availability.
+- The Cloudflare Workers build check for the PR #45 head passed. This does not establish independent production endpoint/runtime availability.
 
 Chromium viewport/touch emulation is not a physical Android device test. Audio dispatch does not verify audible speaker output. A successful Workers build does not independently verify the production endpoint/runtime.
 
