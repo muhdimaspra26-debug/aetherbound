@@ -36,7 +36,7 @@
 
 ## Current phase snapshot
 - Main checkpoint 2026-12-27: commit `e774b270fd4ff5f11c2334f083991f6178a35348`; PR #44 and PR #45 merged.
-- PR #45 run #631 passed 123/123 Node smoke tests, 39/39 Chromium E2E tests, history audit, asset validation, and Cloudflare Workers build. Post-merge main validation is tracked separately.
+- PR #45 run #631 and post-merge main run #634 both passed 123/123 Node smoke tests, 39/39 Chromium E2E tests, history audit, asset validation, and Cloudflare Workers build.
 - PR #46 documentation refresh is open and awaiting current-head checks.
 - Phase 4 is in progress at 60%; consult `PHASE4_AUDIT_CHECKPOINT.md` for the latest gates.
 - Phase 5 remains blocked until Phase 4 exit criteria are met.
