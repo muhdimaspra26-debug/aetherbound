@@ -4,23 +4,23 @@
 
 Status ini menggantikan prioritas dan estimasi lama yang tercatat di bagian riwayat bawah.
 
-1. Selesaikan PR #45: validasi ulang head terbaru setelah perbaikan ekspektasi E2E untuk finisher. Pastikan smoke tests, Chromium E2E, audit riwayat, validasi aset, dan Cloudflare Workers build semuanya lulus sebelum merge.
-2. Setelah PR #45, lakukan penyegaran dokumentasi teknis yang tersisa. README dan NEXT_TASK diperbarui pada checkpoint ini; lakukan inventaris tautan dan referensi sebelum memindahkan puluhan dokumen root ke `docs/`.
-3. Lakukan audit referensi silang sebelum migrasi dokumen root. Pertahankan dokumen sumber lore/traceability pada lokasi yang jelas dan jangan mengubah isi canon saat relokasi.
-4. Lanjutkan semantic publication review secara bertahap untuk current HEAD dan reachable history; heuristic scan bukan semantic clearance.
+1. Selesaikan PR #46: dokumentasi telah disegarkan dan nama file trailing-dot telah dipindahkan; pastikan CI current-head, asset validation, Chromium E2E, dan Cloudflare Workers build selesai sebelum merge.
+2. Setelah PR #46, lakukan inventaris dependensi untuk migrasi puluhan dokumen Markdown root ke `docs/`: cari tautan relatif, referensi dari source/tests/workflows, serta jalur yang dipakai tooling. Pindahkan secara bertahap tanpa mengubah isi canon atau merusak tautan.
+3. Pertahankan root legacy `index.html`, `src/main.js`, dan `style.css` sampai D-16 mendapat keputusan eksplisit. Jangan rewrite Git history (D-15).
+4. Lanjutkan semantic publication review untuk current HEAD dan reachable history; heuristic scan bukan semantic clearance.
 5. Siapkan ringkasan keputusan D-13 berdasarkan proposal registri S2–S3 yang sudah merged; klasifikasi tetap menunggu persetujuan pemilik.
-6. Audit provenance/lisensi untuk 10 kandidat visual yang tercatat sebagai `proposed`. Saat ini 0 approved dan 0 integrated; jangan memasukkan binary atau menandai kandidat runtime-loadable sebelum hak redistribusi dan approval jelas.
+6. Audit provenance/lisensi untuk 10 kandidat visual berstatus `proposed`. Saat ini 0 approved dan 0 integrated; jangan memasukkan binary atau menandai kandidat runtime-loadable sebelum hak redistribusi dan approval jelas.
 7. Verifikasi endpoint/runtime produksi melalui bukti Cloudflare yang otoritatif dan pemeriksaan endpoint independen bila tersedia.
 8. Minta keputusan pemilik hanya untuk konflik canon/produk D-01–D-14 yang sudah disajikan dalam paket, serta D-15/D-16 secara terpisah.
 
-Phase 4 tetap **60%**; Phase 5 belum dimulai. Repository tetap Public. Tidak ada perubahan canon, rewrite Git history, atau penghapusan file legacy. File root `index.html`, `src/main.js`, dan `style.css` tetap di bawah keputusan pemilik D-16.
+Phase 4 tetap **60%**; Phase 5 belum dimulai. Repository tetap Public. Tidak ada perubahan canon, rewrite Git history, atau penghapusan root legacy runtime files.
 
-## Checkpoint main terakhir
-- Main commit: `5982cbf95eb7115846c41baa1443c0467a2dd257` (PR #44 merged).
-- GitHub Actions run #628: **122/122 smoke tests** dan **38/38 Chromium E2E** lulus; audit riwayat dan validasi aset lulus.
-- Cloudflare Workers build untuk commit main tersebut: **success**. Ini bukti build, bukan verifikasi independen endpoint produksi.
+## Checkpoint terbaru
+- Main commit: `e774b270fd4ff5f11c2334f083991f6178a35348` (PR #45 merged).
+- PR #45 run #631: **123/123 smoke tests** dan **39/39 Chromium E2E** lulus; history audit, asset validation, dan Cloudflare Workers build sukses.
+- Post-merge main CI setelah PR #45 sedang berjalan; tunggu hasil final sebelum mengklaim validasi pasca-merge.
 - Aset: 10 visual records berstatus `proposed`; 0 approved, 0 integrated. Tiga manifest audio masih kosong.
-- PR #45 (auto-advance target setelah musuh tumbang) belum merged. Head terbaru harus lulus seluruh pemeriksaan current-head, termasuk Chromium E2E.
+- PR #46 memperbarui README, NEXT_TASK, PROJECT_STATUS, PHASE4_AUDIT_CHECKPOINT, AI_HANDOVER, dan merelokasi archived handover notice yang memakai nama file tidak kompatibel dengan Windows.
 
 ## Milestone terakhir — Ability Framework & Dynamic Enemy Aggro 1.0
 - Ability registry data-driven tersedia di `public/src/ability-config.js`; Arc Pulse mengambil biaya, damage, range, cooldown, durasi efek, dan audio cues dari satu konfigurasi.
