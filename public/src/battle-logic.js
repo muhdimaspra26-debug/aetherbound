@@ -140,11 +140,22 @@
       enemies: (previous.enemies || [previous.enemy]).map(enemy => ({ ...enemy })),
       enemy: null
     };
-    const selectedIndex = Math.max(0, state.enemies.findIndex(enemy => enemy.id === state.selectedTargetId));
-    if (previous.enemies && previous.enemy !== previous.enemies[selectedIndex]) {
+    let selectedIndex = Math.max(0, state.enemies.findIndex(enemy => enemy.id === state.selectedTargetId));
+    const legacyEnemyOverride = Boolean(previous.enemies &&
+      previous.enemy !== previous.enemies[selectedIndex]);
+    if (legacyEnemyOverride) {
       state.enemies[selectedIndex] = { ...previous.enemy };
     }
+    const advanceSelectedTarget = () => {
+      if (state.enemy?.hp > 0) return;
+      const nextIndex = state.enemies.findIndex(enemy => enemy.hp > 0);
+      if (nextIndex < 0) return;
+      selectedIndex = nextIndex;
+      state.selectedTargetId = state.enemies[nextIndex].id;
+      state.enemy = state.enemies[nextIndex];
+    };
     state.enemy = state.enemies[selectedIndex];
+    if (!legacyEnemyOverride) advanceSelectedTarget();
     const setSelectedEnemy = actor => {
       state.enemy = actor;
       state.enemies[selectedIndex] = actor;
@@ -190,6 +201,7 @@
           ? { ...cast.target, staggerMs: Math.max(cast.target.staggerMs || 0, 900) }
           : cast.target);
       }
+      advanceSelectedTarget();
     }
 
     if ((input.attack || (leaderFocusValid && ["ATTACK", "FOCUS"].includes(leaderCommand.type))) && state.player.attackCooldown <= 0) {
@@ -204,6 +216,7 @@
       if (strike.hit) setSelectedEnemy(combo.finisher
         ? { ...strike.target, staggerMs: Math.max(strike.target.staggerMs || 0, 720) }
         : strike.target);
+      advanceSelectedTarget();
     }
 
     // Active companions execute their tactical orders independently from
@@ -252,6 +265,7 @@
         });
         Object.assign(ally, strike.attacker);
         if (strike.hit) setSelectedEnemy(strike.target);
+        advanceSelectedTarget();
       }
       ally.x = Math.max(BATTLE_BOUNDS.minX, Math.min(BATTLE_BOUNDS.maxX, ally.x));
       ally.y = Math.max(BATTLE_BOUNDS.minY, Math.min(BATTLE_BOUNDS.maxY, ally.y));
