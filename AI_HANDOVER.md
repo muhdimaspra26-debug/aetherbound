@@ -35,9 +35,9 @@
 8. Keep reports focused on verified milestones, actual test outcomes, blockers, and evidence-based Phase 4 progress.
 
 ## Current phase snapshot
-- Main checkpoint 2026-12-27: commit `5982cbf95eb7115846c41baa1443c0467a2dd257`; PR #44 merged.
-- Main CI run #628 passed 122/122 Node smoke tests, 38/38 Chromium E2E tests, history audit, and asset validation. Cloudflare Workers build for the same main commit passed; this is not independent production endpoint verification.
-- PR #45 auto-advance target is still open and must pass current-head E2E and Workers build before merge.
+- Main checkpoint 2026-12-27: commit `e774b270fd4ff5f11c2334f083991f6178a35348`; PR #44 and PR #45 merged.
+- PR #45 run #631 passed 123/123 Node smoke tests, 39/39 Chromium E2E tests, history audit, asset validation, and Cloudflare Workers build. Post-merge main validation is tracked separately.
+- PR #46 documentation refresh is open and awaiting current-head checks.
 - Phase 4 is in progress at 60%; consult `PHASE4_AUDIT_CHECKPOINT.md` for the latest gates.
 - Phase 5 remains blocked until Phase 4 exit criteria are met.
 - D-01–D-16 remain owner decisions/review gates; D-17 Public is resolved.
