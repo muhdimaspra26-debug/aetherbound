@@ -1,18 +1,26 @@
 # NEXT TASK — AETHERBOUND
 
-## Prioritas otoritatif — 2026-12-23
+## Prioritas otoritatif — 2026-12-27
 
 Status ini menggantikan prioritas dan estimasi lama yang tercatat di bagian riwayat bawah.
 
-1. Selesaikan integrasi PR #21: current head `de9371726e43a5fd9a2d02f0f29da620c5227c0a` lulus run #534 (95 Node smoke, 28 Chromium E2E, history audit, modular asset validation); lakukan pemeriksaan diff terhadap main terbaru sebelum squash merge.
-2. Lanjutkan semantic publication review secara bertahap untuk current HEAD dan reachable history; jangan menganggap heuristic scan sebagai semantik clearance.
-3. Siapkan ringkasan keputusan D-13 berdasarkan proposal registri S2–S3 PR #23 yang sudah merged; klasifikasi tetap menunggu persetujuan pemilik.
-4. Jika D-05 disetujui kelak, lakukan editorial pass terpisah pada naskah sumber; proposal Bab 09 The Weaver tersedia di main dan belum disetujui sebagai canon.
-5. Audit provenance/lisensi untuk setiap aset yang akan masuk; tujuh manifest saat ini kosong.
-6. Verifikasi endpoint/runtime produksi melalui bukti Cloudflare yang otoritatif dan pemeriksaan endpoint independen bila tersedia.
-7. Minta keputusan pemilik hanya untuk konflik canon/produk D-01–D-14 yang sudah disajikan dalam paket, serta D-15/D-16 secara terpisah.
+1. Selesaikan PR #46: dokumentasi telah disegarkan dan nama file trailing-dot telah dipindahkan; pastikan CI current-head, asset validation, Chromium E2E, dan Cloudflare Workers build selesai sebelum merge.
+2. Setelah PR #46, lakukan inventaris dependensi untuk migrasi puluhan dokumen Markdown root ke `docs/`: cari tautan relatif, referensi dari source/tests/workflows, serta jalur yang dipakai tooling. Pindahkan secara bertahap tanpa mengubah isi canon atau merusak tautan.
+3. Pertahankan root legacy `index.html`, `src/main.js`, dan `style.css` sampai D-16 mendapat keputusan eksplisit. Jangan rewrite Git history (D-15).
+4. Lanjutkan semantic publication review untuk current HEAD dan reachable history; heuristic scan bukan semantic clearance.
+5. Siapkan ringkasan keputusan D-13 berdasarkan proposal registri S2–S3 yang sudah merged; klasifikasi tetap menunggu persetujuan pemilik.
+6. Audit provenance/lisensi untuk 10 kandidat visual berstatus `proposed`. Saat ini 0 approved dan 0 integrated; jangan memasukkan binary atau menandai kandidat runtime-loadable sebelum hak redistribusi dan approval jelas.
+7. Verifikasi endpoint/runtime produksi melalui bukti Cloudflare yang otoritatif dan pemeriksaan endpoint independen bila tersedia.
+8. Minta keputusan pemilik hanya untuk konflik canon/produk D-01–D-14 yang sudah disajikan dalam paket, serta D-15/D-16 secara terpisah.
 
-Phase 4 tetap 60%; Phase 5 belum dimulai. Repository tetap Public. Tidak ada perubahan canon, rewrite Git history, atau penghapusan file legacy.
+Phase 4 tetap **60%**; Phase 5 belum dimulai. Repository tetap Public. Tidak ada perubahan canon, rewrite Git history, atau penghapusan root legacy runtime files.
+
+## Checkpoint terbaru
+- Main commit: `e774b270fd4ff5f11c2334f083991f6178a35348` (PR #45 merged).
+- PR #45 run #631: **123/123 smoke tests** dan **39/39 Chromium E2E** lulus; history audit, asset validation, dan Cloudflare Workers build sukses.
+- Post-merge main CI setelah PR #45 sedang berjalan; tunggu hasil final sebelum mengklaim validasi pasca-merge.
+- Aset: 10 visual records berstatus `proposed`; 0 approved, 0 integrated. Tiga manifest audio masih kosong.
+- PR #46 memperbarui README, NEXT_TASK, PROJECT_STATUS, PHASE4_AUDIT_CHECKPOINT, AI_HANDOVER, dan merelokasi archived handover notice yang memakai nama file tidak kompatibel dengan Windows.
 
 ## Milestone terakhir — Ability Framework & Dynamic Enemy Aggro 1.0
 - Ability registry data-driven tersedia di `public/src/ability-config.js`; Arc Pulse mengambil biaya, damage, range, cooldown, durasi efek, dan audio cues dari satu konfigurasi.
