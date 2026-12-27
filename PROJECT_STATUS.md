@@ -6,7 +6,7 @@ Bagian ini adalah status terbaru yang berlaku. Checkpoint 2026-12-23 dan entri m
 
 - **Main:** `e774b270fd4ff5f11c2334f083991f6178a35348`; PR #44 dan PR #45 sudah merged.
 - **PR #45 current-head run #631:** **123/123 Node smoke tests** dan **39/39 Chromium E2E** lulus; reachable-history audit, modular asset validation, dan Cloudflare Workers build juga sukses.
-- **Post-merge main CI:** run pasca-PR #45 sedang berjalan; hasilnya harus diperiksa terpisah sebelum menyatakan post-merge validation selesai.
+- **Post-merge main run #634:** 123/123 smoke tests dan 39/39 Chromium E2E lulus; history audit, asset validation, dan Cloudflare Workers build sukses.
 - **PR #46:** penyegaran dokumentasi dan relokasi archived handover notice sedang divalidasi; belum merged.
 - **Aset:** 7 manifest; 10 visual records berstatus `proposed` di empat manifest visual, 0 approved, 0 integrated. Tiga manifest audio masih kosong. Tidak ada kandidat yang boleh dianggap runtime-loadable atau cleared for redistribution.
 - **Phase 4: 60%.** Phase 5 tetap diblokir. D-17 Public selesai; D-01–D-14 owner-dependent; D-15 rewrite sejarah Git dan D-16 disposisi file legacy root memerlukan persetujuan eksplisit.
