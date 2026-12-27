@@ -296,6 +296,14 @@ test("exploration interactions, dialogue and objectives exist", () => {
   }
 });
 
+test("completed exploration objectives expose distinct visual feedback", () => {
+  assert.match(game, /syncInteractableCompletionVisuals\(\)/);
+  assert.match(game, /completed \? 0x8dd9d0 : 0xf2d58a/);
+  assert.match(game, /showObjectiveCompletion\(this\.dialog\)/);
+  assert.match(game, /OBJEKTIF SELESAI/);
+  assert.match(game, /Sudah diperiksa:/);
+});
+
 test("exploration quest tracker restores versioned progress and tolerates unavailable storage", () => {
   assert.match(game, /aetherbound\.exploration-quest\.v1/);
   assert.match(game, /parseQuestProgress\(savedProgress, this\.questObjectives\)/);
@@ -624,7 +632,8 @@ test("critical in-game UI uses responsive accessible DOM overlays", () => {
   assert.ok(game.includes("event.stopPropagation()"));
   assert.ok(game.includes("this.dialogReturnFocus.focus()"));
   assert.ok(game.includes("this.questPanel.textContent"));
-  assert.ok(!game.includes("this.add.text("));
+  assert.ok(game.includes('this.add.text(item.x, item.y - 66, "OBJEKTIF SELESAI"'));
+  assert.ok(game.includes("this.questPanel.textContent"));
 });
 
 test("quest overlay is constrained on short game viewports and hidden during dialogue", () => {

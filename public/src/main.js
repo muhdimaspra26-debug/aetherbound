@@ -171,9 +171,40 @@ class ExplorationScene extends Phaser.Scene {
     let savedProgress = null;
     try { savedProgress = window.localStorage.getItem("aetherbound.exploration-quest.v1"); } catch (_) {}
     this.questCompleted = new Set(window.AetherboundLogic.parseQuestProgress(savedProgress, this.questObjectives));
+    this.syncInteractableCompletionVisuals();
     this.questPanel = document.getElementById("quest-panel");
     if (!this.questPanel) throw new Error("Quest panel is missing from the page.");
     this.refreshQuestTracker();
+  }
+
+  syncInteractableCompletionVisuals() {
+    for (const item of this.interactables) {
+      const completed = this.questCompleted.has(item.questKey);
+      item.completed = completed;
+      item.marker.setFillStyle(completed ? 0x8dd9d0 : 0xf2d58a, 0.95);
+      item.marker.setStrokeStyle(2, completed ? 0xe6fff8 : 0xfff0c4);
+      item.marker.setScale(completed ? 1.25 : 1);
+    }
+  }
+
+  showObjectiveCompletion(item) {
+    const toast = this.add.text(item.x, item.y - 66, "OBJEKTIF SELESAI", {
+      fontFamily: "monospace",
+      fontSize: "13px",
+      fontStyle: "bold",
+      color: "#a8f3e7",
+      stroke: "#17232d",
+      strokeThickness: 4
+    }).setOrigin(0.5, 1).setDepth(DEPTH.ui + 10);
+    this.lastObjectiveToast = toast;
+    this.tweens.add({
+      targets: toast,
+      y: item.y - 96,
+      alpha: 0,
+      duration: 1250,
+      ease: "Cubic.Out",
+      onComplete: () => toast.destroy()
+    });
   }
 
   persistQuestProgress() {
@@ -229,7 +260,9 @@ class ExplorationScene extends Phaser.Scene {
     this.nearbyTarget = findNearestInteractable(this.player.x, this.player.y, this.interactables,
       (x1, y1, x2, y2) => Phaser.Math.Distance.Between(x1, y1, x2, y2));
     this.prompt.textContent = this.nearbyTarget
-      ? "Tekan INTERAKSI / E untuk: " + this.nearbyTarget.name
+      ? (this.nearbyTarget.completed
+        ? "✓ Sudah diperiksa: " + this.nearbyTarget.name + " — E untuk lihat lagi"
+        : "Tekan INTERAKSI / E untuk: " + this.nearbyTarget.name)
       : "Jelajahi area dan dekati objek atau NPC";
     if (Phaser.Input.Keyboard.JustDown(k.SPACE) || Phaser.Input.Keyboard.JustDown(k.E)) {
       this.handleAction();
@@ -258,6 +291,8 @@ class ExplorationScene extends Phaser.Scene {
     this.dialog = this.nearbyTarget;
     if (completeQuestObjective(this.questCompleted, this.dialog.questKey, this.questObjectives)) {
       this.persistQuestProgress();
+      this.syncInteractableCompletionVisuals();
+      this.showObjectiveCompletion(this.dialog);
       this.refreshQuestTracker();
       this.audio?.playTone({ frequency: 960, duration: 0.12, wave: "sine", bus: "sfx" });
     }

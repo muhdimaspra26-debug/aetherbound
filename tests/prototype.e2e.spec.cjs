@@ -113,6 +113,12 @@ test("NPC interaction opens, advances and closes dialogue while completing its t
   await pressGameKey(page, "e");
   await expect.poll(() => page.evaluate(() => window.aetherboundScene.dialog?.id)).toBe("test_npc");
   await expect.poll(() => page.evaluate(() => window.aetherboundScene.questCompleted.has("npc"))).toBe(true);
+  await expect.poll(() => page.evaluate(() => {
+    const scene = window.aetherboundScene;
+    const npc = scene.interactables.find(item => item.id === "test_npc");
+    return npc?.completed === true && npc.marker.fillColor === 0x8dd9d0 &&
+      scene.lastObjectiveToast?.text === "OBJEKTIF SELESAI";
+  })).toBe(true);
 
   await pressGameKey(page, "e");
   await expect.poll(() => page.evaluate(() => window.aetherboundScene.dialogPage)).toBe(1);
@@ -141,6 +147,11 @@ test("exploration quest progress survives a page reload", async ({ page }) => {
   )).toBe(true);
   await expect(page.locator("#quest-panel")).toContainText("1/3");
   await expect(page.locator("#quest-panel")).toContainText("Temui NPC Uji");
+  const restoredVisual = await page.evaluate(() => {
+    const npc = window.aetherboundScene.interactables.find(item => item.id === "test_npc");
+    return { completed: npc.completed, markerColor: npc.marker.fillColor, scale: npc.marker.scaleX };
+  });
+  expect(restoredVisual).toEqual({ completed: true, markerColor: 0x8dd9d0, scale: 1.25 });
 });
 
 test("compact mobile layouts keep controls reachable without horizontal overflow", async ({ page }) => {
