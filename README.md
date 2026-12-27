@@ -4,7 +4,7 @@
 ## Verified checkpoint — 2026-12-27
 
 - PR #44 (companion guard interception tests) and PR #45 (automatic target advance after enemy defeat) are merged to `main`; latest main is `e774b270fd4ff5f11c2334f083991f6178a35348`.
-- PR #45 current-head run #631 passed **123/123 Node smoke tests** and **39/39 Chromium E2E tests**, reachable-history audit, and modular asset validation. Its Cloudflare Workers build check also passed. Post-merge main validation is running separately.
+- PR #45 current-head run #631 and post-merge main run #634 both passed **123/123 Node smoke tests** and **39/39 Chromium E2E tests**, reachable-history audit, and modular asset validation. The Cloudflare Workers build checks also passed.
 - The asset catalog contains **10 proposed visual records** across four visual manifests. **0 are approved and 0 are integrated/runtime-loadable**; the three audio manifests remain empty. Candidate registration is not production asset clearance.
 - Phase 4 remains **60%**. D-17 repository Public is resolved. D-01–D-14 canon/product choices, D-15 history rewrite, and D-16 root legacy disposition remain gated appropriately.
 - Semantic publication review, asset provenance/redistribution rights, and independent production endpoint/runtime verification remain open. Phase 5 is blocked.
@@ -31,7 +31,7 @@ Aetherbound is an original adventure story RPG featuring a 2.5D HD pixel-art wor
 - Dungeons, bosses, headquarters, and progression systems
 
 ## Current prototype status
-The battle test runtime includes a three-member test party (two companions are non-canon fixtures), selectable dummy enemies, target-specific attacks/FOCUS commands, Arc Pulse, independent multi-enemy AI, and dynamic aggro toward living party members. Combat actions, event derivation, and feedback presentation are separated into testable modules. World configuration is deeply immutable, and the browser suite covers mobile touch attack, skill, and dodge input. Latest verified feature-head validation: **123/123 smoke tests** and **39/39 Chromium E2E tests** passed on PR #45 run #631. The post-merge main run is tracked separately. Browser automation is not a physical Android device test; test units/enemies remain non-canon.
+The battle test runtime includes a three-member test party (two companions are non-canon fixtures), selectable dummy enemies, target-specific attacks/FOCUS commands, Arc Pulse, independent multi-enemy AI, and dynamic aggro toward living party members. Combat actions, event derivation, and feedback presentation are separated into testable modules. World configuration is deeply immutable, and the browser suite covers mobile touch attack, skill, and dodge input. Latest verified feature-head validation: **123/123 smoke tests** and **39/39 Chromium E2E tests** passed on PR #45 run #631. Post-merge main run #634 also confirms the same 123/39 test totals. Browser automation is not a physical Android device test; test units/enemies remain non-canon.
 
 ## Repository prototype
 The repository currently contains:
