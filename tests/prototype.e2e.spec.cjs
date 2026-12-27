@@ -120,6 +120,29 @@ test("NPC interaction opens, advances and closes dialogue while completing its t
   await expect.poll(() => page.evaluate(() => window.aetherboundScene.dialog)).toBe(null);
 });
 
+test("exploration quest progress survives a page reload", async ({ page }) => {
+  await page.evaluate(() => {
+    localStorage.removeItem("aetherbound.exploration-quest.v1");
+    window.aetherboundScene.player.setPosition(445, 205);
+  });
+  await page.waitForTimeout(80);
+  await pressGameKey(page, "e");
+  await expect.poll(() => page.evaluate(() =>
+    window.aetherboundScene.questCompleted.has("npc")
+  )).toBe(true);
+  await expect.poll(() => page.evaluate(() =>
+    JSON.parse(localStorage.getItem("aetherbound.exploration-quest.v1")).completed.includes("npc")
+  )).toBe(true);
+
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.aetherboundScene?.player));
+  await expect.poll(() => page.evaluate(() =>
+    window.aetherboundScene.questCompleted.has("npc")
+  )).toBe(true);
+  await expect(page.locator("#quest-panel")).toContainText("1/3");
+  await expect(page.locator("#quest-panel")).toContainText("Temui NPC Uji");
+});
+
 test("compact mobile layouts keep controls reachable without horizontal overflow", async ({ page }) => {
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 740 });

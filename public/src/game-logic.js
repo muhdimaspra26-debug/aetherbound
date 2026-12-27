@@ -50,7 +50,24 @@
     }
     return nearest;
   }
-  const api = { resolveMovement, completeQuestObjective, getQuestProgress, advanceDialog, findNearestInteractable };
+  function serializeQuestProgress(completed, objectives) {
+    const allowed = new Set(Object.keys(objectives || {}));
+    const valid = [...(completed || [])].filter(key => allowed.has(key));
+    return JSON.stringify({ version: 1, completed: [...new Set(valid)] });
+  }
+  function parseQuestProgress(raw, objectives) {
+    if (typeof raw !== "string" || !raw) return [];
+    try {
+      const saved = JSON.parse(raw);
+      if (!saved || saved.version !== 1 || !Array.isArray(saved.completed)) return [];
+      const allowed = new Set(Object.keys(objectives || {}));
+      return [...new Set(saved.completed.filter(key => typeof key === "string" && allowed.has(key)))];
+    } catch (_) {
+      return [];
+    }
+  }
+  const api = { resolveMovement, completeQuestObjective, getQuestProgress, advanceDialog,
+    findNearestInteractable, serializeQuestProgress, parseQuestProgress };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AetherboundLogic = api;
 })(typeof window !== 'undefined' ? window : globalThis);
