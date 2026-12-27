@@ -296,6 +296,14 @@ test("exploration interactions, dialogue and objectives exist", () => {
   }
 });
 
+test("completed exploration objectives expose distinct visual feedback", () => {
+  assert.match(game, /syncInteractableCompletionVisuals\(\)/);
+  assert.match(game, /completed \? 0x8dd9d0 : 0xf2d58a/);
+  assert.match(game, /showObjectiveCompletion\(this\.dialog\)/);
+  assert.match(game, /OBJEKTIF SELESAI/);
+  assert.match(game, /Sudah diperiksa:/);
+});
+
 test("exploration quest tracker restores versioned progress and tolerates unavailable storage", () => {
   assert.match(game, /aetherbound\.exploration-quest\.v1/);
   assert.match(game, /parseQuestProgress\(savedProgress, this\.questObjectives\)/);
